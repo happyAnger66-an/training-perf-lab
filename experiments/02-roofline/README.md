@@ -34,3 +34,5 @@ CUDA_VISIBLE_DEVICES=7 python experiments/02-roofline/scripts/compare_warmup.py 
 本地无需 GPU 即可运行 `python experiments/02-roofline/scripts/analyze_roofline.py` 复算仓库内的报告。新测量可通过 `python experiments/02-roofline/scripts/analyze_roofline.py "$out"` 分析。
 
 [官方规格、达成率和时间换算](reports/h200-comparison.md)
+
+[交互教程 · 读懂 Roofline](article/index.html) · [博客在线版](http://www.xiaoanger.com/topics/ai-system-performance/ai-infra/inference-engine/inference-optimization/roofline/)

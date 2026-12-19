@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>读懂 Roofline：同一张 H200，为什么算力相差 6 倍？ · Anger</title>
+<meta name="description" content="从 H200 上四组 BF16 GEMM 实测出发，交互推导算术强度、带宽屋顶、计算屋顶与拐点，理解大模型 Prefill 和 Decode 的差别。">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('portal-theme')||'light'}catch{}</script>
+<style>
+*{box-sizing:border-box}html{--bg:#fafaf7;--ink:#142c3b;--sub:#526675;--line:#d3dedd;--teal:#006e68;--warm:#b64a21;--panel:#fff;--tint:#e8f4f0;scroll-padding-top:22px}
+html[data-theme=dark]{color-scheme:dark;--bg:#101e27;--ink:#edf5f5;--sub:#afc3cc;--line:#354954;--teal:#6bdbbd;--warm:#ffab76;--panel:#162833;--tint:#163639}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 system-ui,"Noto Sans SC",sans-serif}
+a{color:var(--teal);text-underline-offset:4px}header,main,footer{width:min(92%,840px);margin:auto}
+header,nav,.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header{padding:18px 0;border-bottom:1px solid var(--line);font-size:14px}header a,nav a{text-decoration:none}
+header a:first-child{font:bold 24px Georgia;color:var(--ink)}button,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:6px 10px;border-radius:6px;cursor:pointer}header button{margin-left:auto}
+h1,h2,h3{line-height:1.38;letter-spacing:-.025em}h1{font-size:clamp(30px,5vw,46px);margin:12px 0 20px}h2{margin:2.4em 0 .7em;font-size:clamp(23px,4vw,29px)}h3{font-size:20px;margin-top:1.8em}p{margin:.85em 0}
+.tag,h2 span{font:600 14px ui-monospace,monospace;color:var(--teal);letter-spacing:.08em}.tag{margin-top:3em}h2 span{margin-right:12px}
+.lead{font-size:1.13em}nav,small,figcaption,footer,.sub{font-size:14px;line-height:1.7;color:var(--sub)}nav{padding:12px 0;gap:8px 18px}figure{margin:1.6em 0;background:var(--panel);border:1px solid var(--line);padding:clamp(10px,2vw,22px);border-radius:12px}
+.row{justify-content:space-between;font-size:15px;gap:8px}input{width:100%;accent-color:var(--teal);cursor:pointer;margin:12px 0}svg{display:block;width:100%;overflow:visible}svg text{fill:var(--sub);font:13px system-ui}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--tint);text-align:center;padding:12px 0;margin:10px 0;font-size:14px}.stats b{display:block;color:var(--teal);font:600 clamp(16px,3vw,23px) monospace}
+.eq{padding:15px;background:var(--tint);font:500 1.06em/1.7 ui-monospace,monospace;text-align:center;border-left:3px solid var(--teal);margin:1em 0}
+.scroll{overflow-x:auto;margin:1.3em 0}table{border-collapse:collapse;text-align:right;width:100%;font-variant-numeric:tabular-nums;font-size:15px}td,th{padding:10px 11px;white-space:nowrap;border-bottom:1px solid var(--line)}th{background:var(--tint)}td:first-child,th:first-child{text-align:left}strong,summary{color:var(--teal)}details{border:1px solid var(--line);padding:14px 18px;border-radius:9px}summary{cursor:pointer;font-weight:bold}footer{padding:24px 0 60px;border-top:1px solid var(--line);margin-top:52px}
+@media(max-width:550px){body{font-size:16px}header{gap:10px}header a:first-child{font-size:21px}.stats{font-size:12px}.row{font-size:14px}td,th{padding:8px;font-size:14px}.eq{font-size:15px}}
+</style></head>
+<body><header id="top"><a href="/">Anger</a><a href="/topics/ai-system-performance/">AI Perf</a><a href="../">推理优化</a><button id="theme">切换深浅色</button></header>
+<main><article>
+<div class="tag">AI INFRA　/　GPU 性能实验　02</div>
+<h1>读懂 Roofline<br>同一张 H200，为什么算力相差 6 倍？</h1>
+<p class="lead">把同一个线性层的输入从 64 个 Token 增加到 4096 个，计算量变为 64 倍，耗时却只变为约 9.7 倍。关键在于，这两次计算用的是同一块 32 MiB 的权重。</p>
+<p>我们在一张 H200 上用 PyTorch 做 BF16 稠密矩阵乘法，固定输入和输出维度为 4096。每组预热 64 次、测量 100 次，取五轮中位数。下面四个点来自复用同一份权重的实验。</p>
+<div class="scroll"><table><thead><tr><th>输入行数 M</th><th>计算量 GFLOP</th><th>耗时 μs</th><th>吞吐 TFLOP/s</th></tr></thead><tbody id="samples"></tbody></table></div>
+<p>如果算力翻倍，第一行能快一倍吗？要回答这个问题，先看 GPU 每做一次计算，需要从显存搬来多少数据。</p>
+<nav><a href="#model">两个上限</a><a href="#lab">交互图</a><a href="#gemm">手算 GEMM</a><a href="#llm">推理场景</a><a href="#real">实测偏差</a><a href="#quiz">练习</a></nav>
+<h2 id="model"><span>01</span>计算和搬运，谁需要更长时间？</h2>
+<p>想象一家工厂，每秒能做 1000 件产品，运输车每秒能送来 100 kg 原料。若每公斤只能做一件，生产线每秒最多交付 100 件。换成每公斤能做 100 件的产品，运输车足够供应每秒 10000 件，生产线却只能做 1000 件。</p>
+<p>在 GPU 上，生产线对应计算单元，运输能力对应显存带宽。每公斤原料能做多少件产品，对应<strong>算术强度</strong>（Arithmetic Intensity，记作 I）。</p>
+<div class="eq">I = F / Q　（FLOP/Byte）</div>
+<p>F 是浮点运算总数，Q 是在所研究的存储层级搬运的字节数。本文先看 HBM。I = 10 表示每搬运 1 字节，平均做 10 次浮点运算。这个比值不含时间。</p>
+<p>按 <a href="https://www.nvidia.com/en-us/data-center/h200/">NVIDIA H200 SXM 规格</a>，HBM 带宽 B 为 4.8 TB/s。官网 BF16 的 1979 TFLOP/s 带有稀疏标记，按 <a href="https://developer.nvidia.com/blog/?p=67288">2:4 结构化稀疏的理论倍率</a>折半，稠密计算峰值 P 约为 989.5 TFLOP/s。这里用 SXM 作理论参照，实验卡的具体版本尚未核实。</p>
+<p>当 I = 10 时，即使 HBM 满速供数，每秒也只能支撑 4.8 × 10 = <strong>48 TFLOP/s</strong>。当 I = 300 时，带宽能支撑 1440 TFLOP/s，超过了计算单元的能力。把两种限制写在一起，就得到 Roofline。</p>
+<div class="eq">吞吐上限 = min(P, B × I)</div>
+<p>换成时间也很直观。计算至少要 F / P 秒，搬运至少要 Q / B 秒，单位要先统一成 FLOP/s 和 Byte/s。哪怕两者完全重叠，也得等较慢的一方完成。</p>
+<div class="eq">理想耗时下界 = max(F / P, Q / B)</div>
+<p>例如计算要 10 μs、搬运要 30 μs，完全重叠时至少要 30 μs。若两段完全串行，仅这两项就要 40 μs。真实执行还可能包含其他开销。</p>
+<h2 id="lab"><span>02</span>把两条上限画在一起</h2>
+<p>横轴是算术强度，纵轴是吞吐。左侧斜线受带宽限制，右侧水平线受算力限制。交点称为 Ridge Point，满足 B × I = P。按 SXM 理论值，交点为 <strong>989.5 ÷ 4.8 ≈ 206.15 FLOP/B</strong>。</p>
+<figure><div class="row"><b>BF16 GEMM · K = N = 4096</b><select id="mode" aria-label="参考参数"><option value="0">SXM 理论上限</option><option value="1">实测参考线</option></select></div>
+<svg id="chart" role="img" aria-label="双对数 Roofline 图，包含所选形状的模型值和四组实测吞吐"></svg>
+<div class="row"><label for="m">输入行数 M = <strong id="mv"></strong></label><span id="region"></span></div>
+<input type="range" min="0" max="14" step="1" value="6" id="m" aria-label="输入行数，按二的幂选择">
+<div class="row sub"><span>1 Token</span><span>128</span><span>16384</span></div>
+<div class="stats" aria-live="polite"><div><b id="ai"></b>强度 FLOP/B</div><div><b id="rate"></b>模型 TFLOP/s</div><div><b id="lat"></b>理想耗时 μs</div></div>
+<figcaption id="readout"></figcaption></figure>
+<p>先把 M 从 64 调到 256，再切换到实测参考线。拐点会向左移，因为计算参照和带宽参照下降的比例不同。<strong>拐点的横坐标是每字节运算次数，不是 Token 数。</strong></p>
+<h2 id="gemm"><span>03</span>用纸笔算一遍，为什么增大 M 有效？</h2>
+<p>把输入 A[M,K] 和权重 W[K,N] 相乘，得到输出 C[M,N]。每个输出元素要做 K 次乘加，一次乘加按两次浮点运算计。所以 F ≈ 2MNK。</p>
+<p>BF16 每个元素占 2 字节。假设 A 和 W 各读一次，C 写一次，先算出理想的逻辑流量。</p>
+<div class="eq">Q = 2(MK + KN + MN) Byte<br>I = MNK / (MK + KN + MN)</div>
+<p>固定 K = N = 4096，约去公共因子，就得到图中滑块背后的公式。</p>
+<div class="eq">I(M) = M / (1 + M / 2048)</div>
+<div class="scroll"><table><thead><tr><th>指标</th><th>M = 64</th><th>M = 4096</th><th>倍数</th></tr></thead>
+<tbody><tr><td>读取 A</td><td>0.5 MiB</td><td>32 MiB</td><td>64</td></tr>
+<tr><td><strong>读取 W</strong></td><td>32 MiB</td><td>32 MiB</td><td>1</td></tr>
+<tr><td>写回 C</td><td>0.5 MiB</td><td>32 MiB</td><td>64</td></tr>
+<tr><td>逻辑流量</td><td>33 MiB</td><td>96 MiB</td><td>2.91</td></tr>
+<tr><td>计算量</td><td>2.147 GFLOP</td><td>137.439 GFLOP</td><td>64</td></tr>
+<tr><td>算术强度</td><td>62.06 FLOP/B</td><td>1365.33 FLOP/B</td><td>22</td></tr></tbody></table></div>
+<p>以 M = 64 为例。1 MiB = 2²⁰ 字节，因此 2,147,483,648 ÷ (33 × 2²⁰) ≈ 62.06 FLOP/B。代入 SXM 理论参数，带宽支撑 4.8 × 62.06 ≈ 297.9 TFLOP/s，低于计算峰值。M = 4096 时，带宽项约为 6554 TFLOP/s，模型改由 989.5 TFLOP/s 的计算峰值限制。</p>
+<p>两者的差别在权重。每次读入一份 W，后者能为更多行输入做乘法。M 很小时，I 接近 M。继续增大 M，输入和输出的流量也一起增长，因此 I 逐渐接近 2048，不会无限增大。</p>
+<details><summary>为什么一个 4096³ 的 GEMM 只要约 185 微秒？</summary>
+<p>计算量为 2 × 4096³ ≈ 137.44 GFLOP。按 744.88 TFLOP/s 计算，耗时为 137.44 × 10⁹ ÷ (744.88 × 10¹²) 秒，约 184.5 μs。</p>
+<p>区分总量和速率尤其重要。若要完成 1 PFLOP，即 1000 TFLOP，以 746 TFLOP/s 持续运行，需要 1000 ÷ 746 ≈ 1.34 <strong>秒</strong>。完成 1 TFLOP 才需要约 1.34 毫秒。</p></details>
+<h2 id="llm"><span>04</span>为什么 Decode 喜欢批处理？</h2>
+<p>对一个无偏置的稠密 Linear 层，M 表示一次矩阵乘法实际处理的 Token 数。单请求逐 Token 解码时，M 可以小到 1。一份 32 MiB 权重只服务一行输入，I 约为 1。按上述假设，SXM 的带宽只能支撑约 4.8 TFLOP/s。</p>
+<p>连续批处理（Continuous Batching）可以把多个请求本轮要生成的 Token 合成一个批次，共享一次权重读取。Prefill 则可以同时处理提示词中的多行输入，天然有更多复用机会。</p>
+<div class="scroll"><table><thead><tr><th>合并的 Token 数</th><th>FLOP/B</th><th>SXM 模型 TFLOP/s</th></tr></thead><tbody id="batch"></tbody></table></div>
+<p>令 I(M) = 206.15，可得临界 M 约为 229。这个数只适用于这里的矩阵形状、精度与流量假设。实际服务还要考虑排队延迟、KV Cache 读取、Attention、MoE 路由和跨卡通信，不能据此直接把服务批量设置成 229。</p>
+<h2 id="real"><span>05</span>为什么点会落在屋顶下方，甚至上方？</h2>
+<p>我们用 1024 MiB 的设备内复制测得 4.1942 TB/s 有效带宽，用 8192³ BF16 GEMM 测得 673.42 TFLOP/s。以这两项作为经验参照，交点变成 160.56 FLOP/B。将两段时间拆开看，就知道模型在哪些地方失准了。</p>
+<div class="scroll"><table><thead><tr><th>M</th><th>计算 μs</th><th>搬运 μs</th><th>模型 μs</th><th>实测 μs</th></tr></thead><tbody id="times"></tbody></table></div>
+<p><strong>M = 64：</strong>模型算出 8.25 μs，实测约 19 μs。模型假设能用满大块复制测得的带宽，且没有额外开销。小矩阵的并行度、访存模式和调度开销都可能影响表现。仅凭一个点无法断定 HBM 已经跑满。</p>
+<p><strong>M = 256：</strong>已在交点右侧，实测仍只达到计算参照的一半左右。下一步可以看有多少线程块、各 SM 是否有足够工作，以及 Tensor Core 的活跃程度。</p>
+<p><strong>M = 4096：</strong>实测的 744.88 TFLOP/s 高于 8192³ 参照。这说明某一形状的吞吐无法代表整张卡的物理上限。它依然低于 SXM 的理论稠密峰值。</p>
+<h3>再做两个对照</h3>
+<p>第一组轮换使用 16 份不同的权重，工作集从 32 MiB 增至 512 MiB。M = 64 的吞吐从 113.0 降到 98.7 TFLOP/s，下降约 12.6%。M = 4096 的变化不足 0.2%。小矩阵对这次复用条件的改变更敏感。</p>
+<p>第二组固定 4096³，分别预热 64 和 500 次。两组都只统计前 100 次，吞吐分别为 741.7 和 627.8 TFLOP/s。我们没有同期记录时钟与功耗，因此还不能归因于降频。</p>
+<p class="sub">实验边界　单卡 PyTorch BF16 稠密 GEMM，CUDA Event 计时，复用缓冲区，逐次同步。图中 Q 为逻辑字节数。L2 命中会减少 HBM 读取，重复加载可能增加流量。需要用硬件计数器测得实际字节数，才能把点精确放到对应存储层级的 Roofline 上。</p>
+<h2><span>06</span>拿到一个慢算子，先查什么？</h2>
+<p>先固定形状和精度，记录 F、Q 与实测耗时 t。用 F/Q 确定横坐标，用 F/t 确定纵坐标，再看它与屋顶的距离。</p>
+<ul><li><b>靠近斜线：</b>优先尝试减少搬运。例如融合相邻算子，省掉中间张量的写回与重读。FlashAttention 的分块计算也能减少中间结果对 HBM 的访问。</li>
+<li><b>靠近水平线：</b>检查能否减少计算量，或在精度允许时选择吞吐更高的计算格式。切换精度后要重新计算两条线。</li>
+<li><b>离两条线都远：</b>先检查并行度、调度、访存合并和实际时钟。参考 <a href="https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#roofline-charts">Nsight Compute 的 Roofline 图</a>，逐层验证瓶颈。</li></ul>
+<h2 id="quiz"><span>07</span>练习：算力翻倍，能快多少？</h2>
+<p>GPU A 的峰值为 1000 TFLOP/s，GPU B 为 2000 TFLOP/s，带宽同为 4 TB/s。分别运行算术强度为 10 和 1000 FLOP/B 的算子，理想加速比各是多少？</p>
+<details><summary>展开计算过程</summary><p>I = 10 时，带宽只够支撑 40 TFLOP/s。两张卡都受同一条斜线限制，理想加速比为 <strong>1 倍</strong>。</p><p>I = 1000 时，带宽能支撑 4000 TFLOP/s。两张卡分别受自己的水平线限制，加速比为 2000 / 1000 = <strong>2 倍</strong>。</p></details>
+</article></main><footer><div class="row"><a href="../">← 返回推理优化</a><a href="#top">回到顶部 ↑</a></div></footer>
+<script>
+const $=id=>document.getElementById(id),data=[[64,112.98],[256,341.30],[1024,631.43],[4096,744.88]];
+const F=m=>2*m*4096**2,Q=m=>2*(8192*m+4096**2),I=m=>F(m)/Q(m);
+function row(id,...a){$(id).insertAdjacentHTML('beforeend','<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>')}
+for(const [m,v] of data){
+ const c=F(m)/673.42e6,b=Q(m)/4.1942e6,t=F(m)/(v*1e6);
+ row('samples',m,(F(m)/1e9).toFixed(3),t.toFixed(2),v.toFixed(2));
+ row('times',m,...[c,b,Math.max(c,b),t].map(n=>n.toFixed(2)))
+}
+for(const m of [1,8,16,32,64,128,256,512,1024])row('batch',m,I(m).toFixed(2),Math.min(989.5,I(m)*4.8).toFixed(1));
+function draw(){
+ const m=2**Number($('m').value),[p,b]=Number($('mode').value)?[673.42,4.1942]:[989.5,4.8],k=p/b,i=I(m),r=Math.min(p,b*i);
+ const s=$('chart'),w=Math.max(280,s.clientWidth),h=w<500?298:352,L=46,R=w-16,T=51,D=h-40;
+ const x=v=>L+(Math.log2(v)+.1)/11.4*(R-L),y=v=>D-Math.log2(v/2)/10*(D-T);
+ s.setAttribute('viewBox','0 0 '+w+' '+h);
+ const line=(a,b,c,d,col='line',t=1,dash='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="var(--'+col+')" stroke-width="'+t+'" stroke-dasharray="'+dash+'"/>',
+ label=(a,b,str,align='middle')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+align+'">'+str+'</text>',
+ dot=(a,b,z,col)=>'<circle cx="'+a+'" cy="'+b+'" r="'+z+'" fill="var(--'+col+')" stroke="var(--panel)" stroke-width="1.5"/>';
+ let g=label(1,19,'TFLOP/s','start')+dot(w-143,14,5,'teal')+label(w-133,19,'模型','start')+dot(w-66,14,5,'warm')+label(w-56,19,'实测','start');
+ for(const v of [4,16,64,256,1024])g+=line(L,y(v),R,y(v))+label(L-6,y(v)+4,v,'end');
+ for(const v of [1,4,16,64,256,1024])g+=line(x(v),T,x(v),D)+label(x(v),D+15,v);
+ g+=label((L+R)/2,h-3,'算术强度（FLOP/B）')+line(x(k),T,x(k),D,'sub',1,'4 4')+label(x(k),T-5,'拐点 '+k.toFixed(1));
+ g+=line(x(1),y(b),x(k),y(p),'teal',3)+line(x(k),y(p),R,y(p),'teal',3)+line(x(i),y(r),x(i),D,'teal',2,'3 3');
+ for(const [m0,v] of data)g+=dot(x(I(m0)),y(v),5,'warm');
+ s.innerHTML=g+dot(x(i),y(r),6,'teal');
+ $('m').setAttribute('aria-valuetext',m+' Token');$('mv').textContent=m;$('region').textContent=i<k?'带宽侧 · 斜线':'计算侧 · 水平线';
+ $('ai').textContent=i.toFixed(2);$('rate').textContent=r.toFixed(1);$('lat').textContent=(F(m)/r/1e6).toFixed(2);
+ const measured=data.find(v=>v[0]===m);
+ $('readout').textContent='计算 '+(F(m)/p/1e6).toFixed(2)+' μs，搬运 '+(Q(m)/b/1e6).toFixed(2)+' μs，模型取较大值。'+(measured?'该形状实测 '+measured[1].toFixed(1)+' TFLOP/s。':'橙点仅表示四组实际测量。')+'两轴均为对数刻度。';
+}
+$('theme').onclick=()=>{let el=document.documentElement;el.dataset.theme=el.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('portal-theme',el.dataset.theme)}catch{}};
+$('mode').onchange=draw;$('m').oninput=draw;window.addEventListener('resize',draw);draw();
+</script></body></html>
