@@ -36,4 +36,4 @@ K=N=4096。后三个吞吐列均为 TFLOP/s。轮换组依次使用 16 份不同
 
 Worker GPU 7，用户标注 H200，SM90，PyTorch 2.14.1+cu130。主实验前后显存 4 MiB，利用率 0%。脚本在启动和分组边界检查计算进程，未检测到额外进程。检查不覆盖采样间隙。CUDA Event 逐次同步，分配与初始化不计时。主实验每组预热 64 次、采样 100 次，五轮正反交替。按轮计算延迟中位数和对应吞吐，再取五轮吞吐中位数。
 
-[主实验 6000 次采样](worker-roofline.jsonl) · [预热对照 1500 次采样](worker-warmup.jsonl) · [推导和复现](../experiments/02-roofline/README.md)
+[主实验 6000 次采样](../data/worker-roofline.jsonl) · [预热对照 1500 次采样](../data/worker-warmup.jsonl) · [推导和复现](../README.md)

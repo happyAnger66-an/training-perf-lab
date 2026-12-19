@@ -15,3 +15,14 @@ BF16 下，每个输入读一次、输出写一次的理想数据量为 2(MK+KN+
 1. 对照每个 M 的中位数与 P90。若波动很大，先检查共享负载并重复实验。
 2. 比较 M=64 与 4096 的吞吐和算术强度，写下可能的瓶颈，下一课用带宽测量验证。
 3. 复制 [记录模板](../../reports/template.md) 写下结论。单算子吞吐不能直接当作完整训练的 MFU。
+
+## 正式复测
+
+上面的 run.sh 对应单轮试跑。根据当时的执行记录重建了五轮入口，复用同一个 Python 进程，每组预热 500 次、测量 200 次。选定空闲卡后在仓库根目录执行。
+
+```bash
+mkdir -p runs
+CUDA_VISIBLE_DEVICES=7 python experiments/01-gemm/scripts/repeat.py > "runs/gemm-$(date +%Y%m%d-%H%M%S).jsonl"
+```
+
+[试跑记录](reports/worker-gemm-smoke.md) · [正式结果](reports/worker-gemm-clean.md) · [原始数据](data/)

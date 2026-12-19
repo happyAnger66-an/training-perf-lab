@@ -1,0 +1,9 @@
+{
+  "source": "https://www.nvidia.com/en-us/data-center/h200/",
+  "sparsity_source": "https://developer.nvidia.com/blog/?p=67288",
+  "sparse_multiplier": 2,
+  "models": {
+    "SXM": {"sparse_bf16_tflops": 1979, "bandwidth_TB_s": 4.8},
+    "NVL": {"sparse_bf16_tflops": 1671, "bandwidth_TB_s": 4.8}
+  }
+}

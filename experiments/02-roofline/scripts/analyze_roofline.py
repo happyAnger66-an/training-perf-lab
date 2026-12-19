@@ -5,13 +5,13 @@ from pathlib import Path
 from statistics import median
 import sys
 
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(root))
 from src.roofline import estimate
 
 
 def load(name):
-    path = root / "reports" / name
+    path = Path(__file__).resolve().parents[1] / "data" / name
     if len(sys.argv) > 1:
         path = Path(sys.argv[1]) / ("results.jsonl" if "roofline" in name else "warmup.jsonl")
     return [json.loads(line) for line in path.read_text().splitlines()]

@@ -11,7 +11,7 @@
 ```bash
 # 无加速卡也能检查计算公式和输出格式
 python -m unittest discover -s tests -v
-python scripts/gemm.py --device cpu --dtype float32 --m 32 --n 64 --k 128 --repeat 3
+python experiments/01-gemm/scripts/gemm.py --device cpu --dtype float32 --m 32 --n 64 --k 128 --repeat 3
 
 # 在空闲的 H200 上运行第一课
 bash experiments/01-gemm/run.sh
@@ -19,11 +19,20 @@ bash experiments/01-gemm/run.sh
 
 [第一课实验说明](experiments/01-gemm/README.md) · [学习路线](docs/roadmap.md) · [实验记录模板](reports/template.md)
 
-## 如何记录
+## 实验档案
 
-- 在 `docs/` 写推导和阅读笔记，在 `experiments/编号-主题/` 保存实验说明和运行入口。
-- 将可复用的模型放入 `src/`，命令行工具放入 `scripts/`，测试放入 `tests/`。
-- 原始数据写入已忽略的 `runs/`。复制模板到 `reports/日期-设备-主题.md`，提交环境版本、命令、关键结果和结论。需要复核时附上脱敏后的 JSONL。
-- 提交前检查差异，避免写入内部地址、凭据、模型权重和大型性能跟踪文件。
+| 课次 | 测量代码 | 原始采样 | 结果 |
+|---|---|---|---|
+| [01 GEMM](experiments/01-gemm/README.md) | [脚本](experiments/01-gemm/scripts/) | [数据](experiments/01-gemm/data/) | [正式复测](experiments/01-gemm/reports/worker-gemm-clean.md) |
+| [02 Roofline](experiments/02-roofline/README.md) | [脚本](experiments/02-roofline/scripts/) | [数据](experiments/02-roofline/data/) | [分析](experiments/02-roofline/reports/worker-roofline.md) · [H200 官方对比](experiments/02-roofline/reports/h200-comparison.md) |
 
-[第二课 · HBM 与 Roofline](experiments/02-roofline/README.md) · [Worker 实测报告](reports/worker-roofline.md)
+新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。
+
+## 离线复算
+
+以下命令仅需要 Python 标准库。第二条从原始采样和规格快照生成对比报告。
+
+```bash
+python experiments/02-roofline/scripts/analyze_roofline.py
+python scripts/compare_h200.py > experiments/02-roofline/reports/h200-comparison.md
+```

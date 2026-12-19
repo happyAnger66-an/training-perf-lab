@@ -1,6 +1,8 @@
 """Cross over the two lesson protocols on the same GPU."""
 import sys
 
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "01-gemm" / "scripts"))
 import gemm
 from roofline import idle_check
 

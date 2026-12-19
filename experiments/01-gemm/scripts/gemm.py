@@ -7,7 +7,7 @@ from time import perf_counter_ns
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from src.metrics import summarize
 
 
