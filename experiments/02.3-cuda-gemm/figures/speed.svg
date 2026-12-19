@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="665" viewBox="0 0 960 665" font-family="sans-serif">
+<title>H200 矩阵乘法的 5 种实现，两次复测</title>
+<rect width="960" height="665" fill="#fafbf9"/>
+<text x="30" y="42" fill="#294555" text-anchor="start" font-size="25">H200   /   BF16 GEMM  ·  FP32 accumulation and output</text>
+<text x="30" y="74" fill="#294555" text-anchor="start" font-size="15">CUDA events   ·   log scale   ·   median of five rounds</text>
+<text x="686" y="74" fill="#00736c" text-anchor="start" font-size="16">● Run 1</text>
+<text x="809" y="74" fill="#b34018" text-anchor="start" font-size="16">◆ Run 2</text>
+<path d="M183.0 122 V630" stroke="#d6dfdf"/>
+<text x="183.0" y="111" fill="#294555" text-anchor="middle" font-size="14">1</text>
+<path d="M394.0 122 V630" stroke="#d6dfdf"/>
+<text x="394.0" y="111" fill="#294555" text-anchor="middle" font-size="14">10</text>
+<path d="M605.0 122 V630" stroke="#d6dfdf"/>
+<text x="605.0" y="111" fill="#294555" text-anchor="middle" font-size="14">100</text>
+<path d="M816.0 122 V630" stroke="#d6dfdf"/>
+<text x="816.0" y="111" fill="#294555" text-anchor="middle" font-size="14">1000</text>
+<text x="931" y="111" fill="#294555" text-anchor="end" font-size="14">TFLOP/s</text>
+<text x="31" y="142" fill="#294555" text-anchor="start" font-size="18">1024³</text>
+<text x="31" y="171" fill="#294555" text-anchor="start" font-size="15">V1  Naive</text>
+<path d="M183 166 H313.81189005566364" stroke="#b6d9d2" stroke-width="4"/>
+<circle cx="313.81189005566364" cy="163" r="5" fill="#00736c"/>
+<path d="M313.7909182300125 165 l5 5 -5 5 -5 -5Z" fill="#b34018"/>
+<text x="930" y="171" fill="#294555" text-anchor="end" font-size="14">4.2 / 4.2</text>
+<text x="31" y="199" fill="#294555" text-anchor="start" font-size="15">V2  Shared</text>
+<path d="M183 194 H350.242362288197" stroke="#b6d9d2" stroke-width="4"/>
+<circle cx="350.242362288197" cy="191" r="5" fill="#00736c"/>
+<path d="M350.2307241470886 193 l5 5 -5 5 -5 -5Z" fill="#b34018"/>
+<text x="930" y="199" fill="#294555" text-anchor="end" font-size="14">6.2 / 6.2</text>
+<text x="31" y="227" fill="#294555" text-anchor="start" font-size="15">V3  Register</text>
+<path d="M183 222 H447.72024223988404" stroke="#b6d9d2" stroke-width="4"/>
+<circle cx="447.72024223988404" cy="219" r="5" fill="#00736c"/>
+<path d="M447.72637759537105 221 l5 5 -5 5 -5 -5Z" fill="#b34018"/>
+<text x="930" y="227" fill="#294555" text-anchor="end" font-size="14">18.0 / 18.0</text>
+<text x="31" y="255" fill="#294555" text-anchor="start" font-size="15">V4  WMMA</text>
+<path d="M183 250 H481.03557635606154" stroke="#b6d9d2" stroke-width="4"/>
+<circle cx="481.03557635606154" cy="247" r="5" fill="#00736c"/>
+<path d="M481.0466105542849 249 l5 5 -5 5 -5 -5Z" fill="#b34018"/>
+<text x="930" y="255" fill="#294555" text-anchor="end" font-size="14">25.9 / 25.9</text>
+<text x="31" y="283" fill="#294555" text-anchor="start" font-size="15">V5  cuBLAS</text>
+<path d="M183 278 H711.3941232773167" stroke="#b6d9d2" stroke-width="4"/>
+<circle cx="711.3941232773167" cy="275" r="5" fill="#00736c"/>
+<path d="M711.2307601466858 277 l5 5 -5 5 -5 -5Z" fill="#b34018"/>
+<text x="930" y="283" fill="#294555" text-anchor="end" font-size="14">319.3 / 318.8</text>
+<text x="31" y="315" fill="#294555" text-anchor="start" font-size="18">2048³</text>
+<text x="31" y="344" fill="#294555" text-anchor="start" font-size="15">V1  Naive</text>
+<path d="M183 339 H318.2157431374535" stroke="#b6d9d2" stroke-width="4"/>
+<circle cx="318.2157431374535" cy="336" r="5" fill="#00736c"/>
+<path d="M318.21349899937945 338 l5 5 -5 5 -5 -5Z" fill="#b34018"/>
+<text x="930" y="344" fill="#294555" text-anchor="end" font-size="14">4.4 / 4.4</text>
+<text x="31" y="372" fill="#294555" text-anchor="start" font-size="15">V2  Shared</text>
+<path d="M183 367 H354.1726091774348" stroke="#b6d9d2" stroke-width="4"/>
+<circle cx="354.1726091774348" cy="364" r="5" fill="#00736c"/>
+<path d="M354.1771717011675 366 l5 5 -5 5 -5 -5Z" fill="#b34018"/>
+<text x="930" y="372" fill="#294555" text-anchor="end" font-size="14">6.5 / 6.5</text>
+<text x="31" y="400" fill="#294555" text-anchor="start" font-size="15">V3  Register</text>
+<path d="M183 395 H462.3263897617346" stroke="#b6d9d2" stroke-width="4"/>
+<circle cx="462.3263897617346" cy="392" r="5" fill="#00736c"/>
+<path d="M462.34752725597235 394 l5 5 -5 5 -5 -5Z" fill="#b34018"/>
+<text x="930" y="400" fill="#294555" text-anchor="end" font-size="14">21.1 / 21.1</text>
+<text x="31" y="428" fill="#294555" text-anchor="start" font-size="15">V4  WMMA</text>
+<path d="M183 423 H485.7353731050314" stroke="#b6d9d2" stroke-width="4"/>
+<circle cx="485.7353731050314" cy="420" r="5" fill="#00736c"/>
+<path d="M485.73246728373215 422 l5 5 -5 5 -5 -5Z" fill="#b34018"/>
+<text x="930" y="428" fill="#294555" text-anchor="end" font-size="14">27.2 / 27.2</text>
+<text x="31" y="456" fill="#294555" text-anchor="start" font-size="15">V5  cuBLAS</text>
+<path d="M183 451 H777.076133827722" stroke="#b6d9d2" stroke-width="4"/>
+<circle cx="777.076133827722" cy="448" r="5" fill="#00736c"/>
+<path d="M776.8810219545464 450 l5 5 -5 5 -5 -5Z" fill="#b34018"/>
+<text x="930" y="456" fill="#294555" text-anchor="end" font-size="14">653.9 / 652.5</text>
+<text x="31" y="488" fill="#294555" text-anchor="start" font-size="18">4096³</text>
+<text x="31" y="517" fill="#294555" text-anchor="start" font-size="15">V1  Naive</text>
+<path d="M183 512 H318.9653920802989" stroke="#b6d9d2" stroke-width="4"/>
+<circle cx="318.9653920802989" cy="509" r="5" fill="#00736c"/>
+<path d="M318.95212790263247 511 l5 5 -5 5 -5 -5Z" fill="#b34018"/>
+<text x="930" y="517" fill="#294555" text-anchor="end" font-size="14">4.4 / 4.4</text>
+<text x="31" y="545" fill="#294555" text-anchor="start" font-size="15">V2  Shared</text>
+<path d="M183 540 H355.21296812683045" stroke="#b6d9d2" stroke-width="4"/>
+<circle cx="355.21296812683045" cy="537" r="5" fill="#00736c"/>
+<path d="M355.21331744642396 539 l5 5 -5 5 -5 -5Z" fill="#b34018"/>
+<text x="930" y="545" fill="#294555" text-anchor="end" font-size="14">6.5 / 6.5</text>
+<text x="31" y="573" fill="#294555" text-anchor="start" font-size="15">V3  Register</text>
+<path d="M183 568 H468.0708857622993" stroke="#b6d9d2" stroke-width="4"/>
+<circle cx="468.0708857622993" cy="565" r="5" fill="#00736c"/>
+<path d="M468.07495564907464 567 l5 5 -5 5 -5 -5Z" fill="#b34018"/>
+<text x="930" y="573" fill="#294555" text-anchor="end" font-size="14">22.4 / 22.4</text>
+<text x="31" y="601" fill="#294555" text-anchor="start" font-size="15">V4  WMMA</text>
+<path d="M183 596 H488.627775602882" stroke="#b6d9d2" stroke-width="4"/>
+<circle cx="488.627775602882" cy="593" r="5" fill="#00736c"/>
+<path d="M488.49993327334414 595 l5 5 -5 5 -5 -5Z" fill="#b34018"/>
+<text x="930" y="601" fill="#294555" text-anchor="end" font-size="14">28.1 / 28.0</text>
+<text x="31" y="629" fill="#294555" text-anchor="start" font-size="15">V5  cuBLAS</text>
+<path d="M183 624 H796.9573608113632" stroke="#b6d9d2" stroke-width="4"/>
+<circle cx="796.9573608113632" cy="621" r="5" fill="#00736c"/>
+<path d="M796.85775936895 623 l5 5 -5 5 -5 -5Z" fill="#b34018"/>
+<text x="930" y="629" fill="#294555" text-anchor="end" font-size="14">812.4 / 811.5</text>
+</svg>

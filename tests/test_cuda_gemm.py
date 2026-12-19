@@ -34,3 +34,19 @@ class TestGemm(unittest.TestCase):
         rows[-1]['us'][0] = float('nan')
         with self.assertRaises(ValueError):
             module['summarize'](rows)
+
+    def test_archived_runs(self):
+        import json
+        import hashlib
+        import csv
+        for name in ('run1','run2'):
+            data=root/'data'/name
+            for line in (data/'SHA256SUMS').read_text().splitlines():
+                digest, filename=line.split()
+                self.assertEqual(hashlib.sha256((data/filename).read_bytes()).hexdigest(),digest)
+            rows=module['summarize'](map(json.loads,(data/'raw.jsonl').read_text().splitlines()))
+            archived=list(csv.DictReader((data/'summary.csv').read_text().splitlines()))
+            self.assertEqual(len(archived),15)
+            for row,saved in zip(rows,archived):
+                self.assertEqual(row['version'],saved['version'])
+                self.assertAlmostEqual(row['tflops'],float(saved['tflops']))

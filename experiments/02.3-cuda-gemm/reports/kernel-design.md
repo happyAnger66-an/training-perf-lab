@@ -47,4 +47,4 @@
 
 [编译记录](../data/resources.txt) 显示 tensor16 包含 HMMA.16816.F32.BF16 指令。V3 与 V4 的寄存器数相同，线程块大小不同。仅凭寄存器数量或有无 HMMA 无法给出速度排名。
 
-[CPU 索引模型](../scripts/check_indices.cpp) 在 128 × 64 乘以 64 × 192 的样例上，四个版本均匹配 24576 个输出。GPU 实际运行与 cuBLAS 数值对照尚未完成。
+[CPU 索引模型](../scripts/check_indices.cpp) 在 128 × 64 乘以 64 × 192 的样例上，四个版本均匹配 24576 个输出。后续两组 GPU 实测已通过 cuBLAS 全量对照，详见[实测报告](h200.md)。

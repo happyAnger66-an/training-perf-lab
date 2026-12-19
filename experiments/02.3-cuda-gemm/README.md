@@ -2,7 +2,17 @@
 
 [逐步讲解与静态分析](reports/kernel-design.md) · [四个手写版本](scripts/kernels.cuh) · [cuBLAS、校验和计时](scripts/bench.cu) · [编译记录](data/resources.txt) · [CPU 校验](data/index-check.txt)
 
-目标是用同一组输入比较五种实现。当前完成本地编译、SM90 离线反汇编和 CPU 索引检查，GPU 实测待补。未使用上一课的吞吐填充本课结果。
+目标是用同一组输入比较五种实现。两次 H200 实测已完成，均通过数值校验。
+
+[实测报告](reports/h200.md) · [吞吐图](figures/speed.svg) · [完整对照](reports/comparison.csv) · [首组数据](data/run1/) · [复测数据](data/run2/)
+
+复算命令（本课目录）
+
+```bash
+(cd data/run1 && sha256sum -c SHA256SUMS)
+(cd data/run2 && sha256sum -c SHA256SUMS)
+python3 scripts/compare.py
+```
 
 ## 从哪里开始读
 
