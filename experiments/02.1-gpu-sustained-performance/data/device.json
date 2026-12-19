@@ -1,0 +1,128 @@
+{
+  "power_limit_mw": 700000,
+  "enforced_mw": 700000,
+  "default_mw": 700000,
+  "max_sm_mhz": 1980,
+  "max_mem_mhz": 3201,
+  "supported_mask": 511,
+  "reason_bits": {
+    "nvmlClocksThrottleReasonGpuIdle": 1,
+    "nvmlClocksThrottleReasonApplicationsClocksSetting": 2,
+    "nvmlClocksThrottleReasonUserDefinedClocks": 2,
+    "nvmlClocksThrottleReasonSwPowerCap": 4,
+    "nvmlClocksThrottleReasonHwSlowdown": 8,
+    "nvmlClocksThrottleReasonSyncBoost": 16,
+    "nvmlClocksThrottleReasonSwThermalSlowdown": 32,
+    "nvmlClocksThrottleReasonHwThermalSlowdown": 64,
+    "nvmlClocksThrottleReasonHwPowerBrakeSlowdown": 128,
+    "nvmlClocksThrottleReasonDisplayClockSetting": 256,
+    "nvmlClocksThrottleReasonBoardLimit": 512,
+    "nvmlClocksThrottleReasonReliability": 1024,
+    "nvmlClocksThrottleReasonNone": 0,
+    "nvmlClocksThrottleReasonAll": 2047
+  },
+  "index": 7,
+  "sm_count": 132,
+  "name": "NVIDIA L20X",
+  "cc": [
+    9,
+    0
+  ],
+  "memory": 150021734400,
+  "gpu_links": [
+    [
+      "GPU0",
+      "X",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18"
+    ],
+    [
+      "GPU1",
+      "NV18",
+      "X",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18"
+    ],
+    [
+      "GPU2",
+      "NV18",
+      "NV18",
+      "X",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18"
+    ],
+    [
+      "GPU3",
+      "NV18",
+      "NV18",
+      "NV18",
+      "X",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18"
+    ],
+    [
+      "GPU4",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "X",
+      "NV18",
+      "NV18",
+      "NV18"
+    ],
+    [
+      "GPU5",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "X",
+      "NV18",
+      "NV18"
+    ],
+    [
+      "GPU6",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "X",
+      "NV18"
+    ],
+    [
+      "GPU7",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "X"
+    ]
+  ],
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "seconds": 120,
+  "rounds": 3,
+  "utc": "2026-12-19T07:46:43.570482+00:00",
+  "driver": "550.127.08"
+}

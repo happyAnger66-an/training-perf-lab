@@ -25,6 +25,7 @@ bash experiments/01-gemm/run.sh
 |---|---|---|---|
 | [01 GEMM](experiments/01-gemm/README.md) | [脚本](experiments/01-gemm/scripts/) | [数据](experiments/01-gemm/data/) | [正式复测](experiments/01-gemm/reports/worker-gemm-clean.md) |
 | [02 Roofline](experiments/02-roofline/README.md) | [脚本](experiments/02-roofline/scripts/) | [数据](experiments/02-roofline/data/) | [分析](experiments/02-roofline/reports/worker-roofline.md) · [H200 官方对比](experiments/02-roofline/reports/h200-comparison.md) |
+| [02.1 持续算力](experiments/02.1-gpu-sustained-performance/README.md) | [脚本](experiments/02.1-gpu-sustained-performance/scripts/) | [数据](experiments/02.1-gpu-sustained-performance/data/) | [分析](experiments/02.1-gpu-sustained-performance/reports/h200-sustained-performance.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。
 
