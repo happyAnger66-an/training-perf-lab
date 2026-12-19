@@ -1,0 +1,4 @@
+V1: 24576/24576 elements match (CPU index model)
+V2: 24576/24576 elements match (CPU index model)
+V3: 24576/24576 elements match (CPU index model)
+V4: 24576/24576 elements match (CPU index model)

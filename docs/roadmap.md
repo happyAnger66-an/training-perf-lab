@@ -6,6 +6,7 @@
 | [02 HBM 与 Roofline](../experiments/02-roofline/README.md) | §4.1 | 访存和算力哪个限制了速度？ | 有效带宽、算术强度与上界 |
 | [02.1 持续算力](../experiments/02.1-gpu-sustained-performance/README.md) | §4.1 | 功耗和频率如何随持续计算变化？ | 时序图与三轮对照 |
 | [02.2 Kernel 分析](../experiments/02.2-ncu/README.md) | §4.1 | 形状如何影响 Kernel 选择和归约？ | 活动追踪、独立计时、驻留上限 |
+| [02.3 手写 GEMM](../experiments/02.3-cuda-gemm/README.md) | §4.1 | 每个线程负责多少输出，数据在哪里复用？ | CUDA、WMMA、cuBLAS 对照 |
 | 03 模型状态 | §2 | FSDP 分片后还要展开多少权重？ | 常驻状态和峰值工作集估算 |
 | 04 激活 | §3 | 重计算和卸载分别省多少显存？ | 峰值显存与单步耗时对照 |
 | 05 Attention 与 MoE | §4.1 | 序列长度和专家负载怎样改变算子耗时？ | 按实际形状测量的算子表 |

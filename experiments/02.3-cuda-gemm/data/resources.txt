@@ -1,0 +1,22 @@
+Cuda compilation tools, release 11.5, V11.5.119
+Build cuda_11.5.r11.5/compiler.30672275_0
+Cuda compilation tools, release 12.9, V12.9.86
+Build cuda_12.9.r12.9/compiler.36037853_0
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function 'tensor16' for 'sm_90'
+ptxas info    : Function properties for tensor16
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compiling entry function 'reg4' for 'sm_90'
+ptxas info    : Function properties for reg4
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 4096 bytes smem
+ptxas info    : Compiling entry function 'shared16' for 'sm_90'
+ptxas info    : Function properties for shared16
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 30 registers, used 1 barriers, 1024 bytes smem
+ptxas info    : Compiling entry function 'naive' for 'sm_90'
+ptxas info    : Function properties for naive
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 31 registers, used 0 barriers
+tensor16 HMMA.16816.F32.BF16
