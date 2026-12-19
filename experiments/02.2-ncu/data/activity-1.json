@@ -1,0 +1,402 @@
+[
+  {
+    "m": 1,
+    "kernel": "nvjet_sm90_tst_64x8_64x16_2x1_v_bz_splitK_NNT",
+    "duration_us": 8.32,
+    "grid": [
+      2,
+      64,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 164292,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 11.636363983154297,
+    "est. achieved occupancy %": 0
+  },
+  {
+    "m": 1,
+    "kernel": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, float*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+    "duration_us": 1.728,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      32,
+      16,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 15.515151977539062,
+    "est. achieved occupancy %": 24
+  },
+  {
+    "m": 1,
+    "kernel": "nvjet_sm90_tst_64x8_64x16_2x1_v_bz_splitK_NNT",
+    "duration_us": 7.808,
+    "grid": [
+      2,
+      64,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 164292,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 11.636363983154297,
+    "est. achieved occupancy %": 0
+  },
+  {
+    "m": 1,
+    "kernel": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, float*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+    "duration_us": 1.568,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      32,
+      16,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 15.515151977539062,
+    "est. achieved occupancy %": 24
+  },
+  {
+    "m": 1,
+    "kernel": "nvjet_sm90_tst_64x8_64x16_2x1_v_bz_splitK_NNT",
+    "duration_us": 7.873,
+    "grid": [
+      2,
+      64,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 164292,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 11.636363983154297,
+    "est. achieved occupancy %": 0
+  },
+  {
+    "m": 1,
+    "kernel": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, float*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+    "duration_us": 1.568,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      32,
+      16,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 15.515151977539062,
+    "est. achieved occupancy %": 24
+  },
+  {
+    "m": 1,
+    "kernel": "nvjet_sm90_tst_64x8_64x16_2x1_v_bz_splitK_NNT",
+    "duration_us": 7.873,
+    "grid": [
+      2,
+      64,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 164292,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 11.636363983154297,
+    "est. achieved occupancy %": 0
+  },
+  {
+    "m": 1,
+    "kernel": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, float*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+    "duration_us": 1.568,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      32,
+      16,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 15.515151977539062,
+    "est. achieved occupancy %": 24
+  },
+  {
+    "m": 1,
+    "kernel": "nvjet_sm90_tst_64x8_64x16_2x1_v_bz_splitK_NNT",
+    "duration_us": 7.936,
+    "grid": [
+      2,
+      64,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 164292,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 11.636363983154297,
+    "est. achieved occupancy %": 0
+  },
+  {
+    "m": 1,
+    "kernel": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, float*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+    "duration_us": 1.6,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      32,
+      16,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 15.515151977539062,
+    "est. achieved occupancy %": 24
+  },
+  {
+    "m": 1,
+    "kernel": "nvjet_sm90_tst_64x8_64x16_2x1_v_bz_splitK_NNT",
+    "duration_us": 7.968,
+    "grid": [
+      2,
+      64,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 164292,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 11.636363983154297,
+    "est. achieved occupancy %": 0
+  },
+  {
+    "m": 1,
+    "kernel": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, float*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+    "duration_us": 1.568,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      32,
+      16,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 15.515151977539062,
+    "est. achieved occupancy %": 24
+  },
+  {
+    "m": 1,
+    "kernel": "nvjet_sm90_tst_64x8_64x16_2x1_v_bz_splitK_NNT",
+    "duration_us": 7.968,
+    "grid": [
+      2,
+      64,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 164292,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 11.636363983154297,
+    "est. achieved occupancy %": 0
+  },
+  {
+    "m": 1,
+    "kernel": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, float*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+    "duration_us": 1.6,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      32,
+      16,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 15.515151977539062,
+    "est. achieved occupancy %": 24
+  },
+  {
+    "m": 1,
+    "kernel": "nvjet_sm90_tst_64x8_64x16_2x1_v_bz_splitK_NNT",
+    "duration_us": 7.872,
+    "grid": [
+      2,
+      64,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 164292,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 11.636363983154297,
+    "est. achieved occupancy %": 0
+  },
+  {
+    "m": 1,
+    "kernel": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, float*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+    "duration_us": 1.567,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      32,
+      16,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 15.515151977539062,
+    "est. achieved occupancy %": 24
+  },
+  {
+    "m": 1,
+    "kernel": "nvjet_sm90_tst_64x8_64x16_2x1_v_bz_splitK_NNT",
+    "duration_us": 7.873,
+    "grid": [
+      2,
+      64,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 164292,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 11.636363983154297,
+    "est. achieved occupancy %": 0
+  },
+  {
+    "m": 1,
+    "kernel": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, float*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+    "duration_us": 1.568,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      32,
+      16,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 15.515151977539062,
+    "est. achieved occupancy %": 24
+  },
+  {
+    "m": 1,
+    "kernel": "nvjet_sm90_tst_64x8_64x16_2x1_v_bz_splitK_NNT",
+    "duration_us": 7.936,
+    "grid": [
+      2,
+      64,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 164292,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 11.636363983154297,
+    "est. achieved occupancy %": 0
+  },
+  {
+    "m": 1,
+    "kernel": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, float*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)",
+    "duration_us": 1.568,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      32,
+      16,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 0.9696969985961914,
+    "warps per SM": 15.515151977539062,
+    "est. achieved occupancy %": 24
+  }
+]

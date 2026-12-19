@@ -1,0 +1,202 @@
+[
+  {
+    "m": 4096,
+    "kernel": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "duration_us": 174.529,
+    "grid": [
+      2,
+      66,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 213188,
+    "blocks per SM": 1,
+    "warps per SM": 12,
+    "est. achieved occupancy %": 0
+  },
+  {
+    "m": 4096,
+    "kernel": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "duration_us": 168.865,
+    "grid": [
+      2,
+      66,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 213188,
+    "blocks per SM": 1,
+    "warps per SM": 12,
+    "est. achieved occupancy %": 0
+  },
+  {
+    "m": 4096,
+    "kernel": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "duration_us": 168.289,
+    "grid": [
+      2,
+      66,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 213188,
+    "blocks per SM": 1,
+    "warps per SM": 12,
+    "est. achieved occupancy %": 0
+  },
+  {
+    "m": 4096,
+    "kernel": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "duration_us": 168.673,
+    "grid": [
+      2,
+      66,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 213188,
+    "blocks per SM": 1,
+    "warps per SM": 12,
+    "est. achieved occupancy %": 0
+  },
+  {
+    "m": 4096,
+    "kernel": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "duration_us": 168.928,
+    "grid": [
+      2,
+      66,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 213188,
+    "blocks per SM": 1,
+    "warps per SM": 12,
+    "est. achieved occupancy %": 0
+  },
+  {
+    "m": 4096,
+    "kernel": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "duration_us": 169.536,
+    "grid": [
+      2,
+      66,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 213188,
+    "blocks per SM": 1,
+    "warps per SM": 12,
+    "est. achieved occupancy %": 0
+  },
+  {
+    "m": 4096,
+    "kernel": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "duration_us": 168.577,
+    "grid": [
+      2,
+      66,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 213188,
+    "blocks per SM": 1,
+    "warps per SM": 12,
+    "est. achieved occupancy %": 0
+  },
+  {
+    "m": 4096,
+    "kernel": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "duration_us": 169.057,
+    "grid": [
+      2,
+      66,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 213188,
+    "blocks per SM": 1,
+    "warps per SM": 12,
+    "est. achieved occupancy %": 0
+  },
+  {
+    "m": 4096,
+    "kernel": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "duration_us": 169.249,
+    "grid": [
+      2,
+      66,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 213188,
+    "blocks per SM": 1,
+    "warps per SM": 12,
+    "est. achieved occupancy %": 0
+  },
+  {
+    "m": 4096,
+    "kernel": "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "duration_us": 169.089,
+    "grid": [
+      2,
+      66,
+      1
+    ],
+    "block": [
+      384,
+      1,
+      1
+    ],
+    "registers per thread": 168,
+    "shared memory": 213188,
+    "blocks per SM": 1,
+    "warps per SM": 12,
+    "est. achieved occupancy %": 0
+  }
+]

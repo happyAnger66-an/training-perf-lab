@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 560" width="930" height="560" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#f8faf9"/>
+<text x="30" y="42" font-size="25" fill="#18344b">BF16 矩阵乘法   /   输入行数与 Kernel 选择</text>
+<text x="30" y="74" font-size="15" fill="#18344b">K = N = 4096   ·   左图为独立计时吞吐，右列为归约占所记录 Kernel 总时长的比例</text>
+<text x="30" y="119" font-size="15" fill="#526575">M</text>
+<text x="106" y="119" font-size="15" fill="#526575">TFLOP/s</text>
+<text x="642" y="119" font-size="15" fill="#526575">主网格块数</text>
+<text x="790" y="119" font-size="15" fill="#526575">归约占比</text>
+<text x="30" y="153" font-size="16" fill="#18344b">1</text>
+<rect x="106" y="138" width="0.99" height="17" rx="2" fill="#bc5422"/>
+<text x="116.98639458969363" y="153" font-size="16" fill="#18344b">1.6</text>
+<text x="665" y="153" font-size="16" fill="#18344b">128</text>
+<text x="795" y="153" font-size="16" fill="#bc5422">16.7%</text>
+<text x="30" y="192" font-size="16" fill="#18344b">8</text>
+<rect x="106" y="177" width="8.35" height="17" rx="2" fill="#bc5422"/>
+<text x="124.34532417177616" y="192" font-size="16" fill="#18344b">13.4</text>
+<text x="665" y="192" font-size="16" fill="#18344b">128</text>
+<text x="795" y="192" font-size="16" fill="#bc5422">18.6%</text>
+<text x="30" y="231" font-size="16" fill="#18344b">32</text>
+<rect x="106" y="216" width="31.90" height="17" rx="2" fill="#bc5422"/>
+<text x="147.90221622220366" y="231" font-size="16" fill="#18344b">51.3</text>
+<text x="665" y="231" font-size="16" fill="#18344b">128</text>
+<text x="795" y="231" font-size="16" fill="#bc5422">19.5%</text>
+<text x="30" y="270" font-size="16" fill="#18344b">64</text>
+<rect x="106" y="255" width="64.15" height="17" rx="2" fill="#00766c"/>
+<text x="180.14746678206865" y="270" font-size="16" fill="#18344b">103.1</text>
+<text x="665" y="270" font-size="16" fill="#18344b">128</text>
+<text x="795" y="270" font-size="16" fill="#00766c">—</text>
+<text x="30" y="309" font-size="16" fill="#18344b">128</text>
+<rect x="106" y="294" width="110.77" height="17" rx="2" fill="#00766c"/>
+<text x="226.76923780617017" y="309" font-size="16" fill="#18344b">178.0</text>
+<text x="665" y="309" font-size="16" fill="#18344b">128</text>
+<text x="795" y="309" font-size="16" fill="#00766c">—</text>
+<text x="30" y="348" font-size="16" fill="#18344b">256</text>
+<rect x="106" y="333" width="203.71" height="17" rx="2" fill="#00766c"/>
+<text x="319.707320386956" y="348" font-size="16" fill="#18344b">327.4</text>
+<text x="665" y="348" font-size="16" fill="#18344b">128</text>
+<text x="795" y="348" font-size="16" fill="#00766c">—</text>
+<text x="30" y="387" font-size="16" fill="#18344b">512</text>
+<rect x="106" y="372" width="298.29" height="17" rx="2" fill="#00766c"/>
+<text x="414.2857168694216" y="387" font-size="16" fill="#18344b">479.3</text>
+<text x="665" y="387" font-size="16" fill="#18344b">128</text>
+<text x="795" y="387" font-size="16" fill="#00766c">—</text>
+<text x="30" y="426" font-size="16" fill="#18344b">1024</text>
+<rect x="106" y="411" width="376.85" height="17" rx="2" fill="#00766c"/>
+<text x="492.85280599009036" y="426" font-size="16" fill="#18344b">605.6</text>
+<text x="665" y="426" font-size="16" fill="#18344b">128</text>
+<text x="795" y="426" font-size="16" fill="#00766c">—</text>
+<text x="30" y="465" font-size="16" fill="#18344b">2048</text>
+<rect x="106" y="450" width="427.01" height="17" rx="2" fill="#00766c"/>
+<text x="543.007513261284" y="465" font-size="16" fill="#18344b">686.2</text>
+<text x="665" y="465" font-size="16" fill="#18344b">132</text>
+<text x="795" y="465" font-size="16" fill="#00766c">—</text>
+<text x="30" y="504" font-size="16" fill="#18344b">4096</text>
+<rect x="106" y="489" width="435.00" height="17" rx="2" fill="#00766c"/>
+<text x="551.0" y="504" font-size="16" fill="#18344b">699.1</text>
+<text x="665" y="504" font-size="16" fill="#18344b">132</text>
+<text x="795" y="504" font-size="16" fill="#00766c">—</text>
+<text x="30" y="542" font-size="14" fill="#18344b">橙色表示 Split-K 加独立归约。绿色表示只观察到一个 Kernel。</text>
+</svg>

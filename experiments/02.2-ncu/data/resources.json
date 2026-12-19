@@ -1,0 +1,6 @@
+{
+  "regs_per_multiprocessor": 65536,
+  "shared_memory_per_multiprocessor": 233472,
+  "max_threads_per_multi_processor": 2048,
+  "warp_size": 32
+}
