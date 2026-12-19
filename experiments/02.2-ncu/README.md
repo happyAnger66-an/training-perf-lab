@@ -1,5 +1,7 @@
 # 02.2 · 观察一次 torch.mm 启动了哪些 Kernel
 
+[GPU 执行模型：用 128 个 Block 推导 18.75% 的驻留上界](execution-model.md)
+
 [实验报告](reports/kernel-profile.md) · [十种形状统计](reports/summary.csv) · [脱敏原始记录](data/) · [脚本](scripts/)
 
 ## 复算已有结果
