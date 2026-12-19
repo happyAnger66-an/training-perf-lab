@@ -25,3 +25,5 @@ bash experiments/01-gemm/run.sh
 - 将可复用的模型放入 `src/`，命令行工具放入 `scripts/`，测试放入 `tests/`。
 - 原始数据写入已忽略的 `runs/`。复制模板到 `reports/日期-设备-主题.md`，提交环境版本、命令、关键结果和结论。需要复核时附上脱敏后的 JSONL。
 - 提交前检查差异，避免写入内部地址、凭据、模型权重和大型性能跟踪文件。
+
+[第二课 · HBM 与 Roofline](experiments/02-roofline/README.md) · [Worker 实测报告](reports/worker-roofline.md)
