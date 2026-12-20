@@ -306,6 +306,7 @@ bash experiments/01-gemm/run.sh
 | [02.279 单次遍历时比较九十六图直读与单图中转](experiments/02.279-ppu-train-relu-staging-279/README.md) | [闭环训练](experiments/02.279-ppu-train-relu-staging-279/scripts/variants.py) | [两次独立构建](experiments/02.279-ppu-train-relu-staging-279/data/) | [实测与适用范围](experiments/02.279-ppu-train-relu-staging-279/reports/results.md) |
 | [02.280 全量驻留训练的复制事件与前向变化](experiments/02.280-ppu-train-relu-staging-279-trace/README.md) | [逐步追踪](experiments/02.280-ppu-train-relu-staging-279-trace/scripts/trace.py) | [两次独立构建](experiments/02.280-ppu-train-relu-staging-279-trace/data/) | [实测与适用范围](experiments/02.280-ppu-train-relu-staging-279-trace/reports/results.md) |
 | [02.281 更换教师复核输入与标签地址敏感性](experiments/02.281-ppu-train-relu-replicas-281/README.md) | [闭环训练](experiments/02.281-ppu-train-relu-replicas-281/scripts/variants.py) | [两次独立构建](experiments/02.281-ppu-train-relu-replicas-281/data/) | [实测与适用范围](experiments/02.281-ppu-train-relu-replicas-281/reports/results.md) |
+| [02.282 独立样本复核两层前向时间变化](experiments/02.282-ppu-train-relu-replicas-281-trace/README.md) | [逐步追踪](experiments/02.282-ppu-train-relu-replicas-281-trace/scripts/trace.py) | [两次独立构建](experiments/02.282-ppu-train-relu-replicas-281-trace/data/) | [实测与适用范围](experiments/02.282-ppu-train-relu-replicas-281-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
