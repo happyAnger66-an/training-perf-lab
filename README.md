@@ -168,6 +168,7 @@ bash experiments/01-gemm/run.sh
 | [02.141 仅借一个有效相邻行即可保留约 14% 收益](experiments/02.141-ppu-train-view-one/README.md) | [闭环训练](experiments/02.141-ppu-train-view-one/scripts/variants.py) | [两次独立构建](experiments/02.141-ppu-train-view-one/data/) | [实测与适用范围](experiments/02.141-ppu-train-view-one/reports/results.md) |
 | [02.142 借一行与借 32 行的网格相同](experiments/02.142-ppu-train-view-one-trace/README.md) | [逐步追踪](experiments/02.142-ppu-train-view-one-trace/scripts/trace.py) | [两次独立构建](experiments/02.142-ppu-train-view-one-trace/data/) | [实测与适用范围](experiments/02.142-ppu-train-view-one-trace/reports/results.md) |
 | [02.143 保留图内全部输入梯度后仍加速 1.139×](experiments/02.143-ppu-train-view-dx-ring/README.md) | [闭环训练](experiments/02.143-ppu-train-view-dx-ring/scripts/variants.py) | [两次独立构建](experiments/02.143-ppu-train-view-dx-ring/data/) | [实测与适用范围](experiments/02.143-ppu-train-view-dx-ring/reports/results.md) |
+| [02.144 八个输出槽位无需附加发射](experiments/02.144-ppu-train-view-dx-ring-trace/README.md) | [逐步追踪](experiments/02.144-ppu-train-view-dx-ring-trace/scripts/trace.py) | [两次独立构建](experiments/02.144-ppu-train-view-dx-ring-trace/data/) | [实测与适用范围](experiments/02.144-ppu-train-view-dx-ring-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
