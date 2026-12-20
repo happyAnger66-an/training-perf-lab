@@ -217,6 +217,7 @@ bash experiments/01-gemm/run.sh
 | [02.190 长图含 49 个事件时没有复现异常间隔](experiments/02.190-ppu-train-dw-graph-cut-trace/README.md) | [逐步追踪](experiments/02.190-ppu-train-dw-graph-cut-trace/scripts/trace.py) | [两次独立构建](experiments/02.190-ppu-train-dw-graph-cut-trace/data/) | [实测与适用范围](experiments/02.190-ppu-train-dw-graph-cut-trace/reports/results.md) |
 | [02.191 首槽回补后 49 与 48 事件长图的整步比为 1.0003 倍](experiments/02.191-ppu-train-dw-graph-event-edge/README.md) | [闭环训练](experiments/02.191-ppu-train-dw-graph-event-edge/scripts/variants.py) | [两次独立构建](experiments/02.191-ppu-train-dw-graph-event-edge/data/) | [实测与适用范围](experiments/02.191-ppu-train-dw-graph-event-edge/reports/results.md) |
 | [02.192 首槽回补让第一步 dW 省去归约](experiments/02.192-ppu-train-dw-graph-event-edge-trace/README.md) | [逐步追踪](experiments/02.192-ppu-train-dw-graph-event-edge-trace/scripts/trace.py) | [两次独立构建](experiments/02.192-ppu-train-dw-graph-event-edge-trace/data/) | [实测与适用范围](experiments/02.192-ppu-train-dw-graph-event-edge-trace/reports/results.md) |
+| [02.193 末槽回补时缩短长图反而多用 0.047 μs](experiments/02.193-ppu-train-dw-graph-event-reverse/README.md) | [闭环训练](experiments/02.193-ppu-train-dw-graph-event-reverse/scripts/variants.py) | [两次独立构建](experiments/02.193-ppu-train-dw-graph-event-reverse/data/) | [实测与适用范围](experiments/02.193-ppu-train-dw-graph-event-reverse/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
