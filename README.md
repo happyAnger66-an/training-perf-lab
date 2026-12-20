@@ -290,6 +290,7 @@ bash experiments/01-gemm/run.sh
 | [02.263 延后首次验证能否省掉无效检查](experiments/02.263-ppu-train-relu-stop-delayed/README.md) | [闭环训练](experiments/02.263-ppu-train-relu-stop-delayed/scripts/variants.py) | [两次独立构建](experiments/02.263-ppu-train-relu-stop-delayed/data/) | [实测与适用范围](experiments/02.263-ppu-train-relu-stop-delayed/reports/results.md) |
 | [02.264 完整训练窗追踪与延后首次验证能否省掉无效检查](experiments/02.264-ppu-train-relu-stop-delayed-trace/README.md) | [逐步追踪](experiments/02.264-ppu-train-relu-stop-delayed-trace/scripts/trace.py) | [两次独立构建](experiments/02.264-ppu-train-relu-stop-delayed-trace/data/) | [实测与适用范围](experiments/02.264-ppu-train-relu-stop-delayed-trace/reports/results.md) |
 | [02.265 缩小验证批次的耗时与误判](experiments/02.265-ppu-train-relu-stop-subset-3200/README.md) | [闭环训练](experiments/02.265-ppu-train-relu-stop-subset-3200/scripts/variants.py) | [两次独立构建](experiments/02.265-ppu-train-relu-stop-subset-3200/data/) | [实测与适用范围](experiments/02.265-ppu-train-relu-stop-subset-3200/reports/results.md) |
+| [02.266 完整训练窗追踪与缩小验证批次的耗时与误判](experiments/02.266-ppu-train-relu-stop-subset-3200-trace/README.md) | [逐步追踪](experiments/02.266-ppu-train-relu-stop-subset-3200-trace/scripts/trace.py) | [两次独立构建](experiments/02.266-ppu-train-relu-stop-subset-3200-trace/data/) | [实测与适用范围](experiments/02.266-ppu-train-relu-stop-subset-3200-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
