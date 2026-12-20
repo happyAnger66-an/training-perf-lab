@@ -1056,3 +1056,66 @@ A 42/43、B 142/143 独立构建，每路径五轮乱序、完整预热一窗、
 ## 下一轮 · 02.235
 
 在两层中间加入 ReLU，同步修改合成教师、留出计算和反向遮罩。先在相同日程下重建含非线性的完整梯度基线和双层回补对照，核验被遮挡位置的 dZ 严格为零。再看比较与遮罩写回能否合并，要求相同拆分的轨迹完全一致。避免将线性网络的误差门槛结果直接套用。
+
+## 第 447～482 轮 · 两层 ReLU 训练的速度、工作区与留出误差
+
+**问题**　给 512→512→256 网络加入 ReLU，更换为带 ReLU 的合成教师。先复验两层回补，依次拆分反向遮罩、第一层前向融合、Lt 工作区和学习率日程。ZW-M890P 空闲卡 7，SDK 2.2.1-184ee6、兼容库 130000、PyTorch 2.13.0。原分配节点串行限时，执行前和每个种子前确认设备空闲。每八步图循环取 515、519、527、535、543、551、555、575 行，平均 540。Z=ReLU(X W1ᵀ)，第二层直接产生残差 G。第一层参数梯度用 dZ=(G W2)⊙[Z>0] 计算。每步五次 GEMM，一次全局 L2 裁剪至 8192 和一次 AdamW。回补时主乘法只用前 511 行，剩余各行在局部求平方和之前用 FP32 外积加回。
+
+**对照**　输入、标签、发布权重和中间梯度为 BF16，主权重、两矩与参数梯度为 FP32。两次独立构建各两种子，配置顺序打乱，每项五轮，每轮预热一窗、计三窗，每窗 768 步。速度比为 0 号方案除以候选，按窗、轮、种子、构建逐层取中位。两构建均超 1.03× 且四种子方向一致才记加速。每组追踪单独编译，每个构建取一个种子，对照终态和损失，偏差超 5% 只解释核序。下表的组数是常规核验点或追踪终态，日程两组的速度比用于排查额外开销。
+
+|轮|目标及脱敏采样|组|本构建观测|提交及结果|
+|---:|---|---:|---|---|
+|447|[02.235 A](../experiments/02.235-ppu-train-relu-joint/data/measure/) 双层回补|40|t540_1 1.0948×|[30ef42b](../experiments/02.235-ppu-train-relu-joint/reports/results.md)|
+|448|[02.235 B](../experiments/02.235-ppu-train-relu-joint/data/replicate/) 双层回补|40|t540_1 1.1060×|[30ef42b](../experiments/02.235-ppu-train-relu-joint/reports/results.md)|
+|449|[02.236 A](../experiments/02.236-ppu-train-relu-joint-trace/data/measure/) 激活和遮罩|2|18432 事件，最大偏差 6.06%|[28e3edc](../experiments/02.236-ppu-train-relu-joint-trace/reports/results.md)|
+|450|[02.236 B](../experiments/02.236-ppu-train-relu-joint-trace/data/replicate/) 激活和遮罩|2|18432 事件，最大偏差 0.54%|[28e3edc](../experiments/02.236-ppu-train-relu-joint-trace/reports/results.md)|
+|451|[02.237 A](../experiments/02.237-ppu-train-relu-mask-width/data/measure/) 八元素单核|60|t540_2 1.0871×|[3cf8c19](../experiments/02.237-ppu-train-relu-mask-width/reports/results.md)|
+|452|[02.237 B](../experiments/02.237-ppu-train-relu-mask-width/data/replicate/) 八元素单核|60|t540_2 1.0947×|[3cf8c19](../experiments/02.237-ppu-train-relu-mask-width/reports/results.md)|
+|453|[02.238 A](../experiments/02.238-ppu-train-relu-mask-width-trace/data/measure/) 向量化遮罩|3|23808 事件，最大偏差 1.46%|[1174126](../experiments/02.238-ppu-train-relu-mask-width-trace/reports/results.md)|
+|454|[02.238 B](../experiments/02.238-ppu-train-relu-mask-width-trace/data/replicate/) 向量化遮罩|3|23808 事件，最大偏差 2.50%|[1174126](../experiments/02.238-ppu-train-relu-mask-width-trace/reports/results.md)|
+|455|[02.239 A](../experiments/02.239-ppu-train-relu-framework/data/measure/) 原生反向|60|t540_1 1.0591×|[1257b35](../experiments/02.239-ppu-train-relu-framework/reports/results.md)|
+|456|[02.239 B](../experiments/02.239-ppu-train-relu-framework/data/replicate/) 原生反向|60|t540_1 1.0721×|[1257b35](../experiments/02.239-ppu-train-relu-framework/reports/results.md)|
+|457|[02.240 A](../experiments/02.240-ppu-train-relu-framework-trace/data/measure/) 原生遮罩事件|3|23808 事件，最大偏差 1.37%|[bbb8a47](../experiments/02.240-ppu-train-relu-framework-trace/reports/results.md)|
+|458|[02.240 B](../experiments/02.240-ppu-train-relu-framework-trace/data/replicate/) 原生遮罩事件|3|23808 事件，最大偏差 2.24%|[bbb8a47](../experiments/02.240-ppu-train-relu-framework-trace/reports/results.md)|
+|459|[02.241 A](../experiments/02.241-ppu-train-relu-lt-forward/data/measure/) Lt 前向|40|t540_1 1.0524×|[96012a6](../experiments/02.241-ppu-train-relu-lt-forward/reports/results.md)|
+|460|[02.241 B](../experiments/02.241-ppu-train-relu-lt-forward/data/replicate/) Lt 前向|40|t540_1 1.0595×|[96012a6](../experiments/02.241-ppu-train-relu-lt-forward/reports/results.md)|
+|461|[02.242 A](../experiments/02.242-ppu-train-relu-lt-forward-trace/data/measure/) 融合激活|2|14592 事件，最大偏差 1.19%|[6eff6ec](../experiments/02.242-ppu-train-relu-lt-forward-trace/reports/results.md)|
+|462|[02.242 B](../experiments/02.242-ppu-train-relu-lt-forward-trace/data/replicate/) 融合激活|2|14592 事件，最大偏差 3.61%|[6eff6ec](../experiments/02.242-ppu-train-relu-lt-forward-trace/reports/results.md)|
+|463|[02.243 A](../experiments/02.243-ppu-train-relu-factorial/data/measure/) 联合优化|80|t540_3 1.1710×|[7602645](../experiments/02.243-ppu-train-relu-factorial/reports/results.md)|
+|464|[02.243 B](../experiments/02.243-ppu-train-relu-factorial/data/replicate/) 联合优化|80|t540_3 1.1656×|[7602645](../experiments/02.243-ppu-train-relu-factorial/reports/results.md)|
+|465|[02.244 A](../experiments/02.244-ppu-train-relu-factorial-trace/data/measure/) 四组发射|4|32256 事件，最大偏差 1.70%|[c166c0b](../experiments/02.244-ppu-train-relu-factorial-trace/reports/results.md)|
+|466|[02.244 B](../experiments/02.244-ppu-train-relu-factorial-trace/data/replicate/) 四组发射|4|32256 事件，最大偏差 4.33%|[c166c0b](../experiments/02.244-ppu-train-relu-factorial-trace/reports/results.md)|
+|467|[02.245 A](../experiments/02.245-ppu-train-relu-shared-scratch/data/measure/) 共享工作区|40|t540_1 0.9969×|[5e8f169](../experiments/02.245-ppu-train-relu-shared-scratch/reports/results.md)|
+|468|[02.245 B](../experiments/02.245-ppu-train-relu-shared-scratch/data/replicate/) 共享工作区|40|t540_1 0.9965×|[5e8f169](../experiments/02.245-ppu-train-relu-shared-scratch/reports/results.md)|
+|469|[02.246 A](../experiments/02.246-ppu-train-relu-shared-scratch-trace/data/measure/) 共享后核序|2|13824 事件，最大偏差 0.99%|[85ed5ac](../experiments/02.246-ppu-train-relu-shared-scratch-trace/reports/results.md)|
+|470|[02.246 B](../experiments/02.246-ppu-train-relu-shared-scratch-trace/data/replicate/) 共享后核序|2|13824 事件，最大偏差 3.13%|[85ed5ac](../experiments/02.246-ppu-train-relu-shared-scratch-trace/reports/results.md)|
+|471|[02.247 A](../experiments/02.247-ppu-train-relu-zero-scratch/data/measure/) 取消工作区|60|t540_2 1.0024×|[b41b5d7](../experiments/02.247-ppu-train-relu-zero-scratch/reports/results.md)|
+|472|[02.247 B](../experiments/02.247-ppu-train-relu-zero-scratch/data/replicate/) 取消工作区|60|t540_2 0.9957×|[b41b5d7](../experiments/02.247-ppu-train-relu-zero-scratch/reports/results.md)|
+|473|[02.248 A](../experiments/02.248-ppu-train-relu-zero-scratch-trace/data/measure/) 无工作区核序|3|20736 事件，最大偏差 0.48%|[eb48c78](../experiments/02.248-ppu-train-relu-zero-scratch-trace/reports/results.md)|
+|474|[02.248 B](../experiments/02.248-ppu-train-relu-zero-scratch-trace/data/replicate/) 无工作区核序|3|20736 事件，最大偏差 4.73%|[eb48c78](../experiments/02.248-ppu-train-relu-zero-scratch-trace/reports/results.md)|
+|475|[02.249 A](../experiments/02.249-ppu-train-relu-drop-timing/data/measure/) 第 129 步衰减|60|t540_1 0.9975×|[3c8596c](../experiments/02.249-ppu-train-relu-drop-timing/reports/results.md)|
+|476|[02.249 B](../experiments/02.249-ppu-train-relu-drop-timing/data/replicate/) 第 129 步衰减|60|t540_1 0.9986×|[3c8596c](../experiments/02.249-ppu-train-relu-drop-timing/reports/results.md)|
+|477|[02.250 A](../experiments/02.250-ppu-train-relu-drop-timing-trace/data/measure/) 衰减时点核序|3|20736 事件，最大偏差 4.62%|[01ced5e](../experiments/02.250-ppu-train-relu-drop-timing-trace/reports/results.md)|
+|478|[02.250 B](../experiments/02.250-ppu-train-relu-drop-timing-trace/data/replicate/) 衰减时点核序|3|20736 事件，最大偏差 2.31%|[01ced5e](../experiments/02.250-ppu-train-relu-drop-timing-trace/reports/results.md)|
+|479|[02.251 A](../experiments/02.251-ppu-train-relu-drop-recheck/data/measure/) 更换教师复验|60|t540_1 0.9977×|[83fd64c](../experiments/02.251-ppu-train-relu-drop-recheck/reports/results.md)|
+|480|[02.251 B](../experiments/02.251-ppu-train-relu-drop-recheck/data/replicate/) 更换教师复验|60|t540_1 0.9988×|[83fd64c](../experiments/02.251-ppu-train-relu-drop-recheck/reports/results.md)|
+|481|[02.252 A](../experiments/02.252-ppu-train-relu-drop-recheck-trace/data/measure/) 新教师核序|3|20736 事件，最大偏差 4.57%|[264fb07](../experiments/02.252-ppu-train-relu-drop-recheck-trace/reports/results.md)|
+|482|[02.252 B](../experiments/02.252-ppu-train-relu-drop-recheck-trace/data/replicate/) 新教师核序|3|20736 事件，最大偏差 2.42%|[264fb07](../experiments/02.252-ppu-train-relu-drop-recheck-trace/reports/results.md)|
+
+**先选强基线，再组合优化**
+
+- 02.235 的反向由比较和 masked_fill 两个事件组成。改成原生 threshold_backward 即从 59.995 缩至 56.303 μs/步。定制八元素版本虽达到 54.863 μs，但对原生的两个构建仅为 1.0266× 和 1.0259×，未超过 3%。后续组合以原生单核为对照。
+- 02.243 固定原生反向，完整梯度 62.366 μs，单独 Lt 前向融合 59.240 μs，单独双层回补 56.509 μs，同时使用降至 53.382 μs，**1.1683×**，两构建 1.1710× 和 1.1656×。发射数为 12、11、10、9。时间交互项占基线的 +0.34% 和 −0.35%，两项节时近似可加。[逐种子与构建对照](relu-factorial-20261220.csv)
+- 八个形状、两层共 16 个 Lt 计划。每个先预留 32 MiB 时，改为同一流顺序共享一份，四种子都实测释放 480 MiB。查询与执行都改成零工作区时，显式申请从 512 MiB 降至 0，速度比 0.9990×，记录的训练状态和误差一致。仅限所选算法声明需求均为零的情形。不能据此宣称整个程序峰值显存也下降 512 MiB，亦未验证并发流复用。
+
+**训练步更快与更早达标是两个问题**
+
+02.249、02.251 对照第 257、129、65 步起同时把学习率和解耦衰减量降为原来的十分之一。两个独立教师组共八个初始化，零 Lt 工作区、同一原生反向与联合回补。种子 42 第 257 步衰减时，从第 128 到第 768 步训练 MSE 由 0.1123 降至 0.0801，而含两处舍入的留出 MSE 从 0.2272 上升到 0.2492。把衰减提前到第 129 或第 65 步，八个初始化的末五点留出 MSE 中位数比各自原日程低 5.62%～5.83% 或 8.64%～8.99%。各方案汇总步时在 53.4～53.6 μs 之间。三种日程在十个已采样检查点上最好的留出值分别落在第 128、256、512 步。数据反复使用，且只在离散点取样，不能据此确定最佳早停时刻。[逐种子检查](relu-schedules-20261220.csv) · [复算脚本](../scripts/relu_20261220.py)
+
+**核验与限制**　每个窗从同一状态开始。第 8、32、128、256、512、640、672、704、736、768 步逐字节核验主权重、两矩、步数、两层梯度、发布权重与八份 dZ。参考采用相同矩阵库与更新公式，独立 FP32 外积回补，遮罩采用框架比较和写回。对相同 BF16 操作数用 CPU FP64 分段重算，dW1、dW2 相对 L2 均小于 3.65e−7，dZ 最大 0.1676%。遮罩比例 49.95%～51.52%，受遮挡位置均为零。1000 个常规检查点有 176 个触发全局裁剪。留出用 FP64 乘法，分别对照不舍入及隐状态和预测各舍入到 BF16 两种口径。本次仅测单卡合成训练，计时不含图捕获、数据上传、评估、输入梯度和通信。
+
+新增 1500 个窗，5760000 次计时 GEMM。另有 50 组独立追踪，38400 步、377856 个事件。[跨课次测试](../tests/test_ppu_relu_controls.py) 复核核序、工作区、同一拆分跨实验检查点、衰减前缀与两张对照表。b473c59 [累计 482 轮](overnight-20261220-r01-482.csv) 由 `python3 -B scripts/audit_overnight_20261220.py --last 252` 重建，共 35768 组常规核验、280 组转置、2618 组追踪、327828 窗、52913196 次计时 GEMM。实验仓库 479 项测试通过。AiInfraKB 本地提交 820c603 关联 0449、0452 等未审批草稿，新增 0455～0468 共 14 份私有草稿，逐份核对来源，inbox 校验和 441 项测试通过。未推送。06:46 复查原节点计算进程为空，实验锁空闲。
+
+## 下一轮 · 02.253
+
+固定第一层 Lt 融合、原生反向和双层回补。下一组改用未参与上述比较的教师和初始权重，比较第 257 与第 65 步降学习率。事先固定含两处 BF16 舍入的验证 MSE 目标 0.23，取第一个达标的候选步数，再用独立输入检验泛化。用真实的短窗事件和主机时间衡量达标开销，保留未达到目标的种子。0.23 是基于前两轮选择的教学目标，并非外部业务指标。
