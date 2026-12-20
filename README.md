@@ -85,6 +85,7 @@ bash experiments/01-gemm/run.sh
 | [02.58 PPU 拼接转折点追踪](experiments/02.58-ppu-pack-sweep-trace/README.md) | [逐核分解](experiments/02.58-ppu-pack-sweep-trace/scripts/trace.py) | [两次独立构建](experiments/02.58-ppu-pack-sweep-trace/data/) | [四投影节约量为何反转](experiments/02.58-ppu-pack-sweep-trace/reports/results.md) |
 | [02.59 PPU 上游写列切片](experiments/02.59-ppu-dw-strided-g/README.md) | [BF16 步长与连续输出](experiments/02.59-ppu-dw-strided-g/scripts/bench.cu) | [两次独立构建](experiments/02.59-ppu-dw-strided-g/data/) | [计入生产 G 后的全链时间](experiments/02.59-ppu-dw-strided-g/reports/results.md) |
 | [02.60 PPU 列切片逐核追踪](experiments/02.60-ppu-strided-g-trace/README.md) | [上游与归约](experiments/02.60-ppu-strided-g-trace/scripts/trace.py) | [两次独立构建](experiments/02.60-ppu-strided-g-trace/data/) | [64 个小 GEMM 的额外归约](experiments/02.60-ppu-strided-g-trace/reports/results.md) |
+| [02.61 PPU 每步拼上游权重](experiments/02.61-ppu-dw-pack-q/README.md) | [上游 Q 重拼代价](experiments/02.61-ppu-dw-pack-q/scripts/weights.py) | [两次独立构建](experiments/02.61-ppu-dw-pack-q/data/) | [16、64 路含重拼仍获益](experiments/02.61-ppu-dw-pack-q/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
