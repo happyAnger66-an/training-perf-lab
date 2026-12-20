@@ -44,3 +44,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,48)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-74.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,14112,280,139048,955136,642")
+
+    def test_multi_snapshot(self):
+        # Projection-only windows include P GEMMs for split and one for packed inputs.
+        out=StringIO()
+        M["write"](out,56)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-90.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,14784,280,162568,1236536,756")
