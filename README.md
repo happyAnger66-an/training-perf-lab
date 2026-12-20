@@ -95,6 +95,7 @@ bash experiments/01-gemm/run.sh
 | [02.68 PPU 不等宽分组核实测](experiments/02.68-ppu-width-groups-trace/README.md) | [按宽度与签名拆解](experiments/02.68-ppu-width-groups-trace/scripts/trace.py) | [两次独立构建](experiments/02.68-ppu-width-groups-trace/data/) | [合批后仍可能有独立归约](experiments/02.68-ppu-width-groups-trace/reports/results.md) |
 | [02.69 PPU 两级裁剪精度](experiments/02.69-ppu-dw-clip-precision/README.md) | [末级与两级 FP64 对照](experiments/02.69-ppu-dw-clip-precision/scripts/bench.cu) | [两次独立构建](experiments/02.69-ppu-dw-clip-precision/data/) | [复验 6797 和 6 处舍入差异](experiments/02.69-ppu-dw-clip-precision/reports/results.md) |
 | [02.70 PPU 裁剪精度核时间](experiments/02.70-ppu-clip-precision-trace/README.md) | [归约分级与写出](experiments/02.70-ppu-clip-precision-trace/scripts/trace.py) | [两次独立构建](experiments/02.70-ppu-clip-precision-trace/data/) | [额外开销的主要来源](experiments/02.70-ppu-clip-precision-trace/reports/results.md) |
+| [02.71 PPU 裁剪压力样本](experiments/02.71-ppu-clip-stress/README.md) | [排列与乘积舍入](experiments/02.71-ppu-clip-stress/scripts/bench.cu) | [两次独立构建](experiments/02.71-ppu-clip-stress/data/) | [两级求和后仍有写出差异](experiments/02.71-ppu-clip-stress/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
