@@ -1,0 +1,3 @@
+case,tag,base_us,both_us,join_us,table_us,combo_us,base_speed,base_gate,join_speed,join_gate,table_speed,table_gate,combo_speed,combo_gate,base_over_combo_speed,base_over_combo_gate
+cold,both,14.471601462,16.5371294133,15.2935544029,14.3903710414,13.1585157942,1.14272974258,faster,1.08131366834,faster,1.14918019597,faster,1.25676251577,faster,1.09978980064,faster
+warm,both,14.4778711256,16.5381836705,15.2975977398,14.4020314328,13.1721680518,1.14230770029,faster,1.0810967808,faster,1.14832298121,faster,1.25553998441,faster,1.0991259046,faster
