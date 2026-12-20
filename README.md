@@ -150,6 +150,7 @@ bash experiments/01-gemm/run.sh
 | [02.123 PPU 两段学习率](experiments/02.123-ppu-train-lr-drop/README.md) | [图内调整学习率](experiments/02.123-ppu-train-lr-drop/scripts/tail.py) | [两次独立构建](experiments/02.123-ppu-train-lr-drop/data/) | [相同下降时机对不同形状的影响相反](experiments/02.123-ppu-train-lr-drop/reports/results.md) |
 | [02.124 PPU 学习率切换追踪](experiments/02.124-ppu-train-lr-drop-trace/README.md) | [核对图内更新](experiments/02.124-ppu-train-lr-drop-trace/scripts/trace.py) | [两次独立构建](experiments/02.124-ppu-train-lr-drop-trace/data/) | [第 257 步未增加事件](experiments/02.124-ppu-train-lr-drop-trace/reports/results.md) |
 | [02.125 PPU 静态补零](experiments/02.125-ppu-train-pad/README.md) | [512 个有效行](experiments/02.125-ppu-train-pad/scripts/condition.py) | [两次独立构建](experiments/02.125-ppu-train-pad/data/) | [多算零行后完整训练步提速 4% 至 5%](experiments/02.125-ppu-train-pad/reports/results.md) |
+| [02.126 PPU 静态补零追踪](experiments/02.126-ppu-train-pad-trace/README.md) | [核验前向与 dW](experiments/02.126-ppu-train-pad-trace/scripts/trace.py) | [两次独立构建](experiments/02.126-ppu-train-pad-trace/data/) | [补至 1024 行时前向少一次归约](experiments/02.126-ppu-train-pad-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
