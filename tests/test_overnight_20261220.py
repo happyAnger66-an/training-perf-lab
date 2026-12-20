@@ -100,3 +100,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,108)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-194.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,19816,280,303608,3829356,1876")
+
+    def test_lt_snapshot(self):
+        # Count two logical GEMMs per step even when one uses split-K.
+        out=StringIO()
+        M["write"](out,116)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-210.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,20408,280,305768,4505196,1948")

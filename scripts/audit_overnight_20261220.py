@@ -1,11 +1,11 @@
-"""Audit Dec 20–21 rounds 1–194. Count groups, not individual output tensors."""
+"""Audit Dec 20–21 rounds 1–210. Count groups, not individual output tensors."""
 import csv
 import json
 from pathlib import Path
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-TRACE_ONLY={19,23,25,28,29,30,31,35,38,41,43,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,100,102,104,106,108}
+TRACE_ONLY={19,23,25,28,29,30,31,35,38,41,43,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,100,102,104,106,108,110,112,114,116}
 
 
 def counts(n,x):
@@ -22,6 +22,21 @@ def counts(n,x):
             windows+=len(row["us"])
             gemms+=len(row["us"])*row["batch"]*ops[row["mode"]]
         return checks,0,windows,gemms,0
+    if n in (109,111,113,115):
+        # Include closed-loop checkpoints only. Matched probes are outside the timers.
+        wide=n>=113
+        batch=32 if wide else 256
+        size=4096*4096 if wide else 256*512
+        steps=[8,16,32] if wide else [8,32,128,248,256]
+        checks=x.get("checks",[])
+        assert x["batch"]==batch and len(x["us"])==len(x["wall"])==3
+        assert x["labels_changed"]==0
+        assert [v["i"] for v in checks]==(steps if x["round"]==1 else [])
+        assert all(v["checked"]==size and v["low_self"]==v["byte_diff"]==0 for v in checks)
+        if n==115:
+            expected="clipped" if x["mode"].startswith("store") else "ref"
+            assert all(v["buffer_norm"]==v[expected] for v in checks)
+        return len(checks),0,3,3*batch*2,0
     if n in (101,103,105,107):
         # Dual clocks share windows. Frozen replay excludes all input GEMMs.
         assert x["batch"]==256 and len(x["us"])==len(x["wall"])==3
@@ -169,5 +184,5 @@ def write(out,last=30):
 if __name__=="__main__":
     import argparse
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--last",type=int,choices=(30,36,42,48,56,62,68,76,84,92,100,108),default=30)
+    cli.add_argument("--last",type=int,choices=(30,36,42,48,56,62,68,76,84,92,100,108,116),default=30)
     write(sys.stdout,cli.parse_args().last)
