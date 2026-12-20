@@ -1119,3 +1119,63 @@ A 42/43、B 142/143 独立构建，每路径五轮乱序、完整预热一窗、
 ## 下一轮 · 02.253
 
 固定第一层 Lt 融合、原生反向和双层回补。下一组改用未参与上述比较的教师和初始权重，比较第 257 与第 65 步降学习率。事先固定含两处 BF16 舍入的验证 MSE 目标 0.23，取第一个达标的候选步数，再用独立输入检验泛化。用真实的短窗事件和主机时间衡量达标开销，保留未达到目标的种子。0.23 是基于前两轮选择的教学目标，并非外部业务指标。
+
+
+## 第 483～514 轮 · 训练到目标误差需要多久
+
+**目标与对象**　从 02.249、02.251 的留出曲线取教学目标 MSE ≤ 0.23，事先固定，后续使用新的 32 组教师和初始化，每两课四组。比较 0 号日程（第 257 步起学习率和解耦衰减量降至十分之一）与 1 号日程（第 65 步起同样降低）。单张 ZW-M890P 空闲卡 7，SDK 2.2.1-184ee6、兼容库 130000、PyTorch 2.13.0。每项实验核对空闲快照、限时执行、独占实验锁。同一 512→512→256 无偏置 ReLU 网络和 8 批数据反复重放，平均每步 540 行。BF16 输入、输出、标签及发布权重，FP32 梯度、主权重与两矩。两份 dW 均用 511 行主乘和合并外积回补。零 Lt 工作区，第一层直接输出 ReLU，原生反向，裁剪阈值 8192，AdamW 初始学习率 0.001。
+
+**时间口径**　短窗从相同初态重放五次，取每个种子同步主机时间中位数。offline 按验证集选步数，只计训练。在线计时包括训练、设备验证、同步读取和停止决策。图捕获、上传、独立测试和通信不计入。为每个教师另生成 2048 行独立测试输入，测试 MSE 从不决定训练长度。“确认”要求在规则判停后独立测试也 ≤0.23。未达到条件的在线任务保留到第 768 步。下表每轮取同一构建的两个种子中位数，列出部分代表配置。在线用网格 0，第 263 课用网格 1。所有配置见[判停汇总](stop-outcomes-20261220.csv)，其中 t540 后缀为日程编号。配套追踪针对固定 768 步训练窗，偏差超 5% 的样本只看核序。
+
+|轮|目标与脱敏数据|核验组|时间或设备事件|提交及报告|
+|---:|---|---:|---|---|
+|483|[02.253 A](../experiments/02.253-ppu-train-relu-horizon-800/data/measure/) 离线选点|280|t540_0 offline 4.267 ms，确认 2/2|[a50cede](../experiments/02.253-ppu-train-relu-horizon-800/reports/results.md)|
+|484|[02.253 B](../experiments/02.253-ppu-train-relu-horizon-800/data/replicate/) 离线选点|280|t540_0 offline 4.312 ms，确认 2/2|[a50cede](../experiments/02.253-ppu-train-relu-horizon-800/reports/results.md)|
+|485|[02.254 A](../experiments/02.254-ppu-train-relu-horizon-800-trace/data/measure/) 短窗配套追踪|2|13824 事件，最大偏差 1.74%|[88a16b3](../experiments/02.254-ppu-train-relu-horizon-800-trace/reports/results.md)|
+|486|[02.254 B](../experiments/02.254-ppu-train-relu-horizon-800-trace/data/replicate/) 短窗配套追踪|2|13824 事件，最大偏差 0.55%|[88a16b3](../experiments/02.254-ppu-train-relu-horizon-800-trace/reports/results.md)|
+|487|[02.255 A](../experiments/02.255-ppu-train-relu-horizon-1200-255/data/measure/) 步距细化|400|t540_0 offline 3.892 ms，确认 1/2|[807bb66](../experiments/02.255-ppu-train-relu-horizon-1200-255/reports/results.md)|
+|488|[02.255 B](../experiments/02.255-ppu-train-relu-horizon-1200-255/data/replicate/) 步距细化|400|t540_0 offline 4.260 ms，确认 2/2|[807bb66](../experiments/02.255-ppu-train-relu-horizon-1200-255/reports/results.md)|
+|489|[02.256 A](../experiments/02.256-ppu-train-relu-horizon-1200-255-trace/data/measure/) 密集选点配套追踪|2|13824 事件，最大偏差 1.03%|[7363b44](../experiments/02.256-ppu-train-relu-horizon-1200-255-trace/reports/results.md)|
+|490|[02.256 B](../experiments/02.256-ppu-train-relu-horizon-1200-255-trace/data/replicate/) 密集选点配套追踪|2|13824 事件，最大偏差 2.07%|[7363b44](../experiments/02.256-ppu-train-relu-horizon-1200-255-trace/reports/results.md)|
+|491|[02.257 A](../experiments/02.257-ppu-train-relu-stop-decision/data/measure/) 在线判停|520|t540_1 graph 6.049 ms，确认 1/2|[3284a26](../experiments/02.257-ppu-train-relu-stop-decision/reports/results.md)|
+|492|[02.257 B](../experiments/02.257-ppu-train-relu-stop-decision/data/replicate/) 在线判停|520|t540_1 graph 7.850 ms，确认 1/2|[3284a26](../experiments/02.257-ppu-train-relu-stop-decision/reports/results.md)|
+|493|[02.258 A](../experiments/02.258-ppu-train-relu-stop-decision-trace/data/measure/) 同步判停配套追踪|2|13824 事件，最大偏差 3.04%|[4370b0b](../experiments/02.258-ppu-train-relu-stop-decision-trace/reports/results.md)|
+|494|[02.258 B](../experiments/02.258-ppu-train-relu-stop-decision-trace/data/replicate/) 同步判停配套追踪|2|13824 事件，最大偏差 0.25%|[4370b0b](../experiments/02.258-ppu-train-relu-stop-decision-trace/reports/results.md)|
+|495|[02.259 A](../experiments/02.259-ppu-train-relu-stop-guard-2000/data/measure/) 连续两次|520|t540_1 twice 6.846 ms，确认 2/2|[62ca51c](../experiments/02.259-ppu-train-relu-stop-guard-2000/reports/results.md)|
+|496|[02.259 B](../experiments/02.259-ppu-train-relu-stop-guard-2000/data/replicate/) 连续两次|520|t540_1 twice 7.092 ms，确认 2/2|[62ca51c](../experiments/02.259-ppu-train-relu-stop-guard-2000/reports/results.md)|
+|497|[02.260 A](../experiments/02.260-ppu-train-relu-stop-guard-2000-trace/data/measure/) 三种规则配套追踪|2|13824 事件，最大偏差 4.74%|[f05f3bc](../experiments/02.260-ppu-train-relu-stop-guard-2000-trace/reports/results.md)|
+|498|[02.260 B](../experiments/02.260-ppu-train-relu-stop-guard-2000-trace/data/replicate/) 三种规则配套追踪|2|13824 事件，最大偏差 0.68%|[f05f3bc](../experiments/02.260-ppu-train-relu-stop-guard-2000-trace/reports/results.md)|
+|499|[02.261 A](../experiments/02.261-ppu-train-relu-stop-guard-2400/data/measure/) 新教师复核|520|t540_1 twice 7.290 ms，确认 2/2|[a483e5b](../experiments/02.261-ppu-train-relu-stop-guard-2400/reports/results.md)|
+|500|[02.261 B](../experiments/02.261-ppu-train-relu-stop-guard-2400/data/replicate/) 新教师复核|520|t540_1 twice 6.262 ms，确认 2/2|[a483e5b](../experiments/02.261-ppu-train-relu-stop-guard-2400/reports/results.md)|
+|501|[02.262 A](../experiments/02.262-ppu-train-relu-stop-guard-2400-trace/data/measure/) 规则复验追踪|2|13824 事件，最大偏差 2.48%|[dad82fb](../experiments/02.262-ppu-train-relu-stop-guard-2400-trace/reports/results.md)|
+|502|[02.262 B](../experiments/02.262-ppu-train-relu-stop-guard-2400-trace/data/replicate/) 规则复验追踪|2|13824 事件，最大偏差 5.20%|[dad82fb](../experiments/02.262-ppu-train-relu-stop-guard-2400-trace/reports/results.md)|
+|503|[02.263 A](../experiments/02.263-ppu-train-relu-stop-delayed/data/measure/) 延后首次检查|580|t540_0 first 4.379 ms，确认 2/2|[3c895bd](../experiments/02.263-ppu-train-relu-stop-delayed/reports/results.md)|
+|504|[02.263 B](../experiments/02.263-ppu-train-relu-stop-delayed/data/replicate/) 延后首次检查|580|t540_0 first 4.339 ms，确认 2/2|[3c895bd](../experiments/02.263-ppu-train-relu-stop-delayed/reports/results.md)|
+|505|[02.264 A](../experiments/02.264-ppu-train-relu-stop-delayed-trace/data/measure/) 延后配套追踪|2|13824 事件，最大偏差 3.52%|[744153d](../experiments/02.264-ppu-train-relu-stop-delayed-trace/reports/results.md)|
+|506|[02.264 B](../experiments/02.264-ppu-train-relu-stop-delayed-trace/data/replicate/) 延后配套追踪|2|13824 事件，最大偏差 2.38%|[744153d](../experiments/02.264-ppu-train-relu-stop-delayed-trace/reports/results.md)|
+|507|[02.265 A](../experiments/02.265-ppu-train-relu-stop-subset-3200/data/measure/) 缩小验证集|560|t540_1 eighth 8.207 ms，确认 1/2|[aeb9af9](../experiments/02.265-ppu-train-relu-stop-subset-3200/reports/results.md)|
+|508|[02.265 B](../experiments/02.265-ppu-train-relu-stop-subset-3200/data/replicate/) 缩小验证集|560|t540_1 eighth 7.589 ms，确认 1/2|[aeb9af9](../experiments/02.265-ppu-train-relu-stop-subset-3200/reports/results.md)|
+|509|[02.266 A](../experiments/02.266-ppu-train-relu-stop-subset-3200-trace/data/measure/) 子集配套追踪|2|13824 事件，最大偏差 2.49%|[ef743b9](../experiments/02.266-ppu-train-relu-stop-subset-3200-trace/reports/results.md)|
+|510|[02.266 B](../experiments/02.266-ppu-train-relu-stop-subset-3200-trace/data/replicate/) 子集配套追踪|2|13824 事件，最大偏差 3.92%|[ef743b9](../experiments/02.266-ppu-train-relu-stop-subset-3200-trace/reports/results.md)|
+|511|[02.267 A](../experiments/02.267-ppu-train-relu-stop-subset-3600/data/measure/) 新教师子集|560|t540_1 eighth 7.061 ms，确认 1/2|[5aed554](../experiments/02.267-ppu-train-relu-stop-subset-3600/reports/results.md)|
+|512|[02.267 B](../experiments/02.267-ppu-train-relu-stop-subset-3600/data/replicate/) 新教师子集|560|t540_1 eighth 7.706 ms，确认 2/2|[5aed554](../experiments/02.267-ppu-train-relu-stop-subset-3600/reports/results.md)|
+|513|[02.268 A](../experiments/02.268-ppu-train-relu-stop-subset-3600-trace/data/measure/) 子集复验追踪|2|13824 事件，最大偏差 2.40%|[5eb7e3a](../experiments/02.268-ppu-train-relu-stop-subset-3600-trace/reports/results.md)|
+|514|[02.268 B](../experiments/02.268-ppu-train-relu-stop-subset-3600-trace/data/replicate/) 子集复验追踪|2|13824 事件，最大偏差 4.87%|[5eb7e3a](../experiments/02.268-ppu-train-relu-stop-subset-3600-trace/reports/results.md)|
+
+![验证误差曲线与判停方案](stopping-20261220.svg)
+
+**末段更好，不一定更早达标。** 02.253 的第 257 步衰减组四个教师都在第 80 步首次达标，纯训练设备计时中位 4.265 ms。提前至第 65 步衰减虽然改善末段留出误差，却要 96 或 128 步，设备时间中位 6.813 ms。八组均获独立测试确认。02.255 在另一组教师上把步距从 16 缩到 8，第 257 步衰减组纯训练时间中位从 4.250 缩至 4.095 ms，确认却从 4/4 变为 3/4。这是同一批离线实测窗口的子集对照。
+
+**真正在线验证时，关键在检查时点。** 02.257 同时测了逐次提交和捕获为图的 2048 行验证。两种模式在同一网格的停止点一致，两次构建的主机时间比为 0.9999～1.0027，未达到两构建均超过 1.03× 且四种子同向的加速门槛。02.263 的第 257 步衰减组把第一次检查从第 64 步推迟到第 80 步，省掉一次验证，时间中位从 4.428 降至 4.346 ms。继续延至 96 步则错过达标点，增至 5.194 ms。
+
+**独立确认需要代价。** 02.259 和 02.261 的第 65 步衰减组，每 8 步验证一次。first 在首次达标即停，合计 6/8 获得确认。twice 要求连续两次达标，两个教师组均从 3/4 提至 4/4，主机时间中位分别增加约 0.500、0.515 ms。margin 以 0.228 判停也都确认，但比 first 多花约 2 ms。八个教师不足以保证新任务的通过率。同一个教师在多个规则下的结果不能按独立样本相加。
+
+**缩小验证集没有稳定收益。** 合并 02.265 和 02.267 的八个新教师，网格 0 下，第 257 步衰减组由全量 2048 行改为前 256 行，主机时间中位从 4.040 增至 4.226 ms，独立确认从 7/8 降为 6/8。第 65 步衰减组从 6.984 增至 7.167 ms，独立确认从 6/8 降为 5/8，仅一个停止步和全量相同。网格 1 的后者改为 1024 行时从 7.096 降至 6.575 ms，仍确认 6/8，但只有两次停止步一致。样本选择引起的步数变化可超过验证本身节省的时间。仅比较固定前缀，不能推及所有抽样策略。
+
+**综合判断**　32 位教师验证集含舍入 MSE 的中位数，在第 257 步衰减时第 96 步为 0.225106，第 768 步回升至 0.248718。第 65 步衰减时这两点分别为 0.231111、0.227149。较宽松目标下推荐先试第 80 步全量验证，再按验证轨迹选间隔。对独立确认有要求时另测连续两次规则。上述建议限定在同一合成任务，尚未测真实训练数据。
+
+**核验与计数**　完整窗检查点、短窗终态和在线停止状态均通过逐字节核验，参考共用矩阵库，另以逐步执行和独立 FP32 外积检查回补。新增 960 个稳态窗、5520 个短窗、1720 个在线窗，训练 2031320 步。6605 次在线验证各另计 2 次 GEMM，合计 10169810 次计时 GEMM。另有 32 组追踪共 24576 步、221184 个事件。[统计脚本](../scripts/stopping_20261220.py) · [新增计数](stop-counts-20261220.csv) · [核验测试](../tests/test_ppu_stop_controls.py)。765e295 [累计 514 轮](overnight-20261220-r01-514.csv) 可用 `python3 -B scripts/audit_overnight_20261220.py --last 268` 重建，共 43648 组常规核验、280 组转置、336028 窗、63083006 次计时 GEMM、2650 组追踪。实验仓库 509 项测试通过。AiInfraKB 本地提交 675c4e5 新增 0469～0476 共 8 份私有草稿，逐份与来源提交核对，inbox 校验和 441 项测试通过。未推送。07:06 复查原节点计算进程为空，实验锁空闲。
+
+## 下一轮 · 02.269
+
+目前 768 步反复使用八个训练批次，后期可能主要是在拟合这一小组输入。下一组固定教师、初始化、学习率、总步数、每步行数与验证集，预先准备 1、2、4 组不同的八批输入，单流轮换已捕获训练图。先验证第一组训练数据完全相同，再比较每步吞吐、共同训练子集和验证 MSE、额外驻留输入字节。区分样本多样性与轮换图本身的影响，先不计数据上传。
