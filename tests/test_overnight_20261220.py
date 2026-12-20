@@ -148,3 +148,9 @@ class AuditTests(unittest.TestCase):
         M["write"](out,216)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-410.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,34008,280,325188,42775596,2530")
+
+    def test_two_layers_snapshot(self):
+        out=StringIO()
+        M["write"](out,234)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-446.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,34768,280,326328,47153196,2568")

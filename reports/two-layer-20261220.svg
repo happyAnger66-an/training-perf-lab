@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 462" width="1040" height="462" style="font:15px sans-serif">
+  <rect x="0" y="0" width="1040" height="462" fill="#f6f8fb" />
+  <text x="24" y="38" fill="#17314c" style="font-size:24px;font-weight:700">Two-layer BF16 training    /    ZW-M890P</text>
+  <text x="24" y="67" fill="#17314c" style="font-size:15px;font-weight:400">Full gradients vs. fused tail correction   ·   768 steps   ·   4 paired seeds per row</text>
+  <text x="24" y="110" fill="#17314c" style="font-size:16px;font-weight:700">Learning rate / rows</text>
+  <text x="245" y="110" fill="#17314c" style="font-size:16px;font-weight:700">Speedup: full / fused</text>
+  <text x="618" y="110" fill="#17314c" style="font-size:16px;font-weight:700">Rounded holdout MSE   (× 10⁻⁵)</text>
+  <rect x="314.00000000000006" y="125" width="1" height="232" fill="#cedae6" />
+  <text x="305.00000000000006" y="378" fill="#17314c" style="font-size:13px;font-weight:400">1</text>
+  <rect x="378.0000000000001" y="125" width="1" height="232" fill="#cedae6" />
+  <text x="369.0000000000001" y="378" fill="#17314c" style="font-size:13px;font-weight:400">1.05</text>
+  <rect x="442.00000000000017" y="125" width="1" height="232" fill="#cedae6" />
+  <text x="433.00000000000017" y="378" fill="#17314c" style="font-size:13px;font-weight:400">1.1</text>
+  <rect x="505.99999999999994" y="125" width="1" height="232" fill="#cedae6" />
+  <text x="496.99999999999994" y="378" fill="#17314c" style="font-size:13px;font-weight:400">1.15</text>
+  <rect x="570.0" y="125" width="1" height="232" fill="#cedae6" />
+  <text x="561.0" y="378" fill="#17314c" style="font-size:13px;font-weight:400">1.2</text>
+  <rect x="626" y="125" width="1" height="232" fill="#cedae6" />
+  <text x="617" y="378" fill="#17314c" style="font-size:13px;font-weight:400">0</text>
+  <rect x="680" y="125" width="1" height="232" fill="#cedae6" />
+  <text x="671" y="378" fill="#17314c" style="font-size:13px;font-weight:400">2</text>
+  <rect x="734" y="125" width="1" height="232" fill="#cedae6" />
+  <text x="725" y="378" fill="#17314c" style="font-size:13px;font-weight:400">4</text>
+  <rect x="788" y="125" width="1" height="232" fill="#cedae6" />
+  <text x="779" y="378" fill="#17314c" style="font-size:13px;font-weight:400">6</text>
+  <rect x="842" y="125" width="1" height="232" fill="#cedae6" />
+  <text x="833" y="378" fill="#17314c" style="font-size:13px;font-weight:400">8</text>
+  <rect x="896" y="125" width="1" height="232" fill="#cedae6" />
+  <text x="887" y="378" fill="#17314c" style="font-size:13px;font-weight:400">10</text>
+  <rect x="950" y="125" width="1" height="232" fill="#cedae6" />
+  <text x="941" y="378" fill="#17314c" style="font-size:13px;font-weight:400">12</text>
+  <rect x="1004" y="125" width="1" height="232" fill="#cedae6" />
+  <text x="995" y="378" fill="#17314c" style="font-size:13px;font-weight:400">14</text>
+  <rect x="352.4000000000001" y="125" width="2" height="232" fill="#9eb7bb" />
+  <text x="24" y="151" fill="#17314c" style="font-size:15px;font-weight:400">Constant / 540</text>
+  <circle cx="458.8893482281935" cy="137.0" r="4.5" fill="#127765" />
+  <circle cx="867.2521769670759" cy="140" r="4.5" fill="#3359ac" />
+  <circle cx="882.1184080937815" cy="152" r="4.5" fill="#b34a1e" />
+  <circle cx="460.9004448194045" cy="143.0" r="4.5" fill="#127765" />
+  <circle cx="952.7792109543843" cy="140" r="4.5" fill="#3359ac" />
+  <circle cx="869.838774489859" cy="152" r="4.5" fill="#b34a1e" />
+  <circle cx="462.6897441090074" cy="149.0" r="4.5" fill="#127765" />
+  <circle cx="853.4834696877037" cy="140" r="4.5" fill="#3359ac" />
+  <circle cx="860.665356807749" cy="152" r="4.5" fill="#b34a1e" />
+  <circle cx="462.89744074383435" cy="155.0" r="4.5" fill="#127765" />
+  <circle cx="849.5391345496831" cy="140" r="4.5" fill="#3359ac" />
+  <circle cx="852.4621850528893" cy="152" r="4.5" fill="#b34a1e" />
+  <text x="522" y="151" fill="#127765" style="font-size:14px;font-weight:700">1.115×</text>
+  <text x="24" y="189" fill="#17314c" style="font-size:15px;font-weight:400">Drop at 513 / 540</text>
+  <circle cx="457.7245308433717" cy="175.0" r="4.5" fill="#127765" />
+  <circle cx="668.8437246239203" cy="178" r="4.5" fill="#3359ac" />
+  <circle cx="668.9523883356358" cy="190" r="4.5" fill="#b34a1e" />
+  <circle cx="461.4969475145904" cy="181.0" r="4.5" fill="#127765" />
+  <circle cx="668.9917665547288" cy="178" r="4.5" fill="#3359ac" />
+  <circle cx="668.9034168610624" cy="190" r="4.5" fill="#b34a1e" />
+  <circle cx="463.22688259972466" cy="187.0" r="4.5" fill="#127765" />
+  <circle cx="668.6719932644148" cy="178" r="4.5" fill="#3359ac" />
+  <circle cx="668.5027873585457" cy="190" r="4.5" fill="#b34a1e" />
+  <circle cx="461.6672074593018" cy="193.0" r="4.5" fill="#127765" />
+  <circle cx="668.4571346217602" cy="178" r="4.5" fill="#3359ac" />
+  <circle cx="668.4905521133287" cy="190" r="4.5" fill="#b34a1e" />
+  <text x="522" y="189" fill="#127765" style="font-size:14px;font-weight:700">1.115×</text>
+  <text x="24" y="227" fill="#17314c" style="font-size:15px;font-weight:400">Drop at 257 / 540</text>
+  <circle cx="459.03609893826655" cy="213.0" r="4.5" fill="#127765" />
+  <circle cx="668.824183501183" cy="216" r="4.5" fill="#3359ac" />
+  <circle cx="668.8513363323746" cy="228" r="4.5" fill="#b34a1e" />
+  <circle cx="462.84671486372076" cy="219.0" r="4.5" fill="#127765" />
+  <circle cx="668.9933386111416" cy="216" r="4.5" fill="#3359ac" />
+  <circle cx="669.0169568932693" cy="228" r="4.5" fill="#b34a1e" />
+  <circle cx="464.11990719470765" cy="225.0" r="4.5" fill="#127765" />
+  <circle cx="668.6188937888197" cy="216" r="4.5" fill="#3359ac" />
+  <circle cx="668.5152839318426" cy="228" r="4.5" fill="#b34a1e" />
+  <circle cx="463.0953024964501" cy="231.0" r="4.5" fill="#127765" />
+  <circle cx="668.6546540793814" cy="216" r="4.5" fill="#3359ac" />
+  <circle cx="668.7291976817633" cy="228" r="4.5" fill="#b34a1e" />
+  <text x="522" y="227" fill="#127765" style="font-size:14px;font-weight:700">1.116×</text>
+  <text x="24" y="265" fill="#17314c" style="font-size:15px;font-weight:400">New seeds / 540</text>
+  <circle cx="458.71242833175046" cy="251.0" r="4.5" fill="#127765" />
+  <circle cx="668.9920385632" cy="254" r="4.5" fill="#3359ac" />
+  <circle cx="668.9409237490461" cy="266" r="4.5" fill="#b34a1e" />
+  <circle cx="461.5969968254683" cy="257.0" r="4.5" fill="#127765" />
+  <circle cx="668.8716929481054" cy="254" r="4.5" fill="#3359ac" />
+  <circle cx="669.0099728365126" cy="266" r="4.5" fill="#b34a1e" />
+  <circle cx="462.90529145006246" cy="263.0" r="4.5" fill="#127765" />
+  <circle cx="668.8667867630652" cy="254" r="4.5" fill="#3359ac" />
+  <circle cx="668.8900770576753" cy="266" r="4.5" fill="#b34a1e" />
+  <circle cx="461.9179495395588" cy="269.0" r="4.5" fill="#127765" />
+  <circle cx="668.6215951608691" cy="254" r="4.5" fill="#3359ac" />
+  <circle cx="668.6952880581091" cy="266" r="4.5" fill="#b34a1e" />
+  <text x="522" y="265" fill="#127765" style="font-size:14px;font-weight:700">1.115×</text>
+  <text x="24" y="303" fill="#17314c" style="font-size:15px;font-weight:400">New seeds / 524</text>
+  <circle cx="522.3560042319616" cy="289.0" r="4.5" fill="#127765" />
+  <circle cx="669.1526409499428" cy="292" r="4.5" fill="#3359ac" />
+  <circle cx="669.1647617440315" cy="304" r="4.5" fill="#b34a1e" />
+  <circle cx="529.0526226112661" cy="295.0" r="4.5" fill="#127765" />
+  <circle cx="668.9005939997195" cy="292" r="4.5" fill="#3359ac" />
+  <circle cx="668.7065710207567" cy="304" r="4.5" fill="#b34a1e" />
+  <circle cx="526.5267620436197" cy="301.0" r="4.5" fill="#127765" />
+  <circle cx="669.0427650327407" cy="292" r="4.5" fill="#3359ac" />
+  <circle cx="669.0206134195919" cy="304" r="4.5" fill="#b34a1e" />
+  <circle cx="542.9651504319702" cy="307.0" r="4.5" fill="#127765" />
+  <circle cx="668.8116086382981" cy="292" r="4.5" fill="#3359ac" />
+  <circle cx="668.8564543104576" cy="304" r="4.5" fill="#b34a1e" />
+  <text x="522" y="303" fill="#127765" style="font-size:14px;font-weight:700">1.167×</text>
+  <text x="24" y="341" fill="#17314c" style="font-size:15px;font-weight:400">New seeds / 556</text>
+  <circle cx="403.8831227120059" cy="327.0" r="4.5" fill="#127765" />
+  <circle cx="669.0352094908922" cy="330" r="4.5" fill="#3359ac" />
+  <circle cx="668.9825667762822" cy="342" r="4.5" fill="#b34a1e" />
+  <circle cx="403.67742117332085" cy="333.0" r="4.5" fill="#127765" />
+  <circle cx="668.7724880895805" cy="330" r="4.5" fill="#3359ac" />
+  <circle cx="668.8053324804973" cy="342" r="4.5" fill="#b34a1e" />
+  <circle cx="419.7728968485933" cy="339.0" r="4.5" fill="#127765" />
+  <circle cx="669.1449432042489" cy="330" r="4.5" fill="#3359ac" />
+  <circle cx="668.8582576883919" cy="342" r="4.5" fill="#b34a1e" />
+  <circle cx="413.4779974196465" cy="345.0" r="4.5" fill="#127765" />
+  <circle cx="668.5329942036341" cy="330" r="4.5" fill="#3359ac" />
+  <circle cx="668.6883891033659" cy="342" r="4.5" fill="#b34a1e" />
+  <text x="522" y="341" fill="#127765" style="font-size:14px;font-weight:700">1.074×</text>
+  <text x="24" y="416" fill="#17314c" style="font-size:14px;font-weight:400">New seeds use the 257 schedule. Speed labels show the median of the four per-seed ratios.</text>
+  <text x="24" y="441" fill="#17314c" style="font-size:14px;font-weight:400">MSE uses BF16 rounding at hidden and output boundaries on the CPU. Lower is better.</text>
+  <circle cx="795" cy="415" r="4.5" fill="#3359ac" />
+  <text x="808" y="420" fill="#17314c" style="font-size:14px;font-weight:400">Full</text>
+  <circle cx="877" cy="415" r="4.5" fill="#b34a1e" />
+  <text x="890" y="420" fill="#17314c" style="font-size:14px;font-weight:400">Fused tail</text>
+</svg>
