@@ -53,6 +53,7 @@ bash experiments/01-gemm/run.sh
 | [02.26 PPU 双梯度交付](experiments/02.26-ppu-backward/README.md) | [四微批 dX 和 dW 的顺序](experiments/02.26-ppu-backward/scripts/bench.cu) | [两次独立构建](experiments/02.26-ppu-backward/data/) | [首个 dX 与最终完成时间](experiments/02.26-ppu-backward/reports/results.md) |
 | [02.27 PPU 双梯度调度](experiments/02.27-ppu-gradient-order/README.md) | [首批优先与末端分流](experiments/02.27-ppu-gradient-order/scripts/bench.cu) | [两次独立构建](experiments/02.27-ppu-gradient-order/data/) | [双梯度就绪先后与总时间](experiments/02.27-ppu-gradient-order/reports/results.md) |
 | [02.28 PPU 双梯度追踪](experiments/02.28-ppu-gradient-trace/README.md) | [末端内核区间分解](experiments/02.28-ppu-gradient-trace/scripts/trace.py) | [两次独立构建](experiments/02.28-ppu-gradient-trace/data/) | [分流交集和内核时长](experiments/02.28-ppu-gradient-trace/reports/results.md) |
+| [02.29 PPU 同次时标核对](experiments/02.29-ppu-markers/README.md) | [配对事件与内核](experiments/02.29-ppu-markers/scripts/trace.py) | [两次独立构建](experiments/02.29-ppu-markers/data/) | [首批梯度时标差异](experiments/02.29-ppu-markers/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
