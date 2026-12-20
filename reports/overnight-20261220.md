@@ -850,3 +850,70 @@ A 42/43、B 142/143 独立构建，每路径五轮乱序、完整预热一窗、
 ## 下一轮 · 02.179
 
 固定 K=511 的线性模型在 R=44 错判。先在真实 T=551、555、556、557 行直接比较完整 dW、单行核和双行核，检验 02.173 的小幅收益能否使原来未达标的形状通过 3% 门槛。要求相同 T、R 下的检查点和 02.175 逐项匹配，复核临界形状的顺序敏感性。之后转向不同有效行数的混合训练序列，评估按形状选择路径时的图重放和实际节省。避免继续只改一条循环的展开参数。
+
+## 第 335～370 轮 · 临界形状、混合行数与图切分
+
+北京 05:29 起，原分配 ZW-M890P 卡 7，SDK 2.2.1-184ee6、库 130000、PyTorch 2.13.0。启动前确认节点、SDK、卡空闲和进程，脚本轮间检查并独占实验锁，按课次串行限时。H=512，O=256。BF16 输入、标签、残差、发布权重与八份输入梯度，FP32 主权重、两矩、dW。Lt 前向、dW 与 dX、L2 裁剪 8192、AdamW 学习率 0.001。回补训练步固定 dW 的 K=511，再把所有剩余样本的外积加进梯度，先补齐再求平方和，不省略训练样本。核对逐步 PyTorch FP32 参考，图执行和参考使用相同初始状态。
+
+常规 A 种子 42/43，B 种子 142/143，独立构建，各方案五轮，预热一窗、计三窗，每窗 768 步。计时含重放，不含数据准备、捕获、上层消费、通信。图准备时间另记，含捕获、重置、首次重放与同步。基线时间除候选时间，两构建设备比均超过 1.03 且四种子同向才判提速。追踪另用 42、142，预热一窗重置后追踪一窗。相对常规计时偏差超过 5% 的样本只解释结构。表中常规给出代表配置相对课内公共基线的倍数与检查点数，追踪给出终态数、事件总量和最大绝对偏差，主比较和各自判据详见各课计划与报告。
+
+|轮|目标和原始数据|核验组|结果|报告和本地提交|
+|---:|---|---:|---|---:|
+|335|[02.179 A](../experiments/02.179-ppu-train-dw-pair-edge/data/measure/) 临界形状|240|t555_44_2 1.0505×|[1197f1f](../experiments/02.179-ppu-train-dw-pair-edge/reports/results.md)|
+|336|[02.179 B](../experiments/02.179-ppu-train-dw-pair-edge/data/replicate/) 临界形状|240|t555_44_2 1.0472×|[1197f1f](../experiments/02.179-ppu-train-dw-pair-edge/reports/results.md)|
+|337|[02.180 A](../experiments/02.180-ppu-train-dw-pair-edge-trace/data/measure/) 555 行双行回补|12|58368 事件，最大偏差 5.60%|[e5cba4a](../experiments/02.180-ppu-train-dw-pair-edge-trace/reports/results.md)|
+|338|[02.180 B](../experiments/02.180-ppu-train-dw-pair-edge-trace/data/replicate/) 555 行双行回补|12|58368 事件，最大偏差 5.09%|[e5cba4a](../experiments/02.180-ppu-train-dw-pair-edge-trace/reports/results.md)|
+|339|[02.181 A](../experiments/02.181-ppu-train-dw-pair-edge-reverse/data/measure/) 倒序复验|240|t555_44_2 1.0495×|[43a6f07](../experiments/02.181-ppu-train-dw-pair-edge-reverse/reports/results.md)|
+|340|[02.181 B](../experiments/02.181-ppu-train-dw-pair-edge-reverse/data/replicate/) 倒序复验|240|t555_44_2 1.0489×|[43a6f07](../experiments/02.181-ppu-train-dw-pair-edge-reverse/reports/results.md)|
+|341|[02.182 A](../experiments/02.182-ppu-train-dw-pair-edge-reverse-trace/data/measure/) 倒序局部核|12|58368 事件，最大偏差 4.53%|[9410516](../experiments/02.182-ppu-train-dw-pair-edge-reverse-trace/reports/results.md)|
+|342|[02.182 B](../experiments/02.182-ppu-train-dw-pair-edge-reverse-trace/data/replicate/) 倒序局部核|12|58368 事件，最大偏差 4.97%|[9410516](../experiments/02.182-ppu-train-dw-pair-edge-reverse-trace/reports/results.md)|
+|343|[02.183 A](../experiments/02.183-ppu-train-dw-variable-cycle/data/measure/) 八种形状同轨迹|100|t540_2 1.0833×|[9b65d8d](../experiments/02.183-ppu-train-dw-variable-cycle/reports/results.md)|
+|344|[02.183 B](../experiments/02.183-ppu-train-dw-variable-cycle/data/replicate/) 八种形状同轨迹|100|t540_2 1.0807×|[9b65d8d](../experiments/02.183-ppu-train-dw-variable-cycle/reports/results.md)|
+|345|[02.184 A](../experiments/02.184-ppu-train-dw-variable-cycle-trace/data/measure/) 路由事件数|5|24096 事件，最大偏差 4.73%|[b08e96e](../experiments/02.184-ppu-train-dw-variable-cycle-trace/reports/results.md)|
+|346|[02.184 B](../experiments/02.184-ppu-train-dw-variable-cycle-trace/data/replicate/) 路由事件数|5|24096 事件，最大偏差 9.41%|[b08e96e](../experiments/02.184-ppu-train-dw-variable-cycle-trace/reports/results.md)|
+|347|[02.185 A](../experiments/02.185-ppu-train-dw-cycle-granularity/data/measure/) 按步分图|120|t540_3 1.0643×|[0683ff7](../experiments/02.185-ppu-train-dw-cycle-granularity/reports/results.md)|
+|348|[02.185 B](../experiments/02.185-ppu-train-dw-cycle-granularity/data/replicate/) 按步分图|120|t540_3 1.0594×|[0683ff7](../experiments/02.185-ppu-train-dw-cycle-granularity/reports/results.md)|
+|349|[02.186 A](../experiments/02.186-ppu-train-dw-cycle-granularity-trace/data/measure/) 逐步图边界|6|29376 事件，最大偏差 7.15%|[ec448f8](../experiments/02.186-ppu-train-dw-cycle-granularity-trace/reports/results.md)|
+|350|[02.186 B](../experiments/02.186-ppu-train-dw-cycle-granularity-trace/data/replicate/) 逐步图边界|6|29376 事件，最大偏差 4.44%|[ec448f8](../experiments/02.186-ppu-train-dw-cycle-granularity-trace/reports/results.md)|
+|351|[02.187 A](../experiments/02.187-ppu-train-dw-cycle-width/data/measure/) 四步一图|180|t540_1 1.0234×|[ddec720](../experiments/02.187-ppu-train-dw-cycle-width/reports/results.md)|
+|352|[02.187 B](../experiments/02.187-ppu-train-dw-cycle-width/data/replicate/) 四步一图|180|t540_1 1.0217×|[ddec720](../experiments/02.187-ppu-train-dw-cycle-width/reports/results.md)|
+|353|[02.188 A](../experiments/02.188-ppu-train-dw-cycle-width-trace/data/measure/) 不同图宽|9|44064 事件，最大偏差 3.31%|[08ea025](../experiments/02.188-ppu-train-dw-cycle-width-trace/reports/results.md)|
+|354|[02.188 B](../experiments/02.188-ppu-train-dw-cycle-width-trace/data/replicate/) 不同图宽|9|44064 事件，最大偏差 1.68%|[08ea025](../experiments/02.188-ppu-train-dw-cycle-width-trace/reports/results.md)|
+|355|[02.189 A](../experiments/02.189-ppu-train-dw-graph-cut/data/measure/) 等次数分图|120|t540_5 1.0236×|[954d9c1](../experiments/02.189-ppu-train-dw-graph-cut/reports/results.md)|
+|356|[02.189 B](../experiments/02.189-ppu-train-dw-graph-cut/data/replicate/) 等次数分图|120|t540_5 1.0231×|[954d9c1](../experiments/02.189-ppu-train-dw-graph-cut/reports/results.md)|
+|357|[02.190 A](../experiments/02.190-ppu-train-dw-graph-cut-trace/data/measure/) 完整 dW 图切分|6|32256 事件，最大偏差 5.81%|[af2c441](../experiments/02.190-ppu-train-dw-graph-cut-trace/reports/results.md)|
+|358|[02.190 B](../experiments/02.190-ppu-train-dw-graph-cut-trace/data/replicate/) 完整 dW 图切分|6|32256 事件，最大偏差 7.33%|[af2c441](../experiments/02.190-ppu-train-dw-graph-cut-trace/reports/results.md)|
+|359|[02.191 A](../experiments/02.191-ppu-train-dw-graph-event-edge/data/measure/) 首槽回补|80|t540_2 1.0231×|[01b0a6a](../experiments/02.191-ppu-train-dw-graph-event-edge/reports/results.md)|
+|360|[02.191 B](../experiments/02.191-ppu-train-dw-graph-event-edge/data/replicate/) 首槽回补|80|t540_2 1.0220×|[01b0a6a](../experiments/02.191-ppu-train-dw-graph-event-edge/reports/results.md)|
+|361|[02.192 A](../experiments/02.192-ppu-train-dw-graph-event-edge-trace/data/measure/) 48 与 49 事件|4|21120 事件，最大偏差 7.07%|[04f63e3](../experiments/02.192-ppu-train-dw-graph-event-edge-trace/reports/results.md)|
+|362|[02.192 B](../experiments/02.192-ppu-train-dw-graph-event-edge-trace/data/replicate/) 48 与 49 事件|4|21120 事件，最大偏差 5.60%|[04f63e3](../experiments/02.192-ppu-train-dw-graph-event-edge-trace/reports/results.md)|
+|363|[02.193 A](../experiments/02.193-ppu-train-dw-graph-event-reverse/data/measure/) 末槽回补|80|t540_1 1.0213×|[9f56d35](../experiments/02.193-ppu-train-dw-graph-event-reverse/reports/results.md)|
+|364|[02.193 B](../experiments/02.193-ppu-train-dw-graph-event-reverse/data/replicate/) 末槽回补|80|t540_1 1.0221×|[9f56d35](../experiments/02.193-ppu-train-dw-graph-event-reverse/reports/results.md)|
+|365|[02.194 A](../experiments/02.194-ppu-train-dw-graph-event-reverse-trace/data/measure/) 反序边界|4|21120 事件，最大偏差 3.57%|[bd949fa](../experiments/02.194-ppu-train-dw-graph-event-reverse-trace/reports/results.md)|
+|366|[02.194 B](../experiments/02.194-ppu-train-dw-graph-event-reverse-trace/data/replicate/) 反序边界|4|21120 事件，最大偏差 3.28%|[bd949fa](../experiments/02.194-ppu-train-dw-graph-event-reverse-trace/reports/results.md)|
+|367|[02.195 A](../experiments/02.195-ppu-train-dw-graph-first/data/measure/) 按更新核切图|80|t540_1 1.0013×|[89d109a](../experiments/02.195-ppu-train-dw-graph-first/reports/results.md)|
+|368|[02.195 B](../experiments/02.195-ppu-train-dw-graph-first/data/replicate/) 按更新核切图|80|t540_1 0.9999×|[89d109a](../experiments/02.195-ppu-train-dw-graph-first/reports/results.md)|
+|369|[02.196 A](../experiments/02.196-ppu-train-dw-graph-first-trace/data/measure/) 权重更新位置|4|21504 事件，最大偏差 4.51%|[7a3aea0](../experiments/02.196-ppu-train-dw-graph-first-trace/reports/results.md)|
+|370|[02.196 B](../experiments/02.196-ppu-train-dw-graph-first-trace/data/replicate/) 权重更新位置|4|21504 事件，最大偏差 2.88%|[7a3aea0](../experiments/02.196-ppu-train-dw-graph-first-trace/reports/results.md)|
+
+**先验证临界形状**
+
+- **02.179～182**　551、555、556、557 行中，每线程计算一行 dW 的方案只有 551 达标，每线程复用 X 算两行后均达标。555 行的局部核从 5.609 降至 4.932 μs，整步相对原始完整 dW 从 1.0262× 到 1.0489×。把清单反转再按相同种子随机排列，四个形状的双行加速为 1.0578×、1.0492×、1.0482×、1.0438×，结论一致。相对单行版本身增量都小于 3%。同四个种子复验没有扩大独立样本量。
+
+**再看同一条训练轨迹**
+
+- **02.183～184**　循环 515、519、527、535、543、551、555、575 行，八个槽分别准备 Lt 描述符和工作区，按实际行数连续更新同一权重与两矩。每周期 4320 行，重放 96 周期。完整 dW 为 33.413 μs/步，全部单行回补为 31.271，全部双行回补为 30.882，双行仅覆盖前六、七步分别为 31.651、31.568 μs。全双行相对完整 1.0820×，相对仅前七步差约 2.2%。每周期 56 个事件降到 48 个，前六与前七策略分别有 50、49 个。末步到下图之间的空隙不能都算在 575 行计算上。
+- **02.185～188**　每步一图相对八步图，在完整、全双行、前七步双行策略上为 1.0045×、0.9809×、1.0062×，捕获加重置和首次重放从 1.39～1.48 ms 变为 1.76～1.87 ms。另做四步图相对八步图三项为 1.0226×、0.9971×、1.0232×。02.188 的整图中，56、48、49 事件对应的图间空隙分别是 14.521、0.739、13.167 μs。因算法同时变化，继续固定算法复核。
+- **02.189～190**　固定完整 dW，每周期切两图，1+7、7+1、2+6、6+2、4+4 五种切法为 32.068～32.126 μs/步，最大差仅 0.058 μs。在 49+7 与 7+49 事件两种方案下，长图末事件结束到下一图开始只有 0.758 和 0.757 μs。这已排除“只要达到 49 个事件就一定有长间隔”的判断。
+- **02.191～194**　只在 515 行使用双行回补，每个周期有 55 个设备事件。先把这一步放在首槽，比较 6+49 与 48+7 两种切法，49 所在方案耗时除 48 所在方案为 1.00034×。将形状序列反转、把回补放到末槽后，比较 49+6 与 7+48，得到 0.99853×。两项都未达到 3% 门槛。反转改变了样本顺序，只在各序列内部对齐轨迹。02.192 部分追踪超限，不据此分析间隙。02.194 两种长图结束后的间隙分别约 0.754、0.761 μs。
+- **02.195～196**　用完整 dW，计算与提交次数不变。把第七步权重更新从第一张图挪到第二张，首图从 49 缩到 48 个事件。整步从 32.4561 变为 32.4366 μs，A、B 比值为 1.00130×、0.99992×。再分别移动最终范数、局部平方和，四组首图结束后的间隙依次为 0.933、0.982、0.910、0.945 μs。未见固定事件数导致的突变。
+
+**核算和复现**　[分图间隔与整步对照](variable-cycle-20261220.csv) 和[脚本](../scripts/variable_cycle_20261220.py) 见 1294a78。按相邻图的事件结束与开始时间相减，末图无后继的间隔剔除。per_cut_us 依次列出每张图结束后的间隙。partition 在 02.195 用事件数，其他课次用训练步数。max_bias 是相对常规实验的最大绝对追踪偏差，超过 0.05 的行只看结构。图间时间可能受追踪影响，速度采用未追踪结果。
+
+第 8、32、128、256、512、640、672、704、736、768 步检查优化器状态、发布权重与八份 dX。参考逐行补算后与图重放逐字节一致。按同输入 FP64 的最大 dX 相对 L2 为 0.1669%，末五个检查点留出 MSE 的四种子中位配对比范围为 0.9924～1.0072。只测无偏置单层、固定八步循环，不能估算在线动态调度和完整模型收敛。
+
+新增 2480 组常规核验、124 组追踪、3720 个计时窗、8570880 次计时 GEMM，追踪另计 95232 步、620544 个事件。499c8db [累计 370 轮](overnight-20261220-r01-370.csv)，可运行 `python3 -B scripts/audit_overnight_20261220.py --last 196` 复算，共 30728 组常规、280 组转置、2464 组追踪、321248 窗和 37360236 次计时 GEMM。[跨课次核验](../tests/test_ppu_variable_cycle.py) 复核清单顺序、轨迹、核序列和图间隔，实验仓库 376 项测试通过。AiInfraKB 本地提交 a0216b2 关联未审批草稿 0398、0399 等，新增私有草稿 0405～0422，inbox 校验和 441 项测试通过。未推送。05:47 原节点复查无计算进程或在途任务。
+
+## 下一轮 · 02.197
+
+混合循环里，整图和分图的差异仍小于 3%，不能仅凭某个固定事件数推断图的性能。下一步固定 56 个事件、完全相同的训练数据和数值轨迹，直接比较单个八步图反复重放与两份相同八步图交替重放。这样可把同一图重复提交和图大小分开。配对控制提交循环、独立预热、首次重放成本与峰值分配量，追踪只解释可信样本。若仍不达标，优先转向短训练窗口下的图摊销与更真实的多层反向消费。
