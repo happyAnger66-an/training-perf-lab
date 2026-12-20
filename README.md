@@ -172,6 +172,7 @@ bash experiments/01-gemm/run.sh
 | [02.145 480～512 行的四个测点借到 513 行均加速](experiments/02.145-ppu-train-view-boundary/README.md) | [闭环训练](experiments/02.145-ppu-train-view-boundary/scripts/sweep_view.py) | [两次独立构建](experiments/02.145-ppu-train-view-boundary/data/) | [实测与适用范围](experiments/02.145-ppu-train-view-boundary/reports/results.md) |
 | [02.146 前向归约消失，512 行仍保留 dW 归约](experiments/02.146-ppu-train-view-boundary-trace/README.md) | [逐步追踪](experiments/02.146-ppu-train-view-boundary-trace/scripts/trace.py) | [两次独立构建](experiments/02.146-ppu-train-view-boundary-trace/data/) | [实测与适用范围](experiments/02.146-ppu-train-view-boundary-trace/reports/results.md) |
 | [02.147 超过 512 行后再借一行没有稳定收益](experiments/02.147-ppu-train-view-above/README.md) | [闭环训练](experiments/02.147-ppu-train-view-above/scripts/variants.py) | [两次独立构建](experiments/02.147-ppu-train-view-above/data/) | [实测与适用范围](experiments/02.147-ppu-train-view-above/reports/results.md) |
+| [02.148 网格增加一个块组但未消除归约](experiments/02.148-ppu-train-view-above-trace/README.md) | [逐步追踪](experiments/02.148-ppu-train-view-above-trace/scripts/trace.py) | [两次独立构建](experiments/02.148-ppu-train-view-above-trace/data/) | [实测与适用范围](experiments/02.148-ppu-train-view-above-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
