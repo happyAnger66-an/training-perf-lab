@@ -46,6 +46,7 @@ bash experiments/01-gemm/run.sh
 | [02.19 PPU 累加追踪](experiments/02.19-ppu-beta-trace/README.md) | [设备追踪](experiments/02.19-ppu-beta-trace/scripts/trace.py) | [设备事件](experiments/02.19-ppu-beta-trace/data/) | [7 个内核与 4 个内核](experiments/02.19-ppu-beta-trace/reports/results.md) |
 | [02.20 PPU 微批拼接](experiments/02.20-ppu-pack/README.md) | [设备内拷贝与合批](experiments/02.20-ppu-pack/scripts/bench.cu) | [两次独立构建](experiments/02.20-ppu-pack/data/) | [计入拼接开销的收益](experiments/02.20-ppu-pack/reports/results.md) |
 | [02.21 PPU 微批到达间隔](experiments/02.21-ppu-arrival/README.md) | [八种分组计时](experiments/02.21-ppu-arrival/scripts/bench.cu) | [两次独立构建](experiments/02.21-ppu-arrival/data/) | [实测分段与错峰回放](experiments/02.21-ppu-arrival/reports/results.md) |
+| [02.22 PPU 上游与 dW 双流](experiments/02.22-ppu-producer/README.md) | [每批依赖与提前拷贝](experiments/02.22-ppu-producer/scripts/bench.cu) | [两次独立构建](experiments/02.22-ppu-producer/data/) | [实测关键路径与预测偏差](experiments/02.22-ppu-producer/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
