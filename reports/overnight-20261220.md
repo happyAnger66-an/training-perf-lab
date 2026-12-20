@@ -611,3 +611,48 @@ A 42/43、B 142/143 独立构建，每路径五轮乱序、完整预热一窗、
 ## 下一轮 · 02.117
 
 先判断局部 dW 舍入差异是否传到真实的闭环轨迹。固定 H=512、O=256、T=128/512/1024，对照先舍入再减、直接 Lt，各自独立训练。保持相同初态和教师，观察第 8、32、128、256、512 步及后续末段多个点，记录训练和留出 MSE、对 FP64 的绝对及相对误差、残差零值比例、更新量和参数偏差。增加同一权重的配对重算以分离反馈与舍入。用图或逐步完整训练计时，保持验证、预热和追踪分离。若资源允许，再对 T=512 比较 Lt 返回的两个算法，诊断前向 split-K 和额外归约对整步的影响。
+
+## 第 211～230 轮 · 训练反馈、学习率与静态补零
+
+北京时间 12 月 21 日 04:09～04:27。沿用原分配 ZW-M890P 第 7 卡，SDK 2.2.1-184ee6、兼容库 130000、PyTorch 2.13.0。串行执行，结束后查询无计算进程、无在途测试。每课计划在对应的 plan.md，表内链接可追到两次独立构建和报告。
+
+**本轮判据**　H=512、O=256，默认按 T=128、512、1024 顺序列值。BF16 输入、教师、标签、发布权重和残差，FP32 dW、主权重和 AdamW 状态，裁剪阈值 8192。8 批训练、2 批留出，捕获 8 步并重放 96 次。A 用种子 42/43，B 用 142/143，每组五轮乱序，每轮预热一窗、计时三窗，主机和设备分层取中位。表中为设备耗时 separate / Lt，02.119 为候选 0 / 1，02.125 为原样 / 补零。两次构建均超过 1.03× 且种子方向一致才判加速。独立追踪用 42、142，各预热一窗、采集一窗，相对同种子常规计时的最大绝对偏差超过 5% 时只看结构。
+
+|轮次|目标与原始数据|核验组数|结果|提交与报告|
+|---:|---|---:|---|---|
+|211|[02.117 A](../experiments/02.117-ppu-train-rounding-feedback/data/measure/) 独立 768 步闭环|120|T=128/512/1024 分别 1.0955 / 1.0691 / 1.0625×|[59a9dec](../experiments/02.117-ppu-train-rounding-feedback/reports/results.md)|
+|212|[02.117 B](../experiments/02.117-ppu-train-rounding-feedback/data/replicate/) 独立 768 步闭环|120|1.0925 / 1.0648 / 1.0602×|[59a9dec](../experiments/02.117-ppu-train-rounding-feedback/reports/results.md)|
+|213|[02.118 A](../experiments/02.118-ppu-train-rounding-feedback-trace/data/measure/) 显式减法与归约|6|29952 个事件，偏差 5.57%|[97506cb](../experiments/02.118-ppu-train-rounding-feedback-trace/reports/results.md)|
+|214|[02.118 B](../experiments/02.118-ppu-train-rounding-feedback-trace/data/replicate/) 显式减法与归约|6|29952 个事件，偏差 8.51%|[97506cb](../experiments/02.118-ppu-train-rounding-feedback-trace/reports/results.md)|
+|215|[02.119 A](../experiments/02.119-ppu-train-lt-rank/data/measure/) 两个 Lt 候选|80|512/1024 行分别 1.0004 / 0.9997×|[5e0c6a4](../experiments/02.119-ppu-train-lt-rank/reports/results.md)|
+|216|[02.119 B](../experiments/02.119-ppu-train-lt-rank/data/replicate/) 两个 Lt 候选|80|1.0004 / 0.9998×|[5e0c6a4](../experiments/02.119-ppu-train-lt-rank/reports/results.md)|
+|217|[02.120 A](../experiments/02.120-ppu-train-lt-rank-trace/data/measure/) 候选网格相同|4|19968 个事件，偏差 4.83%|[21c8cc5](../experiments/02.120-ppu-train-lt-rank-trace/reports/results.md)|
+|218|[02.120 B](../experiments/02.120-ppu-train-lt-rank-trace/data/replicate/) 候选网格相同|4|19968 个事件，偏差 4.78%|[21c8cc5](../experiments/02.120-ppu-train-lt-rank-trace/reports/results.md)|
+|219|[02.121 A](../experiments/02.121-ppu-train-teacher/data/measure/) 共享教师与留出集|120|1.0917 / 1.0668 / 1.0607×|[5e19ec6](../experiments/02.121-ppu-train-teacher/reports/results.md)|
+|220|[02.121 B](../experiments/02.121-ppu-train-teacher/data/replicate/) 共享教师与留出集|120|1.0984 / 1.0699 / 1.0638×|[5e19ec6](../experiments/02.121-ppu-train-teacher/reports/results.md)|
+|221|[02.122 A](../experiments/02.122-ppu-train-teacher-trace/data/measure/) 固定教师追踪|6|29952 个事件，偏差 8.35%|[96ef48c](../experiments/02.122-ppu-train-teacher-trace/reports/results.md)|
+|222|[02.122 B](../experiments/02.122-ppu-train-teacher-trace/data/replicate/) 固定教师追踪|6|29952 个事件，偏差 2.53%|[96ef48c](../experiments/02.122-ppu-train-teacher-trace/reports/results.md)|
+|223|[02.123 A](../experiments/02.123-ppu-train-lr-drop/data/measure/) 第 257 步学习率降十倍|120|1.0924 / 1.0689 / 1.0623×|[26d894b](../experiments/02.123-ppu-train-lr-drop/reports/results.md)|
+|224|[02.123 B](../experiments/02.123-ppu-train-lr-drop/data/replicate/) 第 257 步学习率降十倍|120|1.0911 / 1.0698 / 1.0631×|[26d894b](../experiments/02.123-ppu-train-lr-drop/reports/results.md)|
+|225|[02.124 A](../experiments/02.124-ppu-train-lr-drop-trace/data/measure/) 切换步核序列|6|29952 个事件，偏差 4.86%|[42c00c0](../experiments/02.124-ppu-train-lr-drop-trace/reports/results.md)|
+|226|[02.124 B](../experiments/02.124-ppu-train-lr-drop-trace/data/replicate/) 切换步核序列|6|29952 个事件，偏差 5.90%|[42c00c0](../experiments/02.124-ppu-train-lr-drop-trace/reports/results.md)|
+|227|[02.125 A](../experiments/02.125-ppu-train-pad/data/measure/) 512 实行补至 1024|80|separate / Lt 分别 1.0514 / 1.0416×|[3fbb016](../experiments/02.125-ppu-train-pad/reports/results.md)|
+|228|[02.125 B](../experiments/02.125-ppu-train-pad/data/replicate/) 512 实行补至 1024|80|1.0505 / 1.0427×|[3fbb016](../experiments/02.125-ppu-train-pad/reports/results.md)|
+|229|[02.126 A](../experiments/02.126-ppu-train-pad-trace/data/measure/) 补零后前向归约|4|21504 个事件，偏差 9.14%|[7f97a51](../experiments/02.126-ppu-train-pad-trace/reports/results.md)|
+|230|[02.126 B](../experiments/02.126-ppu-train-pad-trace/data/replicate/) 补零后前向归约|4|21504 个事件，偏差 1.30%|[7f97a51](../experiments/02.126-ppu-train-pad-trace/reports/results.md)|
+
+训练检查点为 8、32、128、256、512、640、672、704、736、768 步。标签不变，同配置的图重放和逐步参考状态逐字节相同。每种子取最后五点的留出 MSE 中位数再配对，四种子均超过 1.05 或均低于 0.95 才作稳定判断。各自反馈与同一权重重算分开。本轮只测单层，未含 dX、通信或数据加载。
+
+![固定教师的留出曲线和静态补零](feedback-20261220.svg)
+
+- **02.117～118**　沿 Lt 的第 256 步 T=512 权重重算，separate 和 Lt 的 dW 对 FP64 绝对误差为 35.89252 和 0.07850，符合前一轮区间。两路独立训练 768 步后加速为 1.094 / 1.067 / 1.061×，留出 MSE 比却是 1.070 / 0.957 / 1.151。512 行四个种子未全部低于 0.95。单步误差改善不能保证训练末段质量改善。
+- **02.119～120**　显式选择同次查询的两个 Lt 候选，512 / 1024 行耗时比 1.0004 / 0.9998，残差和 dW 差异数及主权重距离均为零。可见核名与网格相同，512 行前向仍有额外 split-K 归约。换候选不足以检验归约的因果影响。
+- **02.121～122**　固定教师和 2048 个留出样本，按行取嵌套训练集。留出 MSE 比仍为 1.066 / 0.952 / 1.151。CPU FP64 按发布权重预测 P、教师乘积 Y 和 BF16 标签 L 核对 MSE(P,L) = MSE(P,Y) + MSE(Y,L) + 2 mean((P−Y)(Y−L))。标签舍入项约 5.063e−6。T=512 换成未舍入教师目标后比值为 0.902。改变 T 也改变总训练样本数。
+- **02.123～124**　第 257 步将 AdamW 学习率从 0.001 降至 0.0001，没有额外发射。前 256 步 96 对检查点一致，256、257、512、768 步对 CPU FP64 最大绝对偏差不超过 7.45e−9。按同一路径比固定与降低后的 MSE，Lt 对 BF16 标签为 0.00240 / 1.089 / 1.150，128 行过早降档。1024 行对未舍入目标的发布权重和主权重比值为 1.418 和 0.682，方向相反。见[逐种子学习率对照](../experiments/02.123-ppu-train-lr-drop/reports/schedule.csv)。
+- **02.125～126**　固定 512 个真实样本，X 和标签各补 512 个零行。无偏置、无跨样本统计，dW 按和计算。separate 从 34.153 降至 32.498 μs/步，Lt 从 31.902 降至 30.611 μs/步，分别为 1.051× 和 1.042×。留出误差比在 0.9926～1.0077。前向额外归约消失，dW 仍有归约。A 追踪偏差超过 5%，形状变化也会改变 GEMM 本体，无法单独归因。数据预先驻留，不含动态打包或传输。
+
+新增 1040 组常规验证、52 组追踪验证、1560 个计时窗、2396160 次计时 GEMM。追踪另计 39936 步、262656 个设备事件。74f86ba [累计 230 轮](overnight-20261220-r01-230.csv) 可用 `python3 -B scripts/audit_overnight_20261220.py --last 126` 重建，累计 21448 组常规、280 组转置、2000 组追踪，307328 窗、6901356 次计时 GEMM。实验仓库 250 项通过，[跨课复核](../tests/test_ppu_long_controls.py) 比对 320 对原始指标。[图表脚本](../scripts/plot_feedback_20261220.py) 见 7c0f66f。AiInfraKB 私有草稿 0342～0351 本地提交 5e8d891，441 项测试通过，未推送。
+
+## 下一轮 · 02.127
+
+检验动态补零能否保住 Lt 每步 1.29 μs 的预算。固定 512 个有效样本，比较不补、预补、每步把原始紧凑 X 和标签写入预分配且尾部清零的缓冲区，计时包含两次复制。复核源数据不变、尾部全零、训练状态和留出误差，按相同门槛判定净加速。再扫描 544、576、640、768、896 行查找前向归约切换和最小有效填充量。
