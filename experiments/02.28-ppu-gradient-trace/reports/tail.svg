@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="510" viewBox="0 0 990 510">
+<title>Measured intervals of the last two gradient kernels</title>
+<rect width="990" height="510" fill="#f8fafc"/>
+<g font-family="sans-serif" fill="#172b4d">
+<text x="24" y="34" font-size="22">Can overlapping the last two GEMMs shorten the tail?</text>
+<text x="24" y="60" font-size="15">Split X · seed 42, call 2 · measured intervals in µs after G4 completion</text>
+<text x="24" y="94" font-size="18">T = 256, L = 2048</text>
+<text x="168" y="117" font-size="13">0</text>
+<path d="M175 124 v135" stroke="#cbd5e1"/>
+<text x="308" y="117" font-size="13">120</text>
+<path d="M315 124 v135" stroke="#cbd5e1"/>
+<text x="448" y="117" font-size="13">240</text>
+<path d="M455 124 v135" stroke="#cbd5e1"/>
+<text x="588" y="117" font-size="13">360</text>
+<path d="M595 124 v135" stroke="#cbd5e1"/>
+<text x="728" y="117" font-size="13">480</text>
+<path d="M735 124 v135" stroke="#cbd5e1"/>
+<text x="868" y="117" font-size="13">600</text>
+<path d="M875 124 v135" stroke="#cbd5e1"/>
+<text x="24" y="161" font-size="16">front</text>
+<text x="130" y="147" font-size="15">dX</text>
+<rect x="175.69" y="131" width="272.91" height="21" rx="3" fill="#0369a1"/>
+<text x="130" y="173" font-size="15">dW</text>
+<rect x="451.94" y="157" width="358.27" height="21" rx="3" fill="#0f766e"/>
+<text x="897" y="161" font-size="15">544.5</text>
+<text x="24" y="230" font-size="16">front_fork</text>
+<text x="130" y="216" font-size="15">dX</text>
+<rect x="175.70" y="200" width="288.35" height="21" rx="3" fill="#0369a1"/>
+<text x="130" y="242" font-size="15">dW</text>
+<rect x="314.64" y="226" width="390.09" height="21" rx="3" fill="#0f766e"/>
+<text x="897" y="230" font-size="15">454.0</text>
+<text x="24" y="300" font-size="18">T = 1024, L = 8192</text>
+<text x="168" y="323" font-size="13">0</text>
+<path d="M175 330 v135" stroke="#cbd5e1"/>
+<text x="308" y="323" font-size="13">330</text>
+<path d="M315 330 v135" stroke="#cbd5e1"/>
+<text x="448" y="323" font-size="13">660</text>
+<path d="M455 330 v135" stroke="#cbd5e1"/>
+<text x="588" y="323" font-size="13">990</text>
+<path d="M595 330 v135" stroke="#cbd5e1"/>
+<text x="728" y="323" font-size="13">1320</text>
+<path d="M735 330 v135" stroke="#cbd5e1"/>
+<text x="868" y="323" font-size="13">1650</text>
+<path d="M875 330 v135" stroke="#cbd5e1"/>
+<text x="24" y="367" font-size="16">front</text>
+<text x="130" y="353" font-size="15">dX</text>
+<rect x="176.88" y="337" width="246.57" height="21" rx="3" fill="#0369a1"/>
+<text x="130" y="379" font-size="15">dW</text>
+<rect x="425.04" y="363" width="365.37" height="21" rx="3" fill="#0f766e"/>
+<text x="897" y="367" font-size="15">1450.6</text>
+<text x="24" y="436" font-size="16">front_fork</text>
+<text x="130" y="422" font-size="15">dX</text>
+<rect x="516.46" y="406" width="273.70" height="21" rx="3" fill="#0369a1"/>
+<text x="130" y="448" font-size="15">dW</text>
+<rect x="176.83" y="432" width="366.16" height="21" rx="3" fill="#0f766e"/>
+<text x="897" y="436" font-size="15">1450.0</text>
+<text x="24" y="490" font-size="14">Rows share a scale within each panel. Values at right show time until both gradients are ready.</text>
+</g></svg>
