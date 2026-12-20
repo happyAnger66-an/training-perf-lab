@@ -30,3 +30,19 @@ class WeightAssemblyTraceTests(unittest.TestCase):
                     self.assertEqual(float(r["copy_us"])>0,r["mode"]=="repack")
                     if r["mode"]=="direct" and r["l"]=="256" and r["p"]=="64":
                         self.assertEqual(int(r["reductions"]),64 if r["t"]=="256" else 0)
+
+    def test_common_control_replay(self):
+        # The two independently built experiments agree on signatures and all twelve gates.
+        module=run_path(str(ROOT/"scripts/controls.py"))
+        with tempfile.TemporaryDirectory() as d:
+            dest=Path(d)
+            module["analyze"](dest)
+            path=dest/"controls.csv"
+            self.assertEqual(path.read_bytes(),(ROOT/"reports/controls.csv").read_bytes())
+            with path.open() as f:
+                rows=list(csv.DictReader(f))
+            self.assertEqual(len(rows),48)
+            self.assertTrue(all(r["flag"]=="0" for r in rows))
+            paired={(r["t"],r["l"],r["p"]):r["paired"] for r in rows if r["paired"]}
+            self.assertEqual(len(paired),12)
+            self.assertTrue(all(r["paired"]==r["sensitivity"] for r in rows))
