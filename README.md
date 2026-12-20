@@ -326,6 +326,7 @@ bash experiments/01-gemm/run.sh
 | [02.299 双缓冲能否把设备内复制与训练重叠](experiments/02.299-ppu-train-relu-async-299/README.md) | [闭环训练](experiments/02.299-ppu-train-relu-async-299/scripts/variants.py) | [两次独立构建](experiments/02.299-ppu-train-relu-async-299/data/) | [实测与适用范围](experiments/02.299-ppu-train-relu-async-299/reports/results.md) |
 | [02.300 逐事件测量复制与计算的时间交集](experiments/02.300-ppu-train-relu-async-299-trace/README.md) | [逐步追踪](experiments/02.300-ppu-train-relu-async-299-trace/scripts/trace.py) | [两次独立构建](experiments/02.300-ppu-train-relu-async-299-trace/data/) | [实测与适用范围](experiments/02.300-ppu-train-relu-async-299-trace/reports/results.md) |
 | [02.301 分离跨流同步和双缓冲的作用](experiments/02.301-ppu-train-relu-async-301/README.md) | [闭环训练](experiments/02.301-ppu-train-relu-async-301/scripts/variants.py) | [两次独立构建](experiments/02.301-ppu-train-relu-async-301/data/) | [实测与适用范围](experiments/02.301-ppu-train-relu-async-301/reports/results.md) |
+| [02.302 单槽与双槽的等待及时间交集](experiments/02.302-ppu-train-relu-async-301-trace/README.md) | [逐步追踪](experiments/02.302-ppu-train-relu-async-301-trace/scripts/trace.py) | [两次独立构建](experiments/02.302-ppu-train-relu-async-301-trace/data/) | [实测与适用范围](experiments/02.302-ppu-train-relu-async-301-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
