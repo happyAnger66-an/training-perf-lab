@@ -310,6 +310,7 @@ bash experiments/01-gemm/run.sh
 | [02.283 十六组输入从捕获到首个有效训练窗的实测](experiments/02.283-ppu-train-relu-start-283/README.md) | [闭环训练](experiments/02.283-ppu-train-relu-start-283/scripts/variants.py) | [两次独立构建](experiments/02.283-ppu-train-relu-start-283/data/) | [实测与适用范围](experiments/02.283-ppu-train-relu-start-283/reports/results.md) |
 | [02.284 十六组输入的稳态复制与训练核序](experiments/02.284-ppu-train-relu-start-283-trace/README.md) | [逐步追踪](experiments/02.284-ppu-train-relu-start-283-trace/scripts/trace.py) | [两次独立构建](experiments/02.284-ppu-train-relu-start-283-trace/data/) | [实测与适用范围](experiments/02.284-ppu-train-relu-start-283-trace/reports/results.md) |
 | [02.285 取消额外预热后实测九十六组输入的首窗](experiments/02.285-ppu-train-relu-start-285/README.md) | [闭环训练](experiments/02.285-ppu-train-relu-start-285/scripts/variants.py) | [两次独立构建](experiments/02.285-ppu-train-relu-start-285/data/) | [实测与适用范围](experiments/02.285-ppu-train-relu-start-285/reports/results.md) |
+| [02.286 单次遍历的设备内复制与计算分解](experiments/02.286-ppu-train-relu-start-285-trace/README.md) | [逐步追踪](experiments/02.286-ppu-train-relu-start-285-trace/scripts/trace.py) | [两次独立构建](experiments/02.286-ppu-train-relu-start-285-trace/data/) | [实测与适用范围](experiments/02.286-ppu-train-relu-start-285-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
