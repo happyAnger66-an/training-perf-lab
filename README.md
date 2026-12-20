@@ -49,6 +49,7 @@ bash experiments/01-gemm/run.sh
 | [02.22 PPU 上游与 dW 双流](experiments/02.22-ppu-producer/README.md) | [每批依赖与提前拷贝](experiments/02.22-ppu-producer/scripts/bench.cu) | [两次独立构建](experiments/02.22-ppu-producer/data/) | [实测关键路径与预测偏差](experiments/02.22-ppu-producer/reports/results.md) |
 | [02.23 PPU 双流追踪](experiments/02.23-ppu-overlap/README.md) | [设备区间采集](experiments/02.23-ppu-overlap/scripts/trace.py) | [两次独立构建](experiments/02.23-ppu-overlap/data/) | [分解批内与批间间隙](experiments/02.23-ppu-overlap/reports/results.md) |
 | [02.24 PPU 直写合批布局](experiments/02.24-ppu-direct/README.md) | [改变 G 输出地址与 X 拷贝顺序](experiments/02.24-ppu-direct/scripts/bench.cu) | [两次独立构建](experiments/02.24-ppu-direct/data/) | [两段实测及缓冲开销](experiments/02.24-ppu-direct/reports/results.md) |
+| [02.25 PPU 拷贝追踪](experiments/02.25-ppu-copy-trace/README.md) | [逐次拷贝与就绪事件](experiments/02.25-ppu-copy-trace/scripts/trace.py) | [两次独立构建](experiments/02.25-ppu-copy-trace/data/) | [提前搬运的实际区间交集](experiments/02.25-ppu-copy-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
