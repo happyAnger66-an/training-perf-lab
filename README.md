@@ -113,6 +113,7 @@ bash experiments/01-gemm/run.sh
 | [02.86 PPU 分散裁剪追踪](experiments/02.86-ppu-clip-scatter-trace/README.md) | [逐核时间](experiments/02.86-ppu-clip-scatter-trace/scripts/trace.py) | [两次独立构建](experiments/02.86-ppu-clip-scatter-trace/data/) | [打包拆回合计约 127 μs](experiments/02.86-ppu-clip-scatter-trace/reports/results.md) |
 | [02.87 PPU 梯度地址轮换](experiments/02.87-ppu-clip-refresh/README.md) | [缓存与重建](experiments/02.87-ppu-clip-refresh/scripts/refresh.py) | [两次独立构建](experiments/02.87-ppu-clip-refresh/data/) | [256 参数逐个核对增加约 24 μs](experiments/02.87-ppu-clip-refresh/reports/results.md) |
 | [02.88 PPU 地址重建追踪](experiments/02.88-ppu-clip-refresh-trace/README.md) | [传输与展开](experiments/02.88-ppu-clip-refresh-trace/scripts/trace.py) | [两次独立构建](experiments/02.88-ppu-clip-refresh-trace/data/) | [64 参数额外设备工作约 3 μs](experiments/02.88-ppu-clip-refresh-trace/reports/results.md) |
+| [02.89 PPU 裁剪与 AdamW](experiments/02.89-ppu-clip-adamw/README.md) | [同状态单步更新](experiments/02.89-ppu-clip-adamw/scripts/adam.py) | [两次独立构建](experiments/02.89-ppu-clip-adamw/data/) | [融合本身节约约 31 μs](experiments/02.89-ppu-clip-adamw/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
