@@ -1,0 +1,6 @@
+unroll,static_inst,input_loads,loads_before_first_fma,wait_before_store,cond_br_before_store
+1,116,2,2,3,1
+4,162,8,8,7,1
+8,223,16,16,12,1
+16,371,32,2,32,1
+48,825,96,19,56,0

@@ -11,3 +11,5 @@ bash scripts/run.sh new/data/measure
 bash scripts/run.sh new/data/replicate repeat
 python3 -B -c 'from pathlib import Path as P; from scripts.analyze import analyze; analyze(P("new/data"),P("new/reports"))'
 ```
+
+[展开请求和实际设备指令](reports/unroll-isa.md)
