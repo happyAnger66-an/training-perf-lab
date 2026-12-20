@@ -86,6 +86,9 @@ struct Config {
     int slots, distance, keep, index;
     decltype(&ring<3>) fn;
 };
+#ifdef INDEX_TRANSFER
+#include "index_cases.cuh"
+#else
 constexpr Config configs[] = {
     {"reg4",0,0,0,0,nullptr},
     {"s3",3,2,1,0,ring<3>}, {"s4",4,3,2,0,ring<4>},
@@ -94,6 +97,7 @@ constexpr Config configs[] = {
     {"roll3",3,2,1,1,probe<3,2,1,1>}, {"roll4",4,3,2,1,probe<4,3,2,1>},
     {"mask4",4,3,2,2,probe<4,3,2,2>}, {"prev4",4,3,2,3,probe<4,3,2,3>}
 };
+#endif
 constexpr int count=sizeof(configs)/sizeof(configs[0]);
 const char *case_name(int id) {return configs[id].name;}
 int extra(int id) {return configs[id].slots==3 ? 10496 : 0;}

@@ -2,6 +2,7 @@
 set -euo pipefail
 ulimit -c 0
 cd "$(dirname "$0")/.."
+if [[ ${3:-} == index ]]; then cd ../02.13-ppu-index; fi
 source ../02.5-ppu-gemm/scripts/env.sh
 export CUDA_VISIBLE_DEVICES=7
 out=$1
@@ -22,6 +23,7 @@ head -1 "$PPU_HOME/release.yaml" >> "$out/sdk.txt"
 flags+=(-DTRY_ASYNC -DEXTRA -I../02.9-ppu-pipeline/scripts)
 harness=../02.10-ppu-stages/scripts
 flags+=(-DISA_PROBE -Iscripts)
+if [[ ${3:-} == index ]]; then flags+=(-DINDEX_TRANSFER -I../02.12-ppu-isa/scripts); fi
 nvcc "${flags[@]}" $harness/bench.cu -o "$out/bench"
 # Retain only device instructions, with relative offsets and operands.
 hgobjdump --dump-isa "$out/bench" | awk -F '\t' '
