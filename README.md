@@ -124,6 +124,7 @@ bash experiments/01-gemm/run.sh
 | [02.97 PPU 大矩阵更新](experiments/02.97-ppu-adamw-large/README.md) | [校正路径对照](experiments/02.97-ppu-adamw-large/scripts/large.py) | [两次独立构建](experiments/02.97-ppu-adamw-large/data/) | [精度改善，速度差未过门槛](experiments/02.97-ppu-adamw-large/reports/results.md) |
 | [02.98 PPU 大矩阵校正追踪](experiments/02.98-ppu-adamw-large-trace/README.md) | [核时间](experiments/02.98-ppu-adamw-large-trace/scripts/trace.py) | [两次独立构建](experiments/02.98-ppu-adamw-large-trace/data/) | [节约约 4 μs，占全链约 1%](experiments/02.98-ppu-adamw-large-trace/reports/results.md) |
 | [02.99 PPU 线性回归闭环](experiments/02.99-ppu-adamw-train/README.md) | [256 步训练](experiments/02.99-ppu-adamw-train/scripts/train.py) | [两次独立构建](experiments/02.99-ppu-adamw-train/data/) | [留出 MSE 降到初始约 1%](experiments/02.99-ppu-adamw-train/reports/results.md) |
+| [02.100 PPU 训练闭环追踪](experiments/02.100-ppu-adamw-train-trace/README.md) | [逐步核验](experiments/02.100-ppu-adamw-train-trace/scripts/trace.py) | [两次独立构建](experiments/02.100-ppu-adamw-train-trace/data/) | [每步两次 GEMM，合并后六个事件](experiments/02.100-ppu-adamw-train-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
