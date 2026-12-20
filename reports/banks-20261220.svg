@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="532" viewBox="0 0 1100 532" style="font:14px sans-serif">
+  <rect x="0" y="0" width="1100" height="532" fill="#f4f7fc" />
+  <text x="27" y="38" fill="#192f47" style="font-size:25px;font-weight:700;text-anchor:start">How much training data should stay on the device?</text>
+  <text x="27" y="65" fill="#192f47" style="font-size:14px;font-weight:400;text-anchor:start">ZW-M890P   /   512 → 512 → 256 ReLU   /   768 steps   /   4,320 rows per group   /   four paired seeds</text>
+  <rect x="25" y="90" width="515" height="392" fill="white" />
+  <rect x="560" y="90" width="515" height="392" fill="white" />
+  <text x="45" y="122" fill="#192f47" style="font-size:18px;font-weight:700;text-anchor:start">Final MSE as sample diversity increases</text>
+  <text x="45" y="146" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">Median over the last five checkpoints, then over seeds</text>
+  <text x="580" y="122" fill="#192f47" style="font-size:18px;font-weight:700;text-anchor:start">Estimated cost for one training window</text>
+  <text x="580" y="146" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">Preparation includes one first replay per graph. No upload.</text>
+  <rect x="75" y="166" width="12" height="12" fill="#335cbe" />
+  <text x="94" y="177" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">Rounded validation</text>
+  <rect x="290" y="166" width="12" height="12" fill="#ae461d" />
+  <text x="309" y="177" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">First training group</text>
+  <rect x="608" y="166" width="12" height="12" fill="#007466" />
+  <text x="627" y="177" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">Preparation</text>
+  <rect x="790" y="166" width="12" height="12" fill="#335cbe" />
+  <text x="809" y="177" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">Training incl. copies</text>
+  <line x1="82" y1="398.2" x2="502" y2="398.2" stroke="#e1e8ef" stroke-width="1" />
+  <text x="40" y="403.2" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">0.08</text>
+  <line x1="82" y1="365.8" x2="502" y2="365.8" stroke="#e1e8ef" stroke-width="1" />
+  <text x="40" y="370.8" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">0.11</text>
+  <line x1="82" y1="333.4" x2="502" y2="333.4" stroke="#e1e8ef" stroke-width="1" />
+  <text x="40" y="338.4" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">0.14</text>
+  <line x1="82" y1="301.0" x2="502" y2="301.0" stroke="#e1e8ef" stroke-width="1" />
+  <text x="40" y="306.0" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">0.17</text>
+  <line x1="82" y1="268.6" x2="502" y2="268.6" stroke="#e1e8ef" stroke-width="1" />
+  <text x="40" y="273.6" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">0.20</text>
+  <line x1="82" y1="236.2" x2="502" y2="236.2" stroke="#e1e8ef" stroke-width="1" />
+  <text x="40" y="241.2" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">0.23</text>
+  <line x1="82" y1="203.8" x2="502" y2="203.8" stroke="#e1e8ef" stroke-width="1" />
+  <text x="40" y="208.8" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">0.26</text>
+  <circle cx="95" cy="216.42100724344" r="4.5" fill="#335cbe" />
+  <text x="95" y="204.42100724344" fill="#335cbe" style="font-size:12px;font-weight:600;text-anchor:middle">0.248</text>
+  <line x1="95" y1="216.42100724344" x2="160" y2="259.85499729268" stroke="#335cbe" stroke-width="2" />
+  <circle cx="160" cy="259.85499729268" r="4.5" fill="#335cbe" />
+  <text x="160" y="247.85499729268003" fill="#335cbe" style="font-size:12px;font-weight:600;text-anchor:middle">0.208</text>
+  <line x1="160" y1="259.85499729268" x2="225" y2="281.93245530916" stroke="#335cbe" stroke-width="2" />
+  <circle cx="225" cy="281.93245530916" r="4.5" fill="#335cbe" />
+  <text x="225" y="269.93245530916" fill="#335cbe" style="font-size:12px;font-weight:600;text-anchor:middle">0.188</text>
+  <line x1="225" y1="281.93245530916" x2="290" y2="292.6196145796" stroke="#335cbe" stroke-width="2" />
+  <circle cx="290" cy="292.6196145796" r="4.5" fill="#335cbe" />
+  <text x="290" y="280.6196145796" fill="#335cbe" style="font-size:12px;font-weight:600;text-anchor:middle">0.178</text>
+  <line x1="290" y1="292.6196145796" x2="355" y2="297.88966526548" stroke="#335cbe" stroke-width="2" />
+  <circle cx="355" cy="297.88966526548" r="4.5" fill="#335cbe" />
+  <text x="355" y="285.88966526548" fill="#335cbe" style="font-size:12px;font-weight:600;text-anchor:middle">0.173</text>
+  <line x1="355" y1="297.88966526548" x2="420" y2="300.28985305456" stroke="#335cbe" stroke-width="2" />
+  <circle cx="420" cy="300.28985305456" r="4.5" fill="#335cbe" />
+  <text x="420" y="288.28985305456" fill="#335cbe" style="font-size:12px;font-weight:600;text-anchor:middle">0.171</text>
+  <line x1="420" y1="300.28985305456" x2="485" y2="301.18635129352" stroke="#335cbe" stroke-width="2" />
+  <circle cx="485" cy="301.18635129352" r="4.5" fill="#335cbe" />
+  <text x="485" y="289.18635129352" fill="#335cbe" style="font-size:12px;font-weight:600;text-anchor:middle">0.170</text>
+  <circle cx="95" cy="397.782652160416" r="4.5" fill="#ae461d" />
+  <text x="95" y="419.782652160416" fill="#ae461d" style="font-size:12px;font-weight:600;text-anchor:middle">0.080</text>
+  <text x="95" y="437" fill="#192f47" style="font-size:14px;font-weight:400;text-anchor:middle">1</text>
+  <line x1="95" y1="397.782652160416" x2="160" y2="357.52101064096" stroke="#ae461d" stroke-width="2" />
+  <circle cx="160" cy="357.52101064096" r="4.5" fill="#ae461d" />
+  <text x="160" y="379.52101064096" fill="#ae461d" style="font-size:12px;font-weight:600;text-anchor:middle">0.118</text>
+  <text x="160" y="437" fill="#192f47" style="font-size:14px;font-weight:400;text-anchor:middle">2</text>
+  <line x1="160" y1="357.52101064096" x2="225" y2="331.15146056968" stroke="#ae461d" stroke-width="2" />
+  <circle cx="225" cy="331.15146056968" r="4.5" fill="#ae461d" />
+  <text x="225" y="353.15146056968" fill="#ae461d" style="font-size:12px;font-weight:600;text-anchor:middle">0.142</text>
+  <text x="225" y="437" fill="#192f47" style="font-size:14px;font-weight:400;text-anchor:middle">4</text>
+  <line x1="225" y1="331.15146056968" x2="290" y2="316.21860124708" stroke="#ae461d" stroke-width="2" />
+  <circle cx="290" cy="316.21860124708" r="4.5" fill="#ae461d" />
+  <text x="290" y="338.21860124708" fill="#ae461d" style="font-size:12px;font-weight:600;text-anchor:middle">0.156</text>
+  <text x="290" y="437" fill="#192f47" style="font-size:14px;font-weight:400;text-anchor:middle">8</text>
+  <line x1="290" y1="316.21860124708" x2="355" y2="308.3007600724" stroke="#ae461d" stroke-width="2" />
+  <circle cx="355" cy="308.3007600724" r="4.5" fill="#ae461d" />
+  <text x="355" y="330.3007600724" fill="#ae461d" style="font-size:12px;font-weight:600;text-anchor:middle">0.163</text>
+  <text x="355" y="437" fill="#192f47" style="font-size:14px;font-weight:400;text-anchor:middle">16</text>
+  <line x1="355" y1="308.3007600724" x2="420" y2="303.96889164352" stroke="#ae461d" stroke-width="2" />
+  <circle cx="420" cy="303.96889164352" r="4.5" fill="#ae461d" />
+  <text x="420" y="325.96889164352" fill="#ae461d" style="font-size:12px;font-weight:600;text-anchor:middle">0.167</text>
+  <text x="420" y="437" fill="#192f47" style="font-size:14px;font-weight:400;text-anchor:middle">32</text>
+  <line x1="420" y1="303.96889164352" x2="485" y2="302.54866531204" stroke="#ae461d" stroke-width="2" />
+  <circle cx="485" cy="302.54866531204" r="4.5" fill="#ae461d" />
+  <text x="485" y="324.54866531204" fill="#ae461d" style="font-size:12px;font-weight:600;text-anchor:middle">0.169</text>
+  <text x="485" y="437" fill="#192f47" style="font-size:14px;font-weight:400;text-anchor:middle">96</text>
+  <text x="289" y="464" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:middle">Distinct groups (categorical)</text>
+  <text x="580" y="204" fill="#192f47" style="font-size:14px;font-weight:700;text-anchor:start">16 groups</text>
+  <text x="580" y="231" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">Direct</text>
+  <rect x="660" y="216" width="35.25720848" height="20" fill="#007466" />
+  <rect x="695.25720848" y="216" width="87.62606528005325" height="20" fill="#335cbe" />
+  <text x="792.8832737600533" y="231" fill="#192f47" style="font-size:13px;font-weight:600;text-anchor:start">59.1 ms</text>
+  <text x="580" y="263" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">2 copies</text>
+  <rect x="660" y="248" width="5.42371856" height="20" fill="#007466" />
+  <rect x="665.42371856" y="248" width="88.89988380005991" height="20" fill="#335cbe" />
+  <text x="764.3236023600599" y="263" fill="#192f47" style="font-size:13px;font-weight:600;text-anchor:start">45.3 ms</text>
+  <text x="580" y="295" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">1 copy</text>
+  <rect x="660" y="280" width="4.60261464" height="20" fill="#007466" />
+  <rect x="664.60261464" y="280" width="88.68786263996007" height="20" fill="#335cbe" />
+  <text x="763.2904772799601" y="295" fill="#192f47" style="font-size:13px;font-weight:600;text-anchor:start">44.9 ms</text>
+  <text x="580" y="341" fill="#192f47" style="font-size:14px;font-weight:700;text-anchor:start">96 groups</text>
+  <text x="580" y="368" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">Direct</text>
+  <rect x="660" y="353" width="195.84866911999998" height="20" fill="#007466" />
+  <rect x="855.84866912" y="353" width="87.06223656003993" height="20" fill="#335cbe" />
+  <text x="952.91090568004" y="368" fill="#192f47" style="font-size:13px;font-weight:600;text-anchor:start">136.0 ms</text>
+  <text x="580" y="400" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">2 copies</text>
+  <rect x="660" y="385" width="7.21658392" height="20" fill="#007466" />
+  <rect x="667.21658392" y="385" width="87.87835420000665" height="20" fill="#335cbe" />
+  <text x="765.0949381200066" y="400" fill="#192f47" style="font-size:13px;font-weight:600;text-anchor:start">45.7 ms</text>
+  <text x="580" y="432" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">1 copy</text>
+  <rect x="660" y="417" width="4.620825040000001" height="20" fill="#007466" />
+  <rect x="664.62082504" y="417" width="87.73909248000001" height="20" fill="#335cbe" />
+  <text x="762.35991752" y="432" fill="#192f47" style="font-size:13px;font-weight:600;text-anchor:start">44.4 ms</text>
+  <text x="580" y="464" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">Direct uses one graph per group. Copies reuse one graph.</text>
+  <text x="27" y="513" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">Left: lessons 02.269–273, shared seeds.   Right: 02.277 and 02.279, preparation median + 768 × host time per step.</text>
+</svg>
