@@ -127,6 +127,7 @@ bash experiments/01-gemm/run.sh
 | [02.100 PPU 训练闭环追踪](experiments/02.100-ppu-adamw-train-trace/README.md) | [逐步核验](experiments/02.100-ppu-adamw-train-trace/scripts/trace.py) | [两次独立构建](experiments/02.100-ppu-adamw-train-trace/data/) | [每步两次 GEMM，合并后六个事件](experiments/02.100-ppu-adamw-train-trace/reports/results.md) |
 | [02.101 PPU 训练基线复核](experiments/02.101-ppu-train-baselines/README.md) | [同窗双计时](experiments/02.101-ppu-train-baselines/scripts/baselines.py) | [两次独立构建](experiments/02.101-ppu-train-baselines/data/) | [最快框架后处理与合并路径相差 6.26 倍](experiments/02.101-ppu-train-baselines/reports/results.md) |
 | [02.102 PPU 框架训练追踪](experiments/02.102-ppu-train-baselines-trace/README.md) | [逐步核序列](experiments/02.102-ppu-train-baselines-trace/scripts/trace.py) | [两次独立构建](experiments/02.102-ppu-train-baselines-trace/data/) | [相同 9 个事件，时间相差逾六倍](experiments/02.102-ppu-train-baselines-trace/reports/results.md) |
+| [02.103 PPU 冻结梯度后处理](experiments/02.103-ppu-train-stages/README.md) | [同输入重放](experiments/02.103-ppu-train-stages/scripts/stage.py) | [两次独立构建](experiments/02.103-ppu-train-stages/data/) | [框架张量算式 108.08 μs，combo 11.61 μs](experiments/02.103-ppu-train-stages/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
