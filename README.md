@@ -251,6 +251,7 @@ bash experiments/01-gemm/run.sh
 | [02.224 降学习率下核序与两层梯度网格](experiments/02.224-ppu-train-two-layer-drop-256-trace/README.md) | [逐步追踪](experiments/02.224-ppu-train-two-layer-drop-256-trace/scripts/trace.py) | [两次独立构建](experiments/02.224-ppu-train-two-layer-drop-256-trace/data/) | [实测与适用范围](experiments/02.224-ppu-train-two-layer-drop-256-trace/reports/results.md) |
 | [02.225 把衰减延后到第 513 步](experiments/02.225-ppu-train-two-layer-drop-512/README.md) | [闭环训练](experiments/02.225-ppu-train-two-layer-drop-512/scripts/variants.py) | [两次独立构建](experiments/02.225-ppu-train-two-layer-drop-512/data/) | [实测与适用范围](experiments/02.225-ppu-train-two-layer-drop-512/reports/results.md) |
 | [02.226 延后衰减时的合并回补追踪](experiments/02.226-ppu-train-two-layer-drop-512-trace/README.md) | [逐步追踪](experiments/02.226-ppu-train-two-layer-drop-512-trace/scripts/trace.py) | [两次独立构建](experiments/02.226-ppu-train-two-layer-drop-512-trace/data/) | [实测与适用范围](experiments/02.226-ppu-train-two-layer-drop-512-trace/reports/results.md) |
+| [02.227 用同一个更新核复测固定学习率](experiments/02.227-ppu-train-two-layer-drop-768/README.md) | [闭环训练](experiments/02.227-ppu-train-two-layer-drop-768/scripts/variants.py) | [两次独立构建](experiments/02.227-ppu-train-two-layer-drop-768/data/) | [实测与适用范围](experiments/02.227-ppu-train-two-layer-drop-768/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
