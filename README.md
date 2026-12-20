@@ -280,6 +280,7 @@ bash experiments/01-gemm/run.sh
 | [02.253 实测到达验证误差目标的时间](experiments/02.253-ppu-train-relu-horizon-800/README.md) | [闭环训练](experiments/02.253-ppu-train-relu-horizon-800/scripts/variants.py) | [两次独立构建](experiments/02.253-ppu-train-relu-horizon-800/data/) | [实测与适用范围](experiments/02.253-ppu-train-relu-horizon-800/reports/results.md) |
 | [02.254 复查完整窗的内核与遮罩](experiments/02.254-ppu-train-relu-horizon-800-trace/README.md) | [逐步追踪](experiments/02.254-ppu-train-relu-horizon-800-trace/scripts/trace.py) | [两次独立构建](experiments/02.254-ppu-train-relu-horizon-800-trace/data/) | [实测与适用范围](experiments/02.254-ppu-train-relu-horizon-800-trace/reports/results.md) |
 | [02.255 在八步边界检查第一次达标](experiments/02.255-ppu-train-relu-horizon-1200-255/README.md) | [闭环训练](experiments/02.255-ppu-train-relu-horizon-1200-255/scripts/variants.py) | [两次独立构建](experiments/02.255-ppu-train-relu-horizon-1200-255/data/) | [实测与适用范围](experiments/02.255-ppu-train-relu-horizon-1200-255/reports/results.md) |
+| [02.256 细化验证步距后的重放核序](experiments/02.256-ppu-train-relu-horizon-1200-255-trace/README.md) | [逐步追踪](experiments/02.256-ppu-train-relu-horizon-1200-255-trace/scripts/trace.py) | [两次独立构建](experiments/02.256-ppu-train-relu-horizon-1200-255-trace/data/) | [实测与适用范围](experiments/02.256-ppu-train-relu-horizon-1200-255-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
