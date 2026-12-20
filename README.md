@@ -253,6 +253,7 @@ bash experiments/01-gemm/run.sh
 | [02.226 延后衰减时的合并回补追踪](experiments/02.226-ppu-train-two-layer-drop-512-trace/README.md) | [逐步追踪](experiments/02.226-ppu-train-two-layer-drop-512-trace/scripts/trace.py) | [两次独立构建](experiments/02.226-ppu-train-two-layer-drop-512-trace/data/) | [实测与适用范围](experiments/02.226-ppu-train-two-layer-drop-512-trace/reports/results.md) |
 | [02.227 用同一个更新核复测固定学习率](experiments/02.227-ppu-train-two-layer-drop-768/README.md) | [闭环训练](experiments/02.227-ppu-train-two-layer-drop-768/scripts/variants.py) | [两次独立构建](experiments/02.227-ppu-train-two-layer-drop-768/data/) | [实测与适用范围](experiments/02.227-ppu-train-two-layer-drop-768/reports/results.md) |
 | [02.228 固定学习率下的条件更新核](experiments/02.228-ppu-train-two-layer-drop-768-trace/README.md) | [逐步追踪](experiments/02.228-ppu-train-two-layer-drop-768-trace/scripts/trace.py) | [两次独立构建](experiments/02.228-ppu-train-two-layer-drop-768-trace/data/) | [实测与适用范围](experiments/02.228-ppu-train-two-layer-drop-768-trace/reports/results.md) |
+| [02.229 更换教师和初始化复验早期降学习率](experiments/02.229-ppu-train-two-layer-new-seeds/README.md) | [闭环训练](experiments/02.229-ppu-train-two-layer-new-seeds/scripts/variants.py) | [两次独立构建](experiments/02.229-ppu-train-two-layer-new-seeds/data/) | [实测与适用范围](experiments/02.229-ppu-train-two-layer-new-seeds/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
