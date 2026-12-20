@@ -100,6 +100,7 @@ bash experiments/01-gemm/run.sh
 | [02.73 PPU 单次舍入优化](experiments/02.73-ppu-clip-single-round/README.md) | [打包与中点检查](experiments/02.73-ppu-clip-single-round/scripts/bench.cu) | [两次独立构建](experiments/02.73-ppu-clip-single-round/data/) | [稀少边界加速和密集中点退化](experiments/02.73-ppu-clip-single-round/reports/results.md) |
 | [02.74 PPU 中点修正逐核对照](experiments/02.74-ppu-clip-single-round-trace/README.md) | [固定归约看写出](experiments/02.74-ppu-clip-single-round-trace/scripts/trace.py) | [两次独立构建](experiments/02.74-ppu-clip-single-round-trace/data/) | [候选密度和写出时间](experiments/02.74-ppu-clip-single-round-trace/reports/results.md) |
 | [02.75 PPU 写出向量宽度](experiments/02.75-ppu-clip-vector/README.md) | [每线程 4、8、16 项](experiments/02.75-ppu-clip-vector/scripts/bench.cu) | [两次独立构建](experiments/02.75-ppu-clip-vector/data/) | [同场原始参考与单次舍入开销](experiments/02.75-ppu-clip-vector/reports/results.md) |
+| [02.76 PPU 转换工作量逐核复验](experiments/02.76-ppu-clip-vector-trace/README.md) | [验证不同写出网格](experiments/02.76-ppu-clip-vector-trace/scripts/trace.py) | [两次独立构建](experiments/02.76-ppu-clip-vector-trace/data/) | [每线程十六项的退化定位](experiments/02.76-ppu-clip-vector-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
