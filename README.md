@@ -98,6 +98,7 @@ bash experiments/01-gemm/run.sh
 | [02.71 PPU 裁剪压力样本](experiments/02.71-ppu-clip-stress/README.md) | [排列与乘积舍入](experiments/02.71-ppu-clip-stress/scripts/bench.cu) | [两次独立构建](experiments/02.71-ppu-clip-stress/data/) | [两级求和后仍有写出差异](experiments/02.71-ppu-clip-stress/reports/results.md) |
 | [02.72 PPU 单次舍入核时间](experiments/02.72-ppu-clip-stress-trace/README.md) | [同精度归约与写出](experiments/02.72-ppu-clip-stress-trace/scripts/trace.py) | [两次独立构建](experiments/02.72-ppu-clip-stress-trace/data/) | [额外开销来自副本转换](experiments/02.72-ppu-clip-stress-trace/reports/results.md) |
 | [02.73 PPU 单次舍入优化](experiments/02.73-ppu-clip-single-round/README.md) | [打包与中点检查](experiments/02.73-ppu-clip-single-round/scripts/bench.cu) | [两次独立构建](experiments/02.73-ppu-clip-single-round/data/) | [稀少边界加速和密集中点退化](experiments/02.73-ppu-clip-single-round/reports/results.md) |
+| [02.74 PPU 中点修正逐核对照](experiments/02.74-ppu-clip-single-round-trace/README.md) | [固定归约看写出](experiments/02.74-ppu-clip-single-round-trace/scripts/trace.py) | [两次独立构建](experiments/02.74-ppu-clip-single-round-trace/data/) | [候选密度和写出时间](experiments/02.74-ppu-clip-single-round-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
