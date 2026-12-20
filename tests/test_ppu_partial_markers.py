@@ -15,7 +15,7 @@ class MarkerPairTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             dest=Path(d)
             M["analyze"](ROOT/"data",dest)
-            for name in ("summary.csv","calls.csv","attribution.csv"):
+            for name in ("summary.csv","calls.csv","attribution.csv","sensitivity.csv"):
                 self.assertEqual((dest/name).read_bytes(),(ROOT/"reports"/name).read_bytes())
             with (dest/"calls.csv").open() as f:
                 self.assertEqual(len(list(csv.DictReader(f))),576)
@@ -35,3 +35,13 @@ class MarkerPairTests(unittest.TestCase):
         svg=plot["render"](ROOT/"reports/calls.csv")
         ElementTree.fromstring(svg)
         self.assertEqual(svg,(ROOT/"reports/paired.svg").read_text())
+
+    def test_boundary_sensitivity(self):
+        # A small median shift can coexist with two long first-call boundaries.
+        with (ROOT/"reports/sensitivity.csv").open() as f:
+            rows=list(csv.DictReader(f))
+        self.assertEqual(len(rows),2)
+        for r in rows:
+            self.assertEqual(r["call"],"1")
+            self.assertGreater(float(r["envelope"]),6000)
+            self.assertLess(abs(float(r["paired_all"])-float(r["paired_trimmed"])),.21)

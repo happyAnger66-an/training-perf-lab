@@ -62,7 +62,24 @@ def analyze(data,dest):
                               kernel_prod_saved=p["k_prod"]-q["k_prod"],
                               event_tail_extra=q["tail"]-p["tail"],kernel_tail_extra=q["k_tail"]-p["k_tail"],
                               strong=gap>100))
-    for name,rows in (("calls",raw),("summary",summary),("attribution",delta)):
+    # Post-hoc sensitivity only. All primary medians above retain every call.
+    outliers=[]
+    for r in raw:
+        if r["envelope"]<=50:
+            continue
+        group=[x for x in raw if all(x[k]==r[k] for k in ("tag","mode","t","l"))]
+        keep=[x for x in group if x["envelope"]<=50]
+        assert keep
+        row={k:r[k] for k in ("t","l","mode","tag","call","done","k_done","envelope")}
+        row["retained"]=len(keep)
+        for k in ("done","g4","paired"):
+            row[k+"_all"]=median(x[k] for x in group)
+            row[k+"_trimmed"]=median(x[k] for x in keep)
+        outliers.append(row)
+    fields=("calls","summary","attribution")
+    if outliers:
+        write(dest/"sensitivity.csv",outliers)
+    for name,rows in zip(fields,(raw,summary,delta),strict=True):
         write(dest/(name+".csv"),rows)
 
 
