@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="630" viewBox="0 0 990 630">
+<title>First input gradient versus completion of both gradients</title>
+<rect width="990" height="630" fill="#f8fafc"/>
+<g font-family="sans-serif" fill="#172b4d">
+<text x="26" y="34" font-size="23" fill="#172b4d">Earlier input gradient, or earlier completion?</text>
+<text x="26" y="60" font-size="14" fill="#172b4d">Four microbatches · split X · H = 4096 · O = 8192 · measured device time in µs</text>
+<text x="768" y="60" font-size="14" fill="#9a3412">First dX</text>
+<text x="880" y="60" font-size="14" fill="#0f766e">Both ready</text>
+<text x="26" y="101" font-size="17" fill="#172b4d">T = 128, L = 2048</text>
+<text x="125" y="125" font-size="13" fill="#172b4d">0</text>
+<path d="M131 131 v197" stroke="#cbd5e1"/>
+<text x="245" y="125" font-size="13" fill="#172b4d">300</text>
+<path d="M251 131 v197" stroke="#cbd5e1"/>
+<text x="365" y="125" font-size="13" fill="#172b4d">600</text>
+<path d="M371 131 v197" stroke="#cbd5e1"/>
+<text x="485" y="125" font-size="13" fill="#172b4d">900</text>
+<path d="M491 131 v197" stroke="#cbd5e1"/>
+<text x="605" y="125" font-size="13" fill="#172b4d">1200</text>
+<path d="M611 131 v197" stroke="#cbd5e1"/>
+<text x="725" y="125" font-size="13" fill="#172b4d">1500</text>
+<path d="M731 131 v197" stroke="#cbd5e1"/>
+<text x="26" y="154" font-size="15" fill="#172b4d">beta</text>
+<rect x="131" y="142" width="543.79" height="14" rx="3" fill="#0f766e"/>
+<circle cx="170.50" cy="149" r="6" fill="#ea580c" stroke="white"/>
+<text x="768" y="154" font-size="15" fill="#9a3412">98.7</text>
+<text x="880" y="154" font-size="15" fill="#0f766e">1359.5</text>
+<text x="26" y="187" font-size="15" fill="#172b4d">defer</text>
+<rect x="131" y="175" width="217.28" height="14" rx="3" fill="#0f766e"/>
+<circle cx="177.58" cy="182" r="6" fill="#ea580c" stroke="white"/>
+<text x="768" y="187" font-size="15" fill="#9a3412">116.5</text>
+<text x="880" y="187" font-size="15" fill="#0f766e">543.2</text>
+<text x="26" y="220" font-size="15" fill="#172b4d">pairs</text>
+<rect x="131" y="208" width="201.52" height="14" rx="3" fill="#0f766e"/>
+<circle cx="198.68" cy="215" r="6" fill="#ea580c" stroke="white"/>
+<text x="768" y="220" font-size="15" fill="#9a3412">169.2</text>
+<text x="880" y="220" font-size="15" fill="#0f766e">503.8</text>
+<text x="26" y="253" font-size="15" fill="#172b4d">head</text>
+<rect x="131" y="241" width="200.86" height="14" rx="3" fill="#0f766e"/>
+<circle cx="180.16" cy="248" r="6" fill="#ea580c" stroke="white"/>
+<text x="768" y="253" font-size="15" fill="#9a3412">122.9</text>
+<text x="880" y="253" font-size="15" fill="#0f766e">502.1</text>
+<text x="26" y="286" font-size="15" fill="#172b4d">full</text>
+<rect x="131" y="274" width="190.21" height="14" rx="3" fill="#0f766e"/>
+<circle cx="233.90" cy="281" r="6" fill="#ea580c" stroke="white"/>
+<text x="768" y="286" font-size="15" fill="#9a3412">257.2</text>
+<text x="880" y="286" font-size="15" fill="#0f766e">475.5</text>
+<text x="26" y="319" font-size="15" fill="#172b4d">w_first</text>
+<rect x="131" y="307" width="189.09" height="14" rx="3" fill="#0f766e"/>
+<circle cx="319.95" cy="314" r="6" fill="#ea580c" stroke="white"/>
+<text x="768" y="319" font-size="15" fill="#9a3412">472.4</text>
+<text x="880" y="319" font-size="15" fill="#0f766e">472.7</text>
+<text x="26" y="366" font-size="17" fill="#172b4d">T = 1024, L = 8192</text>
+<text x="125" y="390" font-size="13" fill="#172b4d">0</text>
+<path d="M131 396 v197" stroke="#cbd5e1"/>
+<text x="245" y="390" font-size="13" fill="#172b4d">900</text>
+<path d="M251 396 v197" stroke="#cbd5e1"/>
+<text x="365" y="390" font-size="13" fill="#172b4d">1800</text>
+<path d="M371 396 v197" stroke="#cbd5e1"/>
+<text x="485" y="390" font-size="13" fill="#172b4d">2700</text>
+<path d="M491 396 v197" stroke="#cbd5e1"/>
+<text x="605" y="390" font-size="13" fill="#172b4d">3600</text>
+<path d="M611 396 v197" stroke="#cbd5e1"/>
+<text x="725" y="390" font-size="13" fill="#172b4d">4500</text>
+<path d="M731 396 v197" stroke="#cbd5e1"/>
+<text x="26" y="419" font-size="15" fill="#172b4d">beta</text>
+<rect x="131" y="407" width="558.95" height="14" rx="3" fill="#0f766e"/>
+<circle cx="256.08" cy="414" r="6" fill="#ea580c" stroke="white"/>
+<text x="768" y="419" font-size="15" fill="#9a3412">938.1</text>
+<text x="880" y="419" font-size="15" fill="#0f766e">4192.1</text>
+<text x="26" y="452" font-size="15" fill="#172b4d">defer</text>
+<rect x="131" y="440" width="444.60" height="14" rx="3" fill="#0f766e"/>
+<circle cx="256.76" cy="447" r="6" fill="#ea580c" stroke="white"/>
+<text x="768" y="452" font-size="15" fill="#9a3412">943.2</text>
+<text x="880" y="452" font-size="15" fill="#0f766e">3334.5</text>
+<text x="26" y="485" font-size="15" fill="#172b4d">pairs</text>
+<rect x="131" y="473" width="467.59" height="14" rx="3" fill="#0f766e"/>
+<circle cx="373.80" cy="480" r="6" fill="#ea580c" stroke="white"/>
+<text x="768" y="485" font-size="15" fill="#9a3412">1821.0</text>
+<text x="880" y="485" font-size="15" fill="#0f766e">3506.9</text>
+<text x="26" y="518" font-size="15" fill="#172b4d">head</text>
+<rect x="131" y="506" width="459.57" height="14" rx="3" fill="#0f766e"/>
+<circle cx="256.81" cy="513" r="6" fill="#ea580c" stroke="white"/>
+<text x="768" y="518" font-size="15" fill="#9a3412">943.6</text>
+<text x="880" y="518" font-size="15" fill="#0f766e">3446.8</text>
+<text x="26" y="551" font-size="15" fill="#172b4d">full</text>
+<rect x="131" y="539" width="474.75" height="14" rx="3" fill="#0f766e"/>
+<circle cx="490.03" cy="546" r="6" fill="#ea580c" stroke="white"/>
+<text x="768" y="551" font-size="15" fill="#9a3412">2692.8</text>
+<text x="880" y="551" font-size="15" fill="#0f766e">3560.6</text>
+<text x="26" y="584" font-size="15" fill="#172b4d">w_first</text>
+<rect x="131" y="572" width="474.98" height="14" rx="3" fill="#0f766e"/>
+<circle cx="605.93" cy="579" r="6" fill="#ea580c" stroke="white"/>
+<text x="768" y="584" font-size="15" fill="#9a3412">3562.0</text>
+<text x="880" y="584" font-size="15" fill="#0f766e">3562.3</text>
+</g></svg>
