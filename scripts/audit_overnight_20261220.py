@@ -1,11 +1,11 @@
-"""Audit Dec 20–21 rounds 1–38. Count groups, not individual output tensors."""
+"""Audit Dec 20–21 rounds 1–50. Count groups, not individual output tensors."""
 import csv
 import json
 from pathlib import Path
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-TRACE_ONLY={19,23,25,28,29,30}
+TRACE_ONLY={19,23,25,28,29,30,31,35}
 
 
 def counts(n,x):
@@ -13,6 +13,20 @@ def counts(n,x):
     if n in TRACE_ONLY:
         assert x["events"] and x["calls"]>0
         return 0,0,0,0,1
+    if n in (32,33,34):
+        checks=windows=gemms=0
+        ops={"beta16":4,"beta32":4,"join16":1,"join32":1,"pair16":2,
+             "final16":4,"reorder16":4,"cast":0,"full":4}
+        for row in x.get("trials",[x]):
+            checks+=int(bool(row.get("checked")))
+            windows+=len(row["us"])
+            gemms+=len(row["us"])*row["batch"]*ops[row["mode"]]
+        return checks,0,windows,gemms,0
+    if n==36:
+        timed=[a for a in x["attempts"] if "us" in a]
+        assert all(a["status"]==0 and not a["bad"] for a in timed)
+        windows=sum(len(a["us"]) for a in timed)
+        return len(timed),0,windows,windows*2,0
     windows=len(x["us"])+len(x.get("stages_us",[]))
     assert windows in (7,14)
     batch=x.get("batch",1)
@@ -39,11 +53,11 @@ def counts(n,x):
     return 1,0,windows,windows*batch*per,0
 
 
-def audit():
+def audit(last=30):
     if not __debug__:
         raise RuntimeError("assertions required")
     total=[0]*5
-    for n in range(12,31):
+    for n in range(12,last+1):
         root,=(ROOT/"experiments").glob(f"02.{n}-*")
         folders=[root/"data"]
         if n==12:
@@ -59,11 +73,14 @@ def audit():
     yield ("total",*total)
 
 
-def write(out):
+def write(out,last=30):
     w=csv.writer(out,lineterminator="\n")
     w.writerow(("lesson","regular_checks","transpose_checks","windows","timed_gemms","trace_checks"))
-    w.writerows(audit())
+    w.writerows(audit(last))
 
 
 if __name__=="__main__":
-    write(sys.stdout)
+    import argparse
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--last",type=int,choices=(30,36),default=30)
+    write(sys.stdout,cli.parse_args().last)

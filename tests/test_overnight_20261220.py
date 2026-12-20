@@ -23,3 +23,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-38.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,12240,280,94360,743120,304")
+
+    def test_extended_snapshot(self):
+        # Count standalone casts without counting them as GEMMs, and exclude failed Lt attempts.
+        out=StringIO()
+        M["write"](out,36)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-50.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,12492,280,102508,783776,372")
