@@ -30,6 +30,7 @@ bash experiments/01-gemm/run.sh
 | [02.3 手写 GEMM](experiments/02.3-cuda-gemm/README.md) | [脚本](experiments/02.3-cuda-gemm/scripts/) | [实测数据](experiments/02.3-cuda-gemm/data/) | [实测对照](experiments/02.3-cuda-gemm/reports/h200.md) |
 | [02.4 四节点 PPU](experiments/02.4-ppu-m890p/README.md) | [脚本](experiments/02.4-ppu-m890p/scripts/) | [数据](experiments/02.4-ppu-m890p/data/) | [与 H200 对比及通信建模](experiments/02.4-ppu-m890p/reports/ppu.md) |
 | [02.5 PPU 对照实验](experiments/02.5-ppu-gemm/README.md) | [脚本](experiments/02.5-ppu-gemm/scripts/) | [原始数据](experiments/02.5-ppu-gemm/data/) | [GEMM、集合通信与 16 卡预测验证](experiments/02.5-ppu-gemm/reports/findings.md) |
+| [02.6 PPU 行跨度与复用](experiments/02.6-ppu-stride/README.md) | [脚本](experiments/02.6-ppu-stride/scripts/) | [原始数据](experiments/02.6-ppu-stride/data/) | [测量与内核追踪](experiments/02.6-ppu-stride/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 

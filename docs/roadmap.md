@@ -7,6 +7,9 @@
 | [02.1 持续算力](../experiments/02.1-gpu-sustained-performance/README.md) | §4.1 | 功耗和频率如何随持续计算变化？ | 时序图与三轮对照 |
 | [02.2 Kernel 分析](../experiments/02.2-ncu/README.md) | §4.1 | 形状如何影响 Kernel 选择和归约？ | 活动追踪、独立计时、驻留上限 |
 | [02.3 手写 GEMM](../experiments/02.3-cuda-gemm/README.md) | §4.1 | 每个线程负责多少输出，数据在哪里复用？ | CUDA、WMMA、cuBLAS 对照 |
+| [02.4 PPU 建模](../experiments/02.4-ppu-m890p/README.md) | §4.1–4.2 | 如何测得 PPU 算力和通信曲线？ | 单卡模型与多卡预测 |
+| [02.5 跨硬件对照](../experiments/02.5-ppu-gemm/README.md) | §4.1–4.2 | 如何对齐形状和测量条件？ | 预热、内核与通信对照 |
+| [02.6 PPU 行跨度与复用](../experiments/02.6-ppu-stride/README.md) | §4.1 | 怎样让一个 warp 重复使用输入？ | 填充与分块对照 |
 | 03 模型状态 | §2 | FSDP 分片后还要展开多少权重？ | 常驻状态和峰值工作集估算 |
 | 04 激活 | §3 | 重计算和卸载分别省多少显存？ | 峰值显存与单步耗时对照 |
 | 05 Attention 与 MoE | §4.1 | 序列长度和专家负载怎样改变算子耗时？ | 按实际形状测量的算子表 |
