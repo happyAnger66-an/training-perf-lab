@@ -476,3 +476,48 @@ for p in (4, 16, 64, 256):
 ## 下一轮 · 02.93
 
 从一次固定步骤更新转到多步精度验证。先用小形状和相同预生成梯度序列，逐步比较框架融合 AdamW、自定义实现和 CPU FP64 参考。覆盖从零状态启动和非零历史矩，记录第 1、2、8、32、128 步梯度、权重、两矩、实际更新量误差，以及 BF16 权重差异率。区分偏差校正、系数舍入和后续累积，保持不同实现输入完全相同。若发现系统性漂移，单独改一个系数或计算精度，再回到 4096×4096 形状做同次速度与追踪复验。明确合成开环梯度和真实训练的区别。
+
+## 第 163～178 轮 · 128 步误差、系数查表和 256 步闭环训练
+
+北京时间 12 月 21 日 03:09～03:27。原分配 ZW-M890P 主节点卡 7，SDK 2.2.1-184ee6、库 130000、PyTorch 2.13.0。每批先查主机、SDK、进程和占用，独立目录串行限时实测，完成后脱敏收回并复核 SHA256。BF16 输入与权重副本，FP32 梯度、主权重与两矩。默认框架对照为 PyTorch 默认裁剪、融合 AdamW 和独立 BF16 转换。base 沿用 02.91；both 双精计算偏差校正再转 FP32，并将权重衰减量和更新量先相加；combo 合并末级归约和偏差校正，并用设备端预生成的固定系数表。
+
+![左图为固定梯度下的权重误差，右图为闭环留出和训练误差，下图比较同数学路径的时间比](adamw-20261220.svg)
+
+A 42/43、B 142/143 两次独立构建。每路径五轮乱序，小矩阵每轮预热一个完整序列、三窗各一个序列，按步均摊。大矩阵每轮四次预热、七窗单次。逐层中位，两构建均 >1.03 且四种子同向判快，均 <0.97 且同向判慢。下表列完整链路的时间比。追踪另行构建 42/142，小矩阵预热一条序列再追踪一条，大矩阵预热四次追踪四次。列出原始事件数和最大绝对跨度偏差。超 5% 时只核对结构。
+
+|轮次|目标与原始数据|核验组数|结果|提交与报告|
+|---:|---|---:|---|---|
+|163|[02.93 A](../experiments/02.93-ppu-adamw-drift/data/measure/) 128 步偏差校正和衰减|100|零矩/历史矩 base 除以 both 为 0.8860 / 0.8853×|[726f064](../experiments/02.93-ppu-adamw-drift/reports/results.md)|
+|164|[02.93 B](../experiments/02.93-ppu-adamw-drift/data/replicate/) 128 步偏差校正和衰减|100|零矩/历史矩分别 0.8677 / 0.8690×|[726f064](../experiments/02.93-ppu-adamw-drift/reports/results.md)|
+|165|[02.94 A](../experiments/02.94-ppu-adamw-drift-trace/data/measure/) 开环时序追踪|10|8704 个事件，偏差 31.68%|[542af71](../experiments/02.94-ppu-adamw-drift-trace/reports/results.md)|
+|166|[02.94 B](../experiments/02.94-ppu-adamw-drift-trace/data/replicate/) 开环时序追踪|10|8704 个事件，偏差 33.16%|[542af71](../experiments/02.94-ppu-adamw-drift-trace/reports/results.md)|
+|167|[02.95 A](../experiments/02.95-ppu-adamw-coeff/data/measure/) 同精度下合并并查表|100|零矩/历史矩 both 除以 combo 为 1.2474 / 1.2458×|[937c71c](../experiments/02.95-ppu-adamw-coeff/reports/results.md)|
+|168|[02.95 B](../experiments/02.95-ppu-adamw-coeff/data/replicate/) 同精度下合并并查表|100|零矩/历史矩分别 1.2663 / 1.2655×|[937c71c](../experiments/02.95-ppu-adamw-coeff/reports/results.md)|
+|169|[02.96 A](../experiments/02.96-ppu-adamw-coeff-trace/data/measure/) 核验校正发射数|10|5888 个事件，偏差 31.70%|[3883e42](../experiments/02.96-ppu-adamw-coeff-trace/reports/results.md)|
+|170|[02.96 B](../experiments/02.96-ppu-adamw-coeff-trace/data/replicate/) 核验校正发射数|10|5888 个事件，偏差 26.90%|[3883e42](../experiments/02.96-ppu-adamw-coeff-trace/reports/results.md)|
+|171|[02.97 A](../experiments/02.97-ppu-adamw-large/data/measure/) 迁移到 4096 方阵|72|三种输入 both/combo 1.0106～1.0117×|[fbbea7b](../experiments/02.97-ppu-adamw-large/reports/results.md)|
+|172|[02.97 B](../experiments/02.97-ppu-adamw-large/data/replicate/) 迁移到 4096 方阵|72|三种输入 both/combo 1.0103～1.0120×|[fbbea7b](../experiments/02.97-ppu-adamw-large/reports/results.md)|
+|173|[02.98 A](../experiments/02.98-ppu-adamw-large-trace/data/measure/) 大矩阵归约与校正占比|18|732 个事件，偏差 0.69%|[9e8dc28](../experiments/02.98-ppu-adamw-large-trace/reports/results.md)|
+|174|[02.98 B](../experiments/02.98-ppu-adamw-large-trace/data/replicate/) 大矩阵归约与校正占比|18|732 个事件，偏差 0.78%|[9e8dc28](../experiments/02.98-ppu-adamw-large-trace/reports/results.md)|
+|175|[02.99 A](../experiments/02.99-ppu-adamw-train/data/measure/) 256 步线性回归闭环|48|combo 20.835 μs/步，both/combo 1.1683×|[03a37cc](../experiments/02.99-ppu-adamw-train/reports/results.md)|
+|176|[02.99 B](../experiments/02.99-ppu-adamw-train/data/replicate/) 256 步线性回归闭环|48|combo 20.778 μs/步，both/combo 1.1531×|[03a37cc](../experiments/02.99-ppu-adamw-train/reports/results.md)|
+|177|[02.100 A](../experiments/02.100-ppu-adamw-train-trace/data/measure/) 前向反馈和越界回退|4|9216 个事件，偏差 66.34%|[e8b1108](../experiments/02.100-ppu-adamw-train-trace/reports/results.md)|
+|178|[02.100 B](../experiments/02.100-ppu-adamw-train-trace/data/replicate/) 前向反馈和越界回退|4|9216 个事件，偏差 47.46%|[e8b1108](../experiments/02.100-ppu-adamw-train-trace/reports/results.md)|
+
+### 结论和限制
+
+- 02.93～94 固定 128 组输入，T=128、O=256、H=512。先用完全相同的预生成梯度与 CPU FP64 参考比较，速度测试每步重算 dW。两项精度改动合用，零矩与历史矩初态终点权重相对 L2 中位分别从 4.08e−6、5.31e−6 降至 2.96e−7、2.92e−7。每步约多 2.1 μs。仅改衰减能减小 L2 却增加 BF16 差异数。
+- 02.95～96 在相同输入上将校正并入末级归约，单独合并约省 1.24 μs，单独查表约省 2.15 μs。合用仅需 4 个设备事件，双精现算分离版需 5 个。终点权重、梯度、步数、两矩及副本与 both 逐字节相同。固定学习率与 β，2 KiB 表在计时外一次构建，覆盖步数 1～255。
+- 02.97～98 回到 T=512、O=H=4096、127→128。合并并查表相对 both 约省 4 μs，只占全链约 1%，没过速度门槛。相对单精 base，与 CPU 双精参考经 FP32 转 BF16 的最大差异数从 2375 降至 66。该精度收益主要来自 02.93 的计算改写。
+- 02.99～100 让下一次前向实际使用上次更新后的权重，拟合同一个合成线性教师。训练 8 批固定样本循环，另留 2 批评估。256 步后 combo 留出 MSE 中位由 2.66617 降至 0.02616，同种子相对 native 最大偏离低于 0.013%。第 256 步超过系数表范围回退到双精计算，终点与 both 逐字节一致。框架、both、combo 分别为 345.38、24.15、20.81 μs/步。**同数学的合并查表收益为 1.161×**。与默认框架相比的 16.60× 涵盖裁剪、优化器实现、框架和副本成本。合成单层、手工反向、不含输入梯度与数据加载，不外推至真实大模型。
+- 小形状下追踪显著影响时序。02.94 自定义 16 组中 15 组超限，02.96 共 20 组中 19 组超限，02.100 自定义 6 组全部超限。只依据未追踪速度选路。大矩阵 02.98 全部低于 0.79%。
+
+### 复核与归档
+
+- 本批新增 640 组常规核验、84 组追踪核验、6480 窗、279000 次计时 GEMM。追踪独立统计 7312 步或单次调用、49080 个原始设备事件。小矩阵常规核验按检查点计，追踪核验按完整序列终点计。闭环每步包括前向和 dW 两次 GEMM。
+- 4e5e533 [累计 178 轮](overnight-20261220-r01-178.csv)，`python3 -B scripts/audit_overnight_20261220.py --last 100`。19224 组常规核验、280 次转置、1824 组追踪核验、302048 个计时窗、3307116 次计时 GEMM。dfa1d5d [图表复算脚本](../scripts/plot_adamw_20261220.py) 读取已归档表格。实验仓库 201 项测试通过。
+- 关联 AiInfraKB 未审核草稿 kb-0313、0315，新增 kb-0317～0324 私有待审，提交 1685df7，lint 和 441 项测试通过。仅本地提交，无在途设备测试。
+
+## 下一轮 · 02.101
+
+先挑战 02.99 的默认基线。固定同一闭环样本和输出契约，分别替换框架裁剪、AdamW 及副本路径，对照 foreach=False、普通归约加乘法、保留框架优化器只替换裁剪等。先检查各路径是否都在改动同一份权重以及第 256 步的数值。按完整训练步与独立阶段分别计时，增加未追踪同步主机耗时；对照能通过数值门槛的最快纯框架路径。若后端支持图捕获，可再单独检查图重放能否消除发射差异，保留不支持或数值不符的记录。暂不将默认框架的大倍数作为普遍结论。
