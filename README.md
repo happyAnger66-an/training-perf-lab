@@ -77,6 +77,7 @@ bash experiments/01-gemm/run.sh
 | [02.50 PPU 广播乘法归因](experiments/02.50-ppu-broadcast-trace/README.md) | [追踪实际转换路径](experiments/02.50-ppu-broadcast-trace/scripts/trace.py) | [两次独立构建](experiments/02.50-ppu-broadcast-trace/data/) | [最后一步解释绝大部分差额](experiments/02.50-ppu-broadcast-trace/reports/results.md) |
 | [02.51 PPU 多梯度联合裁剪](experiments/02.51-ppu-dw-global-clip/README.md) | [逐张量、设备指针表与预分配](experiments/02.51-ppu-dw-global-clip/scripts/multi.py) | [两次独立构建](experiments/02.51-ppu-dw-global-clip/data/) | [64 个投影共用一个缩放系数](experiments/02.51-ppu-dw-global-clip/reports/results.md) |
 | [02.52 PPU 多梯度裁剪追踪](experiments/02.52-ppu-global-trace/README.md) | [逐项拆解 197 与 3 个内核](experiments/02.52-ppu-global-trace/scripts/trace.py) | [两次独立构建](experiments/02.52-ppu-global-trace/data/) | [独立地址表写出仍较慢](experiments/02.52-ppu-global-trace/reports/results.md) |
+| [02.53 PPU 独立梯度写出](experiments/02.53-ppu-dw-table-copy/README.md) | [按值传参与展开 1/2/4 组向量](experiments/02.53-ppu-dw-table-copy/scripts/bench.cu) | [两次独立构建](experiments/02.53-ppu-dw-table-copy/data/) | [四向量把后处理降到约 168 μs](experiments/02.53-ppu-dw-table-copy/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
