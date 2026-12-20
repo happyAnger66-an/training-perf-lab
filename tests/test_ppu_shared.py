@@ -1,31 +1,50 @@
-"""Check the gradient statistic error and delivery speedups."""
+"""Verify 02.8 replay, staging coverage, vector alignment and barrier comparisons."""
 import csv
-from pathlib import Path
-from runpy import run_path
 import tempfile
 import unittest
+from pathlib import Path
+from runpy import run_path
+from xml.etree import ElementTree
 
-ROOT=Path(__file__).resolve().parents[1]/"experiments/02.55-ppu-dw-shared-x"
-M=run_path(str(ROOT/"scripts/analyze.py"))
+ROOT = Path(__file__).resolve().parents[1] / "experiments/02.8-ppu-shared"
 
 
-class SharedTests(unittest.TestCase):
+class PpuSharedTests(unittest.TestCase):
     def test_replay(self):
-        # Reproduce medians at seed, build and aggregate level.
+        # Regenerate every table and the figure from archived measurements.
         with tempfile.TemporaryDirectory() as d:
-            dest=Path(d)
-            M["analyze"](ROOT/"data",dest)
-            for name in ("comparison.csv","runs.csv"):
-                self.assertEqual((dest/name).read_bytes(),(ROOT/"reports"/name).read_bytes())
-            with (dest/"comparison.csv").open() as f:
-                rows=list(csv.DictReader(f))
-            self.assertEqual(len(rows),8)
-            for r in rows:
-                self.assertEqual(int(r["p"])*int(r["width"]),8192)
-                self.assertLess(float(r["worst_error"]),1e-5)
-                self.assertEqual(r["changed"],"0")
-                self.assertAlmostEqual(float(r["split_speed"]),float(r["split_us"])/float(r["pack_us"]))
-                if r["p"]=="4":
-                    self.assertEqual(r["split_gate"],"slower")
-                if r["p"] in ("16","64"):
-                    self.assertEqual(r["split_gate"],"faster")
+            out = Path(d)
+            run_path(str(ROOT/"scripts/analyze.py"))["analyze"](ROOT/"data", out)
+            for name in ("main.csv","extra.csv","barriers.csv"):
+                self.assertEqual((out/name).read_bytes(), (ROOT/"reports"/name).read_bytes())
+            run_path(str(ROOT/"scripts/plot.py"))["plot"](out, ROOT/"data", out/"shared.svg")
+            ElementTree.parse(out/"shared.svg")
+            self.assertEqual((out/"shared.svg").read_bytes(), (ROOT/"figures/shared.svg").read_bytes())
+
+    def test_copy(self):
+        # Both input shapes, all padding levels, BF16 scalars and 16-byte vectors.
+        for cols in (16,128):
+            for pad in (0,8,16):
+                for width in (1,8):
+                    actual = []
+                    for tid in range(128):
+                        for p in range(0,2048,128*width):
+                            row,col = divmod(p+tid*width,cols)
+                            dst = row*(cols+pad)+col
+                            self.assertEqual(dst % width,0)
+                            self.assertLessEqual(col+width,cols)
+                            actual.extend(range(dst,dst+width))
+                    expected = [r*(cols+pad)+c for r in range(2048//cols) for c in range(cols)]
+                    self.assertEqual(sorted(actual),expected)
+
+    def test_barriers(self):
+        # Archive-specific fingerprint comparison, not a cross-compiler requirement.
+        with (ROOT/"reports/barriers.csv").open() as f:
+            by_case = {r["case"]:r for r in csv.DictReader(f)}
+        self.assertEqual(by_case["vec"]["sha256"],by_case["early"]["sha256"])
+        self.assertNotEqual(by_case["pad8"]["sha256"],by_case["early8"]["sha256"])
+        with (ROOT/"reports/extra.csv").open() as f:
+            rows = {r["case"]:r for r in csv.DictReader(f)}
+        for row in rows.values():
+            self.assertAlmostEqual(float(row["vs_direct"]),float(rows["direct"]["ms"])/float(row["ms"]),places=5)
+            self.assertAlmostEqual(float(row["tflops"]),137.438953472/float(row["ms"]),places=4)
