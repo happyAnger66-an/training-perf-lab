@@ -521,3 +521,47 @@ A 42/43、B 142/143 两次独立构建。每路径五轮乱序，小矩阵每轮
 ## 下一轮 · 02.101
 
 先挑战 02.99 的默认基线。固定同一闭环样本和输出契约，分别替换框架裁剪、AdamW 及副本路径，对照 foreach=False、普通归约加乘法、保留框架优化器只替换裁剪等。先检查各路径是否都在改动同一份权重以及第 256 步的数值。按完整训练步与独立阶段分别计时，增加未追踪同步主机耗时；对照能通过数值门槛的最快纯框架路径。若后端支持图捕获，可再单独检查图重放能否消除发射差异，保留不支持或数值不符的记录。暂不将默认框架的大倍数作为普遍结论。
+
+## 第 179～194 轮 · 强框架对照、冻结梯度、图重放及残差舍入
+
+北京时间 12 月 21 日 03:29～03:46。沿用原分配 ZW-M890P 主节点卡 7、SDK 2.2.1-184ee6、库 130000、PyTorch 2.13.0。核验主机、SDK 和空闲状态，独立目录串行限时实测，收回脱敏原始记录并复核 SHA256。T=128、H=512、O=256。8 批训练、2 批留出，固定合成线性教师。BF16 输入和权重副本、FP32 主权重、dW 和矩，裁剪上限 8192，AdamW 学习率 0.001。除 02.103～104 外，下一步前向使用上一步交付的权重。
+
+![闭环训练时间、各自路径的残差相对误差和图重放收益](training-loop-20261220.svg)
+
+A 42/43、B 142/143 独立构建，五轮乱序，每路径先预热完整序列，随后三窗各 256 步，逐层中位。双构建 >1.03 且四种子同向判快，均 <0.97 且同向判慢。每窗配对采集设备事件和同步主机耗时。表中列未追踪设备结果。另行构建 42/142，各路径预热一条、重置再追踪一条。偏差为与同种子设备事件时间比较的最大绝对跨度偏差，超过 5% 仅用于核对结构。
+
+|轮次|目标与原始数据|核验组数|结果|提交与报告|
+|---:|---|---:|---|---|
+|179|[02.101 A](../experiments/02.101-ppu-train-baselines/data/measure/) 九种闭环更新|108|tensor/combo 6.1756×，combo 20.919 μs/步|[3a7600c](../experiments/02.101-ppu-train-baselines/reports/results.md)|
+|180|[02.101 B](../experiments/02.101-ppu-train-baselines/data/replicate/) 九种闭环更新|108|tensor/combo 6.3534×，combo 20.825 μs/步|[3a7600c](../experiments/02.101-ppu-train-baselines/reports/results.md)|
+|181|[02.102 A](../experiments/02.102-ppu-train-baselines-trace/data/measure/) 九路事件与跨度|9|34560 个事件，偏差 103.28%|[d6a81ad](../experiments/02.102-ppu-train-baselines-trace/reports/results.md)|
+|182|[02.102 B](../experiments/02.102-ppu-train-baselines-trace/data/replicate/) 九路事件与跨度|9|34560 个事件，偏差 101.01%|[d6a81ad](../experiments/02.102-ppu-train-baselines-trace/reports/results.md)|
+|183|[02.103 A](../experiments/02.103-ppu-train-stages/data/measure/) 冻结梯度后处理|108|tensor/combo 9.2417×，combo 11.779 μs/步|[e109b31](../experiments/02.103-ppu-train-stages/reports/results.md)|
+|184|[02.103 B](../experiments/02.103-ppu-train-stages/data/replicate/) 冻结梯度后处理|108|tensor/combo 9.3843×，combo 11.434 μs/步|[e109b31](../experiments/02.103-ppu-train-stages/reports/results.md)|
+|185|[02.104 A](../experiments/02.104-ppu-train-stages-trace/data/measure/) 冻结重放与恢复大小|9|29952 个事件，偏差 107.17%|[44773de](../experiments/02.104-ppu-train-stages-trace/reports/results.md)|
+|186|[02.104 B](../experiments/02.104-ppu-train-stages-trace/data/replicate/) 冻结重放与恢复大小|9|29952 个事件，偏差 103.55%|[44773de](../experiments/02.104-ppu-train-stages-trace/reports/results.md)|
+|187|[02.105 A](../experiments/02.105-ppu-train-graph/data/measure/) 8 步图重放|40|tensor 1.3397×，combo 0.9983×|[5de388a](../experiments/02.105-ppu-train-graph/reports/results.md)|
+|188|[02.105 B](../experiments/02.105-ppu-train-graph/data/replicate/) 8 步图重放|40|tensor 1.3301×，combo 0.9980×|[5de388a](../experiments/02.105-ppu-train-graph/reports/results.md)|
+|189|[02.106 A](../experiments/02.106-ppu-train-graph-trace/data/measure/) 图与逐步执行核数|4|18432 个事件，偏差 85.36%，图内最大 3.80%|[442bc08](../experiments/02.106-ppu-train-graph-trace/reports/results.md)|
+|190|[02.106 B](../experiments/02.106-ppu-train-graph-trace/data/replicate/) 图与逐步执行核数|4|18432 个事件，偏差 106.73%，图内最大 4.23%|[442bc08](../experiments/02.106-ppu-train-graph-trace/reports/results.md)|
+|191|[02.107 A](../experiments/02.107-ppu-train-residual/data/measure/) 改变残差舍入位置|40|separate/addmm 逐步 1.0152×，图 1.0148×|[371fce2](../experiments/02.107-ppu-train-residual/reports/results.md)|
+|192|[02.107 B](../experiments/02.107-ppu-train-residual/data/replicate/) 改变残差舍入位置|40|separate/addmm 逐步 1.0138×，图 1.0132×|[371fce2](../experiments/02.107-ppu-train-residual/reports/results.md)|
+|193|[02.108 A](../experiments/02.108-ppu-train-residual-trace/data/measure/) 追踪 addmm 复制|4|6144 个事件，偏差 50.05%，图内最大 6.80%|[8c60c86](../experiments/02.108-ppu-train-residual-trace/reports/results.md)|
+|194|[02.108 B](../experiments/02.108-ppu-train-residual-trace/data/replicate/) 追踪 addmm 复制|4|6144 个事件，偏差 47.06%，图内最大 1.88%|[8c60c86](../experiments/02.108-ppu-train-residual-trace/reports/results.md)|
+
+### 结论和限制
+
+- 02.101～102 先替换框架裁剪、优化器和副本交付路径，再与定制后处理对照。默认裁剪加融合 AdamW 为 345.52 μs/步，普通归约加张量算式 tensor 为 130.75，combo 为 20.87。**按本轮最快的纯框架后处理复算，差距从 16.55× 缩小到 6.264×**。tensor 比 manual 多 18 个设备事件，仍快 56.48 μs。前向和 dW 走相同路径，不含自动求导、dX、通信和数据加载。
+- 02.103～104 每种子先采一条 combo 闭环的原始梯度序列，计时内仅恢复梯度、裁剪、更新和交付副本。每步恢复 512 KiB。tensor 与 combo 分别为 108.08、11.61 μs，时间比 9.312×。重放 combo 终态与采集时逐字节一致。输入依赖和缓存均有变化，不将开环结果直接从闭环中扣除。
+- 02.105～106 用非默认流捕获连续 8 步，重放 32 次。tensor 从 123.31 降至 92.37 μs/步，combo 从 20.05 到 20.09 μs/步。同次实验两路径的差距由 6.151× 降至 **4.599×**。预热后建图至首次同步重放分别为 3.244 和 0.667 ms，未计入稳态。每步仍有 30 和 6 个设备事件。图版本 4 组追踪偏差都小于 4.24%，逐步执行 4 组均超限。5 处状态检查对各自逐步执行均逐字节一致。
+- 02.107～108 改用 addmm 的 beta = −1 计算前向残差。第 256 步对各自 BF16 输入的 FP64 重算，残差相对 L2 中位由 3.4478% 降至 0.1659%。留出 MSE 同种子差异低于 0.024%，两种执行方式的时间比均不足 1.015×。逐步、图重放均以 64 KiB 复制替代一次显式减法，仍有 6 个设备事件。A 的图追踪也超过 5%，按构建分别判定。两条路径权重已分化，不能把局部误差下降解读为收敛提速。
+
+### 复核与归档
+
+- 本批新增 592 组常规检查点、52 组追踪终点、1560 个计时窗、522240 次计时 GEMM。追踪独立计 13312 步、178176 个设备事件。两种计时共用窗口，每个闭环步骤计 2 次 GEMM，冻结梯度采集和重放计时外的步骤不计。
+- c8e3a7f [累计 194 轮](overnight-20261220-r01-194.csv)，`python3 -B scripts/audit_overnight_20261220.py --last 108`。19816 组常规核验、280 次转置、1876 组追踪核验、303608 个计时窗、3829356 次计时 GEMM。实验仓库 214 项测试通过。e2f0864 [图表复算脚本](../scripts/plot_training_loop_20261220.py) 已校验生成一致性。
+- 关联 AiInfraKB 未审核草稿 kb-0323、0324。新增 kb-0325～0332 私有待审，提交 b3a84cb，lint 和 441 项测试通过。仅本地提交，03:44 复核无在途设备任务。
+
+## 下一轮 · 02.109
+
+优先检验能否去掉 addmm 的 64 KiB 复制。参照 [02.36 的独立 C/D 接口](../experiments/02.36-ppu-lt-output/reports/results.md) 同类型控制，前向使用 BF16 标签 C 和独立 BF16 残差 D，FP32 计算，alpha = 1、beta = −1。核对查询、实际执行状态与标签不变性，保留失败样本。先在相同 X、W、Y 的检查点上隔离 BF16 舍入与 dW 误差，再比较逐步和图重放的完整训练步、留出误差和实际核序列。图中绑定捕获流，禁止复用会被覆盖的标签或在计时外为每一步预复制。若通过，在更大形状或更长训练中验证迁移。
