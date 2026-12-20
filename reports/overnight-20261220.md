@@ -373,3 +373,64 @@ fd77831 中，分散的 X 已驻留时可以在生产 G 的起始事件后立即
 ## 下一轮 · 02.77
 
 结束人工舍入中点调优。先回到训练语义，固定同一 FP32 梯度对照 PyTorch 原生梯度裁剪与自定义裁剪，明确是否要求保留 FP32 原件、原地修改或另写 BF16 副本。选定一个相同输出契约后按同次后处理和含 dW 链路计时。优先补真实浮点分布、离群值和零梯度，校验系数误差、输出相对 L2、最大绝对误差与 BF16 位差，避免仅凭位差评估训练效果。若比较原地版本，重复计时必须重新生成输入，明确是否包含恢复成本。保留失败路径并做核时序复验。
+
+## 第 131～146 轮 · 单梯度原地裁剪、多参数视图与 foreach 选路
+
+北京时间 12 月 21 日 02:29～02:47。原分配 ZW-M890P 主节点卡 7，SDK 2.2.1-184ee6、库 130000、PyTorch 2.13.0。各实验先查主机、SDK、进程和占用，串行限时，完成后收回脱敏结果。BF16 输入，T=512、H=4096，除 02.83～84 扫 O 外均 O=4096。FP32 梯度，范数上限 8192，epsilon 1e−6。每次测后处理在计时前恢复原梯度，测全链则在窗内重做一次 dW，表中倍数均为全链时间之比。
+
+独立构建 A 42/43、B 142/143，种子影响数据和顺序。五轮乱序、四次预热、七个事件窗每窗一次，逐层中位。两构建均 >1.03 且四次同向才判快，均 <0.97 且同向判慢。追踪另行构建 42/142，各预热四次、连续追踪四次，表中为最大绝对跨度偏差。报告内有各自计划、复算表和局限。
+
+|轮次|目标与原始数据|核验组数|结果|提交与报告|
+|---:|---|---:|---|---|
+|131|[02.77 A](../experiments/02.77-ppu-clip-inplace/data/measure/) 原地裁剪与 BF16 副本|64|默认/双写 1.9360～1.9488×，分写/双写 1.1656～1.1696×|[5720b80](../experiments/02.77-ppu-clip-inplace/reports/results.md)|
+|132|[02.77 B](../experiments/02.77-ppu-clip-inplace/data/replicate/) 原地裁剪与 BF16 副本|64|默认/双写 1.9108～1.9150×，分写/双写 1.1639～1.1666×|[5720b80](../experiments/02.77-ppu-clip-inplace/reports/results.md)|
+|133|[02.78 A](../experiments/02.78-ppu-clip-inplace-trace/data/measure/) 归约、缩放和副本追踪|16|400 个事件，偏差 4.19%|[3c28eb5](../experiments/02.78-ppu-clip-inplace-trace/reports/results.md)|
+|134|[02.78 B](../experiments/02.78-ppu-clip-inplace-trace/data/replicate/) 归约、缩放和副本追踪|16|400 个事件，偏差 3.85%|[3c28eb5](../experiments/02.78-ppu-clip-inplace-trace/reports/results.md)|
+|135|[02.79 A](../experiments/02.79-ppu-clip-foreach/data/measure/) 单参数 foreach 开关|80|默认/False 1.1753～1.1825×|[5962a17](../experiments/02.79-ppu-clip-foreach/reports/results.md)|
+|136|[02.79 B](../experiments/02.79-ppu-clip-foreach/data/replicate/) 单参数 foreach 开关|80|默认/False 1.1798～1.1809×|[5962a17](../experiments/02.79-ppu-clip-foreach/reports/results.md)|
+|137|[02.80 A](../experiments/02.80-ppu-clip-foreach-trace/data/measure/) 对照归约和缩放核|20|672 个事件，偏差 3.99%|[116e181](../experiments/02.80-ppu-clip-foreach-trace/reports/results.md)|
+|138|[02.80 B](../experiments/02.80-ppu-clip-foreach-trace/data/replicate/) 对照归约和缩放核|20|672 个事件，偏差 4.64%|[116e181](../experiments/02.80-ppu-clip-foreach-trace/reports/results.md)|
+|139|[02.81 A](../experiments/02.81-ppu-clip-views/data/measure/) 同一梯度等分成 P 个视图|80|P=4、16、256 默认/False 为 1.0498、0.7202、0.0997×|[237a604](../experiments/02.81-ppu-clip-views/reports/results.md)|
+|140|[02.81 B](../experiments/02.81-ppu-clip-views/data/replicate/) 同一梯度等分成 P 个视图|80|P=4、16、256 默认/False 为 1.0464、0.7190、0.0977×|[237a604](../experiments/02.81-ppu-clip-views/reports/results.md)|
+|141|[02.82 A](../experiments/02.82-ppu-clip-views-trace/data/measure/) 多参数核数与间隙|20|3356 个事件，P=256 默认偏差 57.68%|[48e212d](../experiments/02.82-ppu-clip-views-trace/reports/results.md)|
+|142|[02.82 B](../experiments/02.82-ppu-clip-views-trace/data/replicate/) 多参数核数与间隙|20|3356 个事件，P=256 默认偏差 63.56%|[48e212d](../experiments/02.82-ppu-clip-views-trace/reports/results.md)|
+|143|[02.83 A](../experiments/02.83-ppu-clip-hybrid/data/measure/) 单梯度按尺寸选择乘法|80|8/32/64/128 MiB 普通/混合 0.5974、0.9261、1.1389、1.2510×|[b833a74](../experiments/02.83-ppu-clip-hybrid/reports/results.md)|
+|144|[02.83 B](../experiments/02.83-ppu-clip-hybrid/data/replicate/) 单梯度按尺寸选择乘法|80|同序 0.6017、0.9278、1.1419、1.2507×|[b833a74](../experiments/02.83-ppu-clip-hybrid/reports/results.md)|
+|145|[02.84 A](../experiments/02.84-ppu-clip-hybrid-trace/data/measure/) 普通乘法与多张量乘法追踪|20|608 个事件，8 MiB False 偏差 74.84%|[d6d21b9](../experiments/02.84-ppu-clip-hybrid-trace/reports/results.md)|
+|146|[02.84 B](../experiments/02.84-ppu-clip-hybrid-trace/data/replicate/) 普通乘法与多张量乘法追踪|20|608 个事件，8 MiB False 偏差 69.59%|[d6d21b9](../experiments/02.84-ppu-clip-hybrid-trace/reports/results.md)|
+
+### 发现与限制
+
+- 02.77～78 统一到原地更新 FP32 并交付 BF16 副本的契约。四种输入上相对默认快 1.923～1.932×。其中双写只节约约 35 μs，其余主要来自归约和缩放核。副本与实际 FP32 结果再转 BF16 逐位相同，对 CPU 双精参考再转 FP32、BF16 最多相差 216 个元素。零梯度保持零且系数为一。
+- 02.79～80 去掉副本，同一张 64 MiB 梯度关闭 foreach 后，高斯样本首段归约节约 93.30 μs，缩放增加 37.53 μs。四组分布全链默认/False 为 1.178～1.181×。
+- 02.81～82 总量相同只改变视图数量，且使用一个全局范数。关闭 foreach 的收益在 4 到 16 个视图间反转。256 个视图逐个处理出现 520 个设备事件，已有连续桶时整桶 False 只要 309.10 μs，默认列表 640.09 μs。默认路径在该点两次追踪都严重偏慢，不能用追踪间隙定量解释正常延迟。
+- 02.83～84 即便只有一个张量，128 MiB 时关闭 foreach 也比默认慢。把普通归约与多张量乘法组合，相对普通归约加普通乘法在 8、32 MiB 时更慢，在 64、128 MiB 时快 1.140、1.251×。32～128 MiB 的缩放核差值与全链差值相差不到 1 μs。8 MiB 有 7 组追踪偏差超过 5%，只取核序列。混合路径用了内部接口，换版本需重测。
+- 本批 608 组常规核验都通过，输出相对 L2 均低于 1e−7。另有 152 组追踪核验、608 次追踪调用，均独立计数。仅测有限输入、单卡和合成链路，没有覆盖梯度版本管理、分布式归约、真实训练步或收敛。没有新 H200 数据。
+- 10ce699 [累计 146 轮](overnight-20261220-r01-146.csv)，`python3 -B scripts/audit_overnight_20261220.py --last 84`。18096 组常规核验、280 次转置、1618 组追踪核验，278488 个常规计时窗、3025176 次计时 GEMM。实验仓库 172 项测试通过。AiInfraKB 关联未审核草稿 kb-0293，新增 kb-0301～0308 私有待审，提交 1a269b7，lint 和 441 项测试通过。索引改用逐行补丁。仅本地提交，无在途实验。
+
+### 下一轮 · 02.85
+
+检验没有现成连续桶时的真实成本。先用 [02.81 分种子计时](../experiments/02.81-ppu-clip-views/reports/runs.csv) 估计打包和写回能占用的时间。假设比原有连续桶路径额外增加固定延迟，维持两构建快 3% 及四种子同向所能接受的上界如下。单位 μs，纯后处理，基线为同 P 默认列表。
+
+|视图数|整桶 False 的余量|整桶 custom 的余量|
+|---:|---:|---:|
+|4|56.11|163.18|
+|16|55.44|162.72|
+|64|57.10|164.15|
+|256|345.95|453.27|
+
+仓库根目录复算如下。假定完整读写两次共搬运 256 MiB 时，P=16 的 custom 余量对应约 1.65 TB/s 的有效带宽要求。此处是推算，没有实测额外复制，也没包含真实分散存储带来的影响。
+
+```python
+import csv
+with open("experiments/02.81-ppu-clip-views/reports/runs.csv") as f:
+    rows = list(csv.DictReader(f))
+for p in (4, 16, 64, 256):
+    group = [r for r in rows if r["case"] == f"p{p}" and r["stage"] == "post"]
+    for target in ("flat", "custom"):
+        budget = min(float(r["native_us"]) / (1.03 if r["tag"] in ("a", "b") else 1.)
+                     - float(r[target + "_us"]) for r in group)
+        print(p, target, round(budget, 2), round(256 * 2**20 / (budget * 1e6), 3))
+```
+
+用独立分配、预生成的 FP32 参数梯度，保持总量和离群样本不变。默认列表、逐个、预分配缓冲打包后整桶裁剪再写回、直接在离散地址上归约和缩放。先做纯后处理，把打包和回写都纳入计时，验证所有原始地址、同一全局范数和每个梯度。再考虑上游直接写入梯度桶能否节省两次移动。大列表采用独立未追踪设备事件和主机同步时间交叉验证。
