@@ -24,3 +24,11 @@ class PartialTraceTests(unittest.TestCase):
             with (dest/"summary.csv").open() as f:
                 self.assertLess(max(abs(float(r["span_error"])) for r in csv.DictReader(f)
                                     if r["tag"]=="both"),.05)
+
+    def test_plot(self):
+        # Check the generated chart and the number of relative throughput labels.
+        from xml.etree import ElementTree
+        svg=run_path(str(ROOT/"scripts/plot.py"))["render"](ROOT/"reports/summary.csv")
+        ElementTree.fromstring(svg)
+        self.assertEqual(svg.count("×"),8)
+        self.assertEqual(svg,(ROOT/"reports/stages.svg").read_text())

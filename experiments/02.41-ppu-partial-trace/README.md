@@ -11,3 +11,5 @@ bash scripts/run.sh new/data/measure 42
 bash scripts/run.sh new/data/replicate 142
 python3 -B -c 'from pathlib import Path as P; from scripts.analyze import analyze; analyze(P("new/data"),P("new/reports"))'
 ```
+
+复算完成后运行 `python3 -B scripts/plot.py`，用汇总表重建[逐段对照图](reports/stages.svg)。
