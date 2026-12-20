@@ -286,6 +286,7 @@ bash experiments/01-gemm/run.sh
 | [02.259 比较连续达标与预留误差余量](experiments/02.259-ppu-train-relu-stop-guard-2000/README.md) | [闭环训练](experiments/02.259-ppu-train-relu-stop-guard-2000/scripts/variants.py) | [两次独立构建](experiments/02.259-ppu-train-relu-stop-guard-2000/data/) | [实测与适用范围](experiments/02.259-ppu-train-relu-stop-guard-2000/reports/results.md) |
 | [02.260 完整训练窗追踪与比较连续达标与预留误差余量](experiments/02.260-ppu-train-relu-stop-guard-2000-trace/README.md) | [逐步追踪](experiments/02.260-ppu-train-relu-stop-guard-2000-trace/scripts/trace.py) | [两次独立构建](experiments/02.260-ppu-train-relu-stop-guard-2000-trace/data/) | [实测与适用范围](experiments/02.260-ppu-train-relu-stop-guard-2000-trace/reports/results.md) |
 | [02.261 更换教师再验两种稳健判停规则](experiments/02.261-ppu-train-relu-stop-guard-2400/README.md) | [闭环训练](experiments/02.261-ppu-train-relu-stop-guard-2400/scripts/variants.py) | [两次独立构建](experiments/02.261-ppu-train-relu-stop-guard-2400/data/) | [实测与适用范围](experiments/02.261-ppu-train-relu-stop-guard-2400/reports/results.md) |
+| [02.262 完整训练窗追踪与更换教师再验两种稳健判停规则](experiments/02.262-ppu-train-relu-stop-guard-2400-trace/README.md) | [逐步追踪](experiments/02.262-ppu-train-relu-stop-guard-2400-trace/scripts/trace.py) | [两次独立构建](experiments/02.262-ppu-train-relu-stop-guard-2400-trace/data/) | [实测与适用范围](experiments/02.262-ppu-train-relu-stop-guard-2400-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
