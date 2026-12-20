@@ -93,6 +93,7 @@ bash experiments/01-gemm/run.sh
 | [02.66 PPU 指针批量逐核追踪](experiments/02.66-ppu-pointer-g-trace/README.md) | [重传地址与堆叠](experiments/02.66-ppu-pointer-g-trace/scripts/trace.py) | [两次独立构建](experiments/02.66-ppu-pointer-g-trace/data/) | [单核未必比四次更快](experiments/02.66-ppu-pointer-g-trace/reports/results.md) |
 | [02.67 PPU 不等宽投影分组](experiments/02.67-ppu-dw-width-groups/README.md) | [同宽合批与单支直写](experiments/02.67-ppu-dw-width-groups/scripts/bench.cu) | [两次独立构建](experiments/02.67-ppu-dw-width-groups/data/) | [33 分支过线与 BF16 舍入复算](experiments/02.67-ppu-dw-width-groups/reports/results.md) |
 | [02.68 PPU 不等宽分组核实测](experiments/02.68-ppu-width-groups-trace/README.md) | [按宽度与签名拆解](experiments/02.68-ppu-width-groups-trace/scripts/trace.py) | [两次独立构建](experiments/02.68-ppu-width-groups-trace/data/) | [合批后仍可能有独立归约](experiments/02.68-ppu-width-groups-trace/reports/results.md) |
+| [02.69 PPU 两级裁剪精度](experiments/02.69-ppu-dw-clip-precision/README.md) | [末级与两级 FP64 对照](experiments/02.69-ppu-dw-clip-precision/scripts/bench.cu) | [两次独立构建](experiments/02.69-ppu-dw-clip-precision/data/) | [复验 6797 和 6 处舍入差异](experiments/02.69-ppu-dw-clip-precision/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
