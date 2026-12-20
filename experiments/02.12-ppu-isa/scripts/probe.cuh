@@ -81,6 +81,7 @@ __global__ void __launch_bounds__(128) probe(const BF *a, const BF *b, float *c,
             store_matrix_sync(c+(row+wr+16*i)*n+col+wc+16*j,fc[i][j],n,mem_row_major);
 }
 
+#ifndef PROBE_KERNEL_ONLY
 struct Config {
     const char *name;
     int slots, distance, keep, index;
@@ -134,3 +135,4 @@ int dump_resources(const char *path) {
     return fclose(out)!=0;
 }
 #endif
+#endif  // PROBE_KERNEL_ONLY

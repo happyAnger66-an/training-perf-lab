@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 588" width="1152" height="588">
+<title>五级模板与默认库的吞吐，按 M 和 K 分组</title>
+<rect width="1152" height="588" fill="#f4f8fb"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="30" y="42" fill="#153750" text-anchor="start" font-size="26" font-weight="750">五级流水线和默认库的差距如何随形状变化？</text>
+<text x="30" y="75" fill="#425f73" text-anchor="start" font-size="16" font-weight="500">ZW-M890P   /   BF16 输入，FP32 输出   /   N = 4096   /   吞吐 TFLOP/s</text>
+<text x="818" y="75" fill="#00776b" text-anchor="start" font-size="16" font-weight="700">●  p5 通用模板</text>
+<text x="989" y="75" fill="#355db5" text-anchor="start" font-size="16" font-weight="700">●  默认库</text>
+<rect x="26" y="97" width="532" height="421" rx="8" fill="white"/>
+<text x="44" y="130" fill="#153750" text-anchor="start" font-size="18" font-weight="700">改变 M，固定 K = 4096</text>
+<text x="76" y="405.0" fill="#425f73" text-anchor="end" font-size="14" font-weight="500">0</text>
+<path d="M85 400.0 h450" stroke="#d3e2ef"/>
+<text x="76" y="335.0" fill="#425f73" text-anchor="end" font-size="14" font-weight="500">100</text>
+<path d="M85 330.0 h450" stroke="#d3e2ef"/>
+<text x="76" y="265.0" fill="#425f73" text-anchor="end" font-size="14" font-weight="500">200</text>
+<path d="M85 260.0 h450" stroke="#d3e2ef"/>
+<text x="76" y="195.0" fill="#425f73" text-anchor="end" font-size="14" font-weight="500">300</text>
+<path d="M85 190.0 h450" stroke="#d3e2ef"/>
+<polyline points="94,374.01 165,349.36 236,314.94 307,311.82 378,309.15 449,295.75 520,293.85" fill="none" stroke="#00776b" stroke-width="3"/>
+<circle cx="94" cy="374.01" r="4" fill="#00776b"/>
+<text x="94" y="396" fill="#00776b" text-anchor="middle" font-size="14" font-weight="600">37</text>
+<circle cx="165" cy="349.36" r="4" fill="#00776b"/>
+<text x="165" y="371" fill="#00776b" text-anchor="middle" font-size="14" font-weight="600">72</text>
+<circle cx="236" cy="314.94" r="4" fill="#00776b"/>
+<text x="236" y="337" fill="#00776b" text-anchor="middle" font-size="14" font-weight="600">122</text>
+<circle cx="307" cy="311.82" r="4" fill="#00776b"/>
+<text x="307" y="334" fill="#00776b" text-anchor="middle" font-size="14" font-weight="600">126</text>
+<circle cx="378" cy="309.15" r="4" fill="#00776b"/>
+<text x="378" y="331" fill="#00776b" text-anchor="middle" font-size="14" font-weight="600">130</text>
+<circle cx="449" cy="295.75" r="4" fill="#00776b"/>
+<text x="449" y="318" fill="#00776b" text-anchor="middle" font-size="14" font-weight="600">149</text>
+<circle cx="520" cy="293.85" r="4" fill="#00776b"/>
+<text x="520" y="316" fill="#00776b" text-anchor="middle" font-size="14" font-weight="600">152</text>
+<polyline points="94,316.63 165,285.09 236,232.63 307,211.60 378,207.85 449,179.62 520,180.02" fill="none" stroke="#355db5" stroke-width="3"/>
+<circle cx="94" cy="316.63" r="4" fill="#355db5"/>
+<text x="94" y="307" fill="#355db5" text-anchor="middle" font-size="14" font-weight="600">119</text>
+<circle cx="165" cy="285.09" r="4" fill="#355db5"/>
+<text x="165" y="275" fill="#355db5" text-anchor="middle" font-size="14" font-weight="600">164</text>
+<circle cx="236" cy="232.63" r="4" fill="#355db5"/>
+<text x="236" y="223" fill="#355db5" text-anchor="middle" font-size="14" font-weight="600">239</text>
+<circle cx="307" cy="211.60" r="4" fill="#355db5"/>
+<text x="307" y="202" fill="#355db5" text-anchor="middle" font-size="14" font-weight="600">269</text>
+<circle cx="378" cy="207.85" r="4" fill="#355db5"/>
+<text x="378" y="198" fill="#355db5" text-anchor="middle" font-size="14" font-weight="600">274</text>
+<circle cx="449" cy="179.62" r="4" fill="#355db5"/>
+<text x="449" y="170" fill="#355db5" text-anchor="middle" font-size="14" font-weight="600">315</text>
+<circle cx="520" cy="180.02" r="4" fill="#355db5"/>
+<text x="520" y="170" fill="#355db5" text-anchor="middle" font-size="14" font-weight="600">314</text>
+<text x="44" y="427" fill="#425f73" text-anchor="start" font-size="14" font-weight="500">M</text>
+<text x="44" y="465" fill="#425f73" text-anchor="start" font-size="14" font-weight="600">p5 相对 s5 的吞吐增幅</text>
+<text x="94" y="427" fill="#425f73" text-anchor="middle" font-size="14" font-weight="500">128</text>
+<text x="94" y="493" fill="#00776b" text-anchor="middle" font-size="14" font-weight="700">+19.4%</text>
+<text x="165" y="427" fill="#425f73" text-anchor="middle" font-size="14" font-weight="500">256</text>
+<text x="165" y="493" fill="#425f73" text-anchor="middle" font-size="14" font-weight="700">+1.0%</text>
+<text x="236" y="427" fill="#425f73" text-anchor="middle" font-size="14" font-weight="500">512</text>
+<text x="236" y="493" fill="#00776b" text-anchor="middle" font-size="14" font-weight="700">+2.2%</text>
+<text x="307" y="427" fill="#425f73" text-anchor="middle" font-size="14" font-weight="500">1024</text>
+<text x="307" y="493" fill="#00776b" text-anchor="middle" font-size="14" font-weight="700">+2.4%</text>
+<text x="378" y="427" fill="#425f73" text-anchor="middle" font-size="14" font-weight="500">2048</text>
+<text x="378" y="493" fill="#00776b" text-anchor="middle" font-size="14" font-weight="700">+2.5%</text>
+<text x="449" y="427" fill="#425f73" text-anchor="middle" font-size="14" font-weight="500">4096</text>
+<text x="449" y="493" fill="#00776b" text-anchor="middle" font-size="14" font-weight="700">+2.5%</text>
+<text x="520" y="427" fill="#425f73" text-anchor="middle" font-size="14" font-weight="500">8192</text>
+<text x="520" y="493" fill="#00776b" text-anchor="middle" font-size="14" font-weight="700">+2.6%</text>
+<rect x="594" y="97" width="532" height="421" rx="8" fill="white"/>
+<text x="612" y="130" fill="#153750" text-anchor="start" font-size="18" font-weight="700">改变 K，固定 M = 4096</text>
+<text x="644" y="405.0" fill="#425f73" text-anchor="end" font-size="14" font-weight="500">0</text>
+<path d="M653 400.0 h450" stroke="#d3e2ef"/>
+<text x="644" y="335.0" fill="#425f73" text-anchor="end" font-size="14" font-weight="500">100</text>
+<path d="M653 330.0 h450" stroke="#d3e2ef"/>
+<text x="644" y="265.0" fill="#425f73" text-anchor="end" font-size="14" font-weight="500">200</text>
+<path d="M653 260.0 h450" stroke="#d3e2ef"/>
+<text x="644" y="195.0" fill="#425f73" text-anchor="end" font-size="14" font-weight="500">300</text>
+<path d="M653 190.0 h450" stroke="#d3e2ef"/>
+<polyline points="662,359.07 733,338.98 804,321.41 875,308.60 946,300.55 1017,295.75 1088,292.69" fill="none" stroke="#00776b" stroke-width="3"/>
+<circle cx="662" cy="359.07" r="4" fill="#00776b"/>
+<text x="662" y="381" fill="#00776b" text-anchor="middle" font-size="14" font-weight="600">58</text>
+<circle cx="733" cy="338.98" r="4" fill="#00776b"/>
+<text x="733" y="361" fill="#00776b" text-anchor="middle" font-size="14" font-weight="600">87</text>
+<circle cx="804" cy="321.41" r="4" fill="#00776b"/>
+<text x="804" y="343" fill="#00776b" text-anchor="middle" font-size="14" font-weight="600">112</text>
+<circle cx="875" cy="308.60" r="4" fill="#00776b"/>
+<text x="875" y="331" fill="#00776b" text-anchor="middle" font-size="14" font-weight="600">131</text>
+<circle cx="946" cy="300.55" r="4" fill="#00776b"/>
+<text x="946" y="323" fill="#00776b" text-anchor="middle" font-size="14" font-weight="600">142</text>
+<circle cx="1017" cy="295.75" r="4" fill="#00776b"/>
+<text x="1017" y="318" fill="#00776b" text-anchor="middle" font-size="14" font-weight="600">149</text>
+<circle cx="1088" cy="292.69" r="4" fill="#00776b"/>
+<text x="1088" y="315" fill="#00776b" text-anchor="middle" font-size="14" font-weight="600">153</text>
+<polyline points="662,347.29 733,312.21 804,272.30 875,242.76 946,205.57 1017,179.62 1088,164.90" fill="none" stroke="#355db5" stroke-width="3"/>
+<circle cx="662" cy="347.29" r="4" fill="#355db5"/>
+<text x="662" y="337" fill="#355db5" text-anchor="middle" font-size="14" font-weight="600">75</text>
+<circle cx="733" cy="312.21" r="4" fill="#355db5"/>
+<text x="733" y="302" fill="#355db5" text-anchor="middle" font-size="14" font-weight="600">125</text>
+<circle cx="804" cy="272.30" r="4" fill="#355db5"/>
+<text x="804" y="262" fill="#355db5" text-anchor="middle" font-size="14" font-weight="600">182</text>
+<circle cx="875" cy="242.76" r="4" fill="#355db5"/>
+<text x="875" y="233" fill="#355db5" text-anchor="middle" font-size="14" font-weight="600">225</text>
+<circle cx="946" cy="205.57" r="4" fill="#355db5"/>
+<text x="946" y="196" fill="#355db5" text-anchor="middle" font-size="14" font-weight="600">278</text>
+<circle cx="1017" cy="179.62" r="4" fill="#355db5"/>
+<text x="1017" y="170" fill="#355db5" text-anchor="middle" font-size="14" font-weight="600">315</text>
+<circle cx="1088" cy="164.90" r="4" fill="#355db5"/>
+<text x="1088" y="155" fill="#355db5" text-anchor="middle" font-size="14" font-weight="600">336</text>
+<text x="612" y="427" fill="#425f73" text-anchor="start" font-size="14" font-weight="500">K</text>
+<text x="612" y="465" fill="#425f73" text-anchor="start" font-size="14" font-weight="600">p5 相对 s5 的吞吐增幅</text>
+<text x="662" y="427" fill="#425f73" text-anchor="middle" font-size="14" font-weight="500">128</text>
+<text x="662" y="493" fill="#425f73" text-anchor="middle" font-size="14" font-weight="700">+1.9%</text>
+<text x="733" y="427" fill="#425f73" text-anchor="middle" font-size="14" font-weight="500">256</text>
+<text x="733" y="493" fill="#00776b" text-anchor="middle" font-size="14" font-weight="700">+2.7%</text>
+<text x="804" y="427" fill="#425f73" text-anchor="middle" font-size="14" font-weight="500">512</text>
+<text x="804" y="493" fill="#425f73" text-anchor="middle" font-size="14" font-weight="700">+1.9%</text>
+<text x="875" y="427" fill="#425f73" text-anchor="middle" font-size="14" font-weight="500">1024</text>
+<text x="875" y="493" fill="#00776b" text-anchor="middle" font-size="14" font-weight="700">+2.2%</text>
+<text x="946" y="427" fill="#425f73" text-anchor="middle" font-size="14" font-weight="500">2048</text>
+<text x="946" y="493" fill="#00776b" text-anchor="middle" font-size="14" font-weight="700">+2.3%</text>
+<text x="1017" y="427" fill="#425f73" text-anchor="middle" font-size="14" font-weight="500">4096</text>
+<text x="1017" y="493" fill="#00776b" text-anchor="middle" font-size="14" font-weight="700">+2.5%</text>
+<text x="1088" y="427" fill="#425f73" text-anchor="middle" font-size="14" font-weight="500">8192</text>
+<text x="1088" y="493" fill="#00776b" text-anchor="middle" font-size="14" font-weight="700">+2.7%</text>
+<text x="30" y="557" fill="#425f73" text-anchor="start" font-size="16" font-weight="500">两次独立构建，四个输入种子。增幅标绿表示两次构建各超过 2% 且四个种子同向。</text>
+</g></svg>
