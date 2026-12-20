@@ -917,3 +917,78 @@ A 42/43、B 142/143 独立构建，每路径五轮乱序、完整预热一窗、
 ## 下一轮 · 02.197
 
 混合循环里，整图和分图的差异仍小于 3%，不能仅凭某个固定事件数推断图的性能。下一步固定 56 个事件、完全相同的训练数据和数值轨迹，直接比较单个八步图反复重放与两份相同八步图交替重放。这样可把同一图重复提交和图大小分开。配对控制提交循环、独立预热、首次重放成本与峰值分配量，追踪只解释可信样本。若仍不达标，优先转向短训练窗口下的图摊销与更真实的多层反向消费。
+
+## 第 371～410 轮 · 图捕获摊销与 AdamW 偏差校正
+
+北京 05:49 起，在原节点 ZW-M890P 空闲卡 7 核验分配、进程和版本并限时串行测试。SDK 2.2.1-184ee6、库 130000、PyTorch 2.13.0。沿用 02.183 的八步形状 515、519、527、535、543、551、555、575，共享权重和两矩，H=512，O=256。BF16 输入、标签、残差、发布权重和 dX，FP32 dW、主权重和两矩。完整训练步含 Lt 前向、dW、dX、L2 裁剪 8192、AdamW 及权重发布，学习率 0.001。双行回补使用 K=511 的短 dW，尾部逐样本累加，求平方和前全部补齐。
+
+独立构建 A 为种子 42/43，B 为 142/143。稳态一窗 768 步，五轮各预热一窗计三窗。基线时间除候选时间，按窗、轮、种子、构建分层取中位。两构建设备比都过 1.03 且四种子同向判稳态提速，组合另要求过 1.10。独立追踪用 42、142 分别预热一窗后重置并采一窗，对应种子偏差过 5% 的样本只用于结构。表中常规给出代表配置的稳态比和核验数，02.203、205、207 另计短窗末态。追踪给出终态数、事件量和最大偏差。各课对应计划、数据和提交见链接。
+
+|轮|目标和原始数据|核验组|结果|报告和本地提交|
+|---:|---|---:|---|---|
+|371|[02.197 A](../experiments/02.197-ppu-train-dw-graph-copies-full/data/measure/) 完整 dW 双图|60|t540_1 1.0248×|[74a7ca9](../experiments/02.197-ppu-train-dw-graph-copies-full/reports/results.md)|
+|372|[02.197 B](../experiments/02.197-ppu-train-dw-graph-copies-full/data/replicate/) 完整 dW 双图|60|t540_1 1.0259×|[74a7ca9](../experiments/02.197-ppu-train-dw-graph-copies-full/reports/results.md)|
+|373|[02.198 A](../experiments/02.198-ppu-train-dw-graph-copies-full-trace/data/measure/) 56 事件轮换|3|16128 事件，最大偏差 5.21%|[c17759b](../experiments/02.198-ppu-train-dw-graph-copies-full-trace/reports/results.md)|
+|374|[02.198 B](../experiments/02.198-ppu-train-dw-graph-copies-full-trace/data/replicate/) 56 事件轮换|3|16128 事件，最大偏差 8.59%|[c17759b](../experiments/02.198-ppu-train-dw-graph-copies-full-trace/reports/results.md)|
+|375|[02.199 A](../experiments/02.199-ppu-train-dw-graph-copies-all/data/measure/) 全回补双图|60|t540_1 0.9992×|[2bf1fb2](../experiments/02.199-ppu-train-dw-graph-copies-all/reports/results.md)|
+|376|[02.199 B](../experiments/02.199-ppu-train-dw-graph-copies-all/data/replicate/) 全回补双图|60|t540_1 0.9998×|[2bf1fb2](../experiments/02.199-ppu-train-dw-graph-copies-all/reports/results.md)|
+|377|[02.200 A](../experiments/02.200-ppu-train-dw-graph-copies-all-trace/data/measure/) 48 事件轮换|3|13824 事件，最大偏差 2.85%|[52a71f6](../experiments/02.200-ppu-train-dw-graph-copies-all-trace/reports/results.md)|
+|378|[02.200 B](../experiments/02.200-ppu-train-dw-graph-copies-all-trace/data/replicate/) 48 事件轮换|3|13824 事件，最大偏差 5.76%|[52a71f6](../experiments/02.200-ppu-train-dw-graph-copies-all-trace/reports/results.md)|
+|379|[02.201 A](../experiments/02.201-ppu-train-dw-graph-copies-select/data/measure/) 选择性四图|60|t540_2 1.0258×|[95f569b](../experiments/02.201-ppu-train-dw-graph-copies-select/reports/results.md)|
+|380|[02.201 B](../experiments/02.201-ppu-train-dw-graph-copies-select/data/replicate/) 选择性四图|60|t540_2 1.0271×|[95f569b](../experiments/02.201-ppu-train-dw-graph-copies-select/reports/results.md)|
+|381|[02.202 A](../experiments/02.202-ppu-train-dw-graph-copies-select-trace/data/measure/) 49 事件轮换|3|14112 事件，最大偏差 8.03%|[219d081](../experiments/02.202-ppu-train-dw-graph-copies-select-trace/reports/results.md)|
+|382|[02.202 B](../experiments/02.202-ppu-train-dw-graph-copies-select-trace/data/replicate/) 49 事件轮换|3|14112 事件，最大偏差 3.00%|[219d081](../experiments/02.202-ppu-train-dw-graph-copies-select-trace/reports/results.md)|
+|383|[02.203 A](../experiments/02.203-ppu-train-graph-break-even/data/measure/) 完整 dW 稳态|334|t540_1 1.0170×|[3286a70](../experiments/02.203-ppu-train-graph-break-even/reports/results.md)|
+|384|[02.203 B](../experiments/02.203-ppu-train-graph-break-even/data/replicate/) 完整 dW 稳态|334|t540_1 1.0185×|[3286a70](../experiments/02.203-ppu-train-graph-break-even/reports/results.md)|
+|385|[02.204 A](../experiments/02.204-ppu-train-graph-break-even-trace/data/measure/) 完整 dW 逐步提交|2|10752 事件，最大偏差 7.75%|[8d4ed5b](../experiments/02.204-ppu-train-graph-break-even-trace/reports/results.md)|
+|386|[02.204 B](../experiments/02.204-ppu-train-graph-break-even-trace/data/replicate/) 完整 dW 逐步提交|2|10752 事件，最大偏差 10.12%|[8d4ed5b](../experiments/02.204-ppu-train-graph-break-even-trace/reports/results.md)|
+|387|[02.205 A](../experiments/02.205-ppu-train-graph-break-even-pair/data/measure/) 全回补稳态|334|t540_1 0.9980×|[225ba11](../experiments/02.205-ppu-train-graph-break-even-pair/reports/results.md)|
+|388|[02.205 B](../experiments/02.205-ppu-train-graph-break-even-pair/data/replicate/) 全回补稳态|334|t540_1 0.9983×|[225ba11](../experiments/02.205-ppu-train-graph-break-even-pair/reports/results.md)|
+|389|[02.206 A](../experiments/02.206-ppu-train-graph-break-even-pair-trace/data/measure/) 全回补逐步提交|2|9216 事件，最大偏差 19.70%|[e6d3b47](../experiments/02.206-ppu-train-graph-break-even-pair-trace/reports/results.md)|
+|390|[02.206 B](../experiments/02.206-ppu-train-graph-break-even-pair-trace/data/replicate/) 全回补逐步提交|2|9216 事件，最大偏差 27.83%|[e6d3b47](../experiments/02.206-ppu-train-graph-break-even-pair-trace/reports/results.md)|
+|391|[02.207 A](../experiments/02.207-ppu-train-graph-manual-pair/data/measure/) 显式捕获配套稳态|432|t540_1 0.9974×|[c8ca680](../experiments/02.207-ppu-train-graph-manual-pair/reports/results.md)|
+|392|[02.207 B](../experiments/02.207-ppu-train-graph-manual-pair/data/replicate/) 显式捕获配套稳态|432|t540_1 0.9991×|[c8ca680](../experiments/02.207-ppu-train-graph-manual-pair/reports/results.md)|
+|393|[02.208 A](../experiments/02.208-ppu-train-graph-manual-pair-trace/data/measure/) 显式捕获配套追踪|2|9216 事件，最大偏差 27.41%|[70dc593](../experiments/02.208-ppu-train-graph-manual-pair-trace/reports/results.md)|
+|394|[02.208 B](../experiments/02.208-ppu-train-graph-manual-pair-trace/data/replicate/) 显式捕获配套追踪|2|9216 事件，最大偏差 25.55%|[70dc593](../experiments/02.208-ppu-train-graph-manual-pair-trace/reports/results.md)|
+|395|[02.209 A](../experiments/02.209-ppu-train-adam-table-full/data/measure/) 完整 dW 扩表|100|t540_3 1.0570×|[73cd764](../experiments/02.209-ppu-train-adam-table-full/reports/results.md)|
+|396|[02.209 B](../experiments/02.209-ppu-train-adam-table-full/data/replicate/) 完整 dW 扩表|100|t540_3 1.0479×|[73cd764](../experiments/02.209-ppu-train-adam-table-full/reports/results.md)|
+|397|[02.210 A](../experiments/02.210-ppu-train-adam-table-full-trace/data/measure/) 256 步分界|5|26880 事件，最大偏差 6.02%|[f460bf4](../experiments/02.210-ppu-train-adam-table-full-trace/reports/results.md)|
+|398|[02.210 B](../experiments/02.210-ppu-train-adam-table-full-trace/data/replicate/) 256 步分界|5|26880 事件，最大偏差 5.82%|[f460bf4](../experiments/02.210-ppu-train-adam-table-full-trace/reports/results.md)|
+|399|[02.211 A](../experiments/02.211-ppu-train-adam-table-pair/data/measure/) 双行回补扩表|100|t540_4 1.0503×|[7ea44f3](../experiments/02.211-ppu-train-adam-table-pair/reports/results.md)|
+|400|[02.211 B](../experiments/02.211-ppu-train-adam-table-pair/data/replicate/) 双行回补扩表|100|t540_4 1.0596×|[7ea44f3](../experiments/02.211-ppu-train-adam-table-pair/reports/results.md)|
+|401|[02.212 A](../experiments/02.212-ppu-train-adam-table-pair-trace/data/measure/) 末步回退|5|23040 事件，最大偏差 4.89%|[9f25de7](../experiments/02.212-ppu-train-adam-table-pair-trace/reports/results.md)|
+|402|[02.212 B](../experiments/02.212-ppu-train-adam-table-pair-trace/data/replicate/) 末步回退|5|23040 事件，最大偏差 3.10%|[9f25de7](../experiments/02.212-ppu-train-adam-table-pair-trace/reports/results.md)|
+|403|[02.213 A](../experiments/02.213-ppu-train-adam-pair-factor/data/measure/) 联合扩表|80|t540_3 1.1358×|[c9e50f9](../experiments/02.213-ppu-train-adam-pair-factor/reports/results.md)|
+|404|[02.213 B](../experiments/02.213-ppu-train-adam-pair-factor/data/replicate/) 联合扩表|80|t540_3 1.1351×|[c9e50f9](../experiments/02.213-ppu-train-adam-pair-factor/reports/results.md)|
+|405|[02.214 A](../experiments/02.214-ppu-train-adam-pair-factor-trace/data/measure/) 组合核序列|4|19968 事件，最大偏差 5.76%|[8650767](../experiments/02.214-ppu-train-adam-pair-factor-trace/reports/results.md)|
+|406|[02.214 B](../experiments/02.214-ppu-train-adam-pair-factor-trace/data/replicate/) 组合核序列|4|19968 事件，最大偏差 2.64%|[8650767](../experiments/02.214-ppu-train-adam-pair-factor-trace/reports/results.md)|
+|407|[02.215 A](../experiments/02.215-ppu-train-adam-pair-reverse/data/measure/) 倒序复验|80|t540_3 1.1393×|[320fa54](../experiments/02.215-ppu-train-adam-pair-reverse/reports/results.md)|
+|408|[02.215 B](../experiments/02.215-ppu-train-adam-pair-reverse/data/replicate/) 倒序复验|80|t540_3 1.1461×|[320fa54](../experiments/02.215-ppu-train-adam-pair-reverse/reports/results.md)|
+|409|[02.216 A](../experiments/02.216-ppu-train-adam-pair-reverse-trace/data/measure/) 复验校正阶段|4|19968 事件，最大偏差 2.28%|[cf0ed81](../experiments/02.216-ppu-train-adam-pair-reverse-trace/reports/results.md)|
+|410|[02.216 B](../experiments/02.216-ppu-train-adam-pair-reverse-trace/data/replicate/) 复验校正阶段|4|19968 事件，最大偏差 7.67%|[cf0ed81](../experiments/02.216-ppu-train-adam-pair-reverse-trace/reports/results.md)|
+
+**第一组 · 把图大小和实例复用分开**
+
+- **02.197～202**　数据指针和优化器状态相同，每八步仅重放一次，用相同循环轮换 1、2、4 份独立捕获的图。完整 dW 的 56 事件图为 33.133、32.314、32.315 μs/步。全双行的 48 事件图为 30.160、30.174、30.164 μs/步。前七步回补的 49 事件图为 31.131、30.340、30.328 μs/步。每类都没有通过 3% 门槛。以 56 事件为例，准备耗时中位数 1.776、2.669、3.828 ms，包含各份图的一次首轮运行。分配器峰值最大增量 1、2、4 KiB，不代表 SDK 总显存变化。[准备时间、显存和图间间隙](graph-instances-20261220.csv) 由[脚本](../scripts/graph_instances_20261220.py) 从原始数据计算，提交 94260c0。max_bias 超过 0.05 的行仅比较结构。
+
+**第二组 · 图准备能否在短训练窗口内摊销**
+
+- **02.203～206**　同样的核依次从 Python 直接提交、每窗用 torch.cuda.graph 新建、复用已捕获图。每种方法先预热 8 步，四种子每种步数各七轮，打乱步数与方法顺序。测主机开始至流同步返回，不含数据、上下文初始化、状态重置、检查及图析构。8 步完整 dW 分别用 284.0、811.0、257.1 μs，双行回补分别用 265.1、781.1、246.5 μs。已有图在短窗里能节省提交时间。每次新建图在 8～512 步七个测点都未达到加速判据，512 步两种策略为 0.9926×、0.9727×。02.206 的直接路径平均追踪偏差约 23.8%，不能据此估算实际主机损失。
+- **02.207～208**　全双行回补，在已同步和预热的独立流上，显式 capture_begin/end 比同轮上下文管理器省去部分准备时间。8 步整窗由 977.2 降到 518.8 μs，仍慢于直接提交的 278.6 μs。显式新建 512 步为 0.9827×。多流并发未测，不能据此假定两套捕获路径可任意替换。稳态直接与重放均有 48 个事件，直接提交追踪偏差约 26.5%。
+
+**第三组 · 从步号定位 AdamW 偏差校正的回退**
+
+- **02.209～212**　原 02.95 的表长为 256，训练步号从 1 起，所以 768 步中有 513 步回退到双精度幂函数。固定学习率和 β，把表长扩至 769 就能覆盖最后一步，占 6152 字节。完整 dW 配 769 项为 1.0524×，双行回补配 1024 项为 1.0549×。在 02.212，768 项表的最终归约与校正核在第 512～767 步平均 2.125 μs，末步回到 4.510 μs。769 项则为 2.255 与 2.240 μs。两次末步采样用于核对边界，稳态速度以常规计时为准。
+- **02.213～216**　同次四配置对照。完整基线 33.156 μs，单独扩表 31.872 μs，单独回补 30.528 μs，联合 29.201 μs。组合比两个单项节省之和多 0.043 μs，占基线 0.13%。再反转候选清单以同一组种子复验，组合 28.854 μs，节省量与两单项之和只差 0.016 μs。两轮组合分别为 **1.1355×、1.1427×**，四次构建均过 1.10。只复验了顺序影响，没有增加独立种子。填表在稳态计时外，若步数超过索引范围仍将回退。
+
+![两项改动的同轮实测与第 256 步的校正耗时](adam-factorial-20261220.svg)
+
+[查表分段](adam-lookup-20261220.csv) 和[组合收益](adam-factorial-20261220.csv) 见 45ca923 的[复算脚本](../scripts/adam_lookup_20261220.py)，[绘图脚本](../scripts/plot_adam_lookup_20261220.py) 见 f7ee114。分段时间只纳入偏差不超过 5% 的构建，缺失处为空。按方案编号和实际探针核对表长，避免反转顺序造成误配。
+
+**核验与计数**　稳态在步 8、32、128、256、512、640、672、704、736、768 检查 dW、优化器状态、发布权重和八份 dX。相同拆分与原始逐步参考逐字节一致，dX 对同一 BF16 残差和权重的 FP64 参考最大相对 L2 为 0.1668%。四种子的留出 MSE 末五点中位配对比为 0.9944～1.0072。短窗逐个和同种子、同长度的直接提交参考核对末态。只测单卡合成单层训练，不能据此承诺实际多层网络的吞吐或收敛。
+
+新增 1320 组稳态检查与 1960 组短窗末态、66 组追踪。1980 个稳态窗加 1960 个短窗，合计 5415360 次计时 GEMM，追踪另计 50688 步、326208 个事件。[跨课次验证](../tests/test_ppu_graph_lookup.py) 核对所有状态、图间间隔、表长和倒序。f08b540 [累计 410 轮](overnight-20261220-r01-410.csv) 由 `python3 -B scripts/audit_overnight_20261220.py --last 216` 重建，共 34008 组常规核验、280 组转置、2530 组追踪、325188 窗、42775596 次计时 GEMM。实验仓库 413 项测试通过。AiInfraKB 本地提交 c0c6a85 关联未审批草稿 0319、0323、0411 等，新增私有草稿 0423～0442，inbox 校验和 441 项测试通过。未推送。06:05 复核原节点无计算进程或在途实验。
+
+## 下一轮 · 02.217
+
+此前生成八份 dX，但尚未在实际上一层反向中消费。先固定 512→512→256 的两层无偏置线性网络，使用同样的八步混合输入，两个权重共享一次全局梯度裁剪。将第二层残差乘旧权重得到的 BF16 dX 直接用作第一层输出梯度，两层梯度都完成后才更新权重。先用逐步框架参考建立稳态、图重放与全局裁剪正确性对照，再把扩表和第二层双行回补逐项迁入。预先区分训练步吞吐、末段误差和逐层核时间，观察单层 13%～14% 的相对收益在整步里保留多少。
