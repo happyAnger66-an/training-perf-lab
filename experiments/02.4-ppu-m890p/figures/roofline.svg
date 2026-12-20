@@ -5,6 +5,7 @@
 <text x="44" y="39" font-weight="bold" font-size="23">BF16 throughput vs. arithmetic intensity</text>
 <text x="44" y="66">K = N = 4096 · Fixed weights · Dashed lines use 1 GiB copy and 8192 GEMM</text>
 <text x="42" y="98">TFLOP/s</text>
+<text x="161" y="98" font-weight="bold" fill="#09675f">Throughput ratio = H200 / ZW-M890P</text>
 <path d="M88 409.0 H820" stroke="#d3deea"/><text x="72" y="414.0" text-anchor="end">0</text>
 <path d="M88 336.0 H820" stroke="#d3deea"/><text x="72" y="341.0" text-anchor="end">200</text>
 <path d="M88 263.0 H820" stroke="#d3deea"/><text x="72" y="268.0" text-anchor="end">400</text>
@@ -20,14 +21,22 @@
 <text x="450" y="467" text-anchor="middle">Arithmetic intensity (FLOP/byte, log₂)</text>
 <path d="M88 360.01205936 L371.89 163.20 H820" stroke="#2455ae" fill="none" stroke-width="2.4" stroke-dasharray="6 5"/>
 <circle cx="552" cy="93" r="5" fill="#2455ae"/><text x="564" y="98" fill="#2455ae">H200</text>
-<circle cx="204.58" cy="367.76" r="5" fill="#2455ae"/><text x="204.58" y="355.76" text-anchor="middle" fill="#2455ae">M=64</text>
-<circle cx="433.27" cy="284.42" r="5" fill="#2455ae"/><text x="433.27" y="272.42" text-anchor="middle" fill="#2455ae">M=256</text>
-<circle cx="626.63" cy="178.53" r="5" fill="#2455ae"/><text x="626.63" y="200.53" text-anchor="middle" fill="#2455ae">M=1024</text>
-<circle cx="748.63" cy="137.12" r="5" fill="#2455ae"/><text x="748.63" y="125.12" text-anchor="middle" fill="#2455ae">M=4096</text>
 <path d="M88 380.70171936 L355.01 280.00 H820" stroke="#b34322" fill="none" stroke-width="2.4" stroke-dasharray="6 5"/>
 <circle cx="690" cy="93" r="5" fill="#b34322"/><text x="702" y="98" fill="#b34322">ZW-M890P</text>
-<circle cx="204.58" cy="384.89" r="5" fill="#b34322"/><text x="204.58" y="406.89" text-anchor="middle" fill="#b34322">M=64</text>
-<circle cx="433.27" cy="351.62" r="5" fill="#b34322"/><text x="433.27" y="373.62" text-anchor="middle" fill="#b34322">M=256</text>
-<circle cx="626.63" cy="311.57" r="5" fill="#b34322"/><text x="626.63" y="333.57" text-anchor="middle" fill="#b34322">M=1024</text>
-<circle cx="748.63" cy="292.15" r="5" fill="#b34322"/><text x="748.63" y="314.15" text-anchor="middle" fill="#b34322">M=4096</text>
+<path d="M204.58 367.76 V384.89 M204.58 376.32 h14" stroke="#7a939e" stroke-width="1.6" fill="none"/>
+<circle cx="204.58" cy="367.76" r="5" fill="#2455ae"/>
+<circle cx="204.58" cy="384.89" r="5" fill="#b34322"/>
+<g transform="translate(218.58 376.32)" text-anchor="middle"><rect y="-23" width="84" height="46" rx="6" fill="#e2f3ef" stroke="#b5dcd3"/><text x="42" y="-5" font-size="13">M=64</text><text x="42" y="15" font-size="18" font-weight="bold" fill="#09675f">1.71×</text></g>
+<path d="M433.27 284.42 V351.62 M433.27 318.02 h14" stroke="#7a939e" stroke-width="1.6" fill="none"/>
+<circle cx="433.27" cy="284.42" r="5" fill="#2455ae"/>
+<circle cx="433.27" cy="351.62" r="5" fill="#b34322"/>
+<g transform="translate(447.27 318.02)" text-anchor="middle"><rect y="-23" width="84" height="46" rx="6" fill="#e2f3ef" stroke="#b5dcd3"/><text x="42" y="-5" font-size="13">M=256</text><text x="42" y="15" font-size="18" font-weight="bold" fill="#09675f">2.17×</text></g>
+<path d="M626.63 178.53 V311.57 M626.63 245.05 h14" stroke="#7a939e" stroke-width="1.6" fill="none"/>
+<circle cx="626.63" cy="178.53" r="5" fill="#2455ae"/>
+<circle cx="626.63" cy="311.57" r="5" fill="#b34322"/>
+<g transform="translate(640.63 245.05)" text-anchor="middle"><rect y="-23" width="84" height="46" rx="6" fill="#e2f3ef" stroke="#b5dcd3"/><text x="42" y="-5" font-size="13">M=1024</text><text x="42" y="15" font-size="18" font-weight="bold" fill="#09675f">2.37×</text></g>
+<path d="M748.63 137.12 V292.15 M748.63 214.63 h14" stroke="#7a939e" stroke-width="1.6" fill="none"/>
+<circle cx="748.63" cy="137.12" r="5" fill="#2455ae"/>
+<circle cx="748.63" cy="292.15" r="5" fill="#b34322"/>
+<g transform="translate(762.63 214.63)" text-anchor="middle"><rect y="-23" width="84" height="46" rx="6" fill="#e2f3ef" stroke="#b5dcd3"/><text x="42" y="-5" font-size="13">M=4096</text><text x="42" y="15" font-size="18" font-weight="bold" fill="#09675f">2.33×</text></g>
 </g></svg>
