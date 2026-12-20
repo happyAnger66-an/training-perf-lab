@@ -155,6 +155,7 @@ bash experiments/01-gemm/run.sh
 | [02.128 逐步确认两次设备内复制](experiments/02.128-ppu-train-pack-trace/README.md) | [逐步追踪](experiments/02.128-ppu-train-pack-trace/scripts/trace.py) | [两次独立构建](experiments/02.128-ppu-train-pack-trace/data/) | [实测与适用范围](experiments/02.128-ppu-train-pack-trace/reports/results.md) |
 | [02.129 只多算 32 行已能获得约 15% 加速](experiments/02.129-ppu-train-pad-sweep/README.md) | [闭环训练](experiments/02.129-ppu-train-pad-sweep/scripts/variants.py) | [两次独立构建](experiments/02.129-ppu-train-pad-sweep/data/) | [实测与适用范围](experiments/02.129-ppu-train-pad-sweep/reports/results.md) |
 | [02.130 前向少一次归约，分块仍影响速度](experiments/02.130-ppu-train-pad-sweep-trace/README.md) | [逐步追踪](experiments/02.130-ppu-train-pad-sweep-trace/scripts/trace.py) | [两次独立构建](experiments/02.130-ppu-train-pad-sweep-trace/data/) | [实测与适用范围](experiments/02.130-ppu-train-pad-sweep-trace/reports/results.md) |
+| [02.131 合并复制后仍需限制反向的行数](experiments/02.131-ppu-train-pack-fused/README.md) | [闭环训练](experiments/02.131-ppu-train-pack-fused/scripts/variants.py) | [两次独立构建](experiments/02.131-ppu-train-pack-fused/data/) | [实测与适用范围](experiments/02.131-ppu-train-pack-fused/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
