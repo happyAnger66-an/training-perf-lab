@@ -139,6 +139,7 @@ bash experiments/01-gemm/run.sh
 | [02.112 PPU 行数迁移追踪](experiments/02.112-ppu-train-lt-tokens-trace/README.md) | [归约和复制](experiments/02.112-ppu-train-lt-tokens-trace/scripts/trace.py) | [两次独立构建](experiments/02.112-ppu-train-lt-tokens-trace/data/) | [512 行多一次前向归约](experiments/02.112-ppu-train-lt-tokens-trace/reports/results.md) |
 | [02.113 PPU 大矩阵闭环](experiments/02.113-ppu-train-lt-wide/README.md) | [前向与反向](experiments/02.113-ppu-train-lt-wide/scripts/wide.py) | [两次独立构建](experiments/02.113-ppu-train-lt-wide/data/) | [Lt 整步时间比未过 1.03](experiments/02.113-ppu-train-lt-wide/reports/results.md) |
 | [02.114 PPU 大矩阵更新追踪](experiments/02.114-ppu-train-lt-wide-trace/README.md) | [逐步网格核验](experiments/02.114-ppu-train-lt-wide-trace/scripts/trace.py) | [两次独立构建](experiments/02.114-ppu-train-lt-wide-trace/data/) | [更新占 Lt 图跨度约 51% 至 61%](experiments/02.114-ppu-train-lt-wide-trace/reports/results.md) |
+| [02.115 PPU 梯度最后一次使用](experiments/02.115-ppu-train-dw-store/README.md) | [寄存器裁剪](experiments/02.115-ppu-train-dw-store/scripts/publish.py) | [两次独立构建](experiments/02.115-ppu-train-dw-store/data/) | [省略写回节省约 24～26 μs](experiments/02.115-ppu-train-dw-store/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
