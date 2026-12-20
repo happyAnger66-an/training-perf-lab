@@ -141,6 +141,7 @@ bash experiments/01-gemm/run.sh
 | [02.114 PPU 大矩阵更新追踪](experiments/02.114-ppu-train-lt-wide-trace/README.md) | [逐步网格核验](experiments/02.114-ppu-train-lt-wide-trace/scripts/trace.py) | [两次独立构建](experiments/02.114-ppu-train-lt-wide-trace/data/) | [更新占 Lt 图跨度约 51% 至 61%](experiments/02.114-ppu-train-lt-wide-trace/reports/results.md) |
 | [02.115 PPU 梯度最后一次使用](experiments/02.115-ppu-train-dw-store/README.md) | [寄存器裁剪](experiments/02.115-ppu-train-dw-store/scripts/publish.py) | [两次独立构建](experiments/02.115-ppu-train-dw-store/data/) | [省略写回节省约 24～26 μs](experiments/02.115-ppu-train-dw-store/reports/results.md) |
 | [02.116 PPU 梯度写回追踪](experiments/02.116-ppu-train-dw-store-trace/README.md) | [逐核对照](experiments/02.116-ppu-train-dw-store-trace/scripts/trace.py) | [两次独立构建](experiments/02.116-ppu-train-dw-store-trace/data/) | [同核数下更新约省 22.7 μs](experiments/02.116-ppu-train-dw-store-trace/reports/results.md) |
+| [02.117 PPU 残差闭环反馈](experiments/02.117-ppu-train-rounding-feedback/README.md) | [配对与独立训练](experiments/02.117-ppu-train-rounding-feedback/scripts/feedback.py) | [两次独立构建](experiments/02.117-ppu-train-rounding-feedback/data/) | [局部误差与留出损失不成比例](experiments/02.117-ppu-train-rounding-feedback/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
