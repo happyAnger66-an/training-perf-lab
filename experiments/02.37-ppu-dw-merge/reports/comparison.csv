@@ -1,0 +1,4 @@
+t,h,o,tag,direct_us,split_us,fused_us,direct_over_split,direct_over_split_gate,direct_over_fused,direct_over_fused_gate,split_over_fused,split_over_fused_gate
+128,4096,8192,both,1147.857515,1142.9637375,1039.394975,1.00428165596,inconclusive,1.1043516109,faster,1.09964331654,faster
+256,4096,8192,both,1261.2674825,1248.7537575,1146.6687325,1.01002097085,inconclusive,1.0999405903,faster,1.08902747769,faster
+1024,4096,8192,both,1802.645,1795.165,1692.3850175,1.0041667479,inconclusive,1.06515064915,faster,1.0607308511,faster
