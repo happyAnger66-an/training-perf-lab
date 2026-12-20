@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="704" viewBox="0 0 1024 704">
+<rect width="1024" height="704" fill="#fafbfd"/>
+<g font-family="system-ui,sans-serif" fill="#142d48">
+<text x="32" y="40" font-size="25" fill="#142d48" text-anchor="start">512 个有效样本，如何减少单步时间？</text>
+<text x="32" y="72" font-size="16" fill="#142d48" text-anchor="start">ZW-M890P  ·  BF16 线性层 512 → 256  ·  各行相对同轮 t512，点为两次独立构建</text>
+<rect x="350.0" y="112" width="1.5" height="315" fill="#d8e1eb"/>
+<text x="350.0" y="105" font-size="14" fill="#142d48" text-anchor="middle">0.90×</text>
+<rect x="444.9999999999999" y="112" width="1.5" height="315" fill="#d8e1eb"/>
+<text x="444.9999999999999" y="105" font-size="14" fill="#142d48" text-anchor="middle">0.95×</text>
+<rect x="540.0" y="112" width="1.5" height="315" fill="#354d66"/>
+<text x="540.0" y="105" font-size="14" fill="#142d48" text-anchor="middle">1.00×</text>
+<rect x="635.0000000000001" y="112" width="1.5" height="315" fill="#d8e1eb"/>
+<text x="635.0000000000001" y="105" font-size="14" fill="#142d48" text-anchor="middle">1.05×</text>
+<rect x="730.0000000000002" y="112" width="1.5" height="315" fill="#d8e1eb"/>
+<text x="730.0000000000002" y="105" font-size="14" fill="#142d48" text-anchor="middle">1.10×</text>
+<rect x="824.9999999999998" y="112" width="1.5" height="315" fill="#d8e1eb"/>
+<text x="824.9999999999998" y="105" font-size="14" fill="#142d48" text-anchor="middle">1.15×</text>
+<rect x="920.0" y="112" width="1.5" height="315" fill="#d8e1eb"/>
+<text x="920.0" y="105" font-size="14" fill="#142d48" text-anchor="middle">1.20×</text>
+<text x="32" y="136" font-size="14" fill="#60728a" text-anchor="start">02.127</text>
+<text x="100" y="136" font-size="15" fill="#142d48" text-anchor="start">静态补到 1024</text>
+<rect x="540" y="125" width="82.67246130599983" height="12" fill="#047967"/>
+<circle cx="615.0331987370001" cy="127" r="4" fill="#153454" stroke="#fff"/>
+<circle cx="630.529438548" cy="135" r="4" fill="#153454" stroke="#fff"/>
+<text x="992" y="137" font-size="17" fill="#047967" text-anchor="end">1.0435×</text>
+<text x="32" y="175" font-size="14" fill="#60728a" text-anchor="start">02.127</text>
+<text x="100" y="175" font-size="15" fill="#142d48" text-anchor="start">每步复制两次到 1024</text>
+<rect x="407.5847516209" y="164" width="132.41524837909998" height="12" fill="#b54524"/>
+<circle cx="395.78015034489994" cy="166" r="4" fill="#153454" stroke="#fff"/>
+<circle cx="419.79603400979994" cy="174" r="4" fill="#153454" stroke="#fff"/>
+<text x="992" y="176" font-size="17" fill="#b54524" text-anchor="end">0.9303×</text>
+<text x="32" y="214" font-size="14" fill="#60728a" text-anchor="start">02.135</text>
+<text x="100" y="214" font-size="15" fill="#142d48" text-anchor="start">静态补到 513</text>
+<rect x="540" y="203" width="284.18985842999996" height="12" fill="#047967"/>
+<circle cx="822.3921437139999" cy="205" r="4" fill="#153454" stroke="#fff"/>
+<circle cx="825.9942846110002" cy="213" r="4" fill="#153454" stroke="#fff"/>
+<text x="992" y="215" font-size="17" fill="#047967" text-anchor="end">1.1496×</text>
+<text x="32" y="253" font-size="14" fill="#60728a" text-anchor="start">02.133</text>
+<text x="100" y="253" font-size="15" fill="#142d48" text-anchor="start">每步复制两次到 544</text>
+<rect x="540" y="242" width="37.524937357000226" height="12" fill="#897140"/>
+<circle cx="578.750889006" cy="244" r="4" fill="#153454" stroke="#fff"/>
+<circle cx="576.3000445780002" cy="252" r="4" fill="#153454" stroke="#fff"/>
+<text x="992" y="254" font-size="17" fill="#897140" text-anchor="end">1.0197×</text>
+<text x="32" y="292" font-size="14" fill="#60728a" text-anchor="start">02.133</text>
+<text x="100" y="292" font-size="15" fill="#142d48" text-anchor="start">单个核复制到 544</text>
+<rect x="540" y="281" width="134.90512378699987" height="12" fill="#047967"/>
+<circle cx="677.7757631259999" cy="283" r="4" fill="#153454" stroke="#fff"/>
+<circle cx="672.0414147739999" cy="291" r="4" fill="#153454" stroke="#fff"/>
+<text x="992" y="293" font-size="17" fill="#047967" text-anchor="end">1.0710×</text>
+<text x="32" y="331" font-size="14" fill="#60728a" text-anchor="start">02.137</text>
+<text x="100" y="331" font-size="15" fill="#142d48" text-anchor="start">使用连续数据的 544 行视图</text>
+<rect x="540" y="320" width="313.5551668989998" height="12" fill="#047967"/>
+<circle cx="853.9774058940002" cy="322" r="4" fill="#153454" stroke="#fff"/>
+<circle cx="853.1410200039999" cy="330" r="4" fill="#153454" stroke="#fff"/>
+<text x="992" y="332" font-size="17" fill="#047967" text-anchor="end">1.1650×</text>
+<text x="32" y="370" font-size="14" fill="#60728a" text-anchor="start">02.141</text>
+<text x="100" y="370" font-size="15" fill="#142d48" text-anchor="start">513 行视图，计算 dX</text>
+<rect x="540" y="359" width="257.7373814220001" height="12" fill="#047967"/>
+<circle cx="800.0801085539999" cy="361" r="4" fill="#153454" stroke="#fff"/>
+<circle cx="795.3849533650001" cy="369" r="4" fill="#153454" stroke="#fff"/>
+<text x="992" y="371" font-size="17" fill="#047967" text-anchor="end">1.1357×</text>
+<text x="32" y="409" font-size="14" fill="#60728a" text-anchor="start">02.143</text>
+<text x="100" y="409" font-size="15" fill="#142d48" text-anchor="start">513 行视图，保留八份 dX</text>
+<rect x="540" y="398" width="263.69442567700025" height="12" fill="#047967"/>
+<circle cx="804.0213129819999" cy="400" r="4" fill="#153454" stroke="#fff"/>
+<circle cx="803.37488039" cy="408" r="4" fill="#153454" stroke="#fff"/>
+<text x="992" y="410" font-size="17" fill="#047967" text-anchor="end">1.1388×</text>
+<rect x="32" y="442" width="960" height="1" fill="#bbcbdc"/>
+<text x="32" y="479" font-size="21" fill="#142d48" text-anchor="start">连续八批的末批如何借一行？</text>
+<text x="32" y="508" font-size="16" fill="#142d48" text-anchor="start">同一任务的 X 和标签各有 4096 行。末批前向向前借一行，反向丢弃第一个残差。</text>
+<rect x="226" y="530" width="92" height="44" fill="#ffddaa"/>
+<rect x="318" y="530" width="674" height="44" fill="#bae7df"/>
+<text x="32" y="557" font-size="16" fill="#142d48" text-anchor="start">前向 513 行</text>
+<text x="272" y="557" font-size="16" fill="#142d48" text-anchor="middle">3583</text>
+<text x="655" y="557" font-size="16" fill="#142d48" text-anchor="middle">有效行 [3584, 4096)</text>
+<rect x="318" y="591" width="674" height="44" fill="#175c72"/>
+<text x="32" y="618" font-size="16" fill="#142d48" text-anchor="start">反向 512 行</text>
+<text x="272" y="618" font-size="16" fill="#a04729" text-anchor="middle">丢弃</text>
+<text x="655" y="618" font-size="16" fill="white" text-anchor="middle">只取残差 [1, 513)，与原始 512 行一一对应</text>
+<text x="32" y="674" font-size="15" fill="#556b83" text-anchor="start">示意图未按比例绘制。相邻行须已就绪且可合法读取，运算须逐行独立。</text>
+</g></svg>
