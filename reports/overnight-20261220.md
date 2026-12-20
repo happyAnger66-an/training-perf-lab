@@ -434,3 +434,45 @@ for p in (4, 16, 64, 256):
 ```
 
 用独立分配、预生成的 FP32 参数梯度，保持总量和离群样本不变。默认列表、逐个、预分配缓冲打包后整桶裁剪再写回、直接在离散地址上归约和缩放。先做纯后处理，把打包和回写都纳入计时，验证所有原始地址、同一全局范数和每个梯度。再考虑上游直接写入梯度桶能否节省两次移动。大列表采用独立未追踪设备事件和主机同步时间交叉验证。
+
+## 第 147～162 轮 · 独立参数梯度、地址轮换与 AdamW 更新
+
+北京时间 12 月 21 日 02:49～03:07。仅用原分配 ZW-M890P 主节点空闲卡 7，每批查节点、SDK、计算进程和占用，独立目录串行限时运行，脱敏收回后校验。SDK 2.2.1-184ee6、兼容库 130000、PyTorch 2.13.0。BF16 输入，T=512、O=H=4096，原地更新 64 MiB FP32 梯度。全局 L2 上限 8192，epsilon 1e−6。
+
+独立构建 A 42/43、B 142/143，五轮随机顺序、各四次预热、七窗单次，逐层中位；时间比两构建均 >1.03 且四种子同向判快，均 <0.97 且同向判慢。以下 02.85～88 只计后处理，另测一次主机同步时间。02.89～92 的表格倍数为包含 dW 的局部链路，同时保留后处理计时。输入和状态恢复不在窗内。独立追踪构建 42/142，四次预热、连续四次，列出原始设备事件数（含恢复）与最大绝对跨度偏差（扣除恢复），超 5% 时限制归因。
+
+|轮次|目标与原始数据|核验组数|结果|提交与报告|
+|---:|---|---:|---|---|
+|147|[02.85 A](../experiments/02.85-ppu-clip-scatter/data/measure/) 独立梯度直接裁剪|80|默认/direct 2.3751～5.2547×，pack/direct 1.9860～2.0261×|[28e4b69](../experiments/02.85-ppu-clip-scatter/reports/results.md)|
+|148|[02.85 B](../experiments/02.85-ppu-clip-scatter/data/replicate/) 独立梯度直接裁剪|80|默认/direct 2.3761～5.3148×，pack/direct 1.9912～2.0266×|[28e4b69](../experiments/02.85-ppu-clip-scatter/reports/results.md)|
+|149|[02.86 A](../experiments/02.86-ppu-clip-scatter-trace/data/measure/) 分离搬运与写回|20|3352 个事件，默认大列表偏差 69.40%|[e03366d](../experiments/02.86-ppu-clip-scatter-trace/reports/results.md)|
+|150|[02.86 B](../experiments/02.86-ppu-clip-scatter-trace/data/replicate/) 分离搬运与写回|20|3352 个事件，默认大列表偏差 69.63%|[e03366d](../experiments/02.86-ppu-clip-scatter-trace/reports/results.md)|
+|151|[02.87 A](../experiments/02.87-ppu-clip-refresh/data/measure/) 变长梯度轮换地址|80|默认/重建 2.1983～4.6396×，重建/缓存 1.0848～1.1202×|[1cbd129](../experiments/02.87-ppu-clip-refresh/reports/results.md)|
+|152|[02.87 B](../experiments/02.87-ppu-clip-refresh/data/replicate/) 变长梯度轮换地址|80|默认/重建 2.1777～4.6803×，重建/缓存 1.0926～1.1156×|[1cbd129](../experiments/02.87-ppu-clip-refresh/reports/results.md)|
+|153|[02.88 A](../experiments/02.88-ppu-clip-refresh-trace/data/measure/) 指针传输与地址展开|20|468 个事件，默认大列表偏差 73.41%|[9c3a12c](../experiments/02.88-ppu-clip-refresh-trace/reports/results.md)|
+|154|[02.88 B](../experiments/02.88-ppu-clip-refresh-trace/data/replicate/) 指针传输与地址展开|20|468 个事件，默认大列表偏差 87.03%|[9c3a12c](../experiments/02.88-ppu-clip-refresh-trace/reports/results.md)|
+|155|[02.89 A](../experiments/02.89-ppu-clip-adamw/data/measure/) 裁剪 + AdamW 单步|48|默认/融合 2.0633～2.0683×，自定义分离/融合 1.0881～1.0888×|[03b1e5d](../experiments/02.89-ppu-clip-adamw/reports/results.md)|
+|156|[02.89 B](../experiments/02.89-ppu-clip-adamw/data/replicate/) 裁剪 + AdamW 单步|48|默认/融合 2.0647～2.0724×，自定义分离/融合 1.0877～1.0894×|[03b1e5d](../experiments/02.89-ppu-clip-adamw/reports/results.md)|
+|157|[02.90 A](../experiments/02.90-ppu-clip-adamw-trace/data/measure/) 缩放和更新分段|12|552 个事件，偏差 0.95%|[12db75f](../experiments/02.90-ppu-clip-adamw-trace/reports/results.md)|
+|158|[02.90 B](../experiments/02.90-ppu-clip-adamw-trace/data/replicate/) 缩放和更新分段|12|552 个事件，偏差 0.69%|[12db75f](../experiments/02.90-ppu-clip-adamw-trace/reports/results.md)|
+|159|[02.91 A](../experiments/02.91-ppu-adamw-weight-copy/data/measure/) 更新同时写出 BF16 权重|36|默认/双写 2.1226～2.1230×，独立转换/双写 1.1002～1.1007×|[34577b7](../experiments/02.91-ppu-adamw-weight-copy/reports/results.md)|
+|160|[02.91 B](../experiments/02.91-ppu-adamw-weight-copy/data/replicate/) 更新同时写出 BF16 权重|36|默认/双写 2.1200～2.1216×，独立转换/双写 1.0993～1.1006×|[34577b7](../experiments/02.91-ppu-adamw-weight-copy/reports/results.md)|
+|161|[02.92 A](../experiments/02.92-ppu-adamw-weight-copy-trace/data/measure/) 更新与转换分段|9|444 个事件，偏差 0.53%|[b73d06e](../experiments/02.92-ppu-adamw-weight-copy-trace/reports/results.md)|
+|162|[02.92 B](../experiments/02.92-ppu-adamw-weight-copy-trace/data/replicate/) 更新与转换分段|9|444 个事件，偏差 0.88%|[b73d06e](../experiments/02.92-ppu-adamw-weight-copy-trace/reports/results.md)|
+
+### 数据解释
+
+- 02.85～86 验证了上一轮的打包成本预算。独立分配的 16 个梯度上，默认列表 268.34 μs，打包后用框架裁剪并拆回 332.07 μs，打包后自定义裁剪并拆回 225.48 μs，按行直接访问 112.31 μs。打包和拆回约 127 μs，落在 02.81 估算的 55.44 和 162.72 μs 两个上限之间。直接访问无需完整中间桶，但分散缩放比连续写回慢约 16 μs。输出相对 L2 最大 1.02e−7 以内。
+- 02.87～88 改成不同参数长度和两组地址交替。256 个参数逐个验证地址，主机同步延迟从 119.03 升至 142.73 μs，事件时间只差约 0.13 μs。每次重建地址表仍快于默认，但需知道行归属。P=64 重建显式传输和展开仅 3.02 μs，同步主机时间增加 16.68 μs。默认大列表的追踪扰动很大，峰值约 87%，不能以此替代正常计时。所有地址、两侧哨兵和原地输出检查通过。
+- 02.89～90 以相同非零历史矩，从步骤 127 推进到 128，原地保留裁剪结果并更新 FP32 权重和两矩。高斯链路默认裁剪 + 框架融合 AdamW 为 721.44 μs，仅替换裁剪 557.96 μs，再换自定义更新 380.01 μs，最后将缩放并入更新 349.27 μs。融合本身节约约 31 μs。所有输入的两矩相对 L2 最大 1.13e−5 以内，权重改变量相对 L2 最大 6.23e−6 以内。
+- 02.91～92 额外交付 32 MiB BF16 权重，在高斯链路把独立转换版 397.35 μs 降至 361.23 μs。全链相对同输出的框架基线约 2.122×。独立转换与更新内生成的 FP32、BF16 权重均逐位一致。相对 CPU 双精更新再转 FP32 和 BF16 的参考，自定义输出每 16777216 个元素最多 2375 个差异。差异在更新时已经出现。未覆盖多步累积、自动求导版本、完整训练步或模型收敛，不能将这个倍数外推到整轮训练。
+
+### 复核与归档
+
+- 本批新增 488 组常规核验、122 组追踪核验、17080 个计时窗、2940 次计时 GEMM。追踪共 488 次调用，9632 个设备事件，排除恢复后 8640 个。58ce6d6 [累计 162 轮](overnight-20261220-r01-162.csv)，`python3 -B scripts/audit_overnight_20261220.py --last 92`。18584 组常规核验、280 次转置、1740 组追踪核验，295568 个计时窗、3028116 次计时 GEMM。
+- 0e2858a [跨课次检查](../tests/test_ppu_clip_contracts.py) 从原始 JSONL 比较 128 对布局与地址表记录、96 对优化器输出记录，公共误差指标均一致。该检查与设备上的逐位核验分别统计。实验仓库 187 项测试通过。
+- 沿用 AiInfraKB 未审核草稿 kb-0305、0303 的对照思路，新增 kb-0309～0316 私有草稿，提交 55e4a67，lint 和 441 项测试通过。两仓只做本地提交。全部在途实验已完成，未运行保活负载。
+
+## 下一轮 · 02.93
+
+从一次固定步骤更新转到多步精度验证。先用小形状和相同预生成梯度序列，逐步比较框架融合 AdamW、自定义实现和 CPU FP64 参考。覆盖从零状态启动和非零历史矩，记录第 1、2、8、32、128 步梯度、权重、两矩、实际更新量误差，以及 BF16 权重差异率。区分偏差校正、系数舍入和后续累积，保持不同实现输入完全相同。若发现系统性漂移，单独改一个系数或计算精度，再回到 4096×4096 形状做同次速度与追踪复验。明确合成开环梯度和真实训练的区别。
