@@ -117,6 +117,7 @@ bash experiments/01-gemm/run.sh
 | [02.90 PPU AdamW 分段](experiments/02.90-ppu-clip-adamw-trace/README.md) | [归约、缩放、更新](experiments/02.90-ppu-clip-adamw-trace/scripts/trace.py) | [两次独立构建](experiments/02.90-ppu-clip-adamw-trace/data/) | [取消缩放后更新核多约 18 μs](experiments/02.90-ppu-clip-adamw-trace/reports/results.md) |
 | [02.91 PPU AdamW 权重副本](experiments/02.91-ppu-adamw-weight-copy/README.md) | [融合与独立转换](experiments/02.91-ppu-adamw-weight-copy/scripts/weights.py) | [两次独立构建](experiments/02.91-ppu-adamw-weight-copy/data/) | [全链再快约 10%](experiments/02.91-ppu-adamw-weight-copy/reports/results.md) |
 | [02.92 PPU 权重副本分段](experiments/02.92-ppu-adamw-weight-copy-trace/README.md) | [更新与副本](experiments/02.92-ppu-adamw-weight-copy-trace/scripts/trace.py) | [两次独立构建](experiments/02.92-ppu-adamw-weight-copy-trace/data/) | [更新多约 12 μs，省去约 48 μs 转换](experiments/02.92-ppu-adamw-weight-copy-trace/reports/results.md) |
+| [02.93 PPU AdamW 多步精度](experiments/02.93-ppu-adamw-drift/README.md) | [双因素对照](experiments/02.93-ppu-adamw-drift/scripts/drift.py) | [两次独立构建](experiments/02.93-ppu-adamw-drift/data/) | [终点误差缩小 13.8～18.2 倍](experiments/02.93-ppu-adamw-drift/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 

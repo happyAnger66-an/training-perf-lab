@@ -1,0 +1,3 @@
+case,tag,native_us,base_us,wide_us,decay_us,both_us,base_speed,base_gate,wide_speed,wide_gate,decay_speed,decay_gate,both_speed,both_gate,base_over_both_speed,base_over_both_gate
+cold,both,336.513355374,15.1359764859,17.1582815237,15.2436720673,17.2635745257,22.2326822249,faster,19.6122994549,faster,22.0756097277,faster,19.4926812447,faster,0.876757965934,slower
+warm,both,336.497500539,15.1375194546,17.154706642,15.2456446085,17.2589458525,22.229368659,faster,19.6154622495,faster,22.0717135405,faster,19.4969903385,faster,0.877082504571,slower
