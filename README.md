@@ -164,6 +164,7 @@ bash experiments/01-gemm/run.sh
 | [02.137 使用相邻批次的合法行，免除每步打包](experiments/02.137-ppu-train-packed-view/README.md) | [闭环训练](experiments/02.137-ppu-train-packed-view/scripts/variants.py) | [两次独立构建](experiments/02.137-ppu-train-packed-view/data/) | [实测与适用范围](experiments/02.137-ppu-train-packed-view/reports/results.md) |
 | [02.138 借行的核序列和静态填充一致](experiments/02.138-ppu-train-packed-view-trace/README.md) | [逐步追踪](experiments/02.138-ppu-train-packed-view-trace/scripts/trace.py) | [两次独立构建](experiments/02.138-ppu-train-packed-view-trace/data/) | [实测与适用范围](experiments/02.138-ppu-train-packed-view-trace/reports/results.md) |
 | [02.139 加入 dX 计算后借行仍提升约 14%](experiments/02.139-ppu-train-view-dx/README.md) | [闭环训练](experiments/02.139-ppu-train-view-dx/scripts/variants.py) | [两次独立构建](experiments/02.139-ppu-train-view-dx/data/) | [实测与适用范围](experiments/02.139-ppu-train-view-dx/reports/results.md) |
+| [02.140 输入梯度保持同一个发射网格](experiments/02.140-ppu-train-view-dx-trace/README.md) | [逐步追踪](experiments/02.140-ppu-train-view-dx-trace/scripts/trace.py) | [两次独立构建](experiments/02.140-ppu-train-view-dx-trace/data/) | [实测与适用范围](experiments/02.140-ppu-train-view-dx-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
