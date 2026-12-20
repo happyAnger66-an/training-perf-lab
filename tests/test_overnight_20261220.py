@@ -79,3 +79,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,84)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-146.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,18096,280,278488,3025176,1618")
+
+    def test_adamw_snapshot(self):
+        # Count only in-window GEMMs, ignoring extra paired output checks.
+        out=StringIO()
+        M["write"](out,92)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-162.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,18584,280,295568,3028116,1740")
