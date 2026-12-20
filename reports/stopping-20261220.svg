@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="490" viewBox="0 0 1060 490" style="font:14px sans-serif">
+  <rect x="0" y="0" width="1060" height="490" fill="#f6f9fc" />
+  <text x="26" y="37" fill="#192f47" style="font-size:25px;font-weight:700">When is training good enough?</text>
+  <text x="26" y="63" fill="#192f47" style="font-size:14px;font-weight:400">ZW-M890P   /   BF16 two-layer ReLU   /   540 rows per step on average</text>
+  <text x="26" y="105" fill="#192f47" style="font-size:18px;font-weight:700">Validation MSE across 32 teachers</text>
+  <text x="616" y="105" fill="#192f47" style="font-size:18px;font-weight:700">Online stopping time with validation</text>
+  <text x="616" y="132" fill="#192f47" style="font-size:14px;font-weight:400">Drop at 65, check every 8 steps, 8 teachers</text>
+  <line x1="87" y1="384.0" x2="556" y2="384.0" stroke="#cfdbe7" stroke-width="1" stroke-dasharray="none" />
+  <text x="37" y="389.0" fill="#192f47" style="font-size:14px;font-weight:400">0.22</text>
+  <line x1="87" y1="311.5" x2="556" y2="311.5" stroke="#a45020" stroke-width="1" stroke-dasharray="5 3" />
+  <text x="37" y="316.5" fill="#192f47" style="font-size:14px;font-weight:400">0.23</text>
+  <line x1="87" y1="239.0" x2="556" y2="239.0" stroke="#cfdbe7" stroke-width="1" stroke-dasharray="none" />
+  <text x="37" y="244.0" fill="#192f47" style="font-size:14px;font-weight:400">0.24</text>
+  <line x1="87" y1="166.5" x2="556" y2="166.5" stroke="#cfdbe7" stroke-width="1" stroke-dasharray="none" />
+  <text x="37" y="171.5" fill="#192f47" style="font-size:14px;font-weight:400">0.25</text>
+  <text x="76.0" y="407" fill="#192f47" style="font-size:13px;font-weight:400">64</text>
+  <text x="118.11600000000001" y="407" fill="#192f47" style="font-size:13px;font-weight:400">80</text>
+  <text x="152.527" y="407" fill="#192f47" style="font-size:13px;font-weight:400">96</text>
+  <text x="206.824" y="407" fill="#192f47" style="font-size:13px;font-weight:400">128</text>
+  <text x="283.352" y="407" fill="#192f47" style="font-size:13px;font-weight:400">192</text>
+  <text x="337.648" y="407" fill="#192f47" style="font-size:13px;font-weight:400">256</text>
+  <text x="414.176" y="407" fill="#192f47" style="font-size:13px;font-weight:400">384</text>
+  <text x="468.473" y="407" fill="#192f47" style="font-size:13px;font-weight:400">512</text>
+  <text x="545.0" y="407" fill="#192f47" style="font-size:13px;font-weight:400">768</text>
+  <text x="232" y="430" fill="#192f47" style="font-size:14px;font-weight:400">Training steps (log scale)</text>
+  <text x="90" y="135" fill="#2958a6" style="font-size:15px;font-weight:600">Drop at 257</text>
+  <circle cx="87.0" cy="279.054" r="3.5" fill="#2958a6" />
+  <circle cx="129.116" cy="334.037" r="3.5" fill="#2958a6" />
+  <circle cx="163.527" cy="346.983" r="3.5" fill="#2958a6" />
+  <circle cx="192.622" cy="343.451" r="3.5" fill="#2958a6" />
+  <circle cx="217.824" cy="332.049" r="3.5" fill="#2958a6" />
+  <circle cx="240.055" cy="316.826" r="3.5" fill="#2958a6" />
+  <circle cx="259.94" cy="299.945" r="3.5" fill="#2958a6" />
+  <circle cx="294.352" cy="263.575" r="3.5" fill="#2958a6" />
+  <circle cx="348.648" cy="198.48" r="3.5" fill="#2958a6" />
+  <circle cx="425.176" cy="219.554" r="3.5" fill="#2958a6" />
+  <circle cx="479.473" cy="204.993" r="3.5" fill="#2958a6" />
+  <circle cx="556.0" cy="175.792" r="3.5" fill="#2958a6" />
+  <polyline points="87.0,279.054 129.116,334.037 163.527,346.983 192.622,343.451 217.824,332.049 240.055,316.826 259.94,299.945 294.352,263.575 348.648,198.48 425.176,219.554 479.473,204.993 556.0,175.792" stroke="#2958a6" fill="none" stroke-width="2.5" />
+  <text x="275" y="135" fill="#127760" style="font-size:15px;font-weight:600">Drop at 65</text>
+  <circle cx="87.0" cy="279.054" r="3.5" fill="#127760" />
+  <circle cx="129.116" cy="293.894" r="3.5" fill="#127760" />
+  <circle cx="163.527" cy="303.446" r="3.5" fill="#127760" />
+  <circle cx="192.622" cy="311.3" r="3.5" fill="#127760" />
+  <circle cx="217.824" cy="318.31" r="3.5" fill="#127760" />
+  <circle cx="240.055" cy="324.656" r="3.5" fill="#127760" />
+  <circle cx="259.94" cy="330.39" r="3.5" fill="#127760" />
+  <circle cx="294.352" cy="340.126" r="3.5" fill="#127760" />
+  <circle cx="348.648" cy="353.534" r="3.5" fill="#127760" />
+  <circle cx="425.176" cy="362.719" r="3.5" fill="#127760" />
+  <circle cx="479.473" cy="358.203" r="3.5" fill="#127760" />
+  <circle cx="556.0" cy="332.167" r="3.5" fill="#127760" />
+  <polyline points="87.0,279.054 129.116,293.894 163.527,303.446 192.622,311.3 217.824,318.31 240.055,324.656 259.94,330.39 294.352,340.126 348.648,353.534 425.176,362.719 479.473,358.203 556.0,332.167" stroke="#127760" fill="none" stroke-width="2.5" />
+  <text x="420" y="304.5" fill="#a45020" style="font-size:13px;font-weight:400">target 0.23</text>
+  <text x="616" y="182" fill="#192f47" style="font-size:15px;font-weight:600">First hit</text>
+  <text x="812" y="182" fill="#192f47" style="font-size:14px;font-weight:400">6/8 confirmed on test</text>
+  <rect x="616" y="192" width="320" height="20" fill="#dae5ed" />
+  <rect x="616" y="192" width="207.72" height="20" fill="#127760" />
+  <text x="948" y="208" fill="#192f47" style="font-size:15px;font-weight:400">6.491 ms</text>
+  <text x="616" y="263" fill="#192f47" style="font-size:15px;font-weight:600">Two in a row</text>
+  <text x="812" y="263" fill="#192f47" style="font-size:14px;font-weight:400">8/8 confirmed on test</text>
+  <rect x="616" y="273" width="320" height="20" fill="#dae5ed" />
+  <rect x="616" y="273" width="223.71" height="20" fill="#127760" />
+  <text x="948" y="289" fill="#192f47" style="font-size:15px;font-weight:400">6.991 ms</text>
+  <text x="616" y="344" fill="#192f47" style="font-size:15px;font-weight:600">Threshold 0.228</text>
+  <text x="812" y="344" fill="#192f47" style="font-size:14px;font-weight:400">8/8 confirmed on test</text>
+  <rect x="616" y="354" width="320" height="20" fill="#dae5ed" />
+  <rect x="616" y="354" width="271.7" height="20" fill="#127760" />
+  <text x="948" y="370" fill="#192f47" style="font-size:15px;font-weight:400">8.491 ms</text>
+  <text x="616" y="411" fill="#192f47" style="font-size:14px;font-weight:400">Time includes synchronous stopping decisions.</text>
+  <text x="26" y="465" fill="#47607a" style="font-size:14px;font-weight:400">Medians at sampled steps. The independent test set is never used to choose a stopping step.</text>
+</svg>

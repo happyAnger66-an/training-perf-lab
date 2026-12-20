@@ -1,11 +1,11 @@
-"""Audit Dec 20–21 rounds 1–482. Count groups, not individual output tensors."""
+"""Audit Dec 20–21 rounds 1–514. Count groups, not individual output tensors."""
 import csv
 import json
 from pathlib import Path
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-TRACE_ONLY={19,23,25,28,29,30,31,35,38,41,43,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,100,102,104,106,108,110,112,114,116,118,120,122,124,126,128,130,132,134,136,138,140,142,144,146,148,150,152,154,156,158,160,162,164,166,168,170,172,174,176,178,180,182,184,186,188,190,192,194,196,198,200,202,204,206,208,210,212,214,216,218,220,222,224,226,228,230,232,234,236,238,240,242,244,246,248,250,252}
+TRACE_ONLY={19,23,25,28,29,30,31,35,38,41,43,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,100,102,104,106,108,110,112,114,116,118,120,122,124,126,128,130,132,134,136,138,140,142,144,146,148,150,152,154,156,158,160,162,164,166,168,170,172,174,176,178,180,182,184,186,188,190,192,194,196,198,200,202,204,206,208,210,212,214,216,218,220,222,224,226,228,230,232,234,236,238,240,242,244,246,248,250,252,254,256,258,260,262,264,266,268}
 
 
 def counts(n,x):
@@ -22,7 +22,7 @@ def counts(n,x):
             windows+=len(row["us"])
             gemms+=len(row["us"])*row["batch"]*ops[row["mode"]]
         return checks,0,windows,gemms,0
-    if n in (217,219,221,223,225,227,229,231,233,235,237,239,241,243,245,247,249,251):
+    if n in (217,219,221,223,225,227,229,231,233,235,237,239,241,243,245,247,249,251,253,255,257,259,261,263,265,267):
         assert x["batch"]==768 and len(x["us"])==len(x["wall"])==3
         assert x["labels_changed"]==x["inputs_changed"]==x["tail_nonzero"]==0
         checks=x.get("checks",[])
@@ -37,6 +37,19 @@ def counts(n,x):
             if n>=235:
                 assert 0<v["blocked"]<v["dx_checked"] and v["masked_nonzero"]==0
                 assert v["delivery"]>0
+        if n>=253 and checks:
+            # Each timed window compares its complete terminal state to a saved reference.
+            short=x["probe"]["windows"]
+            online=x["probe"].get("online",[])
+            assert bool(online)==(n>=257)
+            assert len(short)%5==len(online)%5==0
+            for v in short+online:
+                assert 0<v["steps"]<=768 and not v["steps"]%8
+                assert v["byte_diff"]==0 and v["elapsed_us"]>0 and v["wall_ns"]>0
+            assert all(r["seen"][-1][0]==r["steps"] for r in online)
+            # Online validation makes two additional GEMM calls per decision.
+            gemms=5*sum(v["steps"] for v in short+online)+2*sum(len(v["seen"]) for v in online)
+            return len(checks)+len(short)+len(online),0,3+len(short)+len(online),3*768*5+gemms,0
         # Two forwards, two parameter gradients, and one intermediate gradient.
         return len(checks),0,3,3*768*5,0
     if n in (117,119,121,123,125,127,129,131,133,135,137,139,141,143,145,147,149,151,153,155,157,159,161,163,165,167,169,171,173,175,177,179,181,183,185,187,189,191,193,195,197,199,201,203,205,207,209,211,213,215):
@@ -226,5 +239,5 @@ def write(out,last=30):
 if __name__=="__main__":
     import argparse
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--last",type=int,choices=(30,36,42,48,56,62,68,76,84,92,100,108,116,126,144,162,178,196,216,234,252),default=30)
+    cli.add_argument("--last",type=int,choices=(30,36,42,48,56,62,68,76,84,92,100,108,116,126,144,162,178,196,216,234,252,268),default=30)
     write(sys.stdout,cli.parse_args().last)

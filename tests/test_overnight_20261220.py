@@ -161,3 +161,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,252)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-482.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,35768,280,327828,52913196,2618")
+
+    def test_stop_snapshot(self):
+        # Add timed training prefixes and exactly two validation GEMMs per decision.
+        out=StringIO()
+        M["write"](out,268)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-514.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,43648,280,336028,63083006,2650")
