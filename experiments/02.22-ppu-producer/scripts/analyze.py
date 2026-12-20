@@ -23,7 +23,7 @@ def timing(vector):
     return (*vector, vector[4]-vector[3])
 
 
-def parse(path,seeds):
+def parse(path,seeds,modes=MODES):
     BASE["verify_device"](path,seeds)
     samples, bounds = {}, {}
     for seed in seeds:
@@ -37,7 +37,7 @@ def parse(path,seeds):
             assert 0 < x["max_g"] <= sh[3] and x["max_g"]*4*sh[0] <= 2**24
             assert len(x["us"]) == 7
             samples[key] = aggregate([timing(v) for v in x["us"]])
-    keys = {(s,sh,v) for s in seeds for sh in SHAPES for v in MODES}
+    keys = {(s,sh,v) for s in seeds for sh in SHAPES for v in modes}
     assert set(samples) == {(*key,r) for key in keys for r in range(1,6)}
     return {k:aggregate([samples[(*k,r)] for r in range(1,6)]) for k in keys}
 
