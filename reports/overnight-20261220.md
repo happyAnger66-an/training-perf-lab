@@ -787,3 +787,61 @@ A 42/43、B 142/143 独立构建，每路径五轮乱序、完整预热一窗、
 ## 下一轮 · 02.163
 
 双外积仍有收益，下一步找出回补行数的上限。保持 H=512、O=256，先固定有效 T=512，在同次实验比较完整 K=512 与 K=511、510、508、504、496 的主 GEMM，分别融合回补 1、2、4、8、16 个外积。这样只改变拆分点，不改变训练样本或前向。逐行 FP32 参考与每个候选配对，检查所有回补样本都在裁剪前计入。追踪区分主 GEMM、外积加局部平方和、剩余更新，观察展开和寄存器压力。再把有效样本数扩大到 515、519、527 等，固定 K=511 复验实际可用区间。避免继续把更多形状无条件套入单个固定模板。
+
+## 第 303～334 轮 · 反向可回补多少行
+
+北京 05:09 起。沿用同一分配节点的 ZW-M890P 卡 7，SDK 2.2.1-184ee6、兼容库 130000、PyTorch 2.13.0。各组运行前核对节点、进程与空闲显存，互斥限时串行。**所有测试都保留 T 行有效样本**。H=512，O=256，前向不借行。基线为 K=T 的完整 dW，候选把主 GEMM 缩到 K=T−R，按样本原顺序融合回补 R 个外积，再求局部平方和、整体裁剪、执行 AdamW。前向和 dX 仍为 T 行。BF16 输入、标签、残差、发布权重和八份 dX，FP32 主权重、两矩和 dW。包含三次 GEMM、裁剪和更新，不含准备数据、捕获、前一层消费与通信。
+
+独立构建 A 为 42/43，B 为 142/143。各配置每种子五轮，预热一窗计三窗，每窗 768 步。设备计时同 T 的基线/候选，两构建均超过 1.03 且四种子方向一致为加速，低于 0.97 同向为退化。追踪每配置另取 42 与 142，各预热一窗、重置再采一窗，相对未追踪偏差超过 5% 的样本只判断结构。表中常规列每轮的检查点数、代表配置设备加速，追踪列终态数、所有配置的事件总量与最大绝对偏差，完整数字和失败案例见各行报告。每课次均有事先计划。
+
+|轮|目标和原始数据|核验组|结果|报告和本地提交|
+|---:|---|---:|---|---|
+|303|[02.163 A](../experiments/02.163-ppu-train-dw-tail-sweep/data/measure/) 固定 512 行|120|t512_16 1.0912×|[a4c36a0](../experiments/02.163-ppu-train-dw-tail-sweep/reports/results.md)|
+|304|[02.163 B](../experiments/02.163-ppu-train-dw-tail-sweep/data/replicate/) 固定 512 行|120|t512_16 1.0923×|[a4c36a0](../experiments/02.163-ppu-train-dw-tail-sweep/reports/results.md)|
+|305|[02.164 A](../experiments/02.164-ppu-train-dw-tail-sweep-trace/data/measure/) 16 行局部核成本|6|33024 事件，最大偏差 1.91%|[530f0c5](../experiments/02.164-ppu-train-dw-tail-sweep-trace/reports/results.md)|
+|306|[02.164 B](../experiments/02.164-ppu-train-dw-tail-sweep-trace/data/replicate/) 16 行局部核成本|6|33024 事件，最大偏差 3.62%|[530f0c5](../experiments/02.164-ppu-train-dw-tail-sweep-trace/reports/results.md)|
+|307|[02.165 A](../experiments/02.165-ppu-train-dw-tail-transfer/data/measure/) 较长样本|120|t527_16 1.1069×|[1c36e06](../experiments/02.165-ppu-train-dw-tail-transfer/reports/results.md)|
+|308|[02.165 B](../experiments/02.165-ppu-train-dw-tail-transfer/data/replicate/) 较长样本|120|t527_16 1.1048×|[1c36e06](../experiments/02.165-ppu-train-dw-tail-transfer/reports/results.md)|
+|309|[02.166 A](../experiments/02.166-ppu-train-dw-tail-transfer-trace/data/measure/) 515～527 行核序列|6|29952 事件，最大偏差 4.97%|[0d47a6b](../experiments/02.166-ppu-train-dw-tail-transfer-trace/reports/results.md)|
+|310|[02.166 B](../experiments/02.166-ppu-train-dw-tail-transfer-trace/data/replicate/) 515～527 行核序列|6|29952 事件，最大偏差 9.02%|[0d47a6b](../experiments/02.166-ppu-train-dw-tail-transfer-trace/reports/results.md)|
+|311|[02.167 A](../experiments/02.167-ppu-train-dw-tail-limit/data/measure/) 回补预算|120|t512_48 1.0187×|[b405f87](../experiments/02.167-ppu-train-dw-tail-limit/reports/results.md)|
+|312|[02.167 B](../experiments/02.167-ppu-train-dw-tail-limit/data/replicate/) 回补预算|120|t512_48 1.0184×|[b405f87](../experiments/02.167-ppu-train-dw-tail-limit/reports/results.md)|
+|313|[02.168 A](../experiments/02.168-ppu-train-dw-tail-limit-trace/data/measure/) 16～64 行开销|6|33024 事件，最大偏差 5.42%|[3ea1fea](../experiments/02.168-ppu-train-dw-tail-limit-trace/reports/results.md)|
+|314|[02.168 B](../experiments/02.168-ppu-train-dw-tail-limit-trace/data/replicate/) 16～64 行开销|6|33024 事件，最大偏差 4.03%|[3ea1fea](../experiments/02.168-ppu-train-dw-tail-limit-trace/reports/results.md)|
+|315|[02.169 A](../experiments/02.169-ppu-train-dw-tail-transfer-limit/data/measure/) 主 GEMM 固定|160|t559_48 1.0213×|[db560cc](../experiments/02.169-ppu-train-dw-tail-transfer-limit/reports/results.md)|
+|316|[02.169 B](../experiments/02.169-ppu-train-dw-tail-transfer-limit/data/replicate/) 主 GEMM 固定|160|t559_48 1.0215×|[db560cc](../experiments/02.169-ppu-train-dw-tail-transfer-limit/reports/results.md)|
+|317|[02.170 A](../experiments/02.170-ppu-train-dw-tail-transfer-limit-trace/data/measure/) 535～575 行网格|8|39936 事件，最大偏差 5.79%|[2743cf5](../experiments/02.170-ppu-train-dw-tail-transfer-limit-trace/reports/results.md)|
+|318|[02.170 B](../experiments/02.170-ppu-train-dw-tail-transfer-limit-trace/data/replicate/) 535～575 行网格|8|39936 事件，最大偏差 8.34%|[2743cf5](../experiments/02.170-ppu-train-dw-tail-transfer-limit-trace/reports/results.md)|
+|319|[02.171 A](../experiments/02.171-ppu-train-dw-tail-unroll/data/measure/) 请求全展开|120|t512_48_48 1.0255×|[792728f](../experiments/02.171-ppu-train-dw-tail-unroll/reports/results.md)|
+|320|[02.171 B](../experiments/02.171-ppu-train-dw-tail-unroll/data/replicate/) 请求全展开|120|t512_48_48 1.0222×|[792728f](../experiments/02.171-ppu-train-dw-tail-unroll/reports/results.md)|
+|321|[02.172 A](../experiments/02.172-ppu-train-dw-tail-unroll-trace/data/measure/) 展开因子|6|33024 事件，最大偏差 3.20%|[0f5d3fb](../experiments/02.172-ppu-train-dw-tail-unroll-trace/reports/results.md)|
+|322|[02.172 B](../experiments/02.172-ppu-train-dw-tail-unroll-trace/data/replicate/) 展开因子|6|33024 事件，最大偏差 5.42%|[0f5d3fb](../experiments/02.172-ppu-train-dw-tail-unroll-trace/reports/results.md)|
+|323|[02.173 A](../experiments/02.173-ppu-train-dw-tail-pair/data/measure/) 两行输入复用|140|t512_48_2 1.0260×|[7ce3c54](../experiments/02.173-ppu-train-dw-tail-pair/reports/results.md)|
+|324|[02.173 B](../experiments/02.173-ppu-train-dw-tail-pair/data/replicate/) 两行输入复用|140|t512_48_2 1.0316×|[7ce3c54](../experiments/02.173-ppu-train-dw-tail-pair/reports/results.md)|
+|325|[02.174 A](../experiments/02.174-ppu-train-dw-tail-pair-trace/data/measure/) 两行映射|7|38400 事件，最大偏差 1.87%|[9779de7](../experiments/02.174-ppu-train-dw-tail-pair-trace/reports/results.md)|
+|326|[02.174 B](../experiments/02.174-ppu-train-dw-tail-pair-trace/data/replicate/) 两行映射|7|38400 事件，最大偏差 4.04%|[9779de7](../experiments/02.174-ppu-train-dw-tail-pair-trace/reports/results.md)|
+|327|[02.175 A](../experiments/02.175-ppu-train-dw-tail-predict/data/measure/) 临界形状|160|t551_40 1.0439×|[f25b453](../experiments/02.175-ppu-train-dw-tail-predict/reports/results.md)|
+|328|[02.175 B](../experiments/02.175-ppu-train-dw-tail-predict/data/replicate/) 临界形状|160|t551_40 1.0424×|[f25b453](../experiments/02.175-ppu-train-dw-tail-predict/reports/results.md)|
+|329|[02.176 A](../experiments/02.176-ppu-train-dw-tail-predict-trace/data/measure/) 边界归约|8|39936 事件，最大偏差 6.95%|[72fe178](../experiments/02.176-ppu-train-dw-tail-predict-trace/reports/results.md)|
+|330|[02.176 B](../experiments/02.176-ppu-train-dw-tail-predict-trace/data/replicate/) 边界归约|8|39936 事件，最大偏差 5.29%|[72fe178](../experiments/02.176-ppu-train-dw-tail-predict-trace/reports/results.md)|
+|331|[02.177 A](../experiments/02.177-ppu-train-dw-tail-prefetch/data/measure/) 显式分组|100|t512_48_16 0.8291×|[7eaf183](../experiments/02.177-ppu-train-dw-tail-prefetch/reports/results.md)|
+|332|[02.177 B](../experiments/02.177-ppu-train-dw-tail-prefetch/data/replicate/) 显式分组|100|t512_48_16 0.8276×|[7eaf183](../experiments/02.177-ppu-train-dw-tail-prefetch/reports/results.md)|
+|333|[02.178 A](../experiments/02.178-ppu-train-dw-tail-prefetch-trace/data/measure/) 分组局部核|5|27648 事件，最大偏差 5.64%|[120f595](../experiments/02.178-ppu-train-dw-tail-prefetch-trace/reports/results.md)|
+|334|[02.178 B](../experiments/02.178-ppu-train-dw-tail-prefetch-trace/data/replicate/) 分组局部核|5|27648 事件，最大偏差 4.71%|[120f595](../experiments/02.178-ppu-train-dw-tail-prefetch-trace/reports/results.md)|
+
+**结果分解**
+
+- **02.163～166**　固定 T=512 时 R=1、2、4、8、16 的整步依次为 1.1339×、1.1292×、1.1261×、1.1164×、1.0917×。R 从 1 增至 16，静态寄存器数从 32 到 64，局部范数核从 1.943 到 3.232 μs。再固定主 GEMM 的 K=511，让真实输入增至 515、519、527 行，整步加速 1.1488×、1.1369×、1.1058×。这三组 dW 从 8×8×3 加归约切换为 8×16×1。
+- **02.167～170**　固定 512 行与固定 K=511 两种实验都显示 R=32 达标、48 未达标、64 轻微变慢但未达到 3% 退化门槛。R=32、48、64 在固定 T 下为 1.0537×、1.0186×、0.9815×，在固定 K 下为 1.0639×、1.0214×、0.9835×。短 dW 均无后续归约。固定 T 的 R=16～64 部分，寄存器数都为 64，局部核从 3.203 增至 6.900 μs。
+- **02.171～172**　固定 T=512、R=48，仅改变请求的循环展开因子 U。U=1、4、8、16、48 分别为 0.7957×、0.9810×、1.0131×、0.6898×、1.0238×。减少展开未恢复收益。U=1 和 16 静态寄存器均为 32，局部核分别要 15.932、23.027 μs，比 U=48 的 5.534 μs 慢。 [两次常规构建的反汇编与复算](../experiments/02.171-ppu-train-dw-tail-unroll/reports/unroll-isa.md) 见 8e9496c。U=8 的 16 条输入加载都在首个 FMA 前，U=16 的 32 条只有 2 条在前，U=48 的 96 条有 19 条在前。这是静态排列，不能直接换算成运行时等待。
+- **02.173～174**　同一 CTA 更新两行 dW，原先 256 个线程各算一行的四列，改成 128 个线程各算两行的四列，复用 X。按原来的 8 组 warp 位置存放 4+4 个部分和，不改变 FP32 加法树。R=32、48、64 时局部核从 4.548、5.769、6.897 缩至 4.116、5.167、6.305 μs，整步只省 0.403、0.334、0.518 μs。相对完整 dW，双行版分别为 1.0647×、1.0288×、1.0010×。
+- **02.175～176**　从 02.165、02.169 的七个点拟合固定 K=511 时的净节省量 4.541047−0.0799688R μs，用完整基线中位 32.74027 μs 估计出 3% 交点 R=44.86。在四个新形状上核对，R=40、44、45、46 时加速分别为 1.0432×、1.0260×、1.0264×、1.0276×。净节省量预测的最大绝对误差 0.194 μs，满足事先 0.25 μs 标准，但 555 行从预测达标变为实测未达标。三项分类正确。[留出预测](dw-tail-prediction-20261220.csv) 与 [拟合脚本](../scripts/dw_tail_prediction_20261220.py) 见 40f1b18。模型适合筛选，临界形状仍要复测。
+- **02.177～178**　检验 02.171 的指令排列线索。固定 T=512、R=48，显式每轮处理 16 行，每组先读 P 行再算。P=1、4、8、16 的 [首条 FMA 前静态输入加载](../experiments/02.177-ppu-train-dw-tail-prefetch/reports/unroll-isa.csv) 分别有 2、5、10、17 条，局部核依次为 15.740、15.023、14.724、13.975 μs。P=16 相对逐行版在 A、B 为 1.0382×、1.0386×，相对完整 dW 却只有 0.8283×。因此不采用该分组实现。未用计数器独立测量流水线停顿。
+
+**正确性与核算**　图执行和逐步参考在第 8、32、128、256、512、640、672、704、736、768 步逐字节一致。参考在计时外用独立 PyTorch FP32 逐行外积补算。每检查点核验八份 dX，在相同权重和 BF16 残差下对 CPU FP64 的最大相对 L2 为 0.1670%。四种子各自的最后五个检查点留出 MSE 中位数配对比为 0.9864～1.0100，均在预设区间。不同分割点可以改变数值轨迹。仍为无偏置单层 768 步实验，不能推出模型收敛、长程稳定性或多卡吞吐。
+
+新增 2080 组常规核验、104 组追踪、3120 个计时窗、7188480 次计时 GEMM。追踪另计 79872 步、549888 个事件。[跨课次测试](../tests/test_ppu_tail_controls.py) 对齐固定形状同拆分的检查点、双行映射、两个版本指令和预测表。4b5d237 [累计 334 轮](overnight-20261220-r01-334.csv) 用 `python3 -B scripts/audit_overnight_20261220.py --last 178` 复算，共 28248 组常规、280 组转置、2340 组追踪，317528 窗、28789356 次计时 GEMM。实验仓库 344 项测试通过。05:25 复查原节点无计算进程、无在途任务。 AiInfraKB 本地提交 d611ce1，关联未审批的 0378、0379、0386、0387 等草稿，新增 0388～0404 共 17 份私有草稿与证据。inbox 校验和 441 项测试通过。无外部推送。
+
+## 下一轮 · 02.179
+
+固定 K=511 的线性模型在 R=44 错判。先在真实 T=551、555、556、557 行直接比较完整 dW、单行核和双行核，检验 02.173 的小幅收益能否使原来未达标的形状通过 3% 门槛。要求相同 T、R 下的检查点和 02.175 逐项匹配，复核临界形状的顺序敏感性。之后转向不同有效行数的混合训练序列，评估按形状选择路径时的图重放和实际节省。避免继续只改一条循环的展开参数。
