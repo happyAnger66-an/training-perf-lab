@@ -316,6 +316,7 @@ bash experiments/01-gemm/run.sh
 | [02.289 从两张图降到一张能否收回复制成本](experiments/02.289-ppu-train-relu-start-289/README.md) | [闭环训练](experiments/02.289-ppu-train-relu-start-289/scripts/variants.py) | [两次独立构建](experiments/02.289-ppu-train-relu-start-289/data/) | [实测与适用范围](experiments/02.289-ppu-train-relu-start-289/reports/results.md) |
 | [02.290 两组输入的复制量与核间隔](experiments/02.290-ppu-train-relu-start-289-trace/README.md) | [逐步追踪](experiments/02.290-ppu-train-relu-start-289-trace/scripts/trace.py) | [两次独立构建](experiments/02.290-ppu-train-relu-start-289-trace/data/) | [实测与适用范围](experiments/02.290-ppu-train-relu-start-289-trace/reports/results.md) |
 | [02.291 四组输入的首窗耗时与复制代价](experiments/02.291-ppu-train-relu-start-291/README.md) | [闭环训练](experiments/02.291-ppu-train-relu-start-291/scripts/variants.py) | [两次独立构建](experiments/02.291-ppu-train-relu-start-291/data/) | [实测与适用范围](experiments/02.291-ppu-train-relu-start-291/reports/results.md) |
+| [02.292 四组输入的直接读取与中转核序](experiments/02.292-ppu-train-relu-start-291-trace/README.md) | [逐步追踪](experiments/02.292-ppu-train-relu-start-291-trace/scripts/trace.py) | [两次独立构建](experiments/02.292-ppu-train-relu-start-291-trace/data/) | [实测与适用范围](experiments/02.292-ppu-train-relu-start-291-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
