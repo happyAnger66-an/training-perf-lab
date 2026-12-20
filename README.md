@@ -213,6 +213,7 @@ bash experiments/01-gemm/run.sh
 | [02.186 逐步重放保留训练步内事件顺序](experiments/02.186-ppu-train-dw-cycle-granularity-trace/README.md) | [逐步追踪](experiments/02.186-ppu-train-dw-cycle-granularity-trace/scripts/trace.py) | [两次独立构建](experiments/02.186-ppu-train-dw-cycle-granularity-trace/data/) | [实测与适用范围](experiments/02.186-ppu-train-dw-cycle-granularity-trace/reports/results.md) |
 | [02.187 四步图能缩短部分训练步，三种策略均未超过 3%](experiments/02.187-ppu-train-dw-cycle-width/README.md) | [闭环训练](experiments/02.187-ppu-train-dw-cycle-width/scripts/variants.py) | [两次独立构建](experiments/02.187-ppu-train-dw-cycle-width/data/) | [实测与适用范围](experiments/02.187-ppu-train-dw-cycle-width/reports/results.md) |
 | [02.188 固定步序时 48 与 49 事件整图的间隔不同](experiments/02.188-ppu-train-dw-cycle-width-trace/README.md) | [逐步追踪](experiments/02.188-ppu-train-dw-cycle-width-trace/scripts/trace.py) | [两次独立构建](experiments/02.188-ppu-train-dw-cycle-width-trace/data/) | [实测与适用范围](experiments/02.188-ppu-train-dw-cycle-width-trace/reports/results.md) |
+| [02.189 完整 dW 分成两张图后五个切分点仅相差 0.058 μs](experiments/02.189-ppu-train-dw-graph-cut/README.md) | [闭环训练](experiments/02.189-ppu-train-dw-graph-cut/scripts/variants.py) | [两次独立构建](experiments/02.189-ppu-train-dw-graph-cut/data/) | [实测与适用范围](experiments/02.189-ppu-train-dw-graph-cut/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
