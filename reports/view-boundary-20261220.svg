@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="770" viewBox="0 0 1060 770">
+<rect width="1060" height="770" fill="#f7fafc"/>
+<g font-family="system-ui,sans-serif" fill="#16334b">
+<text x="35" y="42" fill="#16334b" text-anchor="start" font-size="26">前向借行在哪些形状下有效？</text>
+<text x="35" y="75" fill="#16334b" text-anchor="start" font-size="17">ZW-M890P  ·  BF16 单层训练 512 → 256  ·  每列对比相同有效行数  ·  等距列仅表示测点</text>
+<rect x="95" y="345.00000000000006" width="935" height="1" fill="#d5e0e7"/>
+<text x="84" y="350.00000000000006" fill="#16334b" text-anchor="end" font-size="14">0.95×</text>
+<rect x="95" y="300.0" width="935" height="1" fill="#708598"/>
+<text x="84" y="305.0" fill="#16334b" text-anchor="end" font-size="14">1.00×</text>
+<rect x="95" y="254.99999999999994" width="935" height="1" fill="#d5e0e7"/>
+<text x="84" y="259.99999999999994" fill="#16334b" text-anchor="end" font-size="14">1.05×</text>
+<rect x="95" y="209.99999999999991" width="935" height="1" fill="#d5e0e7"/>
+<text x="84" y="214.99999999999991" fill="#16334b" text-anchor="end" font-size="14">1.10×</text>
+<rect x="95" y="165.00000000000009" width="935" height="1" fill="#d5e0e7"/>
+<text x="84" y="170.00000000000009" fill="#16334b" text-anchor="end" font-size="14">1.15×</text>
+<rect x="95" y="120.00000000000003" width="935" height="1" fill="#d5e0e7"/>
+<text x="84" y="125.00000000000003" fill="#16334b" text-anchor="end" font-size="14">1.20×</text>
+<rect x="109.0" y="300" width="20" height="27.04088658149999" fill="#b15329"/>
+<circle cx="119.0" cy="327.0408865815" r="4" fill="#b15329"/>
+<text x="119.0" y="370" fill="#16334b" text-anchor="middle" font-size="14">256</text>
+<rect x="158.38888888888889" y="179.3675582669999" width="20" height="120.63244173300009" fill="#087564"/>
+<circle cx="168.38888888888889" cy="179.3675582669999" r="4" fill="#087564"/>
+<text x="168.38888888888889" y="370" fill="#16334b" text-anchor="middle" font-size="14">257</text>
+<rect x="207.77777777777777" y="175.79823756599995" width="20" height="124.20176243400005" fill="#087564"/>
+<circle cx="217.77777777777777" cy="175.79823756599995" r="4" fill="#087564"/>
+<text x="217.77777777777777" y="370" fill="#16334b" text-anchor="middle" font-size="14">272</text>
+<rect x="257.16666666666663" y="175.151267553" width="20" height="124.848732447" fill="#087564"/>
+<circle cx="267.16666666666663" cy="175.151267553" r="4" fill="#087564"/>
+<text x="267.16666666666663" y="370" fill="#16334b" text-anchor="middle" font-size="14">288</text>
+<rect x="306.55555555555554" y="173.45479148400005" width="20" height="126.54520851599995" fill="#087564"/>
+<circle cx="316.55555555555554" cy="173.45479148400005" r="4" fill="#087564"/>
+<text x="316.55555555555554" y="370" fill="#16334b" text-anchor="middle" font-size="14">304</text>
+<rect x="355.94444444444446" y="169.70111668199996" width="20" height="130.29888331800004" fill="#087564"/>
+<circle cx="365.94444444444446" cy="169.70111668199996" r="4" fill="#087564"/>
+<text x="365.94444444444446" y="370" fill="#16334b" text-anchor="middle" font-size="14">320</text>
+<rect x="405.3333333333333" y="160.618865106" width="20" height="139.381134894" fill="#087564"/>
+<circle cx="415.3333333333333" cy="160.618865106" r="4" fill="#087564"/>
+<text x="415.3333333333333" y="370" fill="#16334b" text-anchor="middle" font-size="14">384</text>
+<rect x="454.72222222222223" y="165.47422503900003" width="20" height="134.52577496099997" fill="#087564"/>
+<circle cx="464.72222222222223" cy="165.47422503900003" r="4" fill="#087564"/>
+<text x="464.72222222222223" y="370" fill="#16334b" text-anchor="middle" font-size="14">416</text>
+<rect x="504.1111111111111" y="159.34633371300004" width="20" height="140.65366628699996" fill="#087564"/>
+<circle cx="514.1111111111111" cy="159.34633371300004" r="4" fill="#087564"/>
+<text x="514.1111111111111" y="370" fill="#16334b" text-anchor="middle" font-size="14">448</text>
+<rect x="553.5" y="158.3046387750001" width="20" height="141.6953612249999" fill="#087564"/>
+<circle cx="563.5" cy="158.3046387750001" r="4" fill="#087564"/>
+<text x="563.5" y="370" fill="#16334b" text-anchor="middle" font-size="14">480</text>
+<rect x="602.8888888888889" y="156.13475973600006" width="20" height="143.86524026399994" fill="#087564"/>
+<circle cx="612.8888888888889" cy="156.13475973600006" r="4" fill="#087564"/>
+<text x="612.8888888888889" y="370" fill="#16334b" text-anchor="middle" font-size="14">496</text>
+<rect x="652.2777777777778" y="155.13474244800008" width="20" height="144.86525755199992" fill="#087564"/>
+<circle cx="662.2777777777778" cy="155.13474244800008" r="4" fill="#087564"/>
+<text x="662.2777777777778" y="370" fill="#16334b" text-anchor="middle" font-size="14">504</text>
+<rect x="701.6666666666666" y="157.91839217399993" width="20" height="142.08160782600007" fill="#087564"/>
+<circle cx="711.6666666666666" cy="157.91839217399993" r="4" fill="#087564"/>
+<text x="711.6666666666666" y="370" fill="#16334b" text-anchor="middle" font-size="14">505</text>
+<rect x="751.0555555555555" y="155.980365483" width="20" height="144.019634517" fill="#087564"/>
+<circle cx="761.0555555555555" cy="155.980365483" r="4" fill="#087564"/>
+<text x="761.0555555555555" y="370" fill="#16334b" text-anchor="middle" font-size="14">508</text>
+<rect x="800.4444444444445" y="156.00717399899992" width="20" height="143.99282600100008" fill="#087564"/>
+<circle cx="810.4444444444445" cy="156.00717399899992" r="4" fill="#087564"/>
+<text x="810.4444444444445" y="370" fill="#16334b" text-anchor="middle" font-size="14">511</text>
+<rect x="849.8333333333334" y="174.24008595299998" width="20" height="125.75991404700002" fill="#087564"/>
+<circle cx="859.8333333333334" cy="174.24008595299998" r="4" fill="#087564"/>
+<text x="859.8333333333334" y="370" fill="#16334b" text-anchor="middle" font-size="14">512</text>
+<rect x="899.2222222222222" y="299.005532625" width="20" height="1" fill="#b15329"/>
+<circle cx="909.2222222222222" cy="299.005532625" r="4" fill="#b15329"/>
+<text x="909.2222222222222" y="370" fill="#16334b" text-anchor="middle" font-size="14">513</text>
+<rect x="948.6111111111111" y="299.8971643979999" width="20" height="1" fill="#b15329"/>
+<circle cx="958.6111111111111" cy="299.8971643979999" r="4" fill="#b15329"/>
+<text x="958.6111111111111" y="370" fill="#16334b" text-anchor="middle" font-size="14">520</text>
+<rect x="998.0" y="298.966685592" width="20" height="1.0333144080000238" fill="#b15329"/>
+<circle cx="1008.0" cy="298.966685592" r="4" fill="#b15329"/>
+<text x="1008.0" y="370" fill="#16334b" text-anchor="middle" font-size="14">544</text>
+<text x="96" y="405" fill="#16334b" text-anchor="start" font-size="16">绿点表示少一次前向归约，橙点表示归约数不变。横轴为有效行数。</text>
+<text x="96" y="430" fill="#16334b" text-anchor="start" font-size="16">低于 513 行的输入扩到 513 行，513 行及以上的输入只多借一行。</text>
+<rect x="35" y="453" width="990" height="1" fill="#d5e0e7"/>
+<text x="35" y="495" fill="#16334b" text-anchor="start" font-size="24">固定 512 个有效样本，比较四种组合</text>
+<text x="35" y="524" fill="#16334b" text-anchor="start" font-size="16">整步设备耗时（μs），越短越好。深色为首次，浅色为倒序复验。</text>
+<text x="35" y="563" fill="#16334b" text-anchor="start" font-size="16">原始基线</text>
+<rect x="206" y="545" width="622.8180776037" height="13" fill="#175978"/>
+<text x="840.8180776037" y="556" fill="#16334b" text-anchor="start" font-size="13">36.636</text>
+<rect x="206" y="561" width="626.0204085465" height="13" fill="#79b7c9"/>
+<text x="844.0204085465" y="572" fill="#16334b" text-anchor="start" font-size="13">36.825</text>
+<text x="1015" y="563" fill="#16334b" text-anchor="end" font-size="15">1.000× / 1.000×</text>
+<text x="35" y="611" fill="#16334b" text-anchor="start" font-size="16">仅前向借一行</text>
+<rect x="206" y="593" width="545.9629688418" height="13" fill="#175978"/>
+<text x="763.9629688418" y="604" fill="#16334b" text-anchor="start" font-size="13">32.115</text>
+<rect x="206" y="609" width="548.4797215712" height="13" fill="#79b7c9"/>
+<text x="766.4797215712" y="620" fill="#16334b" text-anchor="start" font-size="13">32.264</text>
+<text x="1015" y="611" fill="#16334b" text-anchor="end" font-size="15">1.141× / 1.141×</text>
+<text x="35" y="659" fill="#16334b" text-anchor="start" font-size="16">仅反向补外积</text>
+<rect x="206" y="641" width="547.4501351521999" height="13" fill="#175978"/>
+<text x="765.4501351521999" y="652" fill="#16334b" text-anchor="start" font-size="13">32.203</text>
+<rect x="206" y="657" width="550.5265028525" height="13" fill="#79b7c9"/>
+<text x="768.5265028525" y="668" fill="#16334b" text-anchor="start" font-size="13">32.384</text>
+<text x="1015" y="659" fill="#16334b" text-anchor="end" font-size="15">1.138× / 1.137×</text>
+<text x="35" y="707" fill="#16334b" text-anchor="start" font-size="16">同时启用两项</text>
+<rect x="206" y="689" width="472.5767572719" height="13" fill="#175978"/>
+<text x="690.5767572719001" y="700" fill="#16334b" text-anchor="start" font-size="13">27.799</text>
+<rect x="206" y="705" width="473.3097168313" height="13" fill="#79b7c9"/>
+<text x="691.3097168313" y="716" fill="#16334b" text-anchor="start" font-size="13">27.842</text>
+<text x="1015" y="707" fill="#16334b" text-anchor="end" font-size="15">1.318× / 1.323×</text>
+<text x="35" y="750" fill="#16334b" text-anchor="start" font-size="15">同一任务内已就绪的连续输入，反向仅使用有效行。未计上传、上一层消费和多卡通信。</text>
+</g></svg>
