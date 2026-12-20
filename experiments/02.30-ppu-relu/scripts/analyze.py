@@ -29,7 +29,7 @@ def compare(events,t,mode,before,during,after):
         g1,g4,dx,used,dw=v
         assert 0<g1<g4<dw and g1<used
         assert dx==-1 if marker=="plain" else g1<dx<used
-    return dict(launch_gap=first["start"]-end(x[0][-1]),relu_us=first["us"],
+    return dict(relu_minus_g2=first["start"]-g[1][0]["start"],launch_gap=first["start"]-end(x[0][-1]),relu_us=first["us"],
                 g1_to_use=end(first)-end(g[0][-1]),event_use=during[3]-during[0],
                 use_gap=during[3]-during[0]-(end(first)-end(g[0][-1])),
                 g1_to_start=first["start"]-end(g[0][-1]),
