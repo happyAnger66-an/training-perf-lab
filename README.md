@@ -103,6 +103,7 @@ bash experiments/01-gemm/run.sh
 | [02.76 PPU 转换工作量逐核复验](experiments/02.76-ppu-clip-vector-trace/README.md) | [验证不同写出网格](experiments/02.76-ppu-clip-vector-trace/scripts/trace.py) | [两次独立构建](experiments/02.76-ppu-clip-vector-trace/data/) | [每线程十六项的退化定位](experiments/02.76-ppu-clip-vector-trace/reports/results.md) |
 | [02.77 PPU 原地梯度裁剪](experiments/02.77-ppu-clip-inplace/README.md) | [PyTorch 与双输出对照](experiments/02.77-ppu-clip-inplace/scripts/bench.cu) | [两次独立构建](experiments/02.77-ppu-clip-inplace/data/) | [原地 FP32 和 BF16 副本](experiments/02.77-ppu-clip-inplace/reports/results.md) |
 | [02.78 PPU 原地双写逐核分解](experiments/02.78-ppu-clip-inplace-trace/README.md) | [归约与缩放追踪](experiments/02.78-ppu-clip-inplace-trace/scripts/trace.py) | [两次独立构建](experiments/02.78-ppu-clip-inplace-trace/data/) | [双写节约量及框架路径](experiments/02.78-ppu-clip-inplace-trace/reports/results.md) |
+| [02.79 PPU 单参数梯度裁剪](experiments/02.79-ppu-clip-foreach/README.md) | [默认与显式 foreach](experiments/02.79-ppu-clip-foreach/scripts/shared.py) | [两次独立构建](experiments/02.79-ppu-clip-foreach/data/) | [单张量的开关收益](experiments/02.79-ppu-clip-foreach/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
