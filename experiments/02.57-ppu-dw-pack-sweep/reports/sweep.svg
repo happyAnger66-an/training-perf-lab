@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="514" viewBox="0 0 1110 514" role="img">
+<title>沿列拼接 G 相对分开计算的加速比</title>
+<rect width="1110" height="514" fill="#f8fafc"/>
+<g font-family="system-ui, sans-serif" fill="#1d344b">
+<text x="38" y="39" font-size="25" fill="#1d344b" text-anchor="start">多投影共享 X，什么时候值得拼接 G？</text>
+<text x="38" y="70" font-size="16" fill="#1d344b" text-anchor="start">ZW-M890P  ·  H = 4096  ·  总 O = 8192  ·  格内倍数为分开计算时间 ÷ 计入拼接的合并计算时间</text>
+<text x="32" y="117" font-size="19" fill="#1d344b" text-anchor="start">仅拼接和投影计算</text>
+<text x="60" y="151" font-size="14" fill="#1d344b" text-anchor="middle">T / P</text>
+<text x="138" y="151" font-size="16" fill="#1d344b" text-anchor="middle">4</text>
+<text x="60" y="196" font-size="16" fill="#1d344b" text-anchor="middle">128</text>
+<rect x="96" y="163" width="84" height="54" rx="5" fill="#a7441e"/>
+<text x="138" y="196" font-size="16" fill="#fff" text-anchor="middle">0.886×</text>
+<text x="60" y="256" font-size="16" fill="#1d344b" text-anchor="middle">256</text>
+<rect x="96" y="223" width="84" height="54" rx="5" fill="#a7441e"/>
+<text x="138" y="256" font-size="16" fill="#fff" text-anchor="middle">0.919×</text>
+<text x="60" y="316" font-size="16" fill="#1d344b" text-anchor="middle">512</text>
+<rect x="96" y="283" width="84" height="54" rx="5" fill="#dfe6ee"/>
+<text x="138" y="316" font-size="16" fill="#1d344b" text-anchor="middle">0.985×</text>
+<text x="60" y="376" font-size="16" fill="#1d344b" text-anchor="middle">1024</text>
+<rect x="96" y="343" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="138" y="376" font-size="16" fill="#fff" text-anchor="middle">1.072×</text>
+<text x="228" y="151" font-size="16" fill="#1d344b" text-anchor="middle">8</text>
+<rect x="186" y="163" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="228" y="196" font-size="16" fill="#fff" text-anchor="middle">1.041×</text>
+<rect x="186" y="223" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="228" y="256" font-size="16" fill="#fff" text-anchor="middle">1.051×</text>
+<rect x="186" y="283" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="228" y="316" font-size="16" fill="#fff" text-anchor="middle">1.088×</text>
+<rect x="186" y="343" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="228" y="376" font-size="16" fill="#fff" text-anchor="middle">1.133×</text>
+<text x="318" y="151" font-size="16" fill="#1d344b" text-anchor="middle">16</text>
+<rect x="276" y="163" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="318" y="196" font-size="16" fill="#fff" text-anchor="middle">1.187×</text>
+<rect x="276" y="223" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="318" y="256" font-size="16" fill="#fff" text-anchor="middle">1.172×</text>
+<rect x="276" y="283" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="318" y="316" font-size="16" fill="#fff" text-anchor="middle">1.179×</text>
+<rect x="276" y="343" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="318" y="376" font-size="16" fill="#fff" text-anchor="middle">1.212×</text>
+<text x="408" y="151" font-size="16" fill="#1d344b" text-anchor="middle">32</text>
+<rect x="366" y="163" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="408" y="196" font-size="16" fill="#fff" text-anchor="middle">1.708×</text>
+<rect x="366" y="223" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="408" y="256" font-size="16" fill="#fff" text-anchor="middle">1.686×</text>
+<rect x="366" y="283" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="408" y="316" font-size="16" fill="#fff" text-anchor="middle">1.652×</text>
+<rect x="366" y="343" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="408" y="376" font-size="16" fill="#fff" text-anchor="middle">1.613×</text>
+<text x="498" y="151" font-size="16" fill="#1d344b" text-anchor="middle">64</text>
+<rect x="456" y="163" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="498" y="196" font-size="16" fill="#fff" text-anchor="middle">2.544×</text>
+<rect x="456" y="223" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="498" y="256" font-size="16" fill="#fff" text-anchor="middle">2.482×</text>
+<rect x="456" y="283" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="498" y="316" font-size="16" fill="#fff" text-anchor="middle">2.475×</text>
+<rect x="456" y="343" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="498" y="376" font-size="16" fill="#fff" text-anchor="middle">2.494×</text>
+<text x="568" y="117" font-size="19" fill="#1d344b" text-anchor="start">加入梯度联合裁剪后的整段</text>
+<text x="596" y="151" font-size="14" fill="#1d344b" text-anchor="middle">T / P</text>
+<text x="674" y="151" font-size="16" fill="#1d344b" text-anchor="middle">4</text>
+<text x="596" y="196" font-size="16" fill="#1d344b" text-anchor="middle">128</text>
+<rect x="632" y="163" width="84" height="54" rx="5" fill="#a7441e"/>
+<text x="674" y="196" font-size="16" fill="#fff" text-anchor="middle">0.939×</text>
+<text x="596" y="256" font-size="16" fill="#1d344b" text-anchor="middle">256</text>
+<rect x="632" y="223" width="84" height="54" rx="5" fill="#a7441e"/>
+<text x="674" y="256" font-size="16" fill="#fff" text-anchor="middle">0.956×</text>
+<text x="596" y="316" font-size="16" fill="#1d344b" text-anchor="middle">512</text>
+<rect x="632" y="283" width="84" height="54" rx="5" fill="#dfe6ee"/>
+<text x="674" y="316" font-size="16" fill="#1d344b" text-anchor="middle">0.991×</text>
+<text x="596" y="376" font-size="16" fill="#1d344b" text-anchor="middle">1024</text>
+<rect x="632" y="343" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="674" y="376" font-size="16" fill="#fff" text-anchor="middle">1.055×</text>
+<text x="764" y="151" font-size="16" fill="#1d344b" text-anchor="middle">8</text>
+<rect x="722" y="163" width="84" height="54" rx="5" fill="#dfe6ee"/>
+<text x="764" y="196" font-size="16" fill="#1d344b" text-anchor="middle">1.018×</text>
+<rect x="722" y="223" width="84" height="54" rx="5" fill="#dfe6ee"/>
+<text x="764" y="256" font-size="16" fill="#1d344b" text-anchor="middle">1.027×</text>
+<rect x="722" y="283" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="764" y="316" font-size="16" fill="#fff" text-anchor="middle">1.056×</text>
+<rect x="722" y="343" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="764" y="376" font-size="16" fill="#fff" text-anchor="middle">1.096×</text>
+<text x="854" y="151" font-size="16" fill="#1d344b" text-anchor="middle">16</text>
+<rect x="812" y="163" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="854" y="196" font-size="16" fill="#fff" text-anchor="middle">1.089×</text>
+<rect x="812" y="223" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="854" y="256" font-size="16" fill="#fff" text-anchor="middle">1.091×</text>
+<rect x="812" y="283" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="854" y="316" font-size="16" fill="#fff" text-anchor="middle">1.119×</text>
+<rect x="812" y="343" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="854" y="376" font-size="16" fill="#fff" text-anchor="middle">1.161×</text>
+<text x="944" y="151" font-size="16" fill="#1d344b" text-anchor="middle">32</text>
+<rect x="902" y="163" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="944" y="196" font-size="16" fill="#fff" text-anchor="middle">1.344×</text>
+<rect x="902" y="223" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="944" y="256" font-size="16" fill="#fff" text-anchor="middle">1.363×</text>
+<rect x="902" y="283" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="944" y="316" font-size="16" fill="#fff" text-anchor="middle">1.387×</text>
+<rect x="902" y="343" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="944" y="376" font-size="16" fill="#fff" text-anchor="middle">1.416×</text>
+<text x="1034" y="151" font-size="16" fill="#1d344b" text-anchor="middle">64</text>
+<rect x="992" y="163" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="1034" y="196" font-size="16" fill="#fff" text-anchor="middle">1.746×</text>
+<rect x="992" y="223" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="1034" y="256" font-size="16" fill="#fff" text-anchor="middle">1.778×</text>
+<rect x="992" y="283" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="1034" y="316" font-size="16" fill="#fff" text-anchor="middle">1.873×</text>
+<rect x="992" y="343" width="84" height="54" rx="5" fill="#096b61"/>
+<text x="1034" y="376" font-size="16" fill="#fff" text-anchor="middle">2.021×</text>
+<rect x="38" y="425" width="18" height="15" fill="#096b61"/>
+<text x="64" y="439" font-size="15" fill="#1d344b" text-anchor="start">拼接后加速</text>
+<rect x="238" y="425" width="18" height="15" fill="#a7441e"/>
+<text x="264" y="439" font-size="15" fill="#1d344b" text-anchor="start">拼接后减速</text>
+<rect x="438" y="425" width="18" height="15" fill="#dfe6ee"/>
+<text x="464" y="439" font-size="15" fill="#1d344b" text-anchor="start">未过稳定性门槛</text>
+<text x="38" y="481" font-size="15" fill="#1d344b" text-anchor="start">行 T 是单批行数，列 P 是等宽投影个数。颜色要求两次构建均超过 3% 门槛且四种子同向。仅覆盖输入全部就绪的情况。</text>
+</g></svg>
