@@ -71,6 +71,7 @@ bash experiments/01-gemm/run.sh
 | [02.44 PPU 第四批事件配对](experiments/02.44-ppu-partial-markers/README.md) | [同次事件与内核](experiments/02.44-ppu-partial-markers/scripts/instrument.py) | [两次独立构建](experiments/02.44-ppu-partial-markers/data/) | [五种形状的尾部方向反转](experiments/02.44-ppu-partial-markers/reports/results.md) |
 | [02.45 PPU 梯度范数和定比缩放](experiments/02.45-ppu-dw-norm/README.md) | [合并归约首遍与副本写出](experiments/02.45-ppu-dw-norm/scripts/bench.cu) | [两次独立构建](experiments/02.45-ppu-dw-norm/data/) | [同一 GEMM 下的两条基线](experiments/02.45-ppu-dw-norm/reports/results.md) |
 | [02.46 PPU 梯度范数追踪](experiments/02.46-ppu-norm-trace/README.md) | [框架归约、写出与融合](experiments/02.46-ppu-norm-trace/scripts/trace.py) | [两次独立构建](experiments/02.46-ppu-norm-trace/data/) | [分离基线与融合本身的贡献](experiments/02.46-ppu-norm-trace/reports/results.md) |
+| [02.47 PPU 按本张量范数裁剪副本](experiments/02.47-ppu-dw-clip/README.md) | [动态比例与向量输出](experiments/02.47-ppu-dw-clip/scripts/bench.cu) | [两次独立构建](experiments/02.47-ppu-dw-clip/data/) | [归约内计算系数节省约 10～12 μs](experiments/02.47-ppu-dw-clip/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
