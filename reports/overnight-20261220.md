@@ -1179,3 +1179,83 @@ A 42/43、B 142/143 独立构建，每路径五轮乱序、完整预热一窗、
 ## 下一轮 · 02.269
 
 目前 768 步反复使用八个训练批次，后期可能主要是在拟合这一小组输入。下一组固定教师、初始化、学习率、总步数、每步行数与验证集，预先准备 1、2、4 组不同的八批输入，单流轮换已捕获训练图。先验证第一组训练数据完全相同，再比较每步吞吐、共同训练子集和验证 MSE、额外驻留输入字节。区分样本多样性与轮换图本身的影响，先不计数据上传。
+
+## 第 515～542 轮 · 训练样本多样性、地址复用与图准备开销
+
+**目标与配置**　同一单卡 ReLU 训练，为什么训练误差还在降，验证误差却反弹？先固定训练总量 768 步、414720 行，改变不同输入占比。再把数据内容、地址复用和训练图数分开。最后比较每组一张图直接读与每八步显式复制到单图的固定输入区。所有组内顺序对照均从相同初态开始。
+
+单张 ZW-M890P 空闲卡 7，SDK 2.2.1-184ee6、库 130000、PyTorch 2.13.0。八个批次一组，合计 4320 行，依次为 515、519、527、535、543、551、555、575。512→512→256 无偏置 ReLU，输入、标签、残差、发布权重为 BF16，FP32 两份 dW、主权重与两矩。零工作区 Lt、原生激活反向、K=511 双层回补、全局梯度裁剪 8192，AdamW 从 0.001 起，第 257 步将学习率和解耦衰减量降低至十分之一。逐项核对空闲、限时执行、实验锁串行。
+
+每个教师用两个构建之一，02.269～02.280 的 A 为 4042、4043，B 为 4142、4143。02.281～02.282 的种子均在此基础上加 400。独立追踪只用各构建的第一个种子。每配置五轮、每轮预热一窗计三窗，先窗内测每步平均时间，再逐层取中位。表中按构建列出代表配置，速度比为同课 0 号除以该配置，核验组数为检查点或追踪窗数。追踪偏差绝对值超过 5% 时只判断结构。
+
+|轮|目标与脱敏数据|核验组|速度比或事件|提交及报告|
+|---:|---|---:|---|---|
+|515|[02.269 A](../experiments/02.269-ppu-train-relu-banks-4000/data/measure/) 扩大输入|80|t540_2 0.9705×|[2d19ec2](../experiments/02.269-ppu-train-relu-banks-4000/reports/results.md)|
+|516|[02.269 B](../experiments/02.269-ppu-train-relu-banks-4000/data/replicate/) 扩大输入|80|t540_2 0.9727×|[2d19ec2](../experiments/02.269-ppu-train-relu-banks-4000/reports/results.md)|
+|517|[02.270 A](../experiments/02.270-ppu-train-relu-banks-4000-trace/data/measure/) 四图对照|4|27648 事件，最大偏差 2.19%|[5e0825c](../experiments/02.270-ppu-train-relu-banks-4000-trace/reports/results.md)|
+|518|[02.270 B](../experiments/02.270-ppu-train-relu-banks-4000-trace/data/replicate/) 四图对照|4|27648 事件，最大偏差 0.40%|[5e0825c](../experiments/02.270-ppu-train-relu-banks-4000-trace/reports/results.md)|
+|519|[02.271 A](../experiments/02.271-ppu-train-relu-banks-4000-set-271/data/measure/) 十六组输入|80|t540_2 1.0016×|[6fef25f](../experiments/02.271-ppu-train-relu-banks-4000-set-271/reports/results.md)|
+|520|[02.271 B](../experiments/02.271-ppu-train-relu-banks-4000-set-271/data/replicate/) 十六组输入|80|t540_2 0.9965×|[6fef25f](../experiments/02.271-ppu-train-relu-banks-4000-set-271/reports/results.md)|
+|521|[02.272 A](../experiments/02.272-ppu-train-relu-banks-4000-set-271-trace/data/measure/) 驻留集追踪|4|27648 事件，最大偏差 1.45%|[bdcc385](../experiments/02.272-ppu-train-relu-banks-4000-set-271-trace/reports/results.md)|
+|522|[02.272 B](../experiments/02.272-ppu-train-relu-banks-4000-set-271-trace/data/replicate/) 驻留集追踪|4|27648 事件，最大偏差 2.25%|[bdcc385](../experiments/02.272-ppu-train-relu-banks-4000-set-271-trace/reports/results.md)|
+|523|[02.273 A](../experiments/02.273-ppu-train-relu-banks-4000-set-273/data/measure/) 单次遍历|60|t540_2 1.0004×|[50086e7](../experiments/02.273-ppu-train-relu-banks-4000-set-273/reports/results.md)|
+|524|[02.273 B](../experiments/02.273-ppu-train-relu-banks-4000-set-273/data/replicate/) 单次遍历|60|t540_2 1.0010×|[50086e7](../experiments/02.273-ppu-train-relu-banks-4000-set-273/reports/results.md)|
+|525|[02.274 A](../experiments/02.274-ppu-train-relu-banks-4000-set-273-trace/data/measure/) 单次遍历追踪|3|20736 事件，最大偏差 2.16%|[75537a6](../experiments/02.274-ppu-train-relu-banks-4000-set-273-trace/reports/results.md)|
+|526|[02.274 B](../experiments/02.274-ppu-train-relu-banks-4000-set-273-trace/data/replicate/) 单次遍历追踪|3|20736 事件，最大偏差 1.92%|[75537a6](../experiments/02.274-ppu-train-relu-banks-4000-set-273-trace/reports/results.md)|
+|527|[02.275 A](../experiments/02.275-ppu-train-relu-replicas-275/data/measure/) 输入与标签副本|80|t540_3 0.9738×|[961355c](../experiments/02.275-ppu-train-relu-replicas-275/reports/results.md)|
+|528|[02.275 B](../experiments/02.275-ppu-train-relu-replicas-275/data/replicate/) 输入与标签副本|80|t540_3 0.9679×|[961355c](../experiments/02.275-ppu-train-relu-replicas-275/reports/results.md)|
+|529|[02.276 A](../experiments/02.276-ppu-train-relu-replicas-275-trace/data/measure/) 副本追踪|4|27648 事件，最大偏差 5.20%|[d683214](../experiments/02.276-ppu-train-relu-replicas-275-trace/reports/results.md)|
+|530|[02.276 B](../experiments/02.276-ppu-train-relu-replicas-275-trace/data/replicate/) 副本追踪|4|27648 事件，最大偏差 2.03%|[d683214](../experiments/02.276-ppu-train-relu-replicas-275-trace/reports/results.md)|
+|531|[02.277 A](../experiments/02.277-ppu-train-relu-staging-277/data/measure/) 十六组单图中转|60|t540_2 0.9884×|[4d16717](../experiments/02.277-ppu-train-relu-staging-277/reports/results.md)|
+|532|[02.277 B](../experiments/02.277-ppu-train-relu-staging-277/data/replicate/) 十六组单图中转|60|t540_2 0.9876×|[4d16717](../experiments/02.277-ppu-train-relu-staging-277/reports/results.md)|
+|533|[02.278 A](../experiments/02.278-ppu-train-relu-staging-277-trace/data/measure/) 中转追踪|3|21024 事件，最大偏差 2.77%|[5fdc75c](../experiments/02.278-ppu-train-relu-staging-277-trace/reports/results.md)|
+|534|[02.278 B](../experiments/02.278-ppu-train-relu-staging-277-trace/data/replicate/) 中转追踪|3|21024 事件，最大偏差 1.24%|[5fdc75c](../experiments/02.278-ppu-train-relu-staging-277-trace/reports/results.md)|
+|535|[02.279 A](../experiments/02.279-ppu-train-relu-staging-279/data/measure/) 九十六组单图中转|60|t540_2 0.9915×|[9da550d](../experiments/02.279-ppu-train-relu-staging-279/reports/results.md)|
+|536|[02.279 B](../experiments/02.279-ppu-train-relu-staging-279/data/replicate/) 九十六组单图中转|60|t540_2 0.9931×|[9da550d](../experiments/02.279-ppu-train-relu-staging-279/reports/results.md)|
+|537|[02.280 A](../experiments/02.280-ppu-train-relu-staging-279-trace/data/measure/) 全量中转追踪|3|21024 事件，最大偏差 3.07%|[e03ef23](../experiments/02.280-ppu-train-relu-staging-279-trace/reports/results.md)|
+|538|[02.280 B](../experiments/02.280-ppu-train-relu-staging-279-trace/data/replicate/) 全量中转追踪|3|21024 事件，最大偏差 2.38%|[e03ef23](../experiments/02.280-ppu-train-relu-staging-279-trace/reports/results.md)|
+|539|[02.281 A](../experiments/02.281-ppu-train-relu-replicas-281/data/measure/) 更换教师复验|80|t540_3 0.9735×|[c593304](../experiments/02.281-ppu-train-relu-replicas-281/reports/results.md)|
+|540|[02.281 B](../experiments/02.281-ppu-train-relu-replicas-281/data/replicate/) 更换教师复验|80|t540_3 0.9703×|[c593304](../experiments/02.281-ppu-train-relu-replicas-281/reports/results.md)|
+|541|[02.282 A](../experiments/02.282-ppu-train-relu-replicas-281-trace/data/measure/) 复验追踪|4|27648 事件，最大偏差 2.44%|[2691c99](../experiments/02.282-ppu-train-relu-replicas-281-trace/reports/results.md)|
+|542|[02.282 B](../experiments/02.282-ppu-train-relu-replicas-281-trace/data/replicate/) 复验追踪|4|27648 事件，最大偏差 2.04%|[2691c99](../experiments/02.282-ppu-train-relu-replicas-281-trace/reports/results.md)|
+
+![样本数、验证误差与启动开销对照](banks-20261220.svg)
+
+**训练误差和验证误差给出了相反方向。** 02.269～02.273 沿用四个教师，增加训练样本时保留相同前缀。共同首组上的训练 MSE 从 0.08039 增至 0.16857。含 BF16 隐层与预测舍入的验证 MSE 却从 0.24831 降至 0.16983。两者均为各教师末五个检查点中位数再取四教师中位数。共同首组反映熟悉样本的拟合程度，验证集衡量对另外 2048 行输入的预测，二者舍入口径也有差别。
+
+|不同组数|不同行数|遍历次数|输入及标签 MiB|末段验证 MSE|
+|---:|---:|---:|---:|---:|
+|1|4320|96|6.33|0.24831|
+|2|8640|48|12.66|0.20810|
+|4|17280|24|25.31|0.18766|
+|8|34560|12|50.63|0.17776|
+|16|69120|6|101.25|0.17288|
+|32|138240|3|202.50|0.17066|
+|96|414720|1|607.50|0.16983|
+
+十六组扩大到九十六组，逐种子验证误差再降 1.75%～1.82%，未通过 3% 门槛。数据生成与上传不在计时内，未测真实任务精度和多卡通信。三组实验共享教师，不能作为十二个独立种子。上述结果说明单组反复训练时验证误差回升与重复采样有关。此前 0.23 阈值只用于教学，不能直接当作新数据集的最佳停止目标。
+
+**复制同样的值也会影响步时。** 固定 16 张训练图和所有样本。02.275 将 X 和标签各自从一个设备地址改为十六个等值副本轮流读取，步时从 52.778 增至 54.361 μs。更换四个教师后，02.281 从 52.978 增至 54.509 μs。两轮均未满足两构建速度比都低于 0.97 的退化判据。02.276 中三次追踪偏差超过 5%，只核对结构。02.282 复验的八组偏差均小于 2.45%。只轮换 X 时，两构建第一层前向多用 1.036、1.117 μs。只轮换标签时，第二层前向多用 0.421、0.354 μs。副本在计时前创建，可以把时间差定位到地址复用变化，但没有直接测缓存命中率。
+
+**短任务需要计入图准备。** 对 02.277、02.279，直读为每组单独捕获一张图。单图方案每八步把设备上已打包的输入标签复制到同一个 6.33 MiB 中转区，逐次检查了复制事件和字节数。每窗 96 次整组复制共 607.5 MiB，或将 X 和标签分开做 192 次复制，总量相同。每个检查点的状态摘要与训练、验证误差都相同。
+
+按准备时间加上同步主机步时乘以 768 和窗数估算短任务耗时。准备从预热后开始，含捕获、重置及每图一次首次重放，不含打包与上传。下表合计值为分段中位数相加的估算，没有直接测量一整次短任务。十六组整组复制的单窗估算快 1.317×，按两条线的斜率和截距推算约 28.9 窗相交。第 8 窗仍可节省约 3%，第 9 窗已低于 3%。因稳态差很小，交点只作为复测线索。
+
+九十六组估计由 136.015 降至 44.404 ms，约 3.063×。这里包含一个重要的计时差异，九十六张图每图预先执行一次，相当于额外训练一窗再重置。首个重放直接训练时应重新测量。以下各分项和合计分别舍入。
+
+|输入组数|方案|准备 ms|稳态主机 ms/窗|一窗合计 ms|十窗合计 ms|百窗合计 ms|
+|---:|---|---:|---:|---:|---:|---:|
+|16|多图直读|16.951|42.128|59.078|438.230|4229.742|
+|16|单图分两次|2.608|42.740|45.348|430.011|4276.640|
+|16|单图一次|2.213|42.638|44.851|428.597|4266.052|
+|96|多图直读|94.158|41.857|136.015|512.726|4279.842|
+|96|单图分两次|3.470|42.249|45.719|425.962|4228.390|
+|96|单图一次|2.222|42.182|44.404|424.044|4220.447|
+
+**核验**　1000 个常规检查点与逐步参考逐字节一致，比较主权重、两矩、步数、梯度、发布权重和 dZ。两者共用相同的矩阵库，参考独立做 FP32 外积回补。另用相同 BF16 操作数在 CPU 做 FP64 分段核验。两层 dW 相对 L2 最大 2.93e−7、3.56e−7 以内，dZ 最大 0.1674% 以内。跨课次用种子、截至检查步的不同数据量和衰减位置配对，验证同一前缀的所有检查点摘要。设备地址副本用不同分配存储相同值，计时前复制。单图中转的设备内复制计入稳态。新增 1500 窗，5760000 次计时 GEMM，50 组独立追踪共 38400 步、346752 个设备事件，其中 1152 个复制事件。原始追踪按课次保留，汇总表对任一构建偏差超过 5% 的配置省略分段时间。
+
+[复算脚本](../scripts/banks_20261220.py) · [分组统计](banks-endpoints-20261220.csv) · [误差轨迹](banks-curves-20261220.csv) · [复核测试](../tests/test_ppu_banks_controls.py)。[累计 542 轮](overnight-20261220-r01-542.csv) 用 `python3 -B scripts/audit_overnight_20261220.py --last 282` 重建，共 44648 组常规核验、280 组转置、337528 窗、68843006 次计时 GEMM、2700 组追踪。 158fe74 提交了复算与交叉核验，实验仓库 535 项测试通过。AiInfraKB 本地提交 a81f4c9 新增 0477～0483 共 7 份私有草稿，关联已有未审批草稿 0425 等，逐份与来源提交核对，inbox 校验和 441 项测试通过，均待人工审核。未推送。07:26 复查原节点计算进程为空，实验锁空闲。
+
+## 下一轮 · 02.283
+
+前述准备协议让九十六图方案在准备阶段先执行了完整一窗，再丢弃状态。这对只想完成一次训练的用户未必必要。下一组取消额外图预热，在相同的逐次提交预热之后立即实测从捕获到完成首个有效 768 步训练窗的主机耗时，再将首窗终态与后续已核验的轨迹逐字节比较。分开报告准备、首窗和稳态，测试十六组与九十六组。
