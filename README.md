@@ -215,6 +215,7 @@ bash experiments/01-gemm/run.sh
 | [02.188 固定步序时 48 与 49 事件整图的间隔不同](experiments/02.188-ppu-train-dw-cycle-width-trace/README.md) | [逐步追踪](experiments/02.188-ppu-train-dw-cycle-width-trace/scripts/trace.py) | [两次独立构建](experiments/02.188-ppu-train-dw-cycle-width-trace/data/) | [实测与适用范围](experiments/02.188-ppu-train-dw-cycle-width-trace/reports/results.md) |
 | [02.189 完整 dW 分成两张图后五个切分点仅相差 0.058 μs](experiments/02.189-ppu-train-dw-graph-cut/README.md) | [闭环训练](experiments/02.189-ppu-train-dw-graph-cut/scripts/variants.py) | [两次独立构建](experiments/02.189-ppu-train-dw-graph-cut/data/) | [实测与适用范围](experiments/02.189-ppu-train-dw-graph-cut/reports/results.md) |
 | [02.190 长图含 49 个事件时没有复现异常间隔](experiments/02.190-ppu-train-dw-graph-cut-trace/README.md) | [逐步追踪](experiments/02.190-ppu-train-dw-graph-cut-trace/scripts/trace.py) | [两次独立构建](experiments/02.190-ppu-train-dw-graph-cut-trace/data/) | [实测与适用范围](experiments/02.190-ppu-train-dw-graph-cut-trace/reports/results.md) |
+| [02.191 首槽回补后 49 与 48 事件长图的整步比为 1.0003 倍](experiments/02.191-ppu-train-dw-graph-event-edge/README.md) | [闭环训练](experiments/02.191-ppu-train-dw-graph-event-edge/scripts/variants.py) | [两次独立构建](experiments/02.191-ppu-train-dw-graph-event-edge/data/) | [实测与适用范围](experiments/02.191-ppu-train-dw-graph-event-edge/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
