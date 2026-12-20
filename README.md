@@ -62,6 +62,7 @@ bash experiments/01-gemm/run.sh
 | [02.35 PPU 写回追踪](experiments/02.35-ppu-dw-trace/README.md) | [库调用及转换](experiments/02.35-ppu-dw-trace/scripts/trace.cu) | [两次独立构建](experiments/02.35-ppu-dw-trace/data/) | [内核时间差分解](experiments/02.35-ppu-dw-trace/reports/results.md) |
 | [02.36 PPU Lt 混合输出](experiments/02.36-ppu-lt-output/README.md) | [末步更新与执行验证](experiments/02.36-ppu-lt-output/scripts/bench.cu) | [两次独立构建](experiments/02.36-ppu-lt-output/data/) | [查询与执行状态分开核验](experiments/02.36-ppu-lt-output/reports/results.md) |
 | [02.37 PPU 末次梯度增量](experiments/02.37-ppu-dw-merge/README.md) | [累加、分离与融合](experiments/02.37-ppu-dw-merge/scripts/bench.cu) | [两次独立构建](experiments/02.37-ppu-dw-merge/data/) | [额外 128 MiB 换 1.065～1.104×](experiments/02.37-ppu-dw-merge/reports/results.md) |
+| [02.38 PPU 末次梯度核追踪](experiments/02.38-ppu-merge-trace/README.md) | [逐次核对第四个 GEMM](experiments/02.38-ppu-merge-trace/scripts/trace.cu) | [两次独立构建](experiments/02.38-ppu-merge-trace/data/) | [节省约 160 μs，后处理多约 48 μs](experiments/02.38-ppu-merge-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
