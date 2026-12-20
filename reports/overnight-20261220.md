@@ -284,3 +284,31 @@ fd77831 中，分散的 X 已驻留时可以在生产 G 的起始事件后立即
 ## 下一轮 · 02.57
 
 沿 02.55 检查两类实际限制。先补 P=8、32 等中间点并改变 T，测同一 X 下列拼接的转折点是否迁移。除了确认所有 G 已就绪，还要核验未改变求和语义。再测上游直接生成连续 G 是否能避免这笔拼接成本，并记录视图步长、对齐和逐核启动开销。若延伸联合裁剪，优先测多种长度与边界、阈值附近取整和有限性，避免重复同类等宽微调。
+
+## 第 91～102 轮 · 拼接 G、直接写列切片和每步重拼上游 Q
+
+北京时间 12 月 21 日 01:29～01:47。原分配主节点 ZW-M890P 卡 7，SDK 2.2.1-184ee6、库版本 130000、PyTorch 2.13.0。每课单独准备和独立构建 A/B，启动前确认节点、版本、空闲与无并发，串行限时执行。常规 A 用种子 42/43，B 用 142/143。每轮四次预热、七个事件窗各执行两组，五轮乱序，逐层中位。全链快慢门槛为两构建比值均 >1.03 或均 <0.97，且四种子同方向。追踪另构建，各取 42 或 142，预热四次、追踪四次，表内偏差为相对同构建无追踪全链时间的最大绝对值。
+
+| 轮次 | 目标与原始数据 | 本轮全量验证 | 本轮实测与复验 | 代码和报告 |
+|---:|---|---:|---|---|
+|91|[02.57 A](../experiments/02.57-ppu-dw-pack-sweep/data/measure/) 随 T、P 扫描拼接 G|240|split/pack 0.937～2.015×，15/20 点超过 1.03|[813fa4b](../experiments/02.57-ppu-dw-pack-sweep/reports/results.md)|
+|92|[02.57 B](../experiments/02.57-ppu-dw-pack-sweep/data/replicate/) 同网格|240|0.941～2.027×，15/20 点超过 1.03|813fa4b|
+|93|[02.58 A](../experiments/02.58-ppu-pack-sweep-trace/data/measure/) 分解四投影反转|60|T=128 → 1024，节省跨度 −18.96 → 26.41 μs，偏差 1.89%|[219477b](../experiments/02.58-ppu-pack-sweep-trace/reports/results.md)|
+|94|[02.58 B](../experiments/02.58-ppu-pack-sweep-trace/data/replicate/) 逐核复核|60|−21.20 → 28.21 μs，偏差 1.37%|219477b|
+|95|[02.59 A](../experiments/02.59-ppu-dw-strided-g/data/measure/) 上游直接写列视图|192|pack/direct 1.012～1.032×，2/12 点超过 1.03|[f69b101](../experiments/02.59-ppu-dw-strided-g/reports/results.md)|
+|96|[02.59 B](../experiments/02.59-ppu-dw-strided-g/data/replicate/) 复验小收益|192|1.009～1.031×，仅 1/12 点超过 1.03|f69b101|
+|97|[02.60 A](../experiments/02.60-ppu-strided-g-trace/data/measure/) 上游慢路径|48|T=L=256、P=64，direct 归约 171.37 μs，偏差 1.98%|[595e794](../experiments/02.60-ppu-strided-g-trace/reports/results.md)|
+|98|[02.60 B](../experiments/02.60-ppu-strided-g-trace/data/replicate/) 核数复验|48|同形状归约 172.08 μs，偏差 2.21%|595e794|
+|99|[02.61 A](../experiments/02.61-ppu-dw-pack-q/data/measure/) 每步重拼权重|144|direct/repack 0.988～2.628×，8/12 点超过 1.03|[a155cfd](../experiments/02.61-ppu-dw-pack-q/reports/results.md)|
+|100|[02.61 B](../experiments/02.61-ppu-dw-pack-q/data/replicate/) 验证超额开销|144|0.986～2.625×，8/12 点超过 1.03|a155cfd|
+|101|[02.62 A](../experiments/02.62-ppu-pack-q-trace/data/measure/) 重拼时序|36|每次 repack 均在宽 GEMM 前拼 Q，偏差 1.76%|[92f4233](../experiments/02.62-ppu-pack-q-trace/reports/results.md)|
+|102|[02.62 B](../experiments/02.62-ppu-pack-q-trace/data/replicate/) 重拼及归约复验|36|重拼后无独立上游归约，偏差 2.00%|92f4233|
+
+- [形状图](../experiments/02.57-ppu-dw-pack-sweep/reports/sweep.svg) 固定 X[T,4096]，总 O=8192。P 个已就绪的 Gᵢ 共享 X 时，T=128/256/512/1024 的首个稳定拼接获益点分别为 P=16/16/8/4。T=1024、P=4 的上游输入拼接花 19.58 μs，投影核节约 50.52 μs。不能将此路径的收益直接搬到需要生成 G 的情况。
+- 02.59～62 加入上游 Gᵢ=BF16(UQᵢ)，T、L 各取 256/1024，P=4/16/64。direct 改输出行步长可省 G 拼接，只有一处全链刚过门槛。若 U 可共享，改成每次沿列拼 Q 并做一次宽 GEMM，P=16/64 实测 1.110～1.440× / 1.637～2.626×，计入实际拼接和联合裁剪。P=4 全链均未通过，L=1024 只看生成阶段还会退化。需要额外 4/16 MiB 预分配工作区，未覆盖不同 U、更新优化器状态、异步到达和真实模型整步。
+- 上游小矩阵出现 splitk2 加独立归约。初版分析被事件数断言拦下，已核对原始签名和先后次序，按实际核序列分析。所有全量检查通过，含独立 reg4 和 CPU 抽样、BF16 副本、范数和系数，最大相对误差 <7.31e−8。7b5ea36 [离线复核](../experiments/02.62-ppu-pack-q-trace/reports/controls.csv) 对齐 48 组公共路径，事件时间差异绝对值 <0.70%，替换独立 direct 后 12 个判据不变，未新增上机样本。
+- 8309103 [前 102 轮计数](overnight-20261220-r01-102.csv) 用 `python3 -B scripts/audit_overnight_20261220.py --last 62`。累计常规全量核验 15936 组、转置 280 次、追踪核验 1044 组，202888 个常规窗、2423736 次计时 GEMM。实验仓库 133 项回归通过。复用 AiInfraKB 私有草稿 kb-0277、0278，新增 kb-0279～0285 私有待审，提交 a7003d2、9085309，lint 和 441 项测试通过。仅本地提交，设备实测均已结束，脱敏数据已收回。
+
+## 下一轮 · 02.63
+
+先取消上游共用 U 的假设。每个分支独立 Uᵢ[T,L]、Qᵢ[L,8192/P]，仍共用 X。评估库的批量 GEMM 能否直接把各路 Gᵢ 写进同一行的不同列段，先验证可用接口、步长与地址安全；若库不支持，比较连续批量输出再转为按 T 排列的真实重排成本。对照逐路 direct，禁止把不同 Uᵢ 的结果按同一个 U 宽乘。用 02.60 的归约热点与无归约形状做对照，完整复核精度和设备轨迹。
