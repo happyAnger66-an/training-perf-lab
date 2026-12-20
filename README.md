@@ -177,6 +177,7 @@ bash experiments/01-gemm/run.sh
 | [02.150 前向是否已有归约比补行数量更能区分这组结果](experiments/02.150-ppu-train-view-lower-trace/README.md) | [逐步追踪](experiments/02.150-ppu-train-view-lower-trace/scripts/trace.py) | [两次独立构建](experiments/02.150-ppu-train-view-lower-trace/data/) | [实测与适用范围](experiments/02.150-ppu-train-view-lower-trace/reports/results.md) |
 | [02.151 511 行仍使用无后续归约的 dW](experiments/02.151-ppu-train-view-below/README.md) | [闭环训练](experiments/02.151-ppu-train-view-below/scripts/variants.py) | [两次独立构建](experiments/02.151-ppu-train-view-below/data/) | [实测与适用范围](experiments/02.151-ppu-train-view-below/reports/results.md) |
 | [02.152 511 与 512 行之间出现 dW 发射变化](experiments/02.152-ppu-train-view-below-trace/README.md) | [逐步追踪](experiments/02.152-ppu-train-view-below-trace/scripts/trace.py) | [两次独立构建](experiments/02.152-ppu-train-view-below-trace/data/) | [实测与适用范围](experiments/02.152-ppu-train-view-below-trace/reports/results.md) |
+| [02.153 将第 512 个样本的外积融合进梯度范数核](experiments/02.153-ppu-train-dw-last-row/README.md) | [闭环训练](experiments/02.153-ppu-train-dw-last-row/scripts/variants.py) | [两次独立构建](experiments/02.153-ppu-train-dw-last-row/data/) | [实测与适用范围](experiments/02.153-ppu-train-dw-last-row/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
