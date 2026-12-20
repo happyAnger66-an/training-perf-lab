@@ -114,3 +114,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,126)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-230.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,21448,280,307328,6901356,2000")
+
+    def test_packed_view_snapshot(self):
+        # Count dX exactly once regardless of the number of output slots.
+        out=StringIO()
+        M["write"](out,144)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-266.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,23328,280,310148,11785836,2094")
