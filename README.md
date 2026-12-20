@@ -322,6 +322,7 @@ bash experiments/01-gemm/run.sh
 | [02.295 交换执行位置复核四组输入的首窗收益](experiments/02.295-ppu-train-relu-start-295/README.md) | [闭环训练](experiments/02.295-ppu-train-relu-start-295/scripts/variants.py) | [两次独立构建](experiments/02.295-ppu-train-relu-start-295/data/) | [实测与适用范围](experiments/02.295-ppu-train-relu-start-295/reports/results.md) |
 | [02.296 四组顺序复验的独立稳态追踪](experiments/02.296-ppu-train-relu-start-295-trace/README.md) | [逐步追踪](experiments/02.296-ppu-train-relu-start-295-trace/scripts/trace.py) | [两次独立构建](experiments/02.296-ppu-train-relu-start-295-trace/data/) | [实测与适用范围](experiments/02.296-ppu-train-relu-start-295-trace/reports/results.md) |
 | [02.297 交换执行位置复核八组输入的首窗判据](experiments/02.297-ppu-train-relu-start-297/README.md) | [闭环训练](experiments/02.297-ppu-train-relu-start-297/scripts/variants.py) | [两次独立构建](experiments/02.297-ppu-train-relu-start-297/data/) | [实测与适用范围](experiments/02.297-ppu-train-relu-start-297/reports/results.md) |
+| [02.298 八组顺序复验的独立稳态追踪](experiments/02.298-ppu-train-relu-start-297-trace/README.md) | [逐步追踪](experiments/02.298-ppu-train-relu-start-297-trace/scripts/trace.py) | [两次独立构建](experiments/02.298-ppu-train-relu-start-297-trace/data/) | [实测与适用范围](experiments/02.298-ppu-train-relu-start-297-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
