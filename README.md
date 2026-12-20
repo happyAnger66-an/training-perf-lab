@@ -186,6 +186,7 @@ bash experiments/01-gemm/run.sh
 | [02.159 倒转配置顺序后组合仍加速 1.3226×](experiments/02.159-ppu-train-view-reverse/README.md) | [闭环训练](experiments/02.159-ppu-train-view-reverse/scripts/variants.py) | [两次独立构建](experiments/02.159-ppu-train-view-reverse/data/) | [实测与适用范围](experiments/02.159-ppu-train-view-reverse/reports/results.md) |
 | [02.160 倒序复验的两次归约切换保持一致](experiments/02.160-ppu-train-view-reverse-trace/README.md) | [逐步追踪](experiments/02.160-ppu-train-view-reverse-trace/scripts/trace.py) | [两次独立构建](experiments/02.160-ppu-train-view-reverse-trace/data/) | [实测与适用范围](experiments/02.160-ppu-train-view-reverse-trace/reports/results.md) |
 | [02.161 有效 513 行时融合两个外积仍加速 1.1501×](experiments/02.161-ppu-train-dw-two-rows/README.md) | [闭环训练](experiments/02.161-ppu-train-dw-two-rows/scripts/variants.py) | [两次独立构建](experiments/02.161-ppu-train-dw-two-rows/data/) | [实测与适用范围](experiments/02.161-ppu-train-dw-two-rows/reports/results.md) |
+| [02.162 双外积方案保留短 dW 的单次发射](experiments/02.162-ppu-train-dw-two-rows-trace/README.md) | [逐步追踪](experiments/02.162-ppu-train-dw-two-rows-trace/scripts/trace.py) | [两次独立构建](experiments/02.162-ppu-train-dw-two-rows-trace/data/) | [实测与适用范围](experiments/02.162-ppu-train-dw-two-rows-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
