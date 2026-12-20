@@ -275,6 +275,7 @@ bash experiments/01-gemm/run.sh
 | [02.248 零工作区是否改变实际内核](experiments/02.248-ppu-train-relu-zero-scratch-trace/README.md) | [逐步追踪](experiments/02.248-ppu-train-relu-zero-scratch-trace/scripts/trace.py) | [两次独立构建](experiments/02.248-ppu-train-relu-zero-scratch-trace/data/) | [实测与适用范围](experiments/02.248-ppu-train-relu-zero-scratch-trace/reports/results.md) |
 | [02.249 训练误差继续降低时，提前降学习率能否改善留出误差](experiments/02.249-ppu-train-relu-drop-timing/README.md) | [闭环训练](experiments/02.249-ppu-train-relu-drop-timing/scripts/variants.py) | [两次独立构建](experiments/02.249-ppu-train-relu-drop-timing/data/) | [实测与适用范围](experiments/02.249-ppu-train-relu-drop-timing/reports/results.md) |
 | [02.250 三种衰减时点共用同一个更新核](experiments/02.250-ppu-train-relu-drop-timing-trace/README.md) | [逐步追踪](experiments/02.250-ppu-train-relu-drop-timing-trace/scripts/trace.py) | [两次独立构建](experiments/02.250-ppu-train-relu-drop-timing-trace/data/) | [实测与适用范围](experiments/02.250-ppu-train-relu-drop-timing-trace/reports/results.md) |
+| [02.251 更换教师复核衰减时点和留出误差](experiments/02.251-ppu-train-relu-drop-recheck/README.md) | [闭环训练](experiments/02.251-ppu-train-relu-drop-recheck/scripts/variants.py) | [两次独立构建](experiments/02.251-ppu-train-relu-drop-recheck/data/) | [实测与适用范围](experiments/02.251-ppu-train-relu-drop-recheck/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
