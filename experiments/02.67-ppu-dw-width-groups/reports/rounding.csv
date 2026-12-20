@@ -1,0 +1,3 @@
+abs_dw,count,actual,ideal,scale_bits,ideal_scale_bits
+1050,6760,2.90625,2.890625,0x3b34e81b,0x3b34e81a
+2100,37,5.8125,5.78125,0x3b34e81b,0x3b34e81a

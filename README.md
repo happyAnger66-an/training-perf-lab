@@ -91,6 +91,7 @@ bash experiments/01-gemm/run.sh
 | [02.64 PPU 批量直写的核时间](experiments/02.64-ppu-batched-g-trace/README.md) | [单核与重排对照](experiments/02.64-ppu-batched-g-trace/scripts/trace.py) | [两次独立构建](experiments/02.64-ppu-batched-g-trace/data/) | [核数与真实重排成本](experiments/02.64-ppu-batched-g-trace/reports/results.md) |
 | [02.65 PPU 分散输入指针批量](experiments/02.65-ppu-dw-pointer-g/README.md) | [指针表与堆叠](experiments/02.65-ppu-dw-pointer-g/scripts/bench.cu) | [两次独立构建](experiments/02.65-ppu-dw-pointer-g/data/) | [刷新设备地址和复制输入的开销](experiments/02.65-ppu-dw-pointer-g/reports/results.md) |
 | [02.66 PPU 指针批量逐核追踪](experiments/02.66-ppu-pointer-g-trace/README.md) | [重传地址与堆叠](experiments/02.66-ppu-pointer-g-trace/scripts/trace.py) | [两次独立构建](experiments/02.66-ppu-pointer-g-trace/data/) | [单核未必比四次更快](experiments/02.66-ppu-pointer-g-trace/reports/results.md) |
+| [02.67 PPU 不等宽投影分组](experiments/02.67-ppu-dw-width-groups/README.md) | [同宽合批与单支直写](experiments/02.67-ppu-dw-width-groups/scripts/bench.cu) | [两次独立构建](experiments/02.67-ppu-dw-width-groups/data/) | [33 分支过线与 BF16 舍入复算](experiments/02.67-ppu-dw-width-groups/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
