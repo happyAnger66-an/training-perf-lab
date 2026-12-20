@@ -120,6 +120,7 @@ bash experiments/01-gemm/run.sh
 | [02.93 PPU AdamW 多步精度](experiments/02.93-ppu-adamw-drift/README.md) | [双因素对照](experiments/02.93-ppu-adamw-drift/scripts/drift.py) | [两次独立构建](experiments/02.93-ppu-adamw-drift/data/) | [终点误差缩小 13.8～18.2 倍](experiments/02.93-ppu-adamw-drift/reports/results.md) |
 | [02.94 PPU AdamW 序列追踪](experiments/02.94-ppu-adamw-drift-trace/README.md) | [128 步追踪](experiments/02.94-ppu-adamw-drift-trace/scripts/trace.py) | [两次独立构建](experiments/02.94-ppu-adamw-drift-trace/data/) | [自定义路径 15 组偏差超限](experiments/02.94-ppu-adamw-drift-trace/reports/results.md) |
 | [02.95 PPU 偏差校正优化](experiments/02.95-ppu-adamw-coeff/README.md) | [合并与查表](experiments/02.95-ppu-adamw-coeff/scripts/sequence.py) | [两次独立构建](experiments/02.95-ppu-adamw-coeff/data/) | [保留精度且每步省约 3.37 μs](experiments/02.95-ppu-adamw-coeff/reports/results.md) |
+| [02.96 PPU 校正合并追踪](experiments/02.96-ppu-adamw-coeff-trace/README.md) | [核序列](experiments/02.96-ppu-adamw-coeff-trace/scripts/trace.py) | [两次独立构建](experiments/02.96-ppu-adamw-coeff-trace/data/) | [每步从五次发射降到四次](experiments/02.96-ppu-adamw-coeff-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
