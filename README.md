@@ -143,6 +143,7 @@ bash experiments/01-gemm/run.sh
 | [02.116 PPU 梯度写回追踪](experiments/02.116-ppu-train-dw-store-trace/README.md) | [逐核对照](experiments/02.116-ppu-train-dw-store-trace/scripts/trace.py) | [两次独立构建](experiments/02.116-ppu-train-dw-store-trace/data/) | [同核数下更新约省 22.7 μs](experiments/02.116-ppu-train-dw-store-trace/reports/results.md) |
 | [02.117 PPU 残差闭环反馈](experiments/02.117-ppu-train-rounding-feedback/README.md) | [配对与独立训练](experiments/02.117-ppu-train-rounding-feedback/scripts/feedback.py) | [两次独立构建](experiments/02.117-ppu-train-rounding-feedback/data/) | [局部误差与留出损失不成比例](experiments/02.117-ppu-train-rounding-feedback/reports/results.md) |
 | [02.118 PPU 反馈追踪](experiments/02.118-ppu-train-rounding-feedback-trace/README.md) | [完整 768 步检查](experiments/02.118-ppu-train-rounding-feedback-trace/scripts/trace.py) | [两次独立构建](experiments/02.118-ppu-train-rounding-feedback-trace/data/) | [9216 步均核验显式残差差异](experiments/02.118-ppu-train-rounding-feedback-trace/reports/results.md) |
+| [02.119 PPU Lt 候选对照](experiments/02.119-ppu-train-lt-rank/README.md) | [候选序号与输出](experiments/02.119-ppu-train-lt-rank/scripts/ranked.py) | [两次独立构建](experiments/02.119-ppu-train-lt-rank/data/) | [两次查询候选耗时接近](experiments/02.119-ppu-train-lt-rank/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
