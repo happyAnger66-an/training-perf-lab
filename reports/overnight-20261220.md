@@ -341,3 +341,35 @@ fd77831 中，分散的 X 已驻留时可以在生产 G 的起始事件后立即
 ## 下一轮 · 02.69
 
 从 02.67 已定位的裁剪系数舍入边界出发，检验能否以较小代价减少 BF16 边界差异。固定已验证的输入，先比较原版 FP32 归约、只把二次归约与系数计算提至 FP64、两级归约均 FP64，尽量固定首级读取方式、网格、输出和下游。分开记录理想系数转 FP32、按实际系数写出与高精度乘法直接舍入三种参考，避免混淆。看 6797 与 6 处是否消失，同时覆盖未触发裁剪和阈值附近数据，保留性能回退并追踪热点。仅考虑裁剪副本，不延伸到优化器状态或模型效果。
+
+## 第 115～130 轮 · 联合裁剪的精度、舍入和写出成本
+
+北京时间 12 月 21 日 02:09～02:27。原分配 ZW-M890P 主节点卡 7，SDK 2.2.1-184ee6、库 130000、PyTorch 2.13.0。核对各次启动前的节点、空闲和进程，串行限时实测。常规独立构建 A 42/43、B 142/143，种子只改变试验顺序。五轮乱序，四次预热、七事件窗各两组，逐层中位数。两构建均 >1.03 且四次同向判快，均 <0.97 且同向判慢。另行独立构建的追踪用 42/142，四次预热、连续追踪四次。表中偏差为同一构建跨度相对无追踪同阶段计时的最大绝对值。
+
+|轮次|目标与原始数据|核验组数|结果|提交与报告|
+|---:|---|---:|---|---|
+|115|[02.69 A](../experiments/02.69-ppu-dw-clip-precision/data/measure/) 裁剪末级 FP64|72|两链路 base/tail64 0.9968～0.9976×|[f2af56b](../experiments/02.69-ppu-dw-clip-precision/reports/results.md)|
+|116|[02.69 B](../experiments/02.69-ppu-dw-clip-precision/data/replicate/) 裁剪末级 FP64|72|0.9968～0.9975×，同样消除两例差异|[f2af56b](../experiments/02.69-ppu-dw-clip-precision/reports/results.md)|
+|117|[02.70 A](../experiments/02.70-ppu-clip-precision-trace/data/measure/) 精度分级逐核|15|204 个事件，偏差 1.52%|[ceb9623](../experiments/02.70-ppu-clip-precision-trace/reports/results.md)|
+|118|[02.70 B](../experiments/02.70-ppu-clip-precision-trace/data/replicate/) 精度分级逐核|15|204 个事件，偏差 1.27%|[ceb9623](../experiments/02.70-ppu-clip-precision-trace/reports/results.md)|
+|119|[02.71 A](../experiments/02.71-ppu-clip-stress/data/measure/) 大数排列和舍入中点|80|后处理 base/strict 0.6300～0.6849×|[d2188eb](../experiments/02.71-ppu-clip-stress/reports/results.md)|
+|120|[02.71 B](../experiments/02.71-ppu-clip-stress/data/replicate/) 大数排列和舍入中点|80|0.6284～0.6831×，排列反例复现|[d2188eb](../experiments/02.71-ppu-clip-stress/reports/results.md)|
+|121|[02.72 A](../experiments/02.72-ppu-clip-stress-trace/data/measure/) 直接舍入的写出代价|20|240 个事件，偏差 1.02%|[24c8609](../experiments/02.72-ppu-clip-stress-trace/reports/results.md)|
+|122|[02.72 B](../experiments/02.72-ppu-clip-stress-trace/data/replicate/) 直接舍入的写出代价|20|240 个事件，偏差 1.15%|[24c8609](../experiments/02.72-ppu-clip-stress-trace/reports/results.md)|
+|123|[02.73 A](../experiments/02.73-ppu-clip-single-round/data/measure/) 打包与中点修正|54|两链路 strict/guarded 1.1616～1.1644×|[9873387](../experiments/02.73-ppu-clip-single-round/reports/results.md)|
+|124|[02.73 B](../experiments/02.73-ppu-clip-single-round/data/replicate/) 打包与中点修正|54|1.1620～1.1645×，直接舍入逐位一致|[9873387](../experiments/02.73-ppu-clip-single-round/reports/results.md)|
+|125|[02.74 A](../experiments/02.74-ppu-clip-single-round-trace/data/measure/) 候选数量与写出核|21|276 个事件，偏差 0.76%|[e399f06](../experiments/02.74-ppu-clip-single-round-trace/reports/results.md)|
+|126|[02.74 B](../experiments/02.74-ppu-clip-single-round-trace/data/replicate/) 候选数量与写出核|21|276 个事件，偏差 1.05%|[e399f06](../experiments/02.74-ppu-clip-single-round-trace/reports/results.md)|
+|127|[02.75 A](../experiments/02.75-ppu-clip-vector/data/measure/) 每线程 4、8、16 项|90|两链路 4/8 为 1.0093～1.0110×，4/16 为 0.9412～0.9432×|[af3a9ee](../experiments/02.75-ppu-clip-vector/reports/results.md)|
+|128|[02.75 B](../experiments/02.75-ppu-clip-vector/data/replicate/) 每线程 4、8、16 项|90|4/8 为 1.0106～1.0113×，4/16 为 0.9432～0.9448×|[af3a9ee](../experiments/02.75-ppu-clip-vector/reports/results.md)|
+|129|[02.76 A](../experiments/02.76-ppu-clip-vector-trace/data/measure/) 写出网格和核时间|35|460 个事件，偏差 1.30%|[52d28eb](../experiments/02.76-ppu-clip-vector-trace/reports/results.md)|
+|130|[02.76 B](../experiments/02.76-ppu-clip-vector-trace/data/replicate/) 写出网格和核时间|35|460 个事件，偏差 1.12%|[52d28eb](../experiments/02.76-ppu-clip-vector-trace/reports/results.md)|
+
+- 两个固定矩阵来自 02.67 mixed 和 02.63 equal，预先生成 G、X，含 dW 链路从单个 GEMM 开始，含范数、联合裁剪系数与 BF16 副本。02.69 末级 4096 个局部和与开方除法改成 FP64，两个历史用例的 6797 和 6 处差异均消失，链路只多约 1.55 和 1.16 μs。两级同时改成 FP64 各增加约 16 μs，多出的时间主要在首级。首轮误用只写范数的入口，系数仍为 NaN 被断言拦下。改正后全量重测，[试跑五行](../experiments/02.69-ppu-dw-clip-precision/attempts/initial/) 单独提交 fe9f185，不计入正式结果。
+- 02.71 特意构造反例。同一组数中大数和小数由同一线程块累加时，仅改末级仍有 29377091 个值跨越 BF16 边界；大数单独交给一个线程块则全部匹配。两级 FP64 也不保证单精系数再单精乘法与双精乘积直接舍入相同。tie3 与 tie17 是人工选点，不能用于估计训练中的发生率。
+- 02.73～76 均按各自声明的目标检查。中点修正对双精乘积直接舍入逐位通过，候选稀少时比带符号的直接比较实现快约 16%，候选密集时可能反转。恢复同场原始 FP32 裁剪作参照，mixed、equal 每线程 8 项的直接舍入仍分别多用 32.52、31.93 μs。每线程 16 项相对 4 项退化，mixed 的写出核由 108.12 增至 140.99 μs。无寄存器或硬件计数器证据。仅测固定形状、有限整数输入与正规范围内的非零乘积，未测试实际模型收敛。
+- 08d9528 [累计 130 轮](overnight-20261220-r01-130.csv)，`python3 -B scripts/audit_overnight_20261220.py --last 76`。17488 组常规核验、280 次转置、1466 组追踪核验，257208 个常规计时窗、3014536 次计时 GEMM。重复输入按验证组计。实验仓库 159 项测试通过。复用 AiInfraKB 未审批草稿 kb-0291、0269 等，新增 kb-0293～0300 私有待审，提交 1df2f9e，lint 和 441 项测试通过。仅本地提交，脱敏数据已收回，无在途任务。
+
+## 下一轮 · 02.77
+
+结束人工舍入中点调优。先回到训练语义，固定同一 FP32 梯度对照 PyTorch 原生梯度裁剪与自定义裁剪，明确是否要求保留 FP32 原件、原地修改或另写 BF16 副本。选定一个相同输出契约后按同次后处理和含 dW 链路计时。优先补真实浮点分布、离群值和零梯度，校验系数误差、输出相对 L2、最大绝对误差与 BF16 位差，避免仅凭位差评估训练效果。若比较原地版本，重复计时必须重新生成输入，明确是否包含恢复成本。保留失败路径并做核时序复验。
