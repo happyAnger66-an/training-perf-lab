@@ -86,3 +86,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,92)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-162.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,18584,280,295568,3028116,1740")
+
+    def test_trajectory_snapshot(self):
+        # Include checkpoints and account for the forward GEMM only in closed-loop runs.
+        out=StringIO()
+        M["write"](out,100)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-178.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,19224,280,302048,3307116,1824")

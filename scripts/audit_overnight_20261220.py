@@ -1,11 +1,11 @@
-"""Audit Dec 20–21 rounds 1–162. Count groups, not individual output tensors."""
+"""Audit Dec 20–21 rounds 1–178. Count groups, not individual output tensors."""
 import csv
 import json
 from pathlib import Path
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-TRACE_ONLY={19,23,25,28,29,30,31,35,38,41,43,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92}
+TRACE_ONLY={19,23,25,28,29,30,31,35,38,41,43,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,100}
 
 
 def counts(n,x):
@@ -22,12 +22,21 @@ def counts(n,x):
             windows+=len(row["us"])
             gemms+=len(row["us"])*row["batch"]*ops[row["mode"]]
         return checks,0,windows,gemms,0
+    if n in (93,95,99):
+        # Checkpoints are complete state checks. Closed-loop steps have two GEMMs.
+        size=256 if n==99 else 128
+        assert x["batch"]==size and len(x["us"])==3
+        checks=x.get("checks",[])
+        steps=[1,8,32,128,255,256] if n==99 else [1,2,8,32,128]
+        assert [v["i"] for v in checks]==(steps if x["round"]==1 else [])
+        assert all(v["checked"]==256*512 and v["low_self"]==0 for v in checks)
+        return len(checks),0,3,3*size*(2 if n==99 else 1),0
     if n in (85,87):
         # Event and host measurements use restored gradients. No timed GEMM.
         assert x["stage"] in ("post","wall") and x["batch"]==1 and len(x["us"])==7
         assert bool(x.get("checked"))==(x["round"]==1)
         return int(x["round"]==1),0,7,0,0
-    if n in (77,79,81,83,89,91):
+    if n in (77,79,81,83,89,91,97):
         # In-place updates require a fresh or restored gradient in each window.
         assert x["stage"] in ("post","chain") and x["batch"]==1 and len(x["us"])==7
         assert bool(x.get("checked"))==(x["round"]==1)
@@ -150,5 +159,5 @@ def write(out,last=30):
 if __name__=="__main__":
     import argparse
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--last",type=int,choices=(30,36,42,48,56,62,68,76,84,92),default=30)
+    cli.add_argument("--last",type=int,choices=(30,36,42,48,56,62,68,76,84,92,100),default=30)
     write(sys.stdout,cli.parse_args().last)
