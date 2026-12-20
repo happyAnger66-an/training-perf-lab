@@ -265,6 +265,7 @@ bash experiments/01-gemm/run.sh
 | [02.238 核对遮罩读写和实际发射次数](experiments/02.238-ppu-train-relu-mask-width-trace/README.md) | [逐步追踪](experiments/02.238-ppu-train-relu-mask-width-trace/scripts/trace.py) | [两次独立构建](experiments/02.238-ppu-train-relu-mask-width-trace/data/) | [实测与适用范围](experiments/02.238-ppu-train-relu-mask-width-trace/reports/results.md) |
 | [02.239 框架原生 ReLU 反向与定制核](experiments/02.239-ppu-train-relu-framework/README.md) | [闭环训练](experiments/02.239-ppu-train-relu-framework/scripts/variants.py) | [两次独立构建](experiments/02.239-ppu-train-relu-framework/data/) | [实测与适用范围](experiments/02.239-ppu-train-relu-framework/reports/results.md) |
 | [02.240 原生 threshold_backward 的实际发射](experiments/02.240-ppu-train-relu-framework-trace/README.md) | [逐步追踪](experiments/02.240-ppu-train-relu-framework-trace/scripts/trace.py) | [两次独立构建](experiments/02.240-ppu-train-relu-framework-trace/data/) | [实测与适用范围](experiments/02.240-ppu-train-relu-framework-trace/reports/results.md) |
+| [02.241 第一层矩阵乘能否直接输出 ReLU](experiments/02.241-ppu-train-relu-lt-forward/README.md) | [闭环训练](experiments/02.241-ppu-train-relu-lt-forward/scripts/variants.py) | [两次独立构建](experiments/02.241-ppu-train-relu-lt-forward/data/) | [实测与适用范围](experiments/02.241-ppu-train-relu-lt-forward/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
