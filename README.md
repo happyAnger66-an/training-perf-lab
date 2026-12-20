@@ -248,6 +248,7 @@ bash experiments/01-gemm/run.sh
 | [02.221 两层同时回补能否省掉两次后续归约](experiments/02.221-ppu-train-two-layer-joint/README.md) | [闭环训练](experiments/02.221-ppu-train-two-layer-joint/scripts/variants.py) | [两次独立构建](experiments/02.221-ppu-train-two-layer-joint/data/) | [实测与适用范围](experiments/02.221-ppu-train-two-layer-joint/reports/results.md) |
 | [02.222 两层回补从两次发射合并到一次](experiments/02.222-ppu-train-two-layer-joint-trace/README.md) | [逐步追踪](experiments/02.222-ppu-train-two-layer-joint-trace/scripts/trace.py) | [两次独立构建](experiments/02.222-ppu-train-two-layer-joint-trace/data/) | [实测与适用范围](experiments/02.222-ppu-train-two-layer-joint-trace/reports/results.md) |
 | [02.223 第 257 步降学习率能否减小回补轨迹差异](experiments/02.223-ppu-train-two-layer-drop-256/README.md) | [闭环训练](experiments/02.223-ppu-train-two-layer-drop-256/scripts/variants.py) | [两次独立构建](experiments/02.223-ppu-train-two-layer-drop-256/data/) | [实测与适用范围](experiments/02.223-ppu-train-two-layer-drop-256/reports/results.md) |
+| [02.224 降学习率下核序与两层梯度网格](experiments/02.224-ppu-train-two-layer-drop-256-trace/README.md) | [逐步追踪](experiments/02.224-ppu-train-two-layer-drop-256-trace/scripts/trace.py) | [两次独立构建](experiments/02.224-ppu-train-two-layer-drop-256-trace/data/) | [实测与适用范围](experiments/02.224-ppu-train-two-layer-drop-256-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
