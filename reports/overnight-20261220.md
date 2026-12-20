@@ -566,3 +566,48 @@ A 42/43、B 142/143 独立构建，五轮乱序，每路径先预热完整序列
 ## 下一轮 · 02.109
 
 优先检验能否去掉 addmm 的 64 KiB 复制。参照 [02.36 的独立 C/D 接口](../experiments/02.36-ppu-lt-output/reports/results.md) 同类型控制，前向使用 BF16 标签 C 和独立 BF16 残差 D，FP32 计算，alpha = 1、beta = −1。核对查询、实际执行状态与标签不变性，保留失败样本。先在相同 X、W、Y 的检查点上隔离 BF16 舍入与 dW 误差，再比较逐步和图重放的完整训练步、留出误差和实际核序列。图中绑定捕获流，禁止复用会被覆盖的标签或在计时外为每一步预复制。若通过，在更大形状或更长训练中验证迁移。
+
+## 第 195～210 轮 · 独立标签输入、梯度舍入与最后一次写回
+
+北京时间 12 月 21 日 03:49～04:06。原分配 ZW-M890P 主节点卡 7、SDK 2.2.1-184ee6、库 130000、PyTorch 2.13.0。逐课检查主机、SDK、在途任务与空闲卡，独立目录串行限时执行，脱敏收回并复核 SHA256。BF16 输入、标签、残差与权重副本，FP32 dW、主权重、矩和设备步数。手工反向、裁剪阈值 8192、AdamW，8 个训练批和 2 个留出批。图执行每次重放连续 8 步。未含 dX、通信和数据准备。
+
+![左图比较两种优化的整步时间比，右图给出末步同输入梯度绝对误差中位区间](lt-transfer-20261220.svg)
+
+A 42/43、B 142/143 独立构建，每路径五轮乱序、完整预热一窗、计三窗，逐层中位，设备和同步主机耗时共用窗口。小矩阵每窗 256 步，4096 方阵每窗 32 步。基线除以候选，双构建 >1.03 且四种子同向判快，均 <0.97 且同向判慢。追踪另构建 42/142，预热一窗、追踪一窗。下表给出未追踪速度比或追踪原始事件数及同种子最大绝对跨度偏差。超过 5% 的路径只检查结构。
+
+|轮次|目标与原始数据|核验组数|结果|提交与报告|
+|---:|---|---:|---|---|
+|195|[02.109 A](../experiments/02.109-ppu-train-lt/data/measure/) 独立 C/D 与同输入精度|40|addmm/Lt 逐步 1.0877×，图 1.0883×|[0864fe4](../experiments/02.109-ppu-train-lt/reports/results.md)|
+|196|[02.109 B](../experiments/02.109-ppu-train-lt/data/replicate/) 独立 C/D 与同输入精度|40|addmm/Lt 逐步 1.0850×，图 1.0840×|[0864fe4](../experiments/02.109-ppu-train-lt/reports/results.md)|
+|197|[02.110 A](../experiments/02.110-ppu-train-lt-trace/data/measure/) 标签复制与末态|4|5632 个事件，偏差 40.56%，图 2.65%|[771bdc7](../experiments/02.110-ppu-train-lt-trace/reports/results.md)|
+|198|[02.110 B](../experiments/02.110-ppu-train-lt-trace/data/replicate/) 标签复制与末态|4|5632 个事件，偏差 41.51%，图 1.79%|[771bdc7](../experiments/02.110-ppu-train-lt-trace/reports/results.md)|
+|199|[02.111 A](../experiments/02.111-ppu-train-lt-tokens/data/measure/) 32～1024 行迁移|160|逐步 1.0555～1.0890×，图 1.0569～1.0874×|[a214778](../experiments/02.111-ppu-train-lt-tokens/reports/results.md)|
+|200|[02.111 B](../experiments/02.111-ppu-train-lt-tokens/data/replicate/) 32～1024 行迁移|160|逐步 1.0586～1.0889×，图 1.0580～1.0887×|[a214778](../experiments/02.111-ppu-train-lt-tokens/reports/results.md)|
+|201|[02.112 A](../experiments/02.112-ppu-train-lt-tokens-trace/data/measure/) 分形状核对 GEMM 归约|16|25600 个事件，偏差 44.32%，图 6.29%|[d237f54](../experiments/02.112-ppu-train-lt-tokens-trace/reports/results.md)|
+|202|[02.112 B](../experiments/02.112-ppu-train-lt-tokens-trace/data/replicate/) 分形状核对 GEMM 归约|16|25600 个事件，偏差 41.57%，图 5.53%|[d237f54](../experiments/02.112-ppu-train-lt-tokens-trace/reports/results.md)|
+|203|[02.113 A](../experiments/02.113-ppu-train-lt-wide/data/measure/) 4096 方阵独立 C/D|48|128/512 行逐步 1.0089 / 1.0156×|[da9c38d](../experiments/02.113-ppu-train-lt-wide/reports/results.md)|
+|204|[02.113 B](../experiments/02.113-ppu-train-lt-wide/data/replicate/) 4096 方阵独立 C/D|48|128/512 行逐步 1.0088 / 1.0147×|[da9c38d](../experiments/02.113-ppu-train-lt-wide/reports/results.md)|
+|205|[02.114 A](../experiments/02.114-ppu-train-lt-wide-trace/data/measure/) 更新网格覆盖|8|1536 个事件，偏差 0.70%|[69fbd98](../experiments/02.114-ppu-train-lt-wide-trace/reports/results.md)|
+|206|[02.114 B](../experiments/02.114-ppu-train-lt-wide-trace/data/replicate/) 更新网格覆盖|8|1536 个事件，偏差 0.67%|[69fbd98](../experiments/02.114-ppu-train-lt-wide-trace/reports/results.md)|
+|207|[02.115 A](../experiments/02.115-ppu-train-dw-store/data/measure/) 省略最后的梯度写回|48|128/512 行逐步 1.0722 / 1.0550×|[694897d](../experiments/02.115-ppu-train-dw-store/reports/results.md)|
+|208|[02.115 B](../experiments/02.115-ppu-train-dw-store/data/replicate/) 省略最后的梯度写回|48|128/512 行逐步 1.0725 / 1.0557×|[694897d](../experiments/02.115-ppu-train-dw-store/reports/results.md)|
+|209|[02.116 A](../experiments/02.116-ppu-train-dw-store-trace/data/measure/) 对照最后一个更新核|8|1408 个事件，偏差 0.44%|[8b2f339](../experiments/02.116-ppu-train-dw-store-trace/reports/results.md)|
+|210|[02.116 B](../experiments/02.116-ppu-train-dw-store-trace/data/replicate/) 对照最后一个更新核|8|1408 个事件，偏差 0.60%|[8b2f339](../experiments/02.116-ppu-train-dw-store-trace/reports/results.md)|
+
+### 结论和限制
+
+- 02.109～110 H=512、O=256、T=128，Lt 直接将标签作为 C、残差作为独立 D。对照 addmm，逐步从 20.346 降至 18.729 μs/步，图从 20.415 降至 18.796，约 **1.086×**。每步移除 64 KiB 复制，保留两个 GEMM 及三个后处理核。标签未改变。
+- 02.111～112 T 取 32、128、512、1024，逐步和图整步加速约 1.057～1.088×，80 个固定点 Lt 与 addmm 的残差及 dW 均无数值差异。首次复算固定核数的假设不成立。T=512 前向额外归约，T=1024 前向没有这个归约，两者 dW 均有额外归约。1024 行整步反而较短，512 行部分图追踪超限，归约的因果贡献待测。
+- c72985a [梯度误差代数区间](gradient-bounds-20261220.md)。T=512 末步，相同权重和输入下先将预测值舍入到 BF16 再减标签，dW 相对 FP64 的 L2 误差中位达 64.19%。以同一参考范数配对计算，绝对误差中位约 35.842～35.944，Lt 约 0.078～0.079。配对误差比中位约 456 倍，只能说明此处的局部误差。固定 addmm 的权重轨迹，尚不能推断收敛差异。
+- 02.113～114 H=O=4096。初次构建在校验阶段发现图状态不一致。归约网格上限只适合带网格步进的核，更新每线程处理 4 个元素，4096 个 block 只能覆盖四分之一。保留[失败记录](../experiments/02.113-ppu-train-lt-wide/reports/first-attempt.md)，将更新改为 16384 个 block，从头独立构建两次，512 个追踪步骤均核验网格。两种 T 下 Lt 只快 1.009～1.015×，未过门槛。更新核约占图跨度 51%～61%。大方阵留出 MSE 只抽查每批前 32 行、前 128 列，参数状态仍全量比较。
+- 02.115～116 固定 Lt，若优化器是 dW 最后一个消费者，下一步完整覆盖，可在寄存器中裁剪后直接更新，少写 64 MiB/步的逻辑数据。T=128、512 整步分别由 378.58、456.60 降至 353.05、432.63 μs，约 **1.072×、1.055×**。设备事件数相同，更新核由约 231 降到 208 μs。主权重、两矩、步数与 BF16 副本逐字节相同。候选的 dW 缓冲保留原始值，不能交给依赖已裁剪梯度的下游。未测物理显存事务。
+
+### 复核与归档
+
+- 新增 592 组常规检查、72 组追踪终点、2160 窗、675840 次计时逻辑 GEMM。追踪独立计 11264 步、68352 个事件。固定输入对照、首次失败和分块归约均不额外计入常规 GEMM。[跨课次测试](../tests/test_ppu_direct_controls.py) 的 176 对原始检查点指标相等。
+- 50e0dff [累计 210 轮](overnight-20261220-r01-210.csv)，`python3 -B scripts/audit_overnight_20261220.py --last 116`。20408 组常规核验、280 次转置、1948 组追踪终点、305768 个计时窗、4505196 次计时 GEMM。129bb7b [误差区间与图表复算](../scripts/plot_lt_transfer_20261220.py)，实验仓库 232 项测试通过。
+- 关联 AiInfraKB 未审核草稿 kb-0332，新增 kb-0333～0340 及其证据，提交 f36c892。7ea2149 另存绝对误差区间草稿 kb-0341。以上草稿全为私有待审，lint 和 441 项测试通过。 仅本地提交。04:05 复核原节点无在途设备测试。
+
+## 下一轮 · 02.117
+
+先判断局部 dW 舍入差异是否传到真实的闭环轨迹。固定 H=512、O=256、T=128/512/1024，对照先舍入再减、直接 Lt，各自独立训练。保持相同初态和教师，观察第 8、32、128、256、512 步及后续末段多个点，记录训练和留出 MSE、对 FP64 的绝对及相对误差、残差零值比例、更新量和参数偏差。增加同一权重的配对重算以分离反馈与舍入。用图或逐步完整训练计时，保持验证、预热和追踪分离。若资源允许，再对 T=512 比较 Lt 返回的两个算法，诊断前向 split-K 和额外归约对整步的影响。
