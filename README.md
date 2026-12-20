@@ -221,6 +221,7 @@ bash experiments/01-gemm/run.sh
 | [02.194 末槽回补时两种长图结束后的空隙接近](experiments/02.194-ppu-train-dw-graph-event-reverse-trace/README.md) | [逐步追踪](experiments/02.194-ppu-train-dw-graph-event-reverse-trace/scripts/trace.py) | [两次独立构建](experiments/02.194-ppu-train-dw-graph-event-reverse-trace/data/) | [实测与适用范围](experiments/02.194-ppu-train-dw-graph-event-reverse-trace/reports/results.md) |
 | [02.195 只移动权重更新的图边界，整步比为 1.0006 倍](experiments/02.195-ppu-train-dw-graph-first/README.md) | [闭环训练](experiments/02.195-ppu-train-dw-graph-first/scripts/variants.py) | [两次独立构建](experiments/02.195-ppu-train-dw-graph-first/data/) | [实测与适用范围](experiments/02.195-ppu-train-dw-graph-first/reports/results.md) |
 | [02.196 同一 56 事件序列中未观察到 49 事件间隔突变](experiments/02.196-ppu-train-dw-graph-first-trace/README.md) | [逐步追踪](experiments/02.196-ppu-train-dw-graph-first-trace/scripts/trace.py) | [两次独立构建](experiments/02.196-ppu-train-dw-graph-first-trace/data/) | [实测与适用范围](experiments/02.196-ppu-train-dw-graph-first-trace/reports/results.md) |
+| [02.197 56 事件训练图用两份实例轮换，整步仅快 2.53%](experiments/02.197-ppu-train-dw-graph-copies-full/README.md) | [闭环训练](experiments/02.197-ppu-train-dw-graph-copies-full/scripts/variants.py) | [两次独立构建](experiments/02.197-ppu-train-dw-graph-copies-full/data/) | [实测与适用范围](experiments/02.197-ppu-train-dw-graph-copies-full/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
