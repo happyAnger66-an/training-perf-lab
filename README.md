@@ -161,6 +161,7 @@ bash experiments/01-gemm/run.sh
 | [02.134 核对 544 行的合并复制及反向长度](experiments/02.134-ppu-train-pack-small-trace/README.md) | [逐步追踪](experiments/02.134-ppu-train-pack-small-trace/scripts/trace.py) | [两次独立构建](experiments/02.134-ppu-train-pack-small-trace/data/) | [实测与适用范围](experiments/02.134-ppu-train-pack-small-trace/reports/results.md) |
 | [02.135 预补一行就能跨过 512 行的性能拐点](experiments/02.135-ppu-train-pad-edge/README.md) | [闭环训练](experiments/02.135-ppu-train-pad-edge/scripts/variants.py) | [两次独立构建](experiments/02.135-ppu-train-pad-edge/data/) | [实测与适用范围](experiments/02.135-ppu-train-pad-edge/reports/results.md) |
 | [02.136 从 512 到 513 行时两次 GEMM 都换网格](experiments/02.136-ppu-train-pad-edge-trace/README.md) | [逐步追踪](experiments/02.136-ppu-train-pad-edge-trace/scripts/trace.py) | [两次独立构建](experiments/02.136-ppu-train-pad-edge-trace/data/) | [实测与适用范围](experiments/02.136-ppu-train-pad-edge-trace/reports/results.md) |
+| [02.137 使用相邻批次的合法行，免除每步打包](experiments/02.137-ppu-train-packed-view/README.md) | [闭环训练](experiments/02.137-ppu-train-packed-view/scripts/variants.py) | [两次独立构建](experiments/02.137-ppu-train-packed-view/data/) | [实测与适用范围](experiments/02.137-ppu-train-packed-view/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
