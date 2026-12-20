@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="532" viewBox="0 0 1100 532" style="font:14px sans-serif">
+  <rect x="0" y="0" width="1100" height="532" fill="#f4f7fc" />
+  <text x="27" y="38" fill="#192f47" style="font-size:25px;font-weight:700;text-anchor:start">When is one reusable graph worth the extra copy?</text>
+  <text x="27" y="65" fill="#192f47" style="font-size:14px;font-weight:400;text-anchor:start">ZW-M890P   /   768 useful training steps   /   8 steps per group   /   4 paired seeds   /   data already on device</text>
+  <rect x="25" y="90" width="515" height="390" fill="white" />
+  <rect x="560" y="90" width="515" height="390" fill="white" />
+  <text x="45" y="122" fill="#192f47" style="font-size:18px;font-weight:700;text-anchor:start">Graph preparation + first training window</text>
+  <text x="45" y="146" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">Median elapsed time in ms, including the first graph replay</text>
+  <text x="580" y="122" fill="#192f47" style="font-size:18px;font-weight:700;text-anchor:start">Time saved with one graph</text>
+  <text x="580" y="146" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">All four seeds must exceed 3% to pass. Right is faster.</text>
+  <rect x="102" y="164" width="12" height="12" fill="#335cbe" />
+  <text x="121" y="175" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">One graph per group</text>
+  <rect x="308" y="164" width="12" height="12" fill="#007466" />
+  <text x="327" y="175" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">One graph + copy</text>
+  <text x="48" y="178" fill="#192f47" style="font-size:12px;font-weight:400;text-anchor:start">Groups</text>
+  <text x="580" y="178" fill="#192f47" style="font-size:12px;font-weight:400;text-anchor:start">Groups</text>
+  <line x1="684.9594145995659" y1="194" x2="684.9594145995659" y2="451" stroke="#92a7c2" stroke-width="1" />
+  <line x1="701.6442103252025" y1="194" x2="701.6442103252025" y2="451" stroke="#b34615" stroke-width="2" />
+  <text x="701.6442103252025" y="184" fill="#b34615" style="font-size:13px;font-weight:600;text-anchor:middle">3%</text>
+  <text x="684.9594145995659" y="467" fill="#192f47" style="font-size:12px;font-weight:400;text-anchor:middle">0%</text>
+  <text x="985.0" y="467" fill="#192f47" style="font-size:12px;font-weight:400;text-anchor:middle">54%</text>
+  <text x="1008" y="178" fill="#192f47" style="font-size:12px;font-weight:400;text-anchor:start">Pass</text>
+  <text x="68" y="214" fill="#192f47" style="font-size:15px;font-weight:600;text-anchor:middle">1</text>
+  <text x="603" y="214" fill="#192f47" style="font-size:15px;font-weight:600;text-anchor:middle">1</text>
+  <rect x="100" y="193" width="160.29850170168234" height="14" fill="#335cbe" />
+  <text x="267.2985017016823" y="205" fill="#192f47" style="font-size:12px;font-weight:600;text-anchor:start">42.16</text>
+  <rect x="100" y="210" width="163.91297515238116" height="14" fill="#007466" />
+  <text x="270.91297515238114" y="222" fill="#192f47" style="font-size:12px;font-weight:600;text-anchor:start">43.11</text>
+  <line x1="659.5615985752122" y1="209" x2="679.1875050472362" y2="209" stroke="#9cb2c9" stroke-width="2" />
+  <circle cx="676.8534081084881" cy="198.5" r="3.7" fill="#b34615" stroke="white" />
+  <circle cx="659.5615985752122" cy="205.5" r="3.7" fill="#b34615" stroke="white" />
+  <circle cx="679.1875050472362" cy="212.5" r="3.7" fill="#b34615" stroke="white" />
+  <circle cx="667.94692610932" cy="219.5" r="3.7" fill="#b34615" stroke="white" />
+  <text x="1020" y="213" fill="#b34615" style="font-size:13px;font-weight:600;text-anchor:middle">No</text>
+  <text x="68" y="259" fill="#192f47" style="font-size:15px;font-weight:600;text-anchor:middle">2</text>
+  <text x="603" y="259" fill="#192f47" style="font-size:15px;font-weight:600;text-anchor:middle">2</text>
+  <rect x="100" y="238" width="166.00455890734088" height="14" fill="#335cbe" />
+  <text x="273.0045589073409" y="250" fill="#192f47" style="font-size:12px;font-weight:600;text-anchor:start">43.66</text>
+  <rect x="100" y="255" width="167.48318855721703" height="14" fill="#007466" />
+  <text x="274.48318855721703" y="267" fill="#192f47" style="font-size:12px;font-weight:600;text-anchor:start">44.05</text>
+  <line x1="665.7074682065512" y1="254" x2="687.0335539639751" y2="254" stroke="#9cb2c9" stroke-width="2" />
+  <circle cx="686.2768256745012" cy="243.5" r="3.7" fill="#b34615" stroke="white" />
+  <circle cx="665.7074682065512" cy="250.5" r="3.7" fill="#b34615" stroke="white" />
+  <circle cx="687.0335539639751" cy="257.5" r="3.7" fill="#b34615" stroke="white" />
+  <circle cx="671.8016213882244" cy="264.5" r="3.7" fill="#b34615" stroke="white" />
+  <text x="1020" y="258" fill="#b34615" style="font-size:13px;font-weight:600;text-anchor:middle">No</text>
+  <text x="68" y="304" fill="#192f47" style="font-size:15px;font-weight:600;text-anchor:middle">4</text>
+  <text x="603" y="304" fill="#192f47" style="font-size:15px;font-weight:600;text-anchor:middle">4</text>
+  <rect x="100" y="283" width="174.00693680176016" height="14" fill="#335cbe" />
+  <text x="281.00693680176016" y="295" fill="#192f47" style="font-size:12px;font-weight:600;text-anchor:start">45.76</text>
+  <rect x="100" y="300" width="168.21823612816283" height="14" fill="#007466" />
+  <text x="275.21823612816286" y="312" fill="#192f47" style="font-size:12px;font-weight:600;text-anchor:start">44.24</text>
+  <line x1="685.2697903372964" y1="299" x2="731.5956610189672" y2="299" stroke="#9cb2c9" stroke-width="2" />
+  <circle cx="731.5956610189672" cy="288.5" r="3.7" fill="#007466" stroke="white" />
+  <circle cx="689.8843001988453" cy="295.5" r="3.7" fill="#b34615" stroke="white" />
+  <circle cx="709.9350742442701" cy="302.5" r="3.7" fill="#007466" stroke="white" />
+  <circle cx="685.2697903372964" cy="309.5" r="3.7" fill="#b34615" stroke="white" />
+  <text x="1020" y="303" fill="#b34615" style="font-size:13px;font-weight:600;text-anchor:middle">No</text>
+  <text x="68" y="349" fill="#192f47" style="font-size:15px;font-weight:600;text-anchor:middle">8</text>
+  <text x="603" y="349" fill="#192f47" style="font-size:15px;font-weight:600;text-anchor:middle">8</text>
+  <rect x="100" y="328" width="183.75303502366754" height="14" fill="#335cbe" />
+  <text x="290.7530350236675" y="340" fill="#192f47" style="font-size:12px;font-weight:600;text-anchor:start">48.33</text>
+  <rect x="100" y="345" width="169.15009831284476" height="14" fill="#007466" />
+  <text x="276.15009831284476" y="357" fill="#192f47" style="font-size:12px;font-weight:600;text-anchor:start">44.48</text>
+  <line x1="709.4776577875957" y1="344" x2="737.240832704237" y2="344" stroke="#9cb2c9" stroke-width="2" />
+  <circle cx="737.240832704237" cy="333.5" r="3.7" fill="#007466" stroke="white" />
+  <circle cx="715.7656901523961" cy="340.5" r="3.7" fill="#007466" stroke="white" />
+  <circle cx="730.0099768961519" cy="347.5" r="3.7" fill="#007466" stroke="white" />
+  <circle cx="709.4776577875957" cy="354.5" r="3.7" fill="#007466" stroke="white" />
+  <text x="1020" y="348" fill="#007466" style="font-size:13px;font-weight:600;text-anchor:middle">Yes</text>
+  <text x="68" y="394" fill="#192f47" style="font-size:15px;font-weight:600;text-anchor:middle">16</text>
+  <text x="603" y="394" fill="#192f47" style="font-size:15px;font-weight:600;text-anchor:middle">16</text>
+  <rect x="100" y="373" width="198.56310988985175" height="14" fill="#335cbe" />
+  <text x="305.5631098898517" y="385" fill="#192f47" style="font-size:12px;font-weight:600;text-anchor:start">52.22</text>
+  <rect x="100" y="390" width="168.68475564336438" height="14" fill="#007466" />
+  <text x="275.6847556433644" y="402" fill="#192f47" style="font-size:12px;font-weight:600;text-anchor:start">44.36</text>
+  <line x1="759.8925280538239" y1="389" x2="773.3182644083503" y2="389" stroke="#9cb2c9" stroke-width="2" />
+  <circle cx="773.0976327278746" cy="378.5" r="3.7" fill="#007466" stroke="white" />
+  <circle cx="767.3332514144961" cy="385.5" r="3.7" fill="#007466" stroke="white" />
+  <circle cx="773.3182644083503" cy="392.5" r="3.7" fill="#007466" stroke="white" />
+  <circle cx="759.8925280538239" cy="399.5" r="3.7" fill="#007466" stroke="white" />
+  <text x="1020" y="393" fill="#007466" style="font-size:13px;font-weight:600;text-anchor:middle">Yes</text>
+  <text x="68" y="439" fill="#192f47" style="font-size:15px;font-weight:600;text-anchor:middle">96</text>
+  <text x="603" y="439" fill="#192f47" style="font-size:15px;font-weight:600;text-anchor:middle">96</text>
+  <rect x="100" y="418" width="356.0" height="14" fill="#335cbe" />
+  <text x="463.0" y="430" fill="#192f47" style="font-size:12px;font-weight:600;text-anchor:start">93.62</text>
+  <rect x="100" y="435" width="168.1783127302644" height="14" fill="#007466" />
+  <text x="275.1783127302644" y="447" fill="#192f47" style="font-size:12px;font-weight:600;text-anchor:start">44.23</text>
+  <line x1="977.3017152574553" y1="434" x2="979.4384014247878" y2="434" stroke="#9cb2c9" stroke-width="2" />
+  <circle cx="979.1470549705739" cy="423.5" r="3.7" fill="#007466" stroke="white" />
+  <circle cx="978.8921165676186" cy="430.5" r="3.7" fill="#007466" stroke="white" />
+  <circle cx="977.3017152574553" cy="437.5" r="3.7" fill="#007466" stroke="white" />
+  <circle cx="979.4384014247878" cy="444.5" r="3.7" fill="#007466" stroke="white" />
+  <text x="1020" y="438" fill="#007466" style="font-size:13px;font-weight:600;text-anchor:middle">Yes</text>
+  <text x="27" y="510" fill="#192f47" style="font-size:13px;font-weight:400;text-anchor:start">Lessons 02.283–293. One device copy per eight steps. Timings exclude setup of the training data and the three eager warm-up groups.</text>
+</svg>

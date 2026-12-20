@@ -175,3 +175,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,282)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-542.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,44648,280,337528,68843006,2700")
+
+    def test_first_window_snapshot(self):
+        # Include one initial timed trajectory for each seed and case.
+        out=StringIO()
+        M["write"](out,298)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-574.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,45704,280,339064,74741246,2748")
