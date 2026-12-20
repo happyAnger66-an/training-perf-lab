@@ -121,3 +121,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,144)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-266.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,23328,280,310148,11785836,2094")
+
+    def test_boundary_snapshot(self):
+        # dW with a tail outer product still issues just one library GEMM.
+        out=StringIO()
+        M["write"](out,162)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-302.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,26168,280,314408,21600876,2236")
