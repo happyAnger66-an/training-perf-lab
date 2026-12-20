@@ -73,6 +73,7 @@ bash experiments/01-gemm/run.sh
 | [02.46 PPU 梯度范数追踪](experiments/02.46-ppu-norm-trace/README.md) | [框架归约、写出与融合](experiments/02.46-ppu-norm-trace/scripts/trace.py) | [两次独立构建](experiments/02.46-ppu-norm-trace/data/) | [分离基线与融合本身的贡献](experiments/02.46-ppu-norm-trace/reports/results.md) |
 | [02.47 PPU 按本张量范数裁剪副本](experiments/02.47-ppu-dw-clip/README.md) | [动态比例与向量输出](experiments/02.47-ppu-dw-clip/scripts/bench.cu) | [两次独立构建](experiments/02.47-ppu-dw-clip/data/) | [归约内计算系数节省约 10～12 μs](experiments/02.47-ppu-dw-clip/reports/results.md) |
 | [02.48 PPU 裁剪系数追踪](experiments/02.48-ppu-clip-trace/README.md) | [四个标量内核与写出](experiments/02.48-ppu-clip-trace/scripts/trace.py) | [两次独立构建](experiments/02.48-ppu-clip-trace/data/) | [尺寸变化下的固定开销](experiments/02.48-ppu-clip-trace/reports/results.md) |
+| [02.49 PPU 裁剪系数广播](experiments/02.49-ppu-dw-broadcast/README.md) | [仅替换末尾写出](experiments/02.49-ppu-dw-broadcast/scripts/output.py) | [两次独立构建](experiments/02.49-ppu-dw-broadcast/data/) | [同一范数与系数下比较三种写法](experiments/02.49-ppu-dw-broadcast/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
