@@ -82,6 +82,7 @@ bash experiments/01-gemm/run.sh
 | [02.55 PPU 共享 X 的多投影](experiments/02.55-ppu-dw-shared-x/README.md) | [按列拼接后一次 GEMM](experiments/02.55-ppu-dw-shared-x/scripts/shared.py) | [两次独立构建](experiments/02.55-ppu-dw-shared-x/data/) | [四投影变慢，64 投影提速 1.779×](experiments/02.55-ppu-dw-shared-x/reports/results.md) |
 | [02.56 PPU 共享输入拼接追踪](experiments/02.56-ppu-shared-trace/README.md) | [核对实际拷贝和 GEMM](experiments/02.56-ppu-shared-trace/scripts/trace.py) | [两次独立构建](experiments/02.56-ppu-shared-trace/data/) | [拼接时间相近，节省取决于原投影](experiments/02.56-ppu-shared-trace/reports/results.md) |
 | [02.57 PPU 投影拼接形状扫描](experiments/02.57-ppu-dw-pack-sweep/README.md) | [连续、独立和显式拼接](experiments/02.57-ppu-dw-pack-sweep/scripts/shared.py) | [两次独立构建](experiments/02.57-ppu-dw-pack-sweep/data/) | [首个过线 P 从 16 降至 4](experiments/02.57-ppu-dw-pack-sweep/reports/results.md) |
+| [02.58 PPU 拼接转折点追踪](experiments/02.58-ppu-pack-sweep-trace/README.md) | [逐核分解](experiments/02.58-ppu-pack-sweep-trace/scripts/trace.py) | [两次独立构建](experiments/02.58-ppu-pack-sweep-trace/data/) | [四投影节约量为何反转](experiments/02.58-ppu-pack-sweep-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
