@@ -239,6 +239,7 @@ bash experiments/01-gemm/run.sh
 | [02.212 表长 768 只差一项，末步仍触发双精现算](experiments/02.212-ppu-train-adam-table-pair-trace/README.md) | [逐步追踪](experiments/02.212-ppu-train-adam-table-pair-trace/scripts/trace.py) | [两次独立构建](experiments/02.212-ppu-train-adam-table-pair-trace/data/) | [实测与适用范围](experiments/02.212-ppu-train-adam-table-pair-trace/reports/results.md) |
 | [02.213 双行回补和扩表同时使用，整步达到 1.1355 倍](experiments/02.213-ppu-train-adam-pair-factor/README.md) | [闭环训练](experiments/02.213-ppu-train-adam-pair-factor/scripts/variants.py) | [两次独立构建](experiments/02.213-ppu-train-adam-pair-factor/data/) | [实测与适用范围](experiments/02.213-ppu-train-adam-pair-factor/reports/results.md) |
 | [02.214 联合方案去掉 dW 后续归约并消除第 256 步耗时上升](experiments/02.214-ppu-train-adam-pair-factor-trace/README.md) | [逐步追踪](experiments/02.214-ppu-train-adam-pair-factor-trace/scripts/trace.py) | [两次独立构建](experiments/02.214-ppu-train-adam-pair-factor-trace/data/) | [实测与适用范围](experiments/02.214-ppu-train-adam-pair-factor-trace/reports/results.md) |
+| [02.215 倒序复验组合提速 14.27%，两项收益接近相加](experiments/02.215-ppu-train-adam-pair-reverse/README.md) | [闭环训练](experiments/02.215-ppu-train-adam-pair-reverse/scripts/variants.py) | [两次独立构建](experiments/02.215-ppu-train-adam-pair-reverse/data/) | [实测与适用范围](experiments/02.215-ppu-train-adam-pair-reverse/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
