@@ -134,6 +134,7 @@ bash experiments/01-gemm/run.sh
 | [02.107 PPU 前向残差](experiments/02.107-ppu-train-residual/README.md) | [逐步与图对照](experiments/02.107-ppu-train-residual/scripts/residual.py) | [两次独立构建](experiments/02.107-ppu-train-residual/data/) | [残差误差下降，速度未过门槛](experiments/02.107-ppu-train-residual/reports/results.md) |
 | [02.108 PPU 残差追踪](experiments/02.108-ppu-train-residual-trace/README.md) | [核验复制大小](experiments/02.108-ppu-train-residual-trace/scripts/trace.py) | [两次独立构建](experiments/02.108-ppu-train-residual-trace/data/) | [addmm 每步仍为 6 个事件](experiments/02.108-ppu-train-residual-trace/reports/results.md) |
 | [02.109 PPU 独立 C/D 残差](experiments/02.109-ppu-train-lt/README.md) | [Lt 直接读标签](experiments/02.109-ppu-train-lt/scripts/direct.py) | [两次独立构建](experiments/02.109-ppu-train-lt/data/) | [逐步和图均提速约 1.086×](experiments/02.109-ppu-train-lt/reports/results.md) |
+| [02.110 PPU 独立 C/D 追踪](experiments/02.110-ppu-train-lt-trace/README.md) | [核验 Lt 前向](experiments/02.110-ppu-train-lt-trace/scripts/trace.py) | [两次独立构建](experiments/02.110-ppu-train-lt-trace/data/) | [每步 6 个事件降到 5 个](experiments/02.110-ppu-train-lt-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
