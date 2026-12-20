@@ -65,3 +65,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,68)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-114.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,16896,280,236488,3008376,1284")
+
+    def test_clip_precision_snapshot(self):
+        # Fixed inputs contribute one verification per mode, stage and order seed.
+        out=StringIO()
+        M["write"](out,76)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-130.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,17488,280,257208,3014536,1466")
