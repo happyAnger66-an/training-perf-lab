@@ -1,0 +1,3 @@
+case,clock,tag,tensor_us,tensor_graph_us,combo_us,combo_graph_us,tensor_graph_setup_us,combo_graph_setup_us,tensor_speed,tensor_gate,combo_speed,combo_gate,eager_speed,eager_gate,graph_speed,graph_gate
+linear,event,both,123.311502859,92.3743546009,20.0488278642,20.0855275616,3244.231,666.668,1.33491057547,faster,0.998172828806,inconclusive,6.15055920945,faster,4.5990504515,faster
+linear,wall,both,123.358680664,92.4188583984,20.0903222656,20.1246455078,3244.231,666.668,1.33477823468,faster,0.99829446724,inconclusive,6.14020417558,faster,4.59232230265,faster
