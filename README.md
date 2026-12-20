@@ -65,6 +65,7 @@ bash experiments/01-gemm/run.sh
 | [02.38 PPU 末次梯度核追踪](experiments/02.38-ppu-merge-trace/README.md) | [逐次核对第四个 GEMM](experiments/02.38-ppu-merge-trace/scripts/trace.cu) | [两次独立构建](experiments/02.38-ppu-merge-trace/data/) | [节省约 160 μs，后处理多约 48 μs](experiments/02.38-ppu-merge-trace/reports/results.md) |
 | [02.39 PPU 分槽累加再转 BF16](experiments/02.39-ppu-dw-partials/README.md) | [分数与近抵消输入](experiments/02.39-ppu-dw-partials/scripts/bench.cu) | [两次独立构建](experiments/02.39-ppu-dw-partials/data/) | [实测四槽提速 1.183～1.311×](experiments/02.39-ppu-dw-partials/reports/results.md) |
 | [02.40 PPU 分槽 FP32 输出](experiments/02.40-ppu-dw-fp32/README.md) | [六形状与输入拼接](experiments/02.40-ppu-dw-fp32/scripts/bench.cu) | [两次独立构建](experiments/02.40-ppu-dw-fp32/data/) | [四槽 1.099～1.231×，两槽未稳定提速](experiments/02.40-ppu-dw-fp32/reports/results.md) |
+| [02.41 PPU 分槽归约追踪](experiments/02.41-ppu-partial-trace/README.md) | [两种输出的尾部开销](experiments/02.41-ppu-partial-trace/scripts/trace.cu) | [两次独立构建](experiments/02.41-ppu-partial-trace/data/) | [两槽收益消耗在何处](experiments/02.41-ppu-partial-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
