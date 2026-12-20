@@ -179,6 +179,7 @@ bash experiments/01-gemm/run.sh
 | [02.152 511 与 512 行之间出现 dW 发射变化](experiments/02.152-ppu-train-view-below-trace/README.md) | [逐步追踪](experiments/02.152-ppu-train-view-below-trace/scripts/trace.py) | [两次独立构建](experiments/02.152-ppu-train-view-below-trace/data/) | [实测与适用范围](experiments/02.152-ppu-train-view-below-trace/reports/results.md) |
 | [02.153 将第 512 个样本的外积融合进梯度范数核](experiments/02.153-ppu-train-dw-last-row/README.md) | [闭环训练](experiments/02.153-ppu-train-dw-last-row/scripts/variants.py) | [两次独立构建](experiments/02.153-ppu-train-dw-last-row/data/) | [实测与适用范围](experiments/02.153-ppu-train-dw-last-row/reports/results.md) |
 | [02.154 缩短矩阵乘法后恢复尾行的两种发射路径](experiments/02.154-ppu-train-dw-last-row-trace/README.md) | [逐步追踪](experiments/02.154-ppu-train-dw-last-row-trace/scripts/trace.py) | [两次独立构建](experiments/02.154-ppu-train-dw-last-row-trace/data/) | [实测与适用范围](experiments/02.154-ppu-train-dw-last-row-trace/reports/results.md) |
+| [02.155 前向借一行加反向补一个外积，吞吐提升 31.79%](experiments/02.155-ppu-train-view-factorial/README.md) | [闭环训练](experiments/02.155-ppu-train-view-factorial/scripts/variants.py) | [两次独立构建](experiments/02.155-ppu-train-view-factorial/data/) | [实测与适用范围](experiments/02.155-ppu-train-view-factorial/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
