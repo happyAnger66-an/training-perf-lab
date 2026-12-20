@@ -43,6 +43,7 @@ bash experiments/01-gemm/run.sh
 | [02.16 PPU 计时窗口](experiments/02.16-ppu-windows/README.md) | [交叉采样脚本](experiments/02.16-ppu-windows/scripts/run.sh) | [原始数据](experiments/02.16-ppu-windows/data/) | [单次与连续发射](experiments/02.16-ppu-windows/reports/results.md) |
 | [02.17 训练线性层布局](experiments/02.17-ppu-linear/README.md) | [GEMM 与转置](experiments/02.17-ppu-linear/scripts/linear.cuh) | [双构建计时](experiments/02.17-ppu-linear/data/) | [转置成本与复用](experiments/02.17-ppu-linear/reports/results.md) |
 | [02.18 PPU 权重梯度累加](experiments/02.18-ppu-dw/README.md) | [微批对照](experiments/02.18-ppu-dw/scripts/bench.cu) | [原始计时](experiments/02.18-ppu-dw/data/) | [累加与合批](experiments/02.18-ppu-dw/reports/results.md) |
+| [02.19 PPU 累加追踪](experiments/02.19-ppu-beta-trace/README.md) | [设备追踪](experiments/02.19-ppu-beta-trace/scripts/trace.py) | [设备事件](experiments/02.19-ppu-beta-trace/data/) | [7 个内核与 4 个内核](experiments/02.19-ppu-beta-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
