@@ -184,6 +184,7 @@ bash experiments/01-gemm/run.sh
 | [02.157 从 257 行开始的四个测点均可借行加速](experiments/02.157-ppu-train-view-onset/README.md) | [闭环训练](experiments/02.157-ppu-train-view-onset/scripts/variants.py) | [两次独立构建](experiments/02.157-ppu-train-view-onset/data/) | [实测与适用范围](experiments/02.157-ppu-train-view-onset/reports/results.md) |
 | [02.158 有效行从 256 变 257，前向出现后续归约](experiments/02.158-ppu-train-view-onset-trace/README.md) | [逐步追踪](experiments/02.158-ppu-train-view-onset-trace/scripts/trace.py) | [两次独立构建](experiments/02.158-ppu-train-view-onset-trace/data/) | [实测与适用范围](experiments/02.158-ppu-train-view-onset-trace/reports/results.md) |
 | [02.159 倒转配置顺序后组合仍加速 1.3226×](experiments/02.159-ppu-train-view-reverse/README.md) | [闭环训练](experiments/02.159-ppu-train-view-reverse/scripts/variants.py) | [两次独立构建](experiments/02.159-ppu-train-view-reverse/data/) | [实测与适用范围](experiments/02.159-ppu-train-view-reverse/reports/results.md) |
+| [02.160 倒序复验的两次归约切换保持一致](experiments/02.160-ppu-train-view-reverse-trace/README.md) | [逐步追踪](experiments/02.160-ppu-train-view-reverse-trace/scripts/trace.py) | [两次独立构建](experiments/02.160-ppu-train-view-reverse-trace/data/) | [实测与适用范围](experiments/02.160-ppu-train-view-reverse-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
