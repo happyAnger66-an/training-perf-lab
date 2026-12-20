@@ -88,6 +88,7 @@ bash experiments/01-gemm/run.sh
 | [02.61 PPU 每步拼上游权重](experiments/02.61-ppu-dw-pack-q/README.md) | [上游 Q 重拼代价](experiments/02.61-ppu-dw-pack-q/scripts/weights.py) | [两次独立构建](experiments/02.61-ppu-dw-pack-q/data/) | [16、64 路含重拼仍获益](experiments/02.61-ppu-dw-pack-q/reports/results.md) |
 | [02.62 PPU 重拼 Q 核时间](experiments/02.62-ppu-pack-q-trace/README.md) | [重拼和独立归约](experiments/02.62-ppu-pack-q-trace/scripts/trace.py) | [两次独立构建](experiments/02.62-ppu-pack-q-trace/data/) | [四投影拼接开销可能超过节约量](experiments/02.62-ppu-pack-q-trace/reports/results.md) |
 | [02.63 PPU 独立输入批量投影](experiments/02.63-ppu-dw-batched-g/README.md) | [批量直写与重排](experiments/02.63-ppu-dw-batched-g/scripts/bench.cu) | [两次独立构建](experiments/02.63-ppu-dw-batched-g/data/) | [直写对逐路 10/12 点过线](experiments/02.63-ppu-dw-batched-g/reports/results.md) |
+| [02.64 PPU 批量直写的核时间](experiments/02.64-ppu-batched-g-trace/README.md) | [单核与重排对照](experiments/02.64-ppu-batched-g-trace/scripts/trace.py) | [两次独立构建](experiments/02.64-ppu-batched-g-trace/data/) | [核数与真实重排成本](experiments/02.64-ppu-batched-g-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
