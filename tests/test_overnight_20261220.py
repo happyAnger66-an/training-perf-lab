@@ -154,3 +154,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,234)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-446.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,34768,280,326328,47153196,2568")
+
+    def test_relu_snapshot(self):
+        # ReLU and the backward mask add pointwise work but no extra GEMM.
+        out=StringIO()
+        M["write"](out,252)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-482.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,35768,280,327828,52913196,2618")
