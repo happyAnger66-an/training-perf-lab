@@ -262,6 +262,7 @@ bash experiments/01-gemm/run.sh
 | [02.235 加入 ReLU 后复验双层回补](experiments/02.235-ppu-train-relu-joint/README.md) | [闭环训练](experiments/02.235-ppu-train-relu-joint/scripts/variants.py) | [两次独立构建](experiments/02.235-ppu-train-relu-joint/data/) | [实测与适用范围](experiments/02.235-ppu-train-relu-joint/reports/results.md) |
 | [02.236 拆开激活、反向遮罩与梯度归约](experiments/02.236-ppu-train-relu-joint-trace/README.md) | [逐步追踪](experiments/02.236-ppu-train-relu-joint-trace/scripts/trace.py) | [两次独立构建](experiments/02.236-ppu-train-relu-joint-trace/data/) | [实测与适用范围](experiments/02.236-ppu-train-relu-joint-trace/reports/results.md) |
 | [02.237 反向遮罩单核与八元素向量化](experiments/02.237-ppu-train-relu-mask-width/README.md) | [闭环训练](experiments/02.237-ppu-train-relu-mask-width/scripts/variants.py) | [两次独立构建](experiments/02.237-ppu-train-relu-mask-width/data/) | [实测与适用范围](experiments/02.237-ppu-train-relu-mask-width/reports/results.md) |
+| [02.238 核对遮罩读写和实际发射次数](experiments/02.238-ppu-train-relu-mask-width-trace/README.md) | [逐步追踪](experiments/02.238-ppu-train-relu-mask-width-trace/scripts/trace.py) | [两次独立构建](experiments/02.238-ppu-train-relu-mask-width-trace/data/) | [实测与适用范围](experiments/02.238-ppu-train-relu-mask-width-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
