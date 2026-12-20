@@ -158,6 +158,7 @@ bash experiments/01-gemm/run.sh
 | [02.131 合并复制后仍需限制反向的行数](experiments/02.131-ppu-train-pack-fused/README.md) | [闭环训练](experiments/02.131-ppu-train-pack-fused/scripts/variants.py) | [两次独立构建](experiments/02.131-ppu-train-pack-fused/data/) | [实测与适用范围](experiments/02.131-ppu-train-pack-fused/reports/results.md) |
 | [02.132 一次向量复制和反向网格切换](experiments/02.132-ppu-train-pack-fused-trace/README.md) | [逐步追踪](experiments/02.132-ppu-train-pack-fused-trace/scripts/trace.py) | [两次独立构建](experiments/02.132-ppu-train-pack-fused-trace/data/) | [实测与适用范围](experiments/02.132-ppu-train-pack-fused-trace/reports/results.md) |
 | [02.133 544 行下合并输入复制能保住约 7% 净收益](experiments/02.133-ppu-train-pack-small/README.md) | [闭环训练](experiments/02.133-ppu-train-pack-small/scripts/variants.py) | [两次独立构建](experiments/02.133-ppu-train-pack-small/data/) | [实测与适用范围](experiments/02.133-ppu-train-pack-small/reports/results.md) |
+| [02.134 核对 544 行的合并复制及反向长度](experiments/02.134-ppu-train-pack-small-trace/README.md) | [逐步追踪](experiments/02.134-ppu-train-pack-small-trace/scripts/trace.py) | [两次独立构建](experiments/02.134-ppu-train-pack-small-trace/data/) | [实测与适用范围](experiments/02.134-ppu-train-pack-small-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
