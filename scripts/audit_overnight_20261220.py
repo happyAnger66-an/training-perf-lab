@@ -1,11 +1,11 @@
-"""Audit Dec 20–21 rounds 1–102. Count groups, not individual output tensors."""
+"""Audit Dec 20–21 rounds 1–114. Count groups, not individual output tensors."""
 import csv
 import json
 from pathlib import Path
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-TRACE_ONLY={19,23,25,28,29,30,31,35,38,41,43,44,46,48,50,52,54,56,58,60,62}
+TRACE_ONLY={19,23,25,28,29,30,31,35,38,41,43,44,46,48,50,52,54,56,58,60,62,64,66,68}
 
 
 def counts(n,x):
@@ -22,6 +22,20 @@ def counts(n,x):
             windows+=len(row["us"])
             gemms+=len(row["us"])*row["batch"]*ops[row["mode"]]
         return checks,0,windows,gemms,0
+    if n in (63,65,67):
+        # A batch is a single library call even if it evaluates several branch products.
+        assert x["batch"]==2 and len(x["us"])==7 and type(x["full"]) is bool
+        p,mode=x["p"],x["mode"]
+        if n==67:
+            assert mode in ("direct","groups","hybrid")
+            groups={3:2,7:6,33:2}[p]
+            per=p if mode=="direct" else groups
+            assert x.get("launches",per)==per
+        else:
+            assert p in (4,16,64)
+            assert mode in (("direct","reorder","interleave") if n==63 else ("direct","stack","refresh","pointer"))
+            per=p if mode=="direct" else 1
+        return int(bool(x.get("checked"))),0,7,14*(per+int(x["full"])),0
     if n in (57,59,61):
         # Count library calls. Split-K reductions and Q/G copies are separate device kernels.
         p,mode=x["p"],x["mode"]
@@ -119,5 +133,5 @@ def write(out,last=30):
 if __name__=="__main__":
     import argparse
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--last",type=int,choices=(30,36,42,48,56,62),default=30)
+    cli.add_argument("--last",type=int,choices=(30,36,42,48,56,62,68),default=30)
     write(sys.stdout,cli.parse_args().last)

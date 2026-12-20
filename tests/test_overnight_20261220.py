@@ -58,3 +58,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,62)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-102.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,15936,280,202888,2423736,1044")
+
+    def test_batching_snapshot(self):
+        # Count the actual API calls, with one extra downstream GEMM in each full chain.
+        out=StringIO()
+        M["write"](out,68)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-114.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,16896,280,236488,3008376,1284")
