@@ -107,3 +107,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,116)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-210.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,20408,280,305768,4505196,1948")
+
+    def test_feedback_snapshot(self):
+        # Paired gradient probes and schedule checks do not create additional windows.
+        out=StringIO()
+        M["write"](out,126)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-230.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,21448,280,307328,6901356,2000")
