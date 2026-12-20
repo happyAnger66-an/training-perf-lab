@@ -1,0 +1,7 @@
+case,tag,fwd,dw,dx,fwd_reduce,dw_reduce,dx_reduce,outer,fused
+v_norm,a,17x4x1,8x16x1,16x4x1,0,0,0,0,1
+v_full,a,17x4x1,8x4x2,16x4x1,0,1,0,0,0
+v_add,a,17x4x1,8x16x1,16x4x1,0,0,0,1,0
+v_norm,b,17x4x1,8x16x1,16x4x1,0,0,0,0,1
+v_add,b,17x4x1,8x16x1,16x4x1,0,0,0,1,0
+v_full,b,17x4x1,8x4x2,16x4x1,0,1,0,0,0
