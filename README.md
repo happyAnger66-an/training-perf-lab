@@ -36,6 +36,7 @@ bash experiments/01-gemm/run.sh
 | [02.9 PPU 双缓冲与软件流水线](experiments/02.9-ppu-pipeline/README.md) | [内核与脚本](experiments/02.9-ppu-pipeline/scripts/) | [采样与指令](experiments/02.9-ppu-pipeline/data/) | [等待位置与编译资源](experiments/02.9-ppu-pipeline/reports/results.md) |
 | [02.10 PPU 多级流水线](experiments/02.10-ppu-stages/README.md) | [环形缓冲内核](experiments/02.10-ppu-stages/scripts/stages.cuh) | [1～8 级原始数据](experiments/02.10-ppu-stages/data/) | [流水线深度与吞吐](experiments/02.10-ppu-stages/reports/results.md) |
 | [02.11 PPU 驻留对照](experiments/02.11-ppu-residency/README.md) | [同内核启动参数](experiments/02.11-ppu-residency/scripts/residency.cuh) | [原始采样](experiments/02.11-ppu-residency/data/) | [64 KiB 两侧的对照](experiments/02.11-ppu-residency/reports/results.md) |
+| [02.12 PPU 指令分析](experiments/02.12-ppu-isa/README.md) | [对照内核](experiments/02.12-ppu-isa/scripts/probe.cuh) | [指令和采样](experiments/02.12-ppu-isa/data/) | [等待、地址与复验](experiments/02.12-ppu-isa/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 

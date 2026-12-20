@@ -39,9 +39,9 @@ def inspect_isa(path):
     return counts
 
 
-def parse_runs(path, names):
+def parse_runs(path, names, seeds=SEEDS):
     runs = {}
-    for seed in SEEDS:
+    for seed in seeds:
         for line in (path / f"run-{seed}.jsonl").read_text().splitlines():
             x = json.loads(line)
             key = (x["kernel"], seed, x["round"])
@@ -49,8 +49,8 @@ def parse_runs(path, names):
             assert x["batch"] == 2 and x["checked"] == N*N
             assert len(x["us"]) == 7 and all(isfinite(t) and t > 0 for t in x["us"])
             runs[key] = median(x["us"]) / 1000
-    assert set(runs) == {(k, s, r) for k in names for s in SEEDS for r in range(1, 6)}
-    return {k: [median(runs[k, s, r] for r in range(1, 6)) for s in SEEDS] for k in names}
+    assert set(runs) == {(k, s, r) for k in names for s in seeds for r in range(1, 6)}
+    return {k: [median(runs[k, s, r] for r in range(1, 6)) for s in seeds] for k in names}
 
 
 def summarize(path, names):

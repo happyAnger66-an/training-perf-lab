@@ -12,7 +12,9 @@
     fprintf(stderr,"line %d: %s\n",__LINE__,cudaGetErrorString(e)); exit(1); } } while(0)
 
 constexpr int n=4096, elems=n*n;
-#ifdef RESIDENCY
+#ifdef ISA_PROBE
+#include "probe.cuh"
+#elif defined(RESIDENCY)
 #include "residency.cuh"
 #else
 const char *names[]={"reg4","single","bound","s1","s2","s3","s4","s5","s6"
@@ -78,7 +80,7 @@ int dump_resources(const char *path) {
     return fclose(out)!=0;
 }
 #endif
-#endif  // RESIDENCY
+#endif  // kernel selection
 
 #ifndef TRACE_ONLY
 int main(int argc,char **argv) {

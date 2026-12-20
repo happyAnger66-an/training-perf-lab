@@ -23,7 +23,7 @@ with (out / "events.jsonl").open("x") as f:
     names = ["reg4", "single", "bound", "s1", "s2", "s3", "s4", "s5", "s6"]
     if sys.argv[2:] == ["extend"]:
         names += ["s7", "s8"]
-    if sys.argv[2:] == ["residency"]:
+    if sys.argv[2:] in (["residency"], ["isa"]):
         import csv
         with (out / "resources.csv").open() as src:
             names = ["reg4"] + [r["case"] for r in csv.DictReader(src)]
