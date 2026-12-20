@@ -67,6 +67,7 @@ bash experiments/01-gemm/run.sh
 | [02.40 PPU 分槽 FP32 输出](experiments/02.40-ppu-dw-fp32/README.md) | [六形状与输入拼接](experiments/02.40-ppu-dw-fp32/scripts/bench.cu) | [两次独立构建](experiments/02.40-ppu-dw-fp32/data/) | [四槽 1.099～1.231×，两槽未稳定提速](experiments/02.40-ppu-dw-fp32/reports/results.md) |
 | [02.41 PPU 分槽归约追踪](experiments/02.41-ppu-partial-trace/README.md) | [两种输出的尾部开销](experiments/02.41-ppu-partial-trace/scripts/trace.cu) | [两次独立构建](experiments/02.41-ppu-partial-trace/data/) | [两槽收益消耗在何处](experiments/02.41-ppu-partial-trace/reports/results.md) |
 | [02.42 PPU 双流分槽交付](experiments/02.42-ppu-partial-arrival/README.md) | [四批实际到达与求和](experiments/02.42-ppu-partial-arrival/scripts/bench.cu) | [两次独立构建](experiments/02.42-ppu-partial-arrival/data/) | [G4 提前，尾部延长](experiments/02.42-ppu-partial-arrival/reports/results.md) |
+| [02.43 PPU 两流分槽追踪](experiments/02.43-ppu-partial-overlap/README.md) | [就绪间隔、内核与尾部](experiments/02.43-ppu-partial-overlap/scripts/instrument.py) | [两次独立构建](experiments/02.43-ppu-partial-overlap/data/) | [完成时长接近，分界仍有偏差](experiments/02.43-ppu-partial-overlap/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
