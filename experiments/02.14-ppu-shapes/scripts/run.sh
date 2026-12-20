@@ -3,6 +3,9 @@ set -euo pipefail
 ulimit -c 0
 cd "$(dirname "$0")/.."
 if [[ ${3:-} == grid ]]; then cd ../02.15-ppu-grid; fi
+case ${3:-} in
+    window1|window16) cd ../02.16-ppu-windows ;;
+esac
 source ../02.5-ppu-gemm/scripts/env.sh
 export CUDA_VISIBLE_DEVICES=7
 out=$1
@@ -23,6 +26,9 @@ head -1 "$PPU_HOME/release.yaml" >> "$out/sdk.txt"
 flags+=(-DTRY_ASYNC -DEXTRA -I../02.9-ppu-pipeline/scripts)
 flags+=(-I../02.10-ppu-stages/scripts -I../02.12-ppu-isa/scripts)
 if [[ ${3:-} == grid ]]; then flags+=(-DGRID_SWEEP -Iscripts); fi
+case ${3:-} in
+    window1|window16) flags+=(-DGRID_SWEEP -DGRID_BATCH="${3#window}" -Iscripts) ;;
+esac
 nvcc "${flags[@]}" ../02.14-ppu-shapes/scripts/bench.cu -lcublas -o "$out/bench"
 # Retain only device instructions, with relative offsets and operands.
 hgobjdump --dump-isa "$out/bench" | awk -F '\t' '

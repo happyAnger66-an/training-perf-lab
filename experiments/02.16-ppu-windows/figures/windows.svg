@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="535" viewBox="0 0 1120 535">
+<title>不同计时窗口下 p5 相对 s5 的吞吐变化</title>
+<rect width="1120" height="535" fill="#f5f8fb"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="28" y="43" font-size="26" fill="#163952" font-weight="700" text-anchor="start">同一对内核，改变计时窗口会影响比较吗？</text>
+<text x="28" y="77" font-size="16" fill="#446074" font-weight="500" text-anchor="start">ZW-M890P   /   M = 128，K = 4096，N = 128 × 块数   /   p5 相对 s5 的吞吐变化</text>
+<text x="816" y="76" font-size="16" fill="#275ab1" font-weight="700" text-anchor="start">●  每窗 1 次</text>
+<text x="957" y="76" font-size="16" fill="#ac4716" font-weight="700" text-anchor="start">●  每窗 16 次</text>
+<rect x="20" y="100" width="1080" height="353" rx="8" fill="white"/>
+<path d="M78 405 H1075" stroke="#d7e2eb"/>
+<text x="68" y="410" font-size="14" fill="#446074" font-weight="500" text-anchor="end">-5%</text>
+<path d="M78 365 H1075" stroke="#8196aa"/>
+<text x="68" y="370" font-size="14" fill="#446074" font-weight="500" text-anchor="end">0%</text>
+<path d="M78 325 H1075" stroke="#d7e2eb"/>
+<text x="68" y="330" font-size="14" fill="#446074" font-weight="500" text-anchor="end">5%</text>
+<path d="M78 285 H1075" stroke="#d7e2eb"/>
+<text x="68" y="290" font-size="14" fill="#446074" font-weight="500" text-anchor="end">10%</text>
+<path d="M78 245 H1075" stroke="#d7e2eb"/>
+<text x="68" y="250" font-size="14" fill="#446074" font-weight="500" text-anchor="end">15%</text>
+<path d="M78 205 H1075" stroke="#d7e2eb"/>
+<text x="68" y="210" font-size="14" fill="#446074" font-weight="500" text-anchor="end">20%</text>
+<path d="M78 165 H1075" stroke="#d7e2eb"/>
+<text x="68" y="170" font-size="14" fill="#446074" font-weight="500" text-anchor="end">25%</text>
+<path d="M78 125 H1075" stroke="#d7e2eb"/>
+<text x="68" y="130" font-size="14" fill="#446074" font-weight="500" text-anchor="end">30%</text>
+<text x="90.0" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">24</text>
+<text x="130.4" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">25</text>
+<text x="170.8" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">26</text>
+<text x="211.2" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">27</text>
+<text x="251.6" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">28</text>
+<text x="292.0" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">29</text>
+<text x="332.4" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">30</text>
+<text x="372.8" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">31</text>
+<text x="413.2" y="438" font-size="14" fill="#163952" font-weight="700" text-anchor="middle">32</text>
+<text x="453.59999999999997" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">33</text>
+<text x="494.0" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">34</text>
+<text x="534.4" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">35</text>
+<text x="574.8" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">36</text>
+<text x="615.1999999999999" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">37</text>
+<text x="655.6" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">38</text>
+<text x="696.0" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">39</text>
+<text x="736.4" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">40</text>
+<text x="776.8" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">41</text>
+<text x="817.1999999999999" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">42</text>
+<text x="857.6" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">43</text>
+<text x="898.0" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">44</text>
+<text x="938.4" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">45</text>
+<text x="978.8" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">46</text>
+<text x="1019.1999999999999" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">47</text>
+<text x="1059.6" y="438" font-size="14" fill="#163952" font-weight="500" text-anchor="middle">48</text>
+<polyline points="90.0,157.96 130.4,323.54 170.8,417.99 211.2,348.20 251.6,157.87 292.0,323.05 332.4,399.91 372.8,348.65 413.2,159.17 453.6,324.92 494.0,362.58 534.4,349.43 574.8,160.37 615.2,250.21 655.6,345.39 696.0,349.39 736.4,346.54 776.8,351.05 817.2,356.74 857.6,358.34 898.0,354.25 938.4,354.60 978.8,357.74 1019.2,356.02 1059.6,354.62" stroke="#275ab1" stroke-width="2.5" fill="none"/>
+<circle cx="90.0" cy="157.96" r="4" fill="#275ab1"/>
+<text x="90.0" y="145" font-size="14" fill="#275ab1" font-weight="650" text-anchor="middle">+25.9%</text>
+<circle cx="130.4" cy="323.54" r="4" fill="#275ab1"/>
+<circle cx="170.8" cy="417.99" r="4" fill="#275ab1"/>
+<circle cx="211.2" cy="348.20" r="4" fill="#275ab1"/>
+<circle cx="251.6" cy="157.87" r="4" fill="#275ab1"/>
+<text x="251.6" y="145" font-size="14" fill="#275ab1" font-weight="650" text-anchor="middle">+25.9%</text>
+<circle cx="292.0" cy="323.05" r="4" fill="#275ab1"/>
+<circle cx="332.4" cy="399.91" r="4" fill="#275ab1"/>
+<circle cx="372.8" cy="348.65" r="4" fill="#275ab1"/>
+<circle cx="413.2" cy="159.17" r="4" fill="#275ab1"/>
+<text x="413.2" y="146" font-size="14" fill="#275ab1" font-weight="650" text-anchor="middle">+25.7%</text>
+<circle cx="453.6" cy="324.92" r="4" fill="#275ab1"/>
+<circle cx="494.0" cy="362.58" r="4" fill="#275ab1"/>
+<circle cx="534.4" cy="349.43" r="4" fill="#275ab1"/>
+<circle cx="574.8" cy="160.37" r="4" fill="#275ab1"/>
+<text x="574.8" y="147" font-size="14" fill="#275ab1" font-weight="650" text-anchor="middle">+25.6%</text>
+<circle cx="615.2" cy="250.21" r="4" fill="#275ab1"/>
+<circle cx="655.6" cy="345.39" r="4" fill="#275ab1"/>
+<circle cx="696.0" cy="349.39" r="4" fill="#275ab1"/>
+<circle cx="736.4" cy="346.54" r="4" fill="#275ab1"/>
+<circle cx="776.8" cy="351.05" r="4" fill="#275ab1"/>
+<circle cx="817.2" cy="356.74" r="4" fill="#275ab1"/>
+<circle cx="857.6" cy="358.34" r="4" fill="#275ab1"/>
+<circle cx="898.0" cy="354.25" r="4" fill="#275ab1"/>
+<circle cx="938.4" cy="354.60" r="4" fill="#275ab1"/>
+<circle cx="978.8" cy="357.74" r="4" fill="#275ab1"/>
+<circle cx="1019.2" cy="356.02" r="4" fill="#275ab1"/>
+<circle cx="1059.6" cy="354.62" r="4" fill="#275ab1"/>
+<polyline points="90.0,235.14 130.4,269.88 170.8,349.34 211.2,360.17 251.6,221.74 292.0,280.82 332.4,351.92 372.8,368.69 413.2,208.29 453.6,311.41 494.0,359.38 534.4,369.51 574.8,188.83 615.2,310.39 655.6,364.94 696.0,371.19 736.4,362.28 776.8,363.98 817.2,367.24 857.6,368.15 898.0,363.83 938.4,364.35 978.8,366.20 1019.2,365.87 1059.6,361.88" stroke="#ac4716" stroke-width="2.5" fill="none"/>
+<circle cx="90.0" cy="235.14" r="4" fill="#ac4716"/>
+<circle cx="130.4" cy="269.88" r="4" fill="#ac4716"/>
+<circle cx="170.8" cy="349.34" r="4" fill="#ac4716"/>
+<circle cx="211.2" cy="360.17" r="4" fill="#ac4716"/>
+<circle cx="251.6" cy="221.74" r="4" fill="#ac4716"/>
+<circle cx="292.0" cy="280.82" r="4" fill="#ac4716"/>
+<circle cx="332.4" cy="351.92" r="4" fill="#ac4716"/>
+<circle cx="372.8" cy="368.69" r="4" fill="#ac4716"/>
+<circle cx="413.2" cy="208.29" r="4" fill="#ac4716"/>
+<circle cx="453.6" cy="311.41" r="4" fill="#ac4716"/>
+<circle cx="494.0" cy="359.38" r="4" fill="#ac4716"/>
+<circle cx="534.4" cy="369.51" r="4" fill="#ac4716"/>
+<circle cx="574.8" cy="188.83" r="4" fill="#ac4716"/>
+<circle cx="615.2" cy="310.39" r="4" fill="#ac4716"/>
+<circle cx="655.6" cy="364.94" r="4" fill="#ac4716"/>
+<circle cx="696.0" cy="371.19" r="4" fill="#ac4716"/>
+<circle cx="736.4" cy="362.28" r="4" fill="#ac4716"/>
+<circle cx="776.8" cy="363.98" r="4" fill="#ac4716"/>
+<circle cx="817.2" cy="367.24" r="4" fill="#ac4716"/>
+<circle cx="857.6" cy="368.15" r="4" fill="#ac4716"/>
+<circle cx="898.0" cy="363.83" r="4" fill="#ac4716"/>
+<circle cx="938.4" cy="364.35" r="4" fill="#ac4716"/>
+<circle cx="978.8" cy="366.20" r="4" fill="#ac4716"/>
+<circle cx="1019.2" cy="365.87" r="4" fill="#ac4716"/>
+<circle cx="1059.6" cy="361.88" r="4" fill="#ac4716"/>
+<rect x="772" y="151" width="279" height="101" rx="8" fill="#f4f7fb"/>
+<text x="790" y="178" font-size="16" fill="#163952" font-weight="650" text-anchor="start">32 块的吞吐变化</text>
+<text x="790" y="206" font-size="15" fill="#275ab1" font-weight="600" text-anchor="start">每窗 1 次      +25.73%</text>
+<text x="790" y="233" font-size="15" fill="#ac4716" font-weight="600" text-anchor="start">每窗 16 次    +19.59%</text>
+<text x="556" y="478" font-size="15" fill="#163952" font-weight="600" text-anchor="middle">输出块数</text>
+<text x="28" y="513" font-size="15" fill="#446074" font-weight="500" text-anchor="start">仅展示逐块扫描区间。每个点都使用四个种子，首轮与复验交换两种窗口的测量次序。</text>
+</g></svg>

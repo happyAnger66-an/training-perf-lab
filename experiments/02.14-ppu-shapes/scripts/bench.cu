@@ -66,7 +66,11 @@ void bench(FILE *out,int seed,Shape shape,std::mt19937 &gen) {
     }
 #ifdef GRID_SWEEP
     std::array<int,2> order={0,1};
-    const int batch=16;
+#ifndef GRID_BATCH
+#define GRID_BATCH 16
+#endif
+    constexpr int batch=GRID_BATCH;
+    static_assert(batch>0 && batch<=32);
 #else
     std::array<int,3> order={0,1,2};
     const int batch=std::clamp(2*4096*4096/(m*k),2,32);
