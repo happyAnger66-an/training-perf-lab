@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="534" viewBox="0 0 1120 534" role="img">
+<title>Feedback training costs, graph replay and residual accuracy</title>
+<rect width="1120" height="534" fill="#f5f8fb"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="28.00" y="35.00" text-anchor="start" font-size="24" font-weight="700" fill="#162d45">Training a linear layer   /   Baselines, replay and rounding</text>
+<text x="29.00" y="58.00" text-anchor="start" font-size="13" font-weight="400" fill="#4f6379">ZW-M890P   •   128 × 512 × 256   •   256 steps   •   BF16 activations   •   FP32 master weights   •   4 seeds</text>
+<rect x="26" y="79" width="524" height="306" rx="12" fill="white"/>
+<rect x="570" y="79" width="524" height="306" rx="12" fill="white"/>
+<text x="48.00" y="110.00" text-anchor="start" font-size="18" font-weight="700" fill="#162d45">Closed-loop time per step</text>
+<text x="48.00" y="132.00" text-anchor="start" font-size="13" font-weight="400" fill="#4f6379">02.101   /   Unprofiled device events, µs</text>
+<text x="48.00" y="163.00" text-anchor="start" font-size="13" font-weight="700" fill="#2c57b4">native</text>
+<path d="M116.00 159.00 L440.79 159.00" stroke="#2c57b4" stroke-width="11"/>
+<text x="448.79" y="163.00" text-anchor="start" font-size="12" font-weight="400" fill="#162d45">345.52</text>
+<text x="48.00" y="188.00" text-anchor="start" font-size="13" font-weight="700" fill="#2c57b4">single</text>
+<path d="M116.00 184.00 L296.30 184.00" stroke="#2c57b4" stroke-width="11"/>
+<text x="304.30" y="188.00" text-anchor="start" font-size="12" font-weight="400" fill="#162d45">191.81</text>
+<text x="48.00" y="213.00" text-anchor="start" font-size="13" font-weight="700" fill="#2c57b4">manual</text>
+<path d="M116.00 209.00 L292.00 209.00" stroke="#2c57b4" stroke-width="11"/>
+<text x="300.00" y="213.00" text-anchor="start" font-size="12" font-weight="400" fill="#162d45">187.23</text>
+<text x="48.00" y="238.00" text-anchor="start" font-size="13" font-weight="700" fill="#2c57b4">scalar</text>
+<path d="M116.00 234.00 L288.73 234.00" stroke="#2c57b4" stroke-width="11"/>
+<text x="296.73" y="238.00" text-anchor="start" font-size="12" font-weight="400" fill="#162d45">183.76</text>
+<text x="48.00" y="263.00" text-anchor="start" font-size="13" font-weight="700" fill="#2c57b4">tensor</text>
+<path d="M116.00 259.00 L238.90 259.00" stroke="#2c57b4" stroke-width="11"/>
+<text x="246.90" y="263.00" text-anchor="start" font-size="12" font-weight="400" fill="#162d45">130.75</text>
+<text x="48.00" y="288.00" text-anchor="start" font-size="13" font-weight="700" fill="#007c70">clip</text>
+<path d="M116.00 284.00 L275.95 284.00" stroke="#007c70" stroke-width="11"/>
+<text x="283.95" y="288.00" text-anchor="start" font-size="12" font-weight="400" fill="#162d45">170.16</text>
+<text x="48.00" y="313.00" text-anchor="start" font-size="13" font-weight="700" fill="#007c70">split</text>
+<path d="M116.00 309.00 L140.67 309.00" stroke="#007c70" stroke-width="11"/>
+<text x="148.67" y="313.00" text-anchor="start" font-size="12" font-weight="400" fill="#162d45">26.25</text>
+<text x="48.00" y="338.00" text-anchor="start" font-size="13" font-weight="700" fill="#007c70">base</text>
+<path d="M116.00 334.00 L136.64 334.00" stroke="#007c70" stroke-width="11"/>
+<text x="144.64" y="338.00" text-anchor="start" font-size="12" font-weight="400" fill="#162d45">21.95</text>
+<text x="48.00" y="363.00" text-anchor="start" font-size="13" font-weight="700" fill="#007c70">combo</text>
+<path d="M116.00 359.00 L135.62 359.00" stroke="#007c70" stroke-width="11"/>
+<text x="143.62" y="363.00" text-anchor="start" font-size="12" font-weight="400" fill="#162d45">20.87</text>
+<text x="592.00" y="110.00" text-anchor="start" font-size="18" font-weight="700" fill="#162d45">Residual error vs. FP64 reference</text>
+<text x="592.00" y="132.00" text-anchor="start" font-size="13" font-weight="400" fill="#4f6379">02.107   /   Relative L2, median at each checkpoint</text>
+<path d="M660.00 310.00 L1058.00 310.00" stroke="#d4dfe9" stroke-width="1"/>
+<text x="647.00" y="314.00" text-anchor="end" font-size="12" font-weight="400" fill="#4f6379">0%</text>
+<path d="M660.00 274.00 L1058.00 274.00" stroke="#d4dfe9" stroke-width="1"/>
+<text x="647.00" y="278.00" text-anchor="end" font-size="12" font-weight="400" fill="#4f6379">1%</text>
+<path d="M660.00 238.00 L1058.00 238.00" stroke="#d4dfe9" stroke-width="1"/>
+<text x="647.00" y="242.00" text-anchor="end" font-size="12" font-weight="400" fill="#4f6379">2%</text>
+<path d="M660.00 202.00 L1058.00 202.00" stroke="#d4dfe9" stroke-width="1"/>
+<text x="647.00" y="206.00" text-anchor="end" font-size="12" font-weight="400" fill="#4f6379">3%</text>
+<path d="M660.00 166.00 L1058.00 166.00" stroke="#d4dfe9" stroke-width="1"/>
+<text x="647.00" y="170.00" text-anchor="end" font-size="12" font-weight="400" fill="#4f6379">4%</text>
+<text x="660.00" y="332.00" text-anchor="middle" font-size="12" font-weight="400" fill="#4f6379">8</text>
+<text x="759.00" y="332.00" text-anchor="middle" font-size="12" font-weight="400" fill="#4f6379">32</text>
+<text x="858.00" y="332.00" text-anchor="middle" font-size="12" font-weight="400" fill="#4f6379">128</text>
+<text x="957.00" y="332.00" text-anchor="middle" font-size="12" font-weight="400" fill="#4f6379">248</text>
+<text x="1056.00" y="332.00" text-anchor="middle" font-size="12" font-weight="400" fill="#4f6379">256</text>
+<text x="592.00" y="332.00" text-anchor="start" font-size="12" font-weight="400" fill="#4f6379">Step</text>
+<path d="M660.00 302.81 L759.00 301.98" stroke="#2c57b4" stroke-width="2.5"/>
+<path d="M759.00 301.98 L858.00 274.51" stroke="#2c57b4" stroke-width="2.5"/>
+<path d="M858.00 274.51 L957.00 194.29" stroke="#2c57b4" stroke-width="2.5"/>
+<path d="M957.00 194.29 L1056.00 185.88" stroke="#2c57b4" stroke-width="2.5"/>
+<circle cx="660.00" cy="302.81" r="4" fill="#2c57b4"/>
+<circle cx="759.00" cy="301.98" r="4" fill="#2c57b4"/>
+<circle cx="858.00" cy="274.51" r="4" fill="#2c57b4"/>
+<circle cx="957.00" cy="194.29" r="4" fill="#2c57b4"/>
+<circle cx="1056.00" cy="185.88" r="4" fill="#2c57b4"/>
+<text x="640.00" y="365.00" text-anchor="start" font-size="13" font-weight="700" fill="#2c57b4">separate   3.448% at step 256</text>
+<path d="M660.00 304.06 L759.00 304.00" stroke="#007c70" stroke-width="2.5"/>
+<path d="M759.00 304.00 L858.00 304.04" stroke="#007c70" stroke-width="2.5"/>
+<path d="M858.00 304.04 L957.00 304.01" stroke="#007c70" stroke-width="2.5"/>
+<path d="M957.00 304.01 L1056.00 304.03" stroke="#007c70" stroke-width="2.5"/>
+<circle cx="660.00" cy="304.06" r="4" fill="#007c70"/>
+<circle cx="759.00" cy="304.00" r="4" fill="#007c70"/>
+<circle cx="858.00" cy="304.04" r="4" fill="#007c70"/>
+<circle cx="957.00" cy="304.01" r="4" fill="#007c70"/>
+<circle cx="1056.00" cy="304.03" r="4" fill="#007c70"/>
+<text x="848.00" y="365.00" text-anchor="start" font-size="13" font-weight="700" fill="#007c70">addmm   0.166% at step 256</text>
+<text x="29.00" y="419.00" text-anchor="start" font-size="18" font-weight="700" fill="#162d45">02.105   /   Eight-step graph replay</text>
+<text x="30.00" y="454.00" text-anchor="start" font-size="19" font-weight="700" fill="#2c57b4">tensor     123.31 → 92.37 µs     1.335×</text>
+<text x="574.00" y="454.00" text-anchor="start" font-size="19" font-weight="700" fill="#007c70">combo     20.05 → 20.09 µs     0.998×</text>
+<text x="30.00" y="488.00" text-anchor="start" font-size="13" font-weight="400" fill="#4f6379">Replay excludes setup. Compare eager and graph times within 02.105. The chart above uses a separate run.</text>
+<text x="30.00" y="510.00" text-anchor="start" font-size="13" font-weight="400" fill="#4f6379">Residuals are checked at each path’s own weights. Checkpoints are evenly spaced on the chart.</text>
+</g></svg>
