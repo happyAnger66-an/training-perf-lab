@@ -1259,3 +1259,77 @@ A 42/43、B 142/143 独立构建，每路径五轮乱序、完整预热一窗、
 ## 下一轮 · 02.283
 
 前述准备协议让九十六图方案在准备阶段先执行了完整一窗，再丢弃状态。这对只想完成一次训练的用户未必必要。下一组取消额外图预热，在相同的逐次提交预热之后立即实测从捕获到完成首个有效 768 步训练窗的主机耗时，再将首窗终态与后续已核验的轨迹逐字节比较。分开报告准备、首窗和稳态，测试十六组与九十六组。
+
+## 第 543～574 轮 · 从捕获到首个有效训练窗
+
+**目标与计时口径**　此前每张训练图先执行一次，再重置权重。图多时额外工作量也大。这一组保留同样的逐次提交预热，随后从图准备开始连续记录主机时间，直到首次有效训练 768 步结束并同步。准备包括捕获、重置、同步。首次重放用于训练。每配置每种子只有一次首窗测量，进程启动、数据生成、上传、打包、Lt 选择不计入。
+
+ZW-M890P 空闲卡 7，SDK 2.2.1-184ee6、库 130000、PyTorch 2.13.0。512→512→256 无偏置 ReLU，八步 4320 行为一组，输入、标签、残差与副本 BF16，dW、主权重与两矩 FP32。继续使用 Lt 前向、零工作区、双层 K=511 回补、原生反向、全局裁剪 8192，AdamW 初始学习率 0.001，第 257 步起学习率与衰减量降低到十分之一。三种配置共享同一数据顺序、初态和教师。0 直接读取，每组一张图。1 和 2 复用一张图和额外 6635520 B 中转区，每组分别复制两次和一次。每窗合计复制 607.5 MiB，复制在同一流内计时。
+
+两构建 A、B 分别对应 4042/4043 和 4142/4143，独立稳态追踪取各构建的第一个种子。稳态五轮，每轮预热一窗计三窗，按窗、轮、种子、构建逐层取中位。以下速度比为各构建的稳态设备步时比，直读除以整组中转。核验组数含首次终态与十个检查点，追踪偏差超过 5% 的只判结构。
+
+|轮|目标与脱敏数据|核验组|稳态比或事件|提交及报告|
+|---:|---|---:|---|---|
+|543|[02.283 A](../experiments/02.283-ppu-train-relu-start-283/data/measure/) 十六组输入从捕获到首个有效训练窗的实测|66|t540_2 0.9976×|[c3ceb2f](../experiments/02.283-ppu-train-relu-start-283/reports/results.md)|
+|544|[02.283 B](../experiments/02.283-ppu-train-relu-start-283/data/replicate/) 十六组输入从捕获到首个有效训练窗的实测|66|t540_2 0.9886×|[c3ceb2f](../experiments/02.283-ppu-train-relu-start-283/reports/results.md)|
+|545|[02.284 A](../experiments/02.284-ppu-train-relu-start-283-trace/data/measure/) 十六组输入的稳态复制与训练核序|3|21024 事件，最大偏差 1.26%|[7247feb](../experiments/02.284-ppu-train-relu-start-283-trace/reports/results.md)|
+|546|[02.284 B](../experiments/02.284-ppu-train-relu-start-283-trace/data/replicate/) 十六组输入的稳态复制与训练核序|3|21024 事件，最大偏差 0.36%|[7247feb](../experiments/02.284-ppu-train-relu-start-283-trace/reports/results.md)|
+|547|[02.285 A](../experiments/02.285-ppu-train-relu-start-285/data/measure/) 取消额外预热后实测九十六组输入的首窗|66|t540_2 0.9909×|[c7668a1](../experiments/02.285-ppu-train-relu-start-285/reports/results.md)|
+|548|[02.285 B](../experiments/02.285-ppu-train-relu-start-285/data/replicate/) 取消额外预热后实测九十六组输入的首窗|66|t540_2 0.9876×|[c7668a1](../experiments/02.285-ppu-train-relu-start-285/reports/results.md)|
+|549|[02.286 A](../experiments/02.286-ppu-train-relu-start-285-trace/data/measure/) 单次遍历的设备内复制与计算分解|3|21024 事件，最大偏差 2.43%|[5068b52](../experiments/02.286-ppu-train-relu-start-285-trace/reports/results.md)|
+|550|[02.286 B](../experiments/02.286-ppu-train-relu-start-285-trace/data/replicate/) 单次遍历的设备内复制与计算分解|3|21024 事件，最大偏差 4.60%|[5068b52](../experiments/02.286-ppu-train-relu-start-285-trace/reports/results.md)|
+|551|[02.287 A](../experiments/02.287-ppu-train-relu-start-287/data/measure/) 同一组数据的单图复制负对照|66|t540_2 0.9758×|[89deaae](../experiments/02.287-ppu-train-relu-start-287/reports/results.md)|
+|552|[02.287 B](../experiments/02.287-ppu-train-relu-start-287/data/replicate/) 同一组数据的单图复制负对照|66|t540_2 0.9797×|[89deaae](../experiments/02.287-ppu-train-relu-start-287/reports/results.md)|
+|553|[02.288 A](../experiments/02.288-ppu-train-relu-start-287-trace/data/measure/) 只用一组数据验证复制成本|3|21024 事件，最大偏差 4.74%|[d221732](../experiments/02.288-ppu-train-relu-start-287-trace/reports/results.md)|
+|554|[02.288 B](../experiments/02.288-ppu-train-relu-start-287-trace/data/replicate/) 只用一组数据验证复制成本|3|21024 事件，最大偏差 2.33%|[d221732](../experiments/02.288-ppu-train-relu-start-287-trace/reports/results.md)|
+|555|[02.289 A](../experiments/02.289-ppu-train-relu-start-289/data/measure/) 从两张图降到一张能否收回复制成本|66|t540_2 0.9757×|[6786ab9](../experiments/02.289-ppu-train-relu-start-289/reports/results.md)|
+|556|[02.289 B](../experiments/02.289-ppu-train-relu-start-289/data/replicate/) 从两张图降到一张能否收回复制成本|66|t540_2 0.9729×|[6786ab9](../experiments/02.289-ppu-train-relu-start-289/reports/results.md)|
+|557|[02.290 A](../experiments/02.290-ppu-train-relu-start-289-trace/data/measure/) 两组输入的复制量与核间隔|3|21024 事件，最大偏差 4.17%|[2f42ab8](../experiments/02.290-ppu-train-relu-start-289-trace/reports/results.md)|
+|558|[02.290 B](../experiments/02.290-ppu-train-relu-start-289-trace/data/replicate/) 两组输入的复制量与核间隔|3|21024 事件，最大偏差 2.39%|[2f42ab8](../experiments/02.290-ppu-train-relu-start-289-trace/reports/results.md)|
+|559|[02.291 A](../experiments/02.291-ppu-train-relu-start-291/data/measure/) 四组输入的首窗耗时与复制代价|66|t540_2 0.9877×|[0a58f38](../experiments/02.291-ppu-train-relu-start-291/reports/results.md)|
+|560|[02.291 B](../experiments/02.291-ppu-train-relu-start-291/data/replicate/) 四组输入的首窗耗时与复制代价|66|t540_2 0.9844×|[0a58f38](../experiments/02.291-ppu-train-relu-start-291/reports/results.md)|
+|561|[02.292 A](../experiments/02.292-ppu-train-relu-start-291-trace/data/measure/) 四组输入的直接读取与中转核序|3|21024 事件，最大偏差 2.86%|[6b78409](../experiments/02.292-ppu-train-relu-start-291-trace/reports/results.md)|
+|562|[02.292 B](../experiments/02.292-ppu-train-relu-start-291-trace/data/replicate/) 四组输入的直接读取与中转核序|3|21024 事件，最大偏差 5.41%|[6b78409](../experiments/02.292-ppu-train-relu-start-291-trace/reports/results.md)|
+|563|[02.293 A](../experiments/02.293-ppu-train-relu-start-293/data/measure/) 八组输入时首窗切换判据是否成立|66|t540_2 0.9931×|[563e993](../experiments/02.293-ppu-train-relu-start-293/reports/results.md)|
+|564|[02.293 B](../experiments/02.293-ppu-train-relu-start-293/data/replicate/) 八组输入时首窗切换判据是否成立|66|t540_2 0.9861×|[563e993](../experiments/02.293-ppu-train-relu-start-293/reports/results.md)|
+|565|[02.294 A](../experiments/02.294-ppu-train-relu-start-293-trace/data/measure/) 八组输入下的单图复制开销|3|21024 事件，最大偏差 0.98%|[07165d9](../experiments/02.294-ppu-train-relu-start-293-trace/reports/results.md)|
+|566|[02.294 B](../experiments/02.294-ppu-train-relu-start-293-trace/data/replicate/) 八组输入下的单图复制开销|3|21024 事件，最大偏差 1.00%|[07165d9](../experiments/02.294-ppu-train-relu-start-293-trace/reports/results.md)|
+|567|[02.295 A](../experiments/02.295-ppu-train-relu-start-295/data/measure/) 交换执行位置复核四组输入的首窗收益|66|t540_2 0.9843×|[e812478](../experiments/02.295-ppu-train-relu-start-295/reports/results.md)|
+|568|[02.295 B](../experiments/02.295-ppu-train-relu-start-295/data/replicate/) 交换执行位置复核四组输入的首窗收益|66|t540_2 0.9850×|[e812478](../experiments/02.295-ppu-train-relu-start-295/reports/results.md)|
+|569|[02.296 A](../experiments/02.296-ppu-train-relu-start-295-trace/data/measure/) 四组顺序复验的独立稳态追踪|3|21024 事件，最大偏差 2.86%|[00d7a1f](../experiments/02.296-ppu-train-relu-start-295-trace/reports/results.md)|
+|570|[02.296 B](../experiments/02.296-ppu-train-relu-start-295-trace/data/replicate/) 四组顺序复验的独立稳态追踪|3|21024 事件，最大偏差 0.58%|[00d7a1f](../experiments/02.296-ppu-train-relu-start-295-trace/reports/results.md)|
+|571|[02.297 A](../experiments/02.297-ppu-train-relu-start-297/data/measure/) 交换执行位置复核八组输入的首窗判据|66|t540_2 0.9832×|[e9c987a](../experiments/02.297-ppu-train-relu-start-297/reports/results.md)|
+|572|[02.297 B](../experiments/02.297-ppu-train-relu-start-297/data/replicate/) 交换执行位置复核八组输入的首窗判据|66|t540_2 0.9932×|[e9c987a](../experiments/02.297-ppu-train-relu-start-297/reports/results.md)|
+|573|[02.298 A](../experiments/02.298-ppu-train-relu-start-297-trace/data/measure/) 八组顺序复验的独立稳态追踪|3|21024 事件，最大偏差 2.14%|[0c2d510](../experiments/02.298-ppu-train-relu-start-297-trace/reports/results.md)|
+|574|[02.298 B](../experiments/02.298-ppu-train-relu-start-297-trace/data/replicate/) 八组顺序复验的独立稳态追踪|3|21024 事件，最大偏差 4.53%|[0c2d510](../experiments/02.298-ppu-train-relu-start-297-trace/reports/results.md)|
+
+![从捕获到首窗结束的实测与四种子降幅](first-20261220.svg)
+
+**首个有效训练窗。** 下表三列时间均为四个种子的主机实测总时间中位数，加速比为直读中位数除以单次复制中位数。降幅另按同一教师配对，四组都超过 3% 才判通过。十窗一列仅为估计，每种方案用实测首窗加上九倍稳态同步主机时间再取比。各输入规模沿用同一组四个教师，不应把这些对照当作更多独立样本。
+
+|课次|组数|直读 ms|两次复制 ms|一次复制 ms|一次复制加速比|各种子降幅|均超过 3%|十窗估算比|
+|---|---:|---:|---:|---:|---:|---:|---|---:|
+|287|1|42.157|43.639|43.108|0.978×|-4.57%～-1.04%|否|0.978×|
+|289|2|43.658|44.523|44.047|0.991×|-3.46%～0.37%|否|0.976×|
+|291|4|45.762|44.907|44.240|1.034×|0.06%～8.39%|否|0.991×|
+|293|8|48.325|45.797|44.485|1.086×|4.41%～9.40%|是|0.999×|
+|283|16|52.220|45.021|44.363|1.177×|13.47%～15.89%|是|1.012×|
+|285|96|93.625|45.025|44.229|2.117×|52.56%～52.95%|是|1.106×|
+|295|4|45.413|45.030|44.591|1.018×|0.53%～4.10%|否|0.988×|
+|297|8|47.279|45.037|43.826|1.079×|3.85%～9.21%|是|0.997×|
+
+**与前一轮对齐。** 02.277、02.279 把每张图的首次重放计入准备，再叠加一窗稳态。十六组和九十六组分别估为 1.317×、3.063×。现在保留第一次训练，分别实测为 1.177×、2.117×。九十六组时，直读捕获和重置中位 51.791 ms，单图整组中转 1.587 ms。真正的首次训练却从 41.890 增至 42.525 ms。各阶段和总耗时分别取中位，分项不严格相加。收益主要来自减少图准备。以稳态同步主机时长外推至一百窗时，两种输入规模下的时间比约 0.995× 与 1.001×。此处没有直接计时一百窗连续训练。
+
+**稳态要单独看。** 只使用一组时，双方均捕获一张图，整组中转让首窗慢 1.04%～4.57%。两组时少捕获一张图仍不足以获得一致首窗收益。两组拆成两次复制的稳态速度比为 0.9684、0.9696，在两个构建上均达到退化判据。每窗中转均为 607.5 MiB 设备内复制。上述结果仅适用于当前形状、驻留数据和图重放方式。
+
+**为什么要交换执行位置。** 02.291 四组直读与整组中转的中位数比为 1.034×，但只有记录种子 42、142 各节省超过 3%。在 02.295 用相同教师、输入和初态，交换直读与整组中转的执行位置，超过 3% 的换成了 43、143。两次都是先执行整组中转的种子获益更多。按同一种子先对两次各路径总时间取均值，再计算降幅，四组输入为 2.07%～4.78%，仅 1/4 超过 3%。八组输入也交换了顺序，两轮分别都通过，平衡顺序后仍节省 6.66%～7.39%。
+
+在 1、2、4、8、16、96 这六个测点中，八组是首个整组中转通过四种子判据的规模。没有测 5～7 组，不能把八组解释为精确临界值。组数、训练步数、执行环境改变后需重新测量。对一次性短任务，可先考虑八组以上的整组中转。长任务应按实测稳态重新选择。
+
+**核验与边界**　每种子每配置的第一次训练保留终态，与已核验的重放结果做逐字节比较，覆盖主权重、两矩、步数、发布权重、两份梯度和八槽 dZ。常规轨迹另与逐步提交对照，参考共用矩阵库，尾部回补使用独立 FP32 外积。共核验 960 组常规检查点、96 组首窗终态。按相同 BF16 操作数做 CPU FP64 复算，两层 dW 最大相对 L2 小于 3.56e−7，dZ 小于 0.1674%。新增 1536 个计时窗、5898240 次 GEMM，另有 48 组稳态追踪，36864 步、336384 个事件，其中 4608 个复制事件。其中 1 组稳态追踪偏差超 5%，只用于核对事件和网格。追踪不含准备或首次训练，不能用它解释首次启动延迟。实验只测单卡合成数据，不含通信。
+
+[首窗复算](../scripts/first_20261220.py) · [分组统计](first-summary-20261220.csv) · [分种子](first-pairs-20261220.csv) · [顺序交换](first-order-20261220.csv) · [交叉核验](../tests/test_ppu_first_controls.py)。[累计 574 轮](overnight-20261220-r01-574.csv) 可由 `python3 -B scripts/audit_overnight_20261220.py --last 298` 复算，常规核验 45704 组、转置 280 组、339064 窗、74741246 次计时 GEMM、2748 组追踪。 95c30f6 提交了复算、图和交叉核验。实验仓库 565 项测试通过。AiInfraKB 本地提交 5f2e076 新增私有草稿 0484～0491 共八份，关联待审核的 0481、0482 等草稿，逐份核对来源。inbox 校验和 441 项测试通过，均未审批。未推送。07:46 复查原节点计算进程为空，实验锁空闲。
+
+## 下一轮 · 02.299
+
+单图中转显著缩短了图准备，稳态仍要支付复制开销。下一组在两条流上用相同数据测试双缓冲。训练流串行更新参数，复制流写入下一槽位前先等待该槽位上一轮消费结束，训练在读取前等待复制完成。对照逐图直读、单缓冲、同流双缓冲，分别计算复制时间、与训练核时间区间的交集、未重叠部分和空隙。以两构建真实稳态步时为准，单独判断首窗。
