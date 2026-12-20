@@ -153,6 +153,7 @@ bash experiments/01-gemm/run.sh
 | [02.126 PPU 静态补零追踪](experiments/02.126-ppu-train-pad-trace/README.md) | [核验前向与 dW](experiments/02.126-ppu-train-pad-trace/scripts/trace.py) | [两次独立构建](experiments/02.126-ppu-train-pad-trace/data/) | [补至 1024 行时前向少一次归约](experiments/02.126-ppu-train-pad-trace/reports/results.md) |
 | [02.127 两次动态复制耗尽静态补零的收益](experiments/02.127-ppu-train-pack/README.md) | [闭环训练](experiments/02.127-ppu-train-pack/scripts/stage.py) | [两次独立构建](experiments/02.127-ppu-train-pack/data/) | [实测与适用范围](experiments/02.127-ppu-train-pack/reports/results.md) |
 | [02.128 逐步确认两次设备内复制](experiments/02.128-ppu-train-pack-trace/README.md) | [逐步追踪](experiments/02.128-ppu-train-pack-trace/scripts/trace.py) | [两次独立构建](experiments/02.128-ppu-train-pack-trace/data/) | [实测与适用范围](experiments/02.128-ppu-train-pack-trace/reports/results.md) |
+| [02.129 只多算 32 行已能获得约 15% 加速](experiments/02.129-ppu-train-pad-sweep/README.md) | [闭环训练](experiments/02.129-ppu-train-pad-sweep/scripts/variants.py) | [两次独立构建](experiments/02.129-ppu-train-pad-sweep/data/) | [实测与适用范围](experiments/02.129-ppu-train-pad-sweep/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
