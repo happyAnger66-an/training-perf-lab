@@ -205,6 +205,7 @@ bash experiments/01-gemm/run.sh
 | [02.178 组宽扩大后局部回补核缩短 1.765 μs](experiments/02.178-ppu-train-dw-tail-prefetch-trace/README.md) | [逐步追踪](experiments/02.178-ppu-train-dw-tail-prefetch-trace/scripts/trace.py) | [两次独立构建](experiments/02.178-ppu-train-dw-tail-prefetch-trace/data/) | [实测与适用范围](experiments/02.178-ppu-train-dw-tail-prefetch-trace/reports/results.md) |
 | [02.179 双行复用使三个临界形状达到 3% 收益](experiments/02.179-ppu-train-dw-pair-edge/README.md) | [闭环训练](experiments/02.179-ppu-train-dw-pair-edge/scripts/variants.py) | [两次独立构建](experiments/02.179-ppu-train-dw-pair-edge/data/) | [实测与适用范围](experiments/02.179-ppu-train-dw-pair-edge/reports/results.md) |
 | [02.180 相同短 dW 下双行复用减少局部平方和时间](experiments/02.180-ppu-train-dw-pair-edge-trace/README.md) | [逐步追踪](experiments/02.180-ppu-train-dw-pair-edge-trace/scripts/trace.py) | [两次独立构建](experiments/02.180-ppu-train-dw-pair-edge-trace/data/) | [实测与适用范围](experiments/02.180-ppu-train-dw-pair-edge-trace/reports/results.md) |
+| [02.181 四个形状倒序复测后门槛判定全部一致](experiments/02.181-ppu-train-dw-pair-edge-reverse/README.md) | [闭环训练](experiments/02.181-ppu-train-dw-pair-edge-reverse/scripts/variants.py) | [两次独立构建](experiments/02.181-ppu-train-dw-pair-edge-reverse/data/) | [实测与适用范围](experiments/02.181-ppu-train-dw-pair-edge-reverse/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
