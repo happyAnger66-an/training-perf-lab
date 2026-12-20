@@ -146,6 +146,7 @@ bash experiments/01-gemm/run.sh
 | [02.119 PPU Lt 候选对照](experiments/02.119-ppu-train-lt-rank/README.md) | [候选序号与输出](experiments/02.119-ppu-train-lt-rank/scripts/ranked.py) | [两次独立构建](experiments/02.119-ppu-train-lt-rank/data/) | [两次查询候选耗时接近](experiments/02.119-ppu-train-lt-rank/reports/results.md) |
 | [02.120 PPU 候选追踪](experiments/02.120-ppu-train-lt-rank-trace/README.md) | [检查网格和核名](experiments/02.120-ppu-train-lt-rank-trace/scripts/trace.py) | [两次独立构建](experiments/02.120-ppu-train-lt-rank-trace/data/) | [同形状的可见配置相同](experiments/02.120-ppu-train-lt-rank-trace/reports/results.md) |
 | [02.121 PPU 固定教师](experiments/02.121-ppu-train-teacher/README.md) | [量化项与交叉项](experiments/02.121-ppu-train-teacher/scripts/condition.py) | [两次独立构建](experiments/02.121-ppu-train-teacher/data/) | [512 行的留出比值方向仍不同](experiments/02.121-ppu-train-teacher/reports/results.md) |
+| [02.122 PPU 教师控制追踪](experiments/02.122-ppu-train-teacher-trace/README.md) | [核序列控制](experiments/02.122-ppu-train-teacher-trace/scripts/trace.py) | [两次独立构建](experiments/02.122-ppu-train-teacher-trace/data/) | [固定数据池后核结构不变](experiments/02.122-ppu-train-teacher-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
