@@ -992,3 +992,67 @@ A 42/43、B 142/143 独立构建，每路径五轮乱序、完整预热一窗、
 ## 下一轮 · 02.217
 
 此前生成八份 dX，但尚未在实际上一层反向中消费。先固定 512→512→256 的两层无偏置线性网络，使用同样的八步混合输入，两个权重共享一次全局梯度裁剪。将第二层残差乘旧权重得到的 BF16 dX 直接用作第一层输出梯度，两层梯度都完成后才更新权重。先用逐步框架参考建立稳态、图重放与全局裁剪正确性对照，再把扩表和第二层双行回补逐项迁入。预先区分训练步吞吐、末段误差和逐层核时间，观察单层 13%～14% 的相对收益在整步里保留多少。
+
+## 第 411～446 轮 · 真正消费中间梯度，检验两层训练
+
+**问题**　让单层实验的输入梯度进入上一层反向，单层的扩表和外积回补还能提升多少整步性能，训练误差是否保持接近？原分配 ZW-M890P 卡 7，SDK 2.2.1-184ee6，兼容库 130000，PyTorch 2.13.0。节点、运行中任务、进程锁和空闲快照通过后串行限时执行。两个 512→512→256 的线性变换之间没有非线性。每个训练步执行五次 GEMM，依次生成 Z、残差 G、dW2、dZ、dW1。dZ 直接进入 dW1，两个梯度共 393216 个元素，只做一次全局 L2 裁剪和一次 AdamW。每八步一个图，输入行数在 515～575 之间，八个输入和输出缓冲区预先就绪。每窗 768 步，不计捕获、数据上传、对原始输入的梯度和跨卡通信。
+
+**判据**　每构建两种子、每种子五轮、每轮预热一窗计三窗，逐层中位。相同学习率日程内对照。设备加速要两次独立构建均超过 1.03× 且四种子同向。留出 MSE 先取末五个检查点中位，基线除以候选的比值在所有种子都满足 0.95～1.05 才称接近。先看 BF16 发布权重的 FP64 等效矩阵，02.223 起再看隐层和预测分别舍入到 BF16 的 CPU 模拟。检查第二项能识别部署存储精度的影响，仍未覆盖实机推理顺序。表中普通轮给出检查点数，追踪轮给出终态数。追踪偏差超过 5% 的样本仅用于核序。
+
+|轮|实验与脱敏数据|组|本构建观测|本地提交及报告|
+|---:|---|---:|---|---|
+|411|[02.217 A](../experiments/02.217-ppu-train-two-layer-table/data/measure/) 两层扩表|40|t540_1 1.0244×|[c748ce6](../experiments/02.217-ppu-train-two-layer-table/reports/results.md)|
+|412|[02.217 B](../experiments/02.217-ppu-train-two-layer-table/data/replicate/) 两层扩表|40|t540_1 1.0299×|[c748ce6](../experiments/02.217-ppu-train-two-layer-table/reports/results.md)|
+|413|[02.218 A](../experiments/02.218-ppu-train-two-layer-table-trace/data/measure/) 全局范数|2|15360 事件，最大偏差 3.74%|[9e40528](../experiments/02.218-ppu-train-two-layer-table-trace/reports/results.md)|
+|414|[02.218 B](../experiments/02.218-ppu-train-two-layer-table-trace/data/replicate/) 全局范数|2|15360 事件，最大偏差 7.65%|[9e40528](../experiments/02.218-ppu-train-two-layer-table-trace/reports/results.md)|
+|415|[02.219 A](../experiments/02.219-ppu-train-two-layer-dw2/data/measure/) 仅第二层回补|40|t540_1 1.0070×|[f1e1496](../experiments/02.219-ppu-train-two-layer-dw2/reports/results.md)|
+|416|[02.219 B](../experiments/02.219-ppu-train-two-layer-dw2/data/replicate/) 仅第二层回补|40|t540_1 1.0040×|[f1e1496](../experiments/02.219-ppu-train-two-layer-dw2/reports/results.md)|
+|417|[02.220 A](../experiments/02.220-ppu-train-two-layer-dw2-trace/data/measure/) 第二层归约|2|15360 事件，最大偏差 6.27%|[3d1958a](../experiments/02.220-ppu-train-two-layer-dw2-trace/reports/results.md)|
+|418|[02.220 B](../experiments/02.220-ppu-train-two-layer-dw2-trace/data/replicate/) 第二层归约|2|15360 事件，最大偏差 5.27%|[3d1958a](../experiments/02.220-ppu-train-two-layer-dw2-trace/reports/results.md)|
+|419|[02.221 A](../experiments/02.221-ppu-train-two-layer-joint/data/measure/) 双层合并回补|60|t540_2 1.1172×|[99484cd](../experiments/02.221-ppu-train-two-layer-joint/reports/results.md)|
+|420|[02.221 B](../experiments/02.221-ppu-train-two-layer-joint/data/replicate/) 双层合并回补|60|t540_2 1.1182×|[99484cd](../experiments/02.221-ppu-train-two-layer-joint/reports/results.md)|
+|421|[02.222 A](../experiments/02.222-ppu-train-two-layer-joint-trace/data/measure/) 两层合并发射|3|20736 事件，最大偏差 3.88%|[986e204](../experiments/02.222-ppu-train-two-layer-joint-trace/reports/results.md)|
+|422|[02.222 B](../experiments/02.222-ppu-train-two-layer-joint-trace/data/replicate/) 两层合并发射|3|20736 事件，最大偏差 3.57%|[986e204](../experiments/02.222-ppu-train-two-layer-joint-trace/reports/results.md)|
+|423|[02.223 A](../experiments/02.223-ppu-train-two-layer-drop-256/data/measure/) 第 257 步衰减|40|t540_1 1.1148×|[6a39a0d](../experiments/02.223-ppu-train-two-layer-drop-256/reports/results.md)|
+|424|[02.223 B](../experiments/02.223-ppu-train-two-layer-drop-256/data/replicate/) 第 257 步衰减|40|t540_1 1.1169×|[6a39a0d](../experiments/02.223-ppu-train-two-layer-drop-256/reports/results.md)|
+|425|[02.224 A](../experiments/02.224-ppu-train-two-layer-drop-256-trace/data/measure/) 早衰减核序|2|13824 事件，最大偏差 6.74%|[f62fd31](../experiments/02.224-ppu-train-two-layer-drop-256-trace/reports/results.md)|
+|426|[02.224 B](../experiments/02.224-ppu-train-two-layer-drop-256-trace/data/replicate/) 早衰减核序|2|13824 事件，最大偏差 3.74%|[f62fd31](../experiments/02.224-ppu-train-two-layer-drop-256-trace/reports/results.md)|
+|427|[02.225 A](../experiments/02.225-ppu-train-two-layer-drop-512/data/measure/) 第 513 步衰减|40|t540_1 1.1138×|[3ebafde](../experiments/02.225-ppu-train-two-layer-drop-512/reports/results.md)|
+|428|[02.225 B](../experiments/02.225-ppu-train-two-layer-drop-512/data/replicate/) 第 513 步衰减|40|t540_1 1.1160×|[3ebafde](../experiments/02.225-ppu-train-two-layer-drop-512/reports/results.md)|
+|429|[02.226 A](../experiments/02.226-ppu-train-two-layer-drop-512-trace/data/measure/) 晚衰减核序|2|13824 事件，最大偏差 7.37%|[ac67945](../experiments/02.226-ppu-train-two-layer-drop-512-trace/reports/results.md)|
+|430|[02.226 B](../experiments/02.226-ppu-train-two-layer-drop-512-trace/data/replicate/) 晚衰减核序|2|13824 事件，最大偏差 3.44%|[ac67945](../experiments/02.226-ppu-train-two-layer-drop-512-trace/reports/results.md)|
+|431|[02.227 A](../experiments/02.227-ppu-train-two-layer-drop-768/data/measure/) 固定学习率复验|40|t540_1 1.1140×|[3c2e0ec](../experiments/02.227-ppu-train-two-layer-drop-768/reports/results.md)|
+|432|[02.227 B](../experiments/02.227-ppu-train-two-layer-drop-768/data/replicate/) 固定学习率复验|40|t540_1 1.1162×|[3c2e0ec](../experiments/02.227-ppu-train-two-layer-drop-768/reports/results.md)|
+|433|[02.228 A](../experiments/02.228-ppu-train-two-layer-drop-768-trace/data/measure/) 更新核对照|2|13824 事件，最大偏差 7.46%|[67af876](../experiments/02.228-ppu-train-two-layer-drop-768-trace/reports/results.md)|
+|434|[02.228 B](../experiments/02.228-ppu-train-two-layer-drop-768-trace/data/replicate/) 更新核对照|2|13824 事件，最大偏差 4.08%|[67af876](../experiments/02.228-ppu-train-two-layer-drop-768-trace/reports/results.md)|
+|435|[02.229 A](../experiments/02.229-ppu-train-two-layer-new-seeds/data/measure/) 新教师|40|t540_1 1.1142×|[d4dc3c4](../experiments/02.229-ppu-train-two-layer-new-seeds/reports/results.md)|
+|436|[02.229 B](../experiments/02.229-ppu-train-two-layer-new-seeds/data/replicate/) 新教师|40|t540_1 1.1159×|[d4dc3c4](../experiments/02.229-ppu-train-two-layer-new-seeds/reports/results.md)|
+|437|[02.230 A](../experiments/02.230-ppu-train-two-layer-new-seeds-trace/data/measure/) 新教师复验|2|13824 事件，最大偏差 7.43%|[9265837](../experiments/02.230-ppu-train-two-layer-new-seeds-trace/reports/results.md)|
+|438|[02.230 B](../experiments/02.230-ppu-train-two-layer-new-seeds-trace/data/replicate/) 新教师复验|2|13824 事件，最大偏差 4.00%|[9265837](../experiments/02.230-ppu-train-two-layer-new-seeds-trace/reports/results.md)|
+|439|[02.231 A](../experiments/02.231-ppu-train-two-layer-small-tail/data/measure/) 短尾|40|t524_1 1.1654×|[47630b8](../experiments/02.231-ppu-train-two-layer-small-tail/reports/results.md)|
+|440|[02.231 B](../experiments/02.231-ppu-train-two-layer-small-tail/data/replicate/) 短尾|40|t524_1 1.1725×|[47630b8](../experiments/02.231-ppu-train-two-layer-small-tail/reports/results.md)|
+|441|[02.232 A](../experiments/02.232-ppu-train-two-layer-small-tail-trace/data/measure/) 短尾复验|2|13824 事件，最大偏差 7.74%|[0d1e8c1](../experiments/02.232-ppu-train-two-layer-small-tail-trace/reports/results.md)|
+|442|[02.232 B](../experiments/02.232-ppu-train-two-layer-small-tail-trace/data/replicate/) 短尾复验|2|13824 事件，最大偏差 5.04%|[0d1e8c1](../experiments/02.232-ppu-train-two-layer-small-tail-trace/reports/results.md)|
+|443|[02.233 A](../experiments/02.233-ppu-train-two-layer-large-tail/data/measure/) 长尾|40|t556_1 1.0701×|[6652151](../experiments/02.233-ppu-train-two-layer-large-tail/reports/results.md)|
+|444|[02.233 B](../experiments/02.233-ppu-train-two-layer-large-tail/data/replicate/) 长尾|40|t556_1 1.0802×|[6652151](../experiments/02.233-ppu-train-two-layer-large-tail/reports/results.md)|
+|445|[02.234 A](../experiments/02.234-ppu-train-two-layer-large-tail-trace/data/measure/) 长尾复验|2|13824 事件，最大偏差 6.92%|[847983f](../experiments/02.234-ppu-train-two-layer-large-tail-trace/reports/results.md)|
+|446|[02.234 B](../experiments/02.234-ppu-train-two-layer-large-tail-trace/data/replicate/) 长尾复验|2|13824 事件，最大偏差 1.84%|[847983f](../experiments/02.234-ppu-train-two-layer-large-tail-trace/reports/results.md)|
+
+**时间和精度分开验证**
+
+- 扩大偏差校正表节省 1.489 μs/步，仅 1.0272×。两份 dW 各有一次后续归约，单独改第二层使归约少一次、局部范数多一次，每步仍 10 个事件，只有 1.0055×。
+- 两层都用 K=511 的主乘法，其余样本通过逐行外积加入 dW 后才求范数。分两个核回补从 54.302 到 50.979 μs，再把两个核合为一个 384 CTA 的核降到 48.584 μs，事件 10→9→8。相同拆分的两种发射逐检查点一致。固定学习率下，完整计算与两层回补之间的末段留出比却在 0.9362～1.3725 之间，不能只凭提速推荐。
+- 使用同一个带衰减判断的更新核，保持 0.001 时合并回补 1.1151×，四种子只有两组同时通过两种误差判据。把学习率和解耦衰减量在第 257 或 513 步起降为 1/10，两种时点分别达到 1.1158×、1.1149×，两种误差判据均通过。相同种子下，含两次舍入的候选 MSE 由约 8.39e−5～9.49e−5 降至 1.57e−5～1.60e−5。误差下降来自日程调整，速度比来自同日程的内核对照。
+- 更换教师、输入和初始化后，第 257 步衰减的混合形状仍达 1.1151×，与原始四种子合计八种初始化通过两项误差判据。同一组新种子下，回补 4～24 行的短尾周期为 1.1689×，32～64 行的长尾周期为 1.0751×。候选的局部范数与回补段从 5.117 增至 9.464 μs。两组都过误差门槛，但不能据混合周期断言每个单独长度都提速。
+
+[逐种子复算表](two-layer-20261220.csv) 由 [汇总脚本](../scripts/two_layer_20261220.py) 直接读取末五个原始检查点。图的速度标注取四个种子比值的中位数，正文使用两次构建汇总时间之比，两者有少量差别。
+
+![两层训练速度和留出误差](two-layer-20261220.svg)
+
+**验证范围**　各窗都重置到同一初始状态，十个核验位置为步 8、32、128、256、512、640、672、704、736、768。捕获图与相同拆分的逐步设备参考比较主权重、两矩、计步器、裁剪后梯度和发布权重，参考用独立 FP32 外积补齐尾部。对同样的 BF16 操作数额外用 CPU FP64 复算 Z、残差、两份 dW 和八个 dZ。逐步参考共享设备矩阵库和 AdamW 更新公式，不能代替独立框架实现的完整收敛验证。这里是重复八批数据的无偏置线性网络，结论不外推到非线性网络、真实数据或多卡。
+
+本次新增 760 组常规核验，其中 152 组触发全局裁剪，裁剪梯度相对 L2 最大 1.08e−7 以内。两份 dW 对相同 BF16 操作数的相对 L2 最大 4.67e−7，八份 dZ 最大 0.1671%。1140 个计时窗，4377600 次计时 GEMM，另有 38 组追踪、29184 步、268800 个事件。[控制组测试](../tests/test_ppu_two_layer_controls.py) 核验扩表和发射方式对照、学习率日程分叉点、网格和图表。374efd1 [累计 446 轮](overnight-20261220-r01-446.csv) 由 `python3 -B scripts/audit_overnight_20261220.py --last 234` 重建，共 34768 组常规核验、280 组转置、2568 组追踪、326328 个窗、47153196 次计时 GEMM。实验仓库 446 项测试通过。AiInfraKB 本地提交 8ecfa76 关联 0439、0440 等未审核草稿，新增 0443～0454 共 12 份私有草稿，逐份核对来源，inbox 校验和 441 项测试通过。未推送。06:26 复核原节点没有计算进程，实验锁空闲。
+
+## 下一轮 · 02.235
+
+在两层中间加入 ReLU，同步修改合成教师、留出计算和反向遮罩。先在相同日程下重建含非线性的完整梯度基线和双层回补对照，核验被遮挡位置的 dZ 严格为零。再看比较与遮罩写回能否合并，要求相同拆分的轨迹完全一致。避免将线性网络的误差门槛结果直接套用。
