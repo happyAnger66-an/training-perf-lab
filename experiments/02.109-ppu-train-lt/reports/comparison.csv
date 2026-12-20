@@ -1,0 +1,3 @@
+case,clock,tag,addmm_us,addmm_graph_us,lt_us,lt_graph_us,addmm_graph_setup_us,lt_graph_setup_us,addmm_speed,addmm_gate,lt_speed,lt_gate,eager_speed,eager_gate,graph_speed,graph_gate
+linear,event,both,20.3463970684,20.4150979407,18.7289160676,18.7960932963,700.058,466.157,0.996634800746,inconclusive,0.996426000469,inconclusive,1.08636276626,faster,1.0861351675,faster
+linear,wall,both,20.3864648437,20.4544033203,18.7685859375,18.8354697266,700.058,466.157,0.996678540288,inconclusive,0.996449051177,inconclusive,1.08620142783,faster,1.08595132573,faster
