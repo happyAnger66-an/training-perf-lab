@@ -51,3 +51,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,56)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-90.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,14784,280,162568,1236536,756")
+
+    def test_upstream_snapshot(self):
+        # Producer-only paths count upstream GEMMs and omit consumption and reductions.
+        out=StringIO()
+        M["write"](out,62)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-102.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,15936,280,202888,2423736,1044")
