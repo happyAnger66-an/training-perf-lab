@@ -312,3 +312,32 @@ fd77831 中，分散的 X 已驻留时可以在生产 G 的起始事件后立即
 ## 下一轮 · 02.63
 
 先取消上游共用 U 的假设。每个分支独立 Uᵢ[T,L]、Qᵢ[L,8192/P]，仍共用 X。评估库的批量 GEMM 能否直接把各路 Gᵢ 写进同一行的不同列段，先验证可用接口、步长与地址安全；若库不支持，比较连续批量输出再转为按 T 排列的真实重排成本。对照逐路 direct，禁止把不同 Uᵢ 的结果按同一个 U 宽乘。用 02.60 的归约热点与无归约形状做对照，完整复核精度和设备轨迹。
+
+## 第 103～114 轮 · 独立上游、分散输入、异宽合批和舍入边界
+
+北京时间 12 月 21 日 01:49～02:07。原分配 ZW-M890P 主节点卡 7，SDK 2.2.1-184ee6、库 130000、PyTorch 2.13.0。启动前核对节点、版本、进程和空闲状态。所有实测串行、独立限时构建。A 用 42/43，B 用 142/143。每轮预热四次、七事件窗各执行两组，五轮乱序，逐层中位。下表计时列为全链时间比，单构建超过 1.03 记过线，最终要求两构建均过线且四种子同向。追踪另用 42/142，四次预热、连续追踪四次，偏差为各构建相对无追踪时间的最大绝对偏差。
+
+|轮次|目标与原始数据|全量核验组数|结果|提交和报告|
+|---:|---|---:|---|---|
+|103|[02.63 A](../experiments/02.63-ppu-dw-batched-g/data/measure/) 各分支独立，逐路 / 批量直写|144|1.0145～2.7589×，10/12 过线|[f307c53](../experiments/02.63-ppu-dw-batched-g/reports/results.md)|
+|104|[02.63 B](../experiments/02.63-ppu-dw-batched-g/data/replicate/) 各分支独立，逐路 / 批量直写|144|1.0137～2.7624×，10/12 过线|[f307c53](../experiments/02.63-ppu-dw-batched-g/reports/results.md)|
+|105|[02.64 A](../experiments/02.64-ppu-batched-g-trace/data/measure/) 批量输出重排追踪|36|批量均为一个上游核，跨度偏差 1.22%|[83b5764](../experiments/02.64-ppu-batched-g-trace/reports/results.md)|
+|106|[02.64 B](../experiments/02.64-ppu-batched-g-trace/data/replicate/) 批量输出重排追踪|36|同样单核，偏差 1.86%|[83b5764](../experiments/02.64-ppu-batched-g-trace/reports/results.md)|
+|107|[02.65 A](../experiments/02.65-ppu-dw-pointer-g/data/measure/) 分散分配，逐路 / 设备指针表|192|0.9919～2.7187×，9/12 过线|[9941646](../experiments/02.65-ppu-dw-pointer-g/reports/results.md)|
+|108|[02.65 B](../experiments/02.65-ppu-dw-pointer-g/data/replicate/) 分散分配，逐路 / 设备指针表|192|0.9900～2.7342×，9/12 过线|[9941646](../experiments/02.65-ppu-dw-pointer-g/reports/results.md)|
+|109|[02.66 A](../experiments/02.66-ppu-pointer-g-trace/data/measure/) 指针表与堆叠逐核复验|48|刷新每次传输 24P 字节，偏差 2.51%|[fcb0b76](../experiments/02.66-ppu-pointer-g-trace/reports/results.md)|
+|110|[02.66 B](../experiments/02.66-ppu-pointer-g-trace/data/replicate/) 指针表与堆叠逐核复验|48|同样传输 24P 字节，偏差 2.07%|[fcb0b76](../experiments/02.66-ppu-pointer-g-trace/reports/results.md)|
+|111|[02.67 A](../experiments/02.67-ppu-dw-width-groups/data/measure/) 不等宽逐路 / 同宽合批|144|0.9866～1.8084×，4/12 过线|[76c7af4](../experiments/02.67-ppu-dw-width-groups/reports/results.md)|
+|112|[02.67 B](../experiments/02.67-ppu-dw-width-groups/data/replicate/) 不等宽逐路 / 同宽合批|144|0.9900～1.8014×，4/12 过线|[76c7af4](../experiments/02.67-ppu-dw-width-groups/reports/results.md)|
+|113|[02.68 A](../experiments/02.68-ppu-width-groups-trace/data/measure/) 按宽度核验独立归约|36|七分支 L=1024 有 4 或 3 个归约，偏差 1.21%|[75b12fa](../experiments/02.68-ppu-width-groups-trace/reports/results.md)|
+|114|[02.68 B](../experiments/02.68-ppu-width-groups-trace/data/replicate/) 按宽度核验独立归约|36|同样 4 或 3 个，偏差 1.65%|[75b12fa](../experiments/02.68-ppu-width-groups-trace/reports/results.md)|
+
+- 固定总 O=8192、H=4096，T、L 各取 256/1024。各路 Uᵢ、Qᵢ 独立生成 BF16 的 Gᵢ，后续共享 X 计算 FP32 dW，含联合范数、上限 8192 的系数和 BF16 副本。所有工作区预分配。02.63 用批步长 w、行距 8192 交错写 G，省去重排。对先批量输出再实际重排，12 点都过线，重排核本身 18.54～70.16 μs。对逐路调用，P=64 全链 1.634～2.761×。
+- 02.65 将 U 和 Q 分散到非等距分配。指针表对逐路 P=64 全链 1.617～2.726×，但 T=L=1024、P=4 的上游只有 0.942×。每次刷新已备好的 96～1536 字节地址表只增加约 1 μs 的设备复制，主机构造地址时间未计入。对照每次堆叠两组输入，最大额外工作集 144 MiB。没有测多流或训练整步。
+- 02.67 依宽度分组、维护原输出列顺序，三和七分支各只减少一次上游调用，全链均未通过。一路 4096 加 32 路 128，从 33 次变为 2 次，四点均通过，1.295～1.805×。T=L=1024 时独立归约从 32 个变为零，七路六组仍可能产生独立归约。首个进程耗时较长，但在限时内完成，未中断，未剔除样本。
+- 全部 G 与主机参考逐位一致，dW 对照 reg4 和 CPU 抽验，范数和系数最大相对误差 <8.97e−8，按实际系数副本逐位正确。对照理想系数，02.63/65 同一组输入有 6 处差异。02.67 在 T=1024、L=256、P=33、种子 42 的 6797 处差异已由 [CPU 全量重建](../experiments/02.67-ppu-dw-width-groups/reports/rounding.csv) 验明。系数相差一个 FP32 表示间隔，绝对值 1050 和 2100 的 dW 分别贡献 6760 与 37 处。三条路径共同出现，分支合批未增加额外差异。
+- a35a048 [累计 114 轮](overnight-20261220-r01-114.csv)，用 `python3 -B scripts/audit_overnight_20261220.py --last 68` 复算。16896 组常规全量验证、280 次转置、1284 组追踪验证，236488 个常规计时窗，3008376 次计时 GEMM 调用。批量接口按一次库调用计，未按批内矩阵数扩增。实验仓库 146 项回归通过。复用 AiInfraKB 未审批草稿 kb-0269、0283 等，新增 kb-0286～0292 私有待审，5f8e895，lint 和 441 项回归通过。两仓库仅本地提交，数据已回收，无在途实验。
+
+## 下一轮 · 02.69
+
+从 02.67 已定位的裁剪系数舍入边界出发，检验能否以较小代价减少 BF16 边界差异。固定已验证的输入，先比较原版 FP32 归约、只把二次归约与系数计算提至 FP64、两级归约均 FP64，尽量固定首级读取方式、网格、输出和下游。分开记录理想系数转 FP32、按实际系数写出与高精度乘法直接舍入三种参考，避免混淆。看 6797 与 6 处是否消失，同时覆盖未触发裁剪和阈值附近数据，保留性能回退并追踪热点。仅考虑裁剪副本，不延伸到优化器状态或模型效果。
