@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 602" width="1040" height="602">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 698" width="1040" height="698">
 <title>流水线深度与 BF16 矩阵乘吞吐</title>
 <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-<rect x="0" y="0" width="1040" height="602" rx="5" fill="#f4f8fb"/>
+<rect x="0" y="0" width="1040" height="698" rx="5" fill="#f4f8fb"/>
 <text x="32" y="46" font-size="28" fill="#13334d" font-weight="750" text-anchor="start">流水线加深到第几级，计算最快？</text>
 <text x="32" y="80" font-size="16" fill="#4f667b" font-weight="500" text-anchor="start">ZW-M890P    /    4096³ GEMM    /    BF16 输入，FP32 输出    /    每块 128 个线程</text>
 <text x="32" y="129" font-size="16" fill="#4f667b" font-weight="650" text-anchor="start">环形缓冲</text>
@@ -11,48 +11,62 @@
 <text x="913" y="129" font-size="16" fill="#4f667b" font-weight="650" text-anchor="start">驻留上限</text>
 <rect x="18" y="144" width="1004" height="43" rx="5" fill="white"/>
 <text x="48" y="172" font-size="18" fill="#275db0" font-weight="700" text-anchor="start">1 级</text>
-<rect x="169" y="156" width="211" height="21" rx="5" fill="#275db0"/>
-<text x="391" y="172" font-size="17" fill="#275db0" font-weight="700" text-anchor="start">81.06</text>
-<text x="685" y="172" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">1.695</text>
+<rect x="169" y="156" width="212" height="21" rx="5" fill="#275db0"/>
+<text x="496" y="172" font-size="17" fill="#275db0" font-weight="700" text-anchor="start">81.56</text>
+<text x="685" y="172" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">1.685</text>
 <text x="819" y="172" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">10.25</text>
 <text x="949" y="172" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">25%</text>
 <rect x="18" y="192" width="1004" height="43" rx="5" fill="white"/>
 <text x="48" y="220" font-size="18" fill="#275db0" font-weight="700" text-anchor="start">2 级</text>
-<rect x="169" y="204" width="303" height="21" rx="5" fill="#275db0"/>
-<text x="483" y="220" font-size="17" fill="#275db0" font-weight="700" text-anchor="start">116.60</text>
-<text x="685" y="220" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">1.179</text>
+<rect x="169" y="204" width="305" height="21" rx="5" fill="#275db0"/>
+<text x="496" y="220" font-size="17" fill="#275db0" font-weight="700" text-anchor="start">117.14</text>
+<text x="685" y="220" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">1.173</text>
 <text x="819" y="220" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">20.50</text>
 <text x="949" y="220" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">25%</text>
 <rect x="18" y="240" width="1004" height="43" rx="5" fill="white"/>
 <text x="48" y="268" font-size="18" fill="#275db0" font-weight="700" text-anchor="start">3 级</text>
 <rect x="169" y="252" width="363" height="21" rx="5" fill="#275db0"/>
-<text x="543" y="268" font-size="17" fill="#275db0" font-weight="700" text-anchor="start">139.48</text>
-<text x="685" y="268" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">0.985</text>
+<text x="543" y="268" font-size="17" fill="#275db0" font-weight="700" text-anchor="start">139.66</text>
+<text x="685" y="268" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">0.984</text>
 <text x="819" y="268" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">30.75</text>
 <text x="949" y="268" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">25%</text>
 <rect x="18" y="288" width="1004" height="43" rx="5" fill="white"/>
 <text x="48" y="316" font-size="18" fill="#275db0" font-weight="700" text-anchor="start">4 级</text>
-<rect x="169" y="300" width="342" height="21" rx="5" fill="#275db0"/>
-<text x="522" y="316" font-size="17" fill="#275db0" font-weight="700" text-anchor="start">131.63</text>
-<text x="685" y="316" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">1.044</text>
+<rect x="169" y="300" width="343" height="21" rx="5" fill="#275db0"/>
+<text x="523" y="316" font-size="17" fill="#275db0" font-weight="700" text-anchor="start">131.76</text>
+<text x="685" y="316" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">1.043</text>
 <text x="819" y="316" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">41.00</text>
 <text x="949" y="316" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">25%</text>
 <rect x="18" y="336" width="1004" height="43" rx="5" fill="#d9f3eb"/>
 <text x="48" y="364" font-size="18" fill="#007466" font-weight="700" text-anchor="start">5 级</text>
 <rect x="169" y="348" width="378" height="21" rx="5" fill="#007466"/>
-<text x="558" y="364" font-size="17" fill="#007466" font-weight="700" text-anchor="start">145.29</text>
+<text x="558" y="364" font-size="17" fill="#007466" font-weight="700" text-anchor="start">145.32</text>
 <text x="685" y="364" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">0.946</text>
 <text x="819" y="364" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">59.25</text>
 <text x="949" y="364" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">25%</text>
 <rect x="18" y="384" width="1004" height="43" rx="5" fill="white"/>
 <text x="48" y="412" font-size="18" fill="#275db0" font-weight="700" text-anchor="start">6 级</text>
 <rect x="169" y="396" width="370" height="21" rx="5" fill="#275db0"/>
-<text x="550" y="412" font-size="17" fill="#275db0" font-weight="700" text-anchor="start">142.40</text>
+<text x="550" y="412" font-size="17" fill="#275db0" font-weight="700" text-anchor="start">142.36</text>
 <text x="685" y="412" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">0.965</text>
 <text x="819" y="412" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">61.50</text>
 <text x="949" y="412" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">25%</text>
-<path d="M481 141 V432" stroke="#a74016" stroke-dasharray="5 5" stroke-width="2"/>
-<text x="32" y="471" font-size="17" fill="#a74016" font-weight="600" text-anchor="start">虚线为 02.9 原双缓冲的同轮复测，达到 119.93 TFLOP/s。</text>
-<text x="32" y="510" font-size="17" fill="#13334d" font-weight="500" text-anchor="start">5 级和 6 级的差距约 2%。3 级占用的共享内存更少，吞吐达到 5 级的约 96%。</text>
-<text x="32" y="555" font-size="15" fill="#4f667b" font-weight="500" text-anchor="start">共享内存为每个线程块的运行时报告值。驻留上限按可驻留块数换算，实际活跃比例未测。</text>
+<rect x="18" y="432" width="1004" height="43" rx="5" fill="white"/>
+<text x="48" y="460" font-size="18" fill="#275db0" font-weight="700" text-anchor="start">7 级</text>
+<rect x="169" y="444" width="298" height="21" rx="5" fill="#275db0"/>
+<text x="496" y="460" font-size="17" fill="#275db0" font-weight="700" text-anchor="start">114.72</text>
+<text x="685" y="460" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">1.198</text>
+<text x="819" y="460" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">79.75</text>
+<text x="949" y="460" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">18.75%</text>
+<rect x="18" y="480" width="1004" height="43" rx="5" fill="white"/>
+<text x="48" y="508" font-size="18" fill="#275db0" font-weight="700" text-anchor="start">8 级</text>
+<rect x="169" y="492" width="280" height="21" rx="5" fill="#275db0"/>
+<text x="496" y="508" font-size="17" fill="#275db0" font-weight="700" text-anchor="start">107.81</text>
+<text x="685" y="508" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">1.275</text>
+<text x="819" y="508" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">82.00</text>
+<text x="949" y="508" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">18.75%</text>
+<path d="M482 141 V528" stroke="#a74016" stroke-dasharray="5 5" stroke-width="2"/>
+<text x="32" y="567" font-size="17" fill="#a74016" font-weight="600" text-anchor="start">虚线为 02.9 原双缓冲的同轮复测，达到 120.26 TFLOP/s。</text>
+<text x="32" y="606" font-size="17" fill="#13334d" font-weight="500" text-anchor="start">从 6 级到 7 级，每个计算单元最多驻留的线程块从 4 个降到 3 个，实测吞吐下降 19.4%。</text>
+<text x="32" y="651" font-size="15" fill="#4f667b" font-weight="500" text-anchor="start">共享内存为每个线程块的运行时报告值。驻留上限按可驻留块数换算，实际活跃比例未测。</text>
 </g></svg>

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 COMMON = run_path(str(ROOT.parent / "02.7-ppu-tiling/scripts/analyze.py"))
 SYMBOL = {"single":"_Z6stagedILi8ELi8ELb0E", "bound":"_Z7bounded",
           **{f"s{s}": f"_Z4ringILi{s}EE" for s in range(1,9)}}
-GROUPS = {"sweep": 8}
+GROUPS = {"sweep": 8, "extend": 10}
 
 
 def summarize(path, size):
@@ -65,10 +65,7 @@ def summarize(path, size):
 def analyze(data, out):
     if not __debug__:
         raise RuntimeError("Run without -O")
-    groups = dict(GROUPS)
-    if (data/"extend"/"SHA256SUMS").exists():
-        groups["extend"] = 10
-    for group, size in groups.items():
+    for group, size in GROUPS.items():
         rows = list(summarize(data/group, size))
         with (out/f"{group}.csv").open("w", newline="") as f:
             writer = csv.DictWriter(f, rows[0], lineterminator="\n")

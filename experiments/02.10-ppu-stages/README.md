@@ -1,6 +1,6 @@
 # 02.10 · 多级流水线要预取多远？
 
-沿用[上节](../02.9-ppu-pipeline/README.md)的 4×4 分块、128 线程上限和推迟等待。实测见[报告](reports/results.md)。[原始数据](data/sweep/)包含同场复测的两个旧版本和同一通用实现的 1～6 级。
+沿用[上节](../02.9-ppu-pipeline/README.md)的 4×4 分块、128 线程上限和推迟等待。实测见[报告](reports/results.md)。[首轮](data/sweep/)测 1～6 级，[扩展轮](data/extend/)复测并加到 8 级。两轮都包含 02.8 和 02.9 的原始版本作为对照。下图使用扩展轮数据。
 
 ![多级流水线吞吐](figures/stages.svg)
 
@@ -39,4 +39,4 @@ bash scripts/run.sh run-extend extend
 
 在单独副本中，将每轮 SHA256SUMS 和所列文件分别放入 data/sweep、data/extend 再离线复算。默认主实验使用前六级，扩展开关再加 7、8 级，两轮独立统计。首轮采集时还未加扩展开关。不要覆盖原有归档。
 
-[计划](plan.md) · [计时程序](scripts/bench.cu) · [追踪程序](scripts/trace.py) · [统计表](reports/sweep.csv)
+[计划](plan.md) · [计时程序](scripts/bench.cu) · [追踪程序](scripts/trace.py) · [首轮统计](reports/sweep.csv) · [扩展轮统计](reports/extend.csv)

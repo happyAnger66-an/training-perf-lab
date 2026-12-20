@@ -1,0 +1,1202 @@
+bench:	file format elf64-x86-64
+
+ELF FILE 1 Empty
+
+ELF FILE 2 (PPU 1.5) (SIMT):
+Func 1: naive
+Func 2: shared16
+Func 3: reg4
+Func 4: tensor16
+Func 5: _Z7boundedPK13__nv_bfloat16S1_Pfii
+Func 6: _Z6stagedILi8ELi8ELb0ELi8ELi2EEvPK13__nv_bfloat16S2_Pfii
+Func 7: _Z4ringILi1EEvPK13__nv_bfloat16S2_Pfii
+Func 8: _Z4ringILi2EEvPK13__nv_bfloat16S2_Pfii
+Func 9: _Z4ringILi3EEvPK13__nv_bfloat16S2_Pfii
+Func 10: _Z4ringILi4EEvPK13__nv_bfloat16S2_Pfii
+Func 11: _Z4ringILi5EEvPK13__nv_bfloat16S2_Pfii
+Func 12: _Z4ringILi6EEvPK13__nv_bfloat16S2_Pfii
+Func 13: _Z4ringILi7EEvPK13__nv_bfloat16S2_Pfii
+Func 14: _Z4ringILi8EEvPK13__nv_bfloat16S2_Pfii
+====================================================
+Func 1 naive RESOURCE INFO:
+
+INSTR OFFSETS:
+<0x1>
+FUNC:naive          
+KIND:return         	OFFSET:0x5b8 
+
+SHADER ABI KERNEL CONTROL:
+grid_dim_x_en:1
+grid_dim_y_en:1
+grid_dim_z_en:1
+block_dim_en:1
+block_idx_x_en:1
+block_idx_y_en:1
+block_idx_z_en:1
+start_thread_idx_en:1
+user_sreg_num:32
+pri:0
+fwd_progress:0
+private_en:0
+stack_phys_idx_en:1
+cu_disp_en:0
+block_age_en:0
+dispatch_mode:0
+mma_en:0
+reserved_smem:0
+texture_en:0
+warp_age_en:0
+vreg_read_rr_en:0
+
+SHADER ABI KERNEL MODE:
+fp_rndmode:0
+i_rndmode:0
+fp_denorm_flush:0
+saturation:0
+exception_en:0
+relu:0
+nan:0
+vmem_ooo:0
+saturation_fp64:0
+trap_exception:0
+debug_en:0
+trap_en:1
+perf_cnt_en:0
+
+SHADER ABI KERNEL RESOURCE:
+vreg_number:40
+sreg_number:96
+shared_memory_size:0
+treg_en:0
+
+STACK SIZE:0
+
+.hg_info.naive.ARGUMENT:
+<0x1> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.tool.base	sreg[0:1]      	Size:0x8	attrs:14
+<0x2> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint32  	KIND:hidden.pm.size 	sreg[2]        	Size:0x4	attrs:7
+<0x3> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.km.base 	sreg[4:5]      	Size:0x8	attrs:5
+<0x4> 
+KERNEL_PARAM
+INDEX:0x0   	TYPE:uint8   	KIND:sreg.ptr       	sreg[6:7]      	Size:0x8	attrs:readonly
+<0x5> 
+KERNEL_PARAM
+INDEX:0x1   	TYPE:uint8   	KIND:sreg.ptr       	sreg[8:9]      	Size:0x8	attrs:readonly
+<0x6> 
+KERNEL_PARAM
+INDEX:0x2   	TYPE:fp32    	KIND:sreg.ptr       	sreg[10:11]    	Size:0x8	
+<0x7> 
+KERNEL_PARAM
+INDEX:0x3   	TYPE:uint32  	KIND:sreg.value     	sreg[12]       	Size:0x4	
+<0x8> 
+KERNEL_PARAM
+INDEX:0x4   	TYPE:uint32  	KIND:sreg.value     	sreg[13]       	Size:0x4	
+====================================================
+====================================================
+Func 2 shared16 RESOURCE INFO:
+
+INSTR OFFSETS:
+<0x1>
+FUNC:shared16       
+KIND:coop group     	OFFSET:0x108 0x3d0 
+<0x2>
+FUNC:shared16       
+KIND:return         	OFFSET:0x410 
+
+SHADER ABI KERNEL CONTROL:
+grid_dim_x_en:1
+grid_dim_y_en:1
+grid_dim_z_en:1
+block_dim_en:1
+block_idx_x_en:1
+block_idx_y_en:1
+block_idx_z_en:1
+start_thread_idx_en:1
+user_sreg_num:32
+pri:0
+fwd_progress:0
+private_en:0
+stack_phys_idx_en:1
+cu_disp_en:0
+block_age_en:0
+dispatch_mode:0
+mma_en:0
+reserved_smem:0
+texture_en:0
+warp_age_en:0
+vreg_read_rr_en:0
+
+SHADER ABI KERNEL MODE:
+fp_rndmode:0
+i_rndmode:0
+fp_denorm_flush:0
+saturation:0
+exception_en:0
+relu:0
+nan:0
+vmem_ooo:0
+saturation_fp64:0
+trap_exception:0
+debug_en:0
+trap_en:1
+perf_cnt_en:0
+
+SHADER ABI KERNEL RESOURCE:
+vreg_number:48
+sreg_number:96
+shared_memory_size:8
+treg_en:0
+
+STACK SIZE:0
+
+.hg_info.shared16.ARGUMENT:
+<0x1> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.tool.base	sreg[0:1]      	Size:0x8	attrs:14
+<0x2> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint32  	KIND:hidden.pm.size 	sreg[2]        	Size:0x4	attrs:7
+<0x3> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.km.base 	sreg[4:5]      	Size:0x8	attrs:5
+<0x4> 
+KERNEL_PARAM
+INDEX:0x0   	TYPE:uint8   	KIND:sreg.ptr       	sreg[6:7]      	Size:0x8	attrs:readonly
+<0x5> 
+KERNEL_PARAM
+INDEX:0x1   	TYPE:uint8   	KIND:sreg.ptr       	sreg[8:9]      	Size:0x8	attrs:readonly
+<0x6> 
+KERNEL_PARAM
+INDEX:0x2   	TYPE:fp32    	KIND:sreg.ptr       	sreg[10:11]    	Size:0x8	
+<0x7> 
+KERNEL_PARAM
+INDEX:0x3   	TYPE:uint32  	KIND:sreg.value     	sreg[12]       	Size:0x4	
+<0x8> 
+KERNEL_PARAM
+INDEX:0x4   	TYPE:uint32  	KIND:sreg.value     	sreg[13]       	Size:0x4	
+====================================================
+====================================================
+Func 3 reg4 RESOURCE INFO:
+
+INSTR OFFSETS:
+<0x1>
+FUNC:reg4           
+KIND:coop group     	OFFSET:0x270 0x1350 
+<0x2>
+FUNC:reg4           
+KIND:return         	OFFSET:0x1538 
+
+SHADER ABI KERNEL CONTROL:
+grid_dim_x_en:1
+grid_dim_y_en:1
+grid_dim_z_en:1
+block_dim_en:1
+block_idx_x_en:1
+block_idx_y_en:1
+block_idx_z_en:1
+start_thread_idx_en:1
+user_sreg_num:32
+pri:0
+fwd_progress:0
+private_en:0
+stack_phys_idx_en:1
+cu_disp_en:0
+block_age_en:0
+dispatch_mode:0
+mma_en:0
+reserved_smem:0
+texture_en:0
+warp_age_en:0
+vreg_read_rr_en:0
+
+SHADER ABI KERNEL MODE:
+fp_rndmode:0
+i_rndmode:0
+fp_denorm_flush:0
+saturation:0
+exception_en:0
+relu:0
+nan:0
+vmem_ooo:0
+saturation_fp64:0
+trap_exception:0
+debug_en:0
+trap_en:1
+perf_cnt_en:0
+
+SHADER ABI KERNEL RESOURCE:
+vreg_number:72
+sreg_number:96
+shared_memory_size:32
+treg_en:0
+
+STACK SIZE:0
+
+.hg_info.reg4.ARGUMENT:
+<0x1> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.tool.base	sreg[0:1]      	Size:0x8	attrs:14
+<0x2> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint32  	KIND:hidden.pm.size 	sreg[2]        	Size:0x4	attrs:7
+<0x3> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.km.base 	sreg[4:5]      	Size:0x8	attrs:5
+<0x4> 
+KERNEL_PARAM
+INDEX:0x0   	TYPE:uint8   	KIND:sreg.ptr       	sreg[6:7]      	Size:0x8	attrs:readonly
+<0x5> 
+KERNEL_PARAM
+INDEX:0x1   	TYPE:uint8   	KIND:sreg.ptr       	sreg[8:9]      	Size:0x8	attrs:readonly
+<0x6> 
+KERNEL_PARAM
+INDEX:0x2   	TYPE:fp32    	KIND:sreg.ptr       	sreg[10:11]    	Size:0x8	
+<0x7> 
+KERNEL_PARAM
+INDEX:0x3   	TYPE:uint32  	KIND:sreg.value     	sreg[12]       	Size:0x4	
+<0x8> 
+KERNEL_PARAM
+INDEX:0x4   	TYPE:uint32  	KIND:sreg.value     	sreg[13]       	Size:0x4	
+====================================================
+====================================================
+Func 4 tensor16 RESOURCE INFO:
+
+INSTR OFFSETS:
+<0x1>
+FUNC:tensor16       
+KIND:return         	OFFSET:0x4d0 
+
+SHADER ABI KERNEL CONTROL:
+grid_dim_x_en:1
+grid_dim_y_en:1
+grid_dim_z_en:1
+block_dim_en:1
+block_idx_x_en:1
+block_idx_y_en:1
+block_idx_z_en:1
+start_thread_idx_en:1
+user_sreg_num:32
+pri:0
+fwd_progress:0
+private_en:0
+stack_phys_idx_en:1
+cu_disp_en:0
+block_age_en:0
+dispatch_mode:0
+mma_en:1
+reserved_smem:0
+texture_en:0
+warp_age_en:0
+vreg_read_rr_en:0
+
+SHADER ABI KERNEL MODE:
+fp_rndmode:0
+i_rndmode:0
+fp_denorm_flush:0
+saturation:0
+exception_en:0
+relu:0
+nan:0
+vmem_ooo:0
+saturation_fp64:0
+trap_exception:0
+debug_en:0
+trap_en:1
+perf_cnt_en:0
+
+SHADER ABI KERNEL RESOURCE:
+vreg_number:48
+sreg_number:96
+shared_memory_size:0
+treg_en:0
+
+STACK SIZE:0
+
+.hg_info.tensor16.ARGUMENT:
+<0x1> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.tool.base	sreg[0:1]      	Size:0x8	attrs:14
+<0x2> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint32  	KIND:hidden.pm.size 	sreg[2]        	Size:0x4	attrs:7
+<0x3> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.km.base 	sreg[4:5]      	Size:0x8	attrs:5
+<0x4> 
+KERNEL_PARAM
+INDEX:0x0   	TYPE:uint8   	KIND:sreg.ptr       	sreg[6:7]      	Size:0x8	attrs:readonly
+<0x5> 
+KERNEL_PARAM
+INDEX:0x1   	TYPE:uint8   	KIND:sreg.ptr       	sreg[8:9]      	Size:0x8	attrs:readonly
+<0x6> 
+KERNEL_PARAM
+INDEX:0x2   	TYPE:fp32    	KIND:sreg.ptr       	sreg[10:11]    	Size:0x8	
+<0x7> 
+KERNEL_PARAM
+INDEX:0x3   	TYPE:uint32  	KIND:sreg.value     	sreg[12]       	Size:0x4	
+<0x8> 
+KERNEL_PARAM
+INDEX:0x4   	TYPE:uint32  	KIND:sreg.value     	sreg[13]       	Size:0x4	
+====================================================
+====================================================
+Func 5 _Z7boundedPK13__nv_bfloat16S1_Pfii RESOURCE INFO:
+
+INSTR OFFSETS:
+<0x1>
+FUNC:_Z7boundedPK13__nv_bfloat16S1_Pfii
+KIND:coop group     	OFFSET:0x3b0 0xea8 
+<0x2>
+FUNC:_Z7boundedPK13__nv_bfloat16S1_Pfii
+KIND:return         	OFFSET:0x1898 
+
+SHADER ABI KERNEL CONTROL:
+grid_dim_x_en:1
+grid_dim_y_en:1
+grid_dim_z_en:1
+block_dim_en:1
+block_idx_x_en:1
+block_idx_y_en:1
+block_idx_z_en:1
+start_thread_idx_en:1
+user_sreg_num:32
+pri:0
+fwd_progress:0
+private_en:1
+stack_phys_idx_en:1
+cu_disp_en:0
+block_age_en:0
+dispatch_mode:0
+mma_en:1
+reserved_smem:0
+texture_en:0
+warp_age_en:0
+vreg_read_rr_en:0
+
+KERNEL LAUNCH BOUNDS:
+maxntid:128
+
+SHADER ABI KERNEL MODE:
+fp_rndmode:0
+i_rndmode:0
+fp_denorm_flush:0
+saturation:0
+exception_en:0
+relu:0
+nan:0
+vmem_ooo:0
+saturation_fp64:0
+trap_exception:0
+debug_en:0
+trap_en:1
+perf_cnt_en:0
+
+SHADER ABI KERNEL RESOURCE:
+vreg_number:200
+sreg_number:128
+shared_memory_size:164
+treg_en:0
+
+STACK SIZE:80
+
+.hg_info._Z7boundedPK13__nv_bfloat16S1_Pfii.ARGUMENT:
+<0x1> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.tool.base	sreg[0:1]      	Size:0x8	attrs:14
+<0x2> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint32  	KIND:hidden.pm.size 	sreg[2]        	Size:0x4	attrs:7
+<0x3> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.km.base 	sreg[4:5]      	Size:0x8	attrs:5
+<0x4> 
+KERNEL_PARAM
+INDEX:0x0   	TYPE:uint8   	KIND:sreg.ptr       	sreg[6:7]      	Size:0x8	
+<0x5> 
+KERNEL_PARAM
+INDEX:0x1   	TYPE:uint8   	KIND:sreg.ptr       	sreg[8:9]      	Size:0x8	
+<0x6> 
+KERNEL_PARAM
+INDEX:0x2   	TYPE:fp32    	KIND:sreg.ptr       	sreg[10:11]    	Size:0x8	
+<0x7> 
+KERNEL_PARAM
+INDEX:0x3   	TYPE:uint32  	KIND:sreg.value     	sreg[12]       	Size:0x4	
+<0x8> 
+KERNEL_PARAM
+INDEX:0x4   	TYPE:uint32  	KIND:sreg.value     	sreg[13]       	Size:0x4	
+====================================================
+====================================================
+Func 6 _Z6stagedILi8ELi8ELb0ELi8ELi2EEvPK13__nv_bfloat16S2_Pfii RESOURCE INFO:
+
+INSTR OFFSETS:
+<0x1>
+FUNC:_Z6stagedILi8ELi8ELb0ELi8ELi2EEvPK13__nv_bfloat16S2_Pfii
+KIND:coop group     	OFFSET:0x8d8 0xc10 
+<0x2>
+FUNC:_Z6stagedILi8ELi8ELb0ELi8ELi2EEvPK13__nv_bfloat16S2_Pfii
+KIND:return         	OFFSET:0x15e8 
+
+SHADER ABI KERNEL CONTROL:
+grid_dim_x_en:1
+grid_dim_y_en:1
+grid_dim_z_en:1
+block_dim_en:1
+block_idx_x_en:1
+block_idx_y_en:1
+block_idx_z_en:1
+start_thread_idx_en:1
+user_sreg_num:32
+pri:0
+fwd_progress:0
+private_en:0
+stack_phys_idx_en:1
+cu_disp_en:0
+block_age_en:0
+dispatch_mode:0
+mma_en:1
+reserved_smem:0
+texture_en:0
+warp_age_en:0
+vreg_read_rr_en:0
+
+SHADER ABI KERNEL MODE:
+fp_rndmode:0
+i_rndmode:0
+fp_denorm_flush:0
+saturation:0
+exception_en:0
+relu:0
+nan:0
+vmem_ooo:0
+saturation_fp64:0
+trap_exception:0
+debug_en:0
+trap_en:1
+perf_cnt_en:0
+
+SHADER ABI KERNEL RESOURCE:
+vreg_number:200
+sreg_number:128
+shared_memory_size:82
+treg_en:0
+
+STACK SIZE:0
+
+.hg_info._Z6stagedILi8ELi8ELb0ELi8ELi2EEvPK13__nv_bfloat16S2_Pfii.ARGUMENT:
+<0x1> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.tool.base	sreg[0:1]      	Size:0x8	attrs:14
+<0x2> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint32  	KIND:hidden.pm.size 	sreg[2]        	Size:0x4	attrs:7
+<0x3> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.km.base 	sreg[4:5]      	Size:0x8	attrs:5
+<0x4> 
+KERNEL_PARAM
+INDEX:0x0   	TYPE:uint8   	KIND:sreg.ptr       	sreg[6:7]      	Size:0x8	attrs:readonly
+<0x5> 
+KERNEL_PARAM
+INDEX:0x1   	TYPE:uint8   	KIND:sreg.ptr       	sreg[8:9]      	Size:0x8	attrs:readonly
+<0x6> 
+KERNEL_PARAM
+INDEX:0x2   	TYPE:fp32    	KIND:sreg.ptr       	sreg[10:11]    	Size:0x8	
+<0x7> 
+KERNEL_PARAM
+INDEX:0x3   	TYPE:uint32  	KIND:sreg.value     	sreg[12]       	Size:0x4	
+<0x8> 
+KERNEL_PARAM
+INDEX:0x4   	TYPE:uint32  	KIND:sreg.value     	sreg[13]       	Size:0x4	
+====================================================
+====================================================
+Func 7 _Z4ringILi1EEvPK13__nv_bfloat16S2_Pfii RESOURCE INFO:
+
+INSTR OFFSETS:
+<0x1>
+FUNC:_Z4ringILi1EEvPK13__nv_bfloat16S2_Pfii
+KIND:coop group     	OFFSET:0x818 0xb38 
+<0x2>
+FUNC:_Z4ringILi1EEvPK13__nv_bfloat16S2_Pfii
+KIND:return         	OFFSET:0x1500 
+
+SHADER ABI KERNEL CONTROL:
+grid_dim_x_en:1
+grid_dim_y_en:1
+grid_dim_z_en:1
+block_dim_en:1
+block_idx_x_en:1
+block_idx_y_en:1
+block_idx_z_en:1
+start_thread_idx_en:1
+user_sreg_num:32
+pri:0
+fwd_progress:0
+private_en:0
+stack_phys_idx_en:1
+cu_disp_en:0
+block_age_en:0
+dispatch_mode:0
+mma_en:1
+reserved_smem:0
+texture_en:0
+warp_age_en:0
+vreg_read_rr_en:0
+
+KERNEL LAUNCH BOUNDS:
+maxntid:128
+
+SHADER ABI KERNEL MODE:
+fp_rndmode:0
+i_rndmode:0
+fp_denorm_flush:0
+saturation:0
+exception_en:0
+relu:0
+nan:0
+vmem_ooo:0
+saturation_fp64:0
+trap_exception:0
+debug_en:0
+trap_en:1
+perf_cnt_en:0
+
+SHADER ABI KERNEL RESOURCE:
+vreg_number:200
+sreg_number:96
+shared_memory_size:82
+treg_en:0
+
+STACK SIZE:0
+
+.hg_info._Z4ringILi1EEvPK13__nv_bfloat16S2_Pfii.ARGUMENT:
+<0x1> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.tool.base	sreg[0:1]      	Size:0x8	attrs:14
+<0x2> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint32  	KIND:hidden.pm.size 	sreg[2]        	Size:0x4	attrs:7
+<0x3> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.km.base 	sreg[4:5]      	Size:0x8	attrs:5
+<0x4> 
+KERNEL_PARAM
+INDEX:0x0   	TYPE:uint8   	KIND:sreg.ptr       	sreg[6:7]      	Size:0x8	
+<0x5> 
+KERNEL_PARAM
+INDEX:0x1   	TYPE:uint8   	KIND:sreg.ptr       	sreg[8:9]      	Size:0x8	
+<0x6> 
+KERNEL_PARAM
+INDEX:0x2   	TYPE:fp32    	KIND:sreg.ptr       	sreg[10:11]    	Size:0x8	
+<0x7> 
+KERNEL_PARAM
+INDEX:0x3   	TYPE:uint32  	KIND:sreg.value     	sreg[12]       	Size:0x4	
+<0x8> 
+KERNEL_PARAM
+INDEX:0x4   	TYPE:uint32  	KIND:sreg.value     	sreg[13]       	Size:0x4	
+====================================================
+====================================================
+Func 8 _Z4ringILi2EEvPK13__nv_bfloat16S2_Pfii RESOURCE INFO:
+
+INSTR OFFSETS:
+<0x1>
+FUNC:_Z4ringILi2EEvPK13__nv_bfloat16S2_Pfii
+KIND:coop group     	OFFSET:0x3b0 0xe98 
+<0x2>
+FUNC:_Z4ringILi2EEvPK13__nv_bfloat16S2_Pfii
+KIND:return         	OFFSET:0x1878 
+
+SHADER ABI KERNEL CONTROL:
+grid_dim_x_en:1
+grid_dim_y_en:1
+grid_dim_z_en:1
+block_dim_en:1
+block_idx_x_en:1
+block_idx_y_en:1
+block_idx_z_en:1
+start_thread_idx_en:1
+user_sreg_num:32
+pri:0
+fwd_progress:0
+private_en:1
+stack_phys_idx_en:1
+cu_disp_en:0
+block_age_en:0
+dispatch_mode:0
+mma_en:1
+reserved_smem:0
+texture_en:0
+warp_age_en:0
+vreg_read_rr_en:0
+
+KERNEL LAUNCH BOUNDS:
+maxntid:128
+
+SHADER ABI KERNEL MODE:
+fp_rndmode:0
+i_rndmode:0
+fp_denorm_flush:0
+saturation:0
+exception_en:0
+relu:0
+nan:0
+vmem_ooo:0
+saturation_fp64:0
+trap_exception:0
+debug_en:0
+trap_en:1
+perf_cnt_en:0
+
+SHADER ABI KERNEL RESOURCE:
+vreg_number:200
+sreg_number:128
+shared_memory_size:164
+treg_en:0
+
+STACK SIZE:80
+
+.hg_info._Z4ringILi2EEvPK13__nv_bfloat16S2_Pfii.ARGUMENT:
+<0x1> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.tool.base	sreg[0:1]      	Size:0x8	attrs:14
+<0x2> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint32  	KIND:hidden.pm.size 	sreg[2]        	Size:0x4	attrs:7
+<0x3> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.km.base 	sreg[4:5]      	Size:0x8	attrs:5
+<0x4> 
+KERNEL_PARAM
+INDEX:0x0   	TYPE:uint8   	KIND:sreg.ptr       	sreg[6:7]      	Size:0x8	
+<0x5> 
+KERNEL_PARAM
+INDEX:0x1   	TYPE:uint8   	KIND:sreg.ptr       	sreg[8:9]      	Size:0x8	
+<0x6> 
+KERNEL_PARAM
+INDEX:0x2   	TYPE:fp32    	KIND:sreg.ptr       	sreg[10:11]    	Size:0x8	
+<0x7> 
+KERNEL_PARAM
+INDEX:0x3   	TYPE:uint32  	KIND:sreg.value     	sreg[12]       	Size:0x4	
+<0x8> 
+KERNEL_PARAM
+INDEX:0x4   	TYPE:uint32  	KIND:sreg.value     	sreg[13]       	Size:0x4	
+====================================================
+====================================================
+Func 9 _Z4ringILi3EEvPK13__nv_bfloat16S2_Pfii RESOURCE INFO:
+
+INSTR OFFSETS:
+<0x1>
+FUNC:_Z4ringILi3EEvPK13__nv_bfloat16S2_Pfii
+KIND:coop group     	OFFSET:0x470 0xf60 
+<0x2>
+FUNC:_Z4ringILi3EEvPK13__nv_bfloat16S2_Pfii
+KIND:return         	OFFSET:0x1948 
+
+SHADER ABI KERNEL CONTROL:
+grid_dim_x_en:1
+grid_dim_y_en:1
+grid_dim_z_en:1
+block_dim_en:1
+block_idx_x_en:1
+block_idx_y_en:1
+block_idx_z_en:1
+start_thread_idx_en:1
+user_sreg_num:32
+pri:0
+fwd_progress:0
+private_en:1
+stack_phys_idx_en:1
+cu_disp_en:0
+block_age_en:0
+dispatch_mode:0
+mma_en:1
+reserved_smem:0
+texture_en:0
+warp_age_en:0
+vreg_read_rr_en:0
+
+KERNEL LAUNCH BOUNDS:
+maxntid:128
+
+SHADER ABI KERNEL MODE:
+fp_rndmode:0
+i_rndmode:0
+fp_denorm_flush:0
+saturation:0
+exception_en:0
+relu:0
+nan:0
+vmem_ooo:0
+saturation_fp64:0
+trap_exception:0
+debug_en:0
+trap_en:1
+perf_cnt_en:0
+
+SHADER ABI KERNEL RESOURCE:
+vreg_number:192
+sreg_number:96
+shared_memory_size:246
+treg_en:0
+
+STACK SIZE:80
+
+.hg_info._Z4ringILi3EEvPK13__nv_bfloat16S2_Pfii.ARGUMENT:
+<0x1> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.tool.base	sreg[0:1]      	Size:0x8	attrs:14
+<0x2> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint32  	KIND:hidden.pm.size 	sreg[2]        	Size:0x4	attrs:7
+<0x3> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.km.base 	sreg[4:5]      	Size:0x8	attrs:5
+<0x4> 
+KERNEL_PARAM
+INDEX:0x0   	TYPE:uint8   	KIND:sreg.ptr       	sreg[6:7]      	Size:0x8	
+<0x5> 
+KERNEL_PARAM
+INDEX:0x1   	TYPE:uint8   	KIND:sreg.ptr       	sreg[8:9]      	Size:0x8	
+<0x6> 
+KERNEL_PARAM
+INDEX:0x2   	TYPE:fp32    	KIND:sreg.ptr       	sreg[10:11]    	Size:0x8	
+<0x7> 
+KERNEL_PARAM
+INDEX:0x3   	TYPE:uint32  	KIND:sreg.value     	sreg[12]       	Size:0x4	
+<0x8> 
+KERNEL_PARAM
+INDEX:0x4   	TYPE:uint32  	KIND:sreg.value     	sreg[13]       	Size:0x4	
+====================================================
+====================================================
+Func 10 _Z4ringILi4EEvPK13__nv_bfloat16S2_Pfii RESOURCE INFO:
+
+INSTR OFFSETS:
+<0x1>
+FUNC:_Z4ringILi4EEvPK13__nv_bfloat16S2_Pfii
+KIND:coop group     	OFFSET:0x4f8 0xfd0 
+<0x2>
+FUNC:_Z4ringILi4EEvPK13__nv_bfloat16S2_Pfii
+KIND:return         	OFFSET:0x19a8 
+
+SHADER ABI KERNEL CONTROL:
+grid_dim_x_en:1
+grid_dim_y_en:1
+grid_dim_z_en:1
+block_dim_en:1
+block_idx_x_en:1
+block_idx_y_en:1
+block_idx_z_en:1
+start_thread_idx_en:1
+user_sreg_num:32
+pri:0
+fwd_progress:0
+private_en:1
+stack_phys_idx_en:1
+cu_disp_en:0
+block_age_en:0
+dispatch_mode:0
+mma_en:1
+reserved_smem:0
+texture_en:0
+warp_age_en:0
+vreg_read_rr_en:0
+
+KERNEL LAUNCH BOUNDS:
+maxntid:128
+
+SHADER ABI KERNEL MODE:
+fp_rndmode:0
+i_rndmode:0
+fp_denorm_flush:0
+saturation:0
+exception_en:0
+relu:0
+nan:0
+vmem_ooo:0
+saturation_fp64:0
+trap_exception:0
+debug_en:0
+trap_en:1
+perf_cnt_en:0
+
+SHADER ABI KERNEL RESOURCE:
+vreg_number:200
+sreg_number:128
+shared_memory_size:328
+treg_en:0
+
+STACK SIZE:80
+
+.hg_info._Z4ringILi4EEvPK13__nv_bfloat16S2_Pfii.ARGUMENT:
+<0x1> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.tool.base	sreg[0:1]      	Size:0x8	attrs:14
+<0x2> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint32  	KIND:hidden.pm.size 	sreg[2]        	Size:0x4	attrs:7
+<0x3> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.km.base 	sreg[4:5]      	Size:0x8	attrs:5
+<0x4> 
+KERNEL_PARAM
+INDEX:0x0   	TYPE:uint8   	KIND:sreg.ptr       	sreg[6:7]      	Size:0x8	
+<0x5> 
+KERNEL_PARAM
+INDEX:0x1   	TYPE:uint8   	KIND:sreg.ptr       	sreg[8:9]      	Size:0x8	
+<0x6> 
+KERNEL_PARAM
+INDEX:0x2   	TYPE:fp32    	KIND:sreg.ptr       	sreg[10:11]    	Size:0x8	
+<0x7> 
+KERNEL_PARAM
+INDEX:0x3   	TYPE:uint32  	KIND:sreg.value     	sreg[12]       	Size:0x4	
+<0x8> 
+KERNEL_PARAM
+INDEX:0x4   	TYPE:uint32  	KIND:sreg.value     	sreg[13]       	Size:0x4	
+====================================================
+====================================================
+Func 11 _Z4ringILi5EEvPK13__nv_bfloat16S2_Pfii RESOURCE INFO:
+
+INSTR OFFSETS:
+<0x1>
+FUNC:_Z4ringILi5EEvPK13__nv_bfloat16S2_Pfii
+KIND:coop group     	OFFSET:0x530 0xfe0 
+<0x2>
+FUNC:_Z4ringILi5EEvPK13__nv_bfloat16S2_Pfii
+KIND:return         	OFFSET:0x19c8 
+
+SHADER ABI KERNEL CONTROL:
+grid_dim_x_en:1
+grid_dim_y_en:1
+grid_dim_z_en:1
+block_dim_en:1
+block_idx_x_en:1
+block_idx_y_en:1
+block_idx_z_en:1
+start_thread_idx_en:1
+user_sreg_num:32
+pri:0
+fwd_progress:0
+private_en:0
+stack_phys_idx_en:1
+cu_disp_en:0
+block_age_en:0
+dispatch_mode:0
+mma_en:1
+reserved_smem:0
+texture_en:0
+warp_age_en:0
+vreg_read_rr_en:0
+
+KERNEL LAUNCH BOUNDS:
+maxntid:128
+
+SHADER ABI KERNEL MODE:
+fp_rndmode:0
+i_rndmode:0
+fp_denorm_flush:0
+saturation:0
+exception_en:0
+relu:0
+nan:0
+vmem_ooo:0
+saturation_fp64:0
+trap_exception:0
+debug_en:0
+trap_en:1
+perf_cnt_en:0
+
+SHADER ABI KERNEL RESOURCE:
+vreg_number:192
+sreg_number:96
+shared_memory_size:474
+treg_en:0
+
+STACK SIZE:0
+
+.hg_info._Z4ringILi5EEvPK13__nv_bfloat16S2_Pfii.ARGUMENT:
+<0x1> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.tool.base	sreg[0:1]      	Size:0x8	attrs:14
+<0x2> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint32  	KIND:hidden.pm.size 	sreg[2]        	Size:0x4	attrs:7
+<0x3> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.km.base 	sreg[4:5]      	Size:0x8	attrs:5
+<0x4> 
+KERNEL_PARAM
+INDEX:0x0   	TYPE:uint8   	KIND:sreg.ptr       	sreg[6:7]      	Size:0x8	
+<0x5> 
+KERNEL_PARAM
+INDEX:0x1   	TYPE:uint8   	KIND:sreg.ptr       	sreg[8:9]      	Size:0x8	
+<0x6> 
+KERNEL_PARAM
+INDEX:0x2   	TYPE:fp32    	KIND:sreg.ptr       	sreg[10:11]    	Size:0x8	
+<0x7> 
+KERNEL_PARAM
+INDEX:0x3   	TYPE:uint32  	KIND:sreg.value     	sreg[12]       	Size:0x4	
+<0x8> 
+KERNEL_PARAM
+INDEX:0x4   	TYPE:uint32  	KIND:sreg.value     	sreg[13]       	Size:0x4	
+====================================================
+====================================================
+Func 12 _Z4ringILi6EEvPK13__nv_bfloat16S2_Pfii RESOURCE INFO:
+
+INSTR OFFSETS:
+<0x1>
+FUNC:_Z4ringILi6EEvPK13__nv_bfloat16S2_Pfii
+KIND:coop group     	OFFSET:0x658 0x1110 
+<0x2>
+FUNC:_Z4ringILi6EEvPK13__nv_bfloat16S2_Pfii
+KIND:return         	OFFSET:0x1af8 
+
+SHADER ABI KERNEL CONTROL:
+grid_dim_x_en:1
+grid_dim_y_en:1
+grid_dim_z_en:1
+block_dim_en:1
+block_idx_x_en:1
+block_idx_y_en:1
+block_idx_z_en:1
+start_thread_idx_en:1
+user_sreg_num:32
+pri:0
+fwd_progress:0
+private_en:1
+stack_phys_idx_en:1
+cu_disp_en:0
+block_age_en:0
+dispatch_mode:0
+mma_en:1
+reserved_smem:0
+texture_en:0
+warp_age_en:0
+vreg_read_rr_en:0
+
+KERNEL LAUNCH BOUNDS:
+maxntid:128
+
+SHADER ABI KERNEL MODE:
+fp_rndmode:0
+i_rndmode:0
+fp_denorm_flush:0
+saturation:0
+exception_en:0
+relu:0
+nan:0
+vmem_ooo:0
+saturation_fp64:0
+trap_exception:0
+debug_en:0
+trap_en:1
+perf_cnt_en:0
+
+SHADER ABI KERNEL RESOURCE:
+vreg_number:192
+sreg_number:96
+shared_memory_size:492
+treg_en:0
+
+STACK SIZE:80
+
+.hg_info._Z4ringILi6EEvPK13__nv_bfloat16S2_Pfii.ARGUMENT:
+<0x1> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.tool.base	sreg[0:1]      	Size:0x8	attrs:14
+<0x2> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint32  	KIND:hidden.pm.size 	sreg[2]        	Size:0x4	attrs:7
+<0x3> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.km.base 	sreg[4:5]      	Size:0x8	attrs:5
+<0x4> 
+KERNEL_PARAM
+INDEX:0x0   	TYPE:uint8   	KIND:sreg.ptr       	sreg[6:7]      	Size:0x8	
+<0x5> 
+KERNEL_PARAM
+INDEX:0x1   	TYPE:uint8   	KIND:sreg.ptr       	sreg[8:9]      	Size:0x8	
+<0x6> 
+KERNEL_PARAM
+INDEX:0x2   	TYPE:fp32    	KIND:sreg.ptr       	sreg[10:11]    	Size:0x8	
+<0x7> 
+KERNEL_PARAM
+INDEX:0x3   	TYPE:uint32  	KIND:sreg.value     	sreg[12]       	Size:0x4	
+<0x8> 
+KERNEL_PARAM
+INDEX:0x4   	TYPE:uint32  	KIND:sreg.value     	sreg[13]       	Size:0x4	
+====================================================
+====================================================
+Func 13 _Z4ringILi7EEvPK13__nv_bfloat16S2_Pfii RESOURCE INFO:
+
+INSTR OFFSETS:
+<0x1>
+FUNC:_Z4ringILi7EEvPK13__nv_bfloat16S2_Pfii
+KIND:coop group     	OFFSET:0x670 0x1158 
+<0x2>
+FUNC:_Z4ringILi7EEvPK13__nv_bfloat16S2_Pfii
+KIND:return         	OFFSET:0x1b40 
+
+SHADER ABI KERNEL CONTROL:
+grid_dim_x_en:1
+grid_dim_y_en:1
+grid_dim_z_en:1
+block_dim_en:1
+block_idx_x_en:1
+block_idx_y_en:1
+block_idx_z_en:1
+start_thread_idx_en:1
+user_sreg_num:32
+pri:0
+fwd_progress:0
+private_en:0
+stack_phys_idx_en:1
+cu_disp_en:0
+block_age_en:0
+dispatch_mode:0
+mma_en:1
+reserved_smem:0
+texture_en:0
+warp_age_en:0
+vreg_read_rr_en:0
+
+KERNEL LAUNCH BOUNDS:
+maxntid:128
+
+SHADER ABI KERNEL MODE:
+fp_rndmode:0
+i_rndmode:0
+fp_denorm_flush:0
+saturation:0
+exception_en:0
+relu:0
+nan:0
+vmem_ooo:0
+saturation_fp64:0
+trap_exception:0
+debug_en:0
+trap_en:1
+perf_cnt_en:0
+
+SHADER ABI KERNEL RESOURCE:
+vreg_number:192
+sreg_number:96
+shared_memory_size:638
+treg_en:0
+
+STACK SIZE:0
+
+.hg_info._Z4ringILi7EEvPK13__nv_bfloat16S2_Pfii.ARGUMENT:
+<0x1> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.tool.base	sreg[0:1]      	Size:0x8	attrs:14
+<0x2> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint32  	KIND:hidden.pm.size 	sreg[2]        	Size:0x4	attrs:7
+<0x3> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.km.base 	sreg[4:5]      	Size:0x8	attrs:5
+<0x4> 
+KERNEL_PARAM
+INDEX:0x0   	TYPE:uint8   	KIND:sreg.ptr       	sreg[6:7]      	Size:0x8	
+<0x5> 
+KERNEL_PARAM
+INDEX:0x1   	TYPE:uint8   	KIND:sreg.ptr       	sreg[8:9]      	Size:0x8	
+<0x6> 
+KERNEL_PARAM
+INDEX:0x2   	TYPE:fp32    	KIND:sreg.ptr       	sreg[10:11]    	Size:0x8	
+<0x7> 
+KERNEL_PARAM
+INDEX:0x3   	TYPE:uint32  	KIND:sreg.value     	sreg[12]       	Size:0x4	
+<0x8> 
+KERNEL_PARAM
+INDEX:0x4   	TYPE:uint32  	KIND:sreg.value     	sreg[13]       	Size:0x4	
+====================================================
+====================================================
+Func 14 _Z4ringILi8EEvPK13__nv_bfloat16S2_Pfii RESOURCE INFO:
+
+INSTR OFFSETS:
+<0x1>
+FUNC:_Z4ringILi8EEvPK13__nv_bfloat16S2_Pfii
+KIND:coop group     	OFFSET:0x6d0 0x11a8 
+<0x2>
+FUNC:_Z4ringILi8EEvPK13__nv_bfloat16S2_Pfii
+KIND:return         	OFFSET:0x1b80 
+
+SHADER ABI KERNEL CONTROL:
+grid_dim_x_en:1
+grid_dim_y_en:1
+grid_dim_z_en:1
+block_dim_en:1
+block_idx_x_en:1
+block_idx_y_en:1
+block_idx_z_en:1
+start_thread_idx_en:1
+user_sreg_num:32
+pri:0
+fwd_progress:0
+private_en:1
+stack_phys_idx_en:1
+cu_disp_en:0
+block_age_en:0
+dispatch_mode:0
+mma_en:1
+reserved_smem:0
+texture_en:0
+warp_age_en:0
+vreg_read_rr_en:0
+
+KERNEL LAUNCH BOUNDS:
+maxntid:128
+
+SHADER ABI KERNEL MODE:
+fp_rndmode:0
+i_rndmode:0
+fp_denorm_flush:0
+saturation:0
+exception_en:0
+relu:0
+nan:0
+vmem_ooo:0
+saturation_fp64:0
+trap_exception:0
+debug_en:0
+trap_en:1
+perf_cnt_en:0
+
+SHADER ABI KERNEL RESOURCE:
+vreg_number:200
+sreg_number:128
+shared_memory_size:656
+treg_en:0
+
+STACK SIZE:80
+
+.hg_info._Z4ringILi8EEvPK13__nv_bfloat16S2_Pfii.ARGUMENT:
+<0x1> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.tool.base	sreg[0:1]      	Size:0x8	attrs:14
+<0x2> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint32  	KIND:hidden.pm.size 	sreg[2]        	Size:0x4	attrs:7
+<0x3> 
+HIDDEN_PARAM
+INDEX:hidden	TYPE:uint64  	KIND:hidden.km.base 	sreg[4:5]      	Size:0x8	attrs:5
+<0x4> 
+KERNEL_PARAM
+INDEX:0x0   	TYPE:uint8   	KIND:sreg.ptr       	sreg[6:7]      	Size:0x8	
+<0x5> 
+KERNEL_PARAM
+INDEX:0x1   	TYPE:uint8   	KIND:sreg.ptr       	sreg[8:9]      	Size:0x8	
+<0x6> 
+KERNEL_PARAM
+INDEX:0x2   	TYPE:fp32    	KIND:sreg.ptr       	sreg[10:11]    	Size:0x8	
+<0x7> 
+KERNEL_PARAM
+INDEX:0x3   	TYPE:uint32  	KIND:sreg.value     	sreg[12]       	Size:0x4	
+<0x8> 
+KERNEL_PARAM
+INDEX:0x4   	TYPE:uint32  	KIND:sreg.value     	sreg[13]       	Size:0x4	
+====================================================

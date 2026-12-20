@@ -61,11 +61,12 @@ class StageTests(unittest.TestCase):
 
     def test_ratios(self):
         # Distinguish the historical kernel control from the new ring<2>.
-        with (ROOT/"reports/sweep.csv").open() as f:
-            rows = {r["case"]:r for r in csv.DictReader(f)}
-        for i in range(1,7):
-            r = rows[f"s{i}"]
-            self.assertEqual(int(r["declared_B"]),10496*i)
-            for col,key in [("vs_bound","bound"),("vs_s2","s2")]:
-                self.assertAlmostEqual(float(r[col]),float(rows[key]["ms"])/float(r["ms"]),places=5)
-            self.assertAlmostEqual(float(r["tflops"]),137.438953472/float(r["ms"]),places=3)
+        for group, depth in [("sweep", 6), ("extend", 8)]:
+            with (ROOT/"reports"/f"{group}.csv").open() as f:
+                rows = {r["case"]:r for r in csv.DictReader(f)}
+            for i in range(1,depth+1):
+                r = rows[f"s{i}"]
+                self.assertEqual(int(r["declared_B"]),10496*i)
+                for col,key in [("vs_bound","bound"),("vs_s2","s2")]:
+                    self.assertAlmostEqual(float(r[col]),float(rows[key]["ms"])/float(r["ms"]),places=5)
+                self.assertAlmostEqual(float(r["tflops"]),137.438953472/float(r["ms"]),places=3)
