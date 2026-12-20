@@ -198,6 +198,7 @@ bash experiments/01-gemm/run.sh
 | [02.171 回补 48 行时减小展开因子没有恢复 3% 收益](experiments/02.171-ppu-train-dw-tail-unroll/README.md) | [闭环训练](experiments/02.171-ppu-train-dw-tail-unroll/scripts/variants.py) | [两次独立构建](experiments/02.171-ppu-train-dw-tail-unroll/data/) | [实测与适用范围](experiments/02.171-ppu-train-dw-tail-unroll/reports/results.md) |
 | [02.172 相同静态寄存器数下两种展开请求的耗时不同](experiments/02.172-ppu-train-dw-tail-unroll-trace/README.md) | [逐步追踪](experiments/02.172-ppu-train-dw-tail-unroll-trace/scripts/trace.py) | [两次独立构建](experiments/02.172-ppu-train-dw-tail-unroll-trace/data/) | [实测与适用范围](experiments/02.172-ppu-train-dw-tail-unroll-trace/reports/results.md) |
 | [02.173 两行复用小幅缩短整步，回补 48 行仍未达标](experiments/02.173-ppu-train-dw-tail-pair/README.md) | [闭环训练](experiments/02.173-ppu-train-dw-tail-pair/scripts/variants.py) | [两次独立构建](experiments/02.173-ppu-train-dw-tail-pair/data/) | [实测与适用范围](experiments/02.173-ppu-train-dw-tail-pair/reports/results.md) |
+| [02.174 相同 CTA 数下复用输入降低局部核时间](experiments/02.174-ppu-train-dw-tail-pair-trace/README.md) | [逐步追踪](experiments/02.174-ppu-train-dw-tail-pair-trace/scripts/trace.py) | [两次独立构建](experiments/02.174-ppu-train-dw-tail-pair-trace/data/) | [实测与适用范围](experiments/02.174-ppu-train-dw-tail-pair-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
