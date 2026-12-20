@@ -33,6 +33,7 @@ bash experiments/01-gemm/run.sh
 | [02.6 PPU 行跨度与复用](experiments/02.6-ppu-stride/README.md) | [脚本](experiments/02.6-ppu-stride/scripts/) | [原始数据](experiments/02.6-ppu-stride/data/) | [测量与内核追踪](experiments/02.6-ppu-stride/reports/results.md) |
 | [02.7 PPU 分块拐点](experiments/02.7-ppu-tiling/README.md) | [脚本](experiments/02.7-ppu-tiling/scripts/) | [原始采样与指令](experiments/02.7-ppu-tiling/data/) | [驻留上限与溢出证据](experiments/02.7-ppu-tiling/reports/results.md) |
 | [02.8 PPU 共享内存与同步](experiments/02.8-ppu-shared/README.md) | [脚本](experiments/02.8-ppu-shared/scripts/) | [原始采样与指令](experiments/02.8-ppu-shared/data/) | [向量搬运、填充与第二道屏障](experiments/02.8-ppu-shared/reports/results.md) |
+| [02.9 PPU 双缓冲与软件流水线](experiments/02.9-ppu-pipeline/README.md) | [内核与脚本](experiments/02.9-ppu-pipeline/scripts/) | [采样与指令](experiments/02.9-ppu-pipeline/data/) | [等待位置与编译资源](experiments/02.9-ppu-pipeline/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 

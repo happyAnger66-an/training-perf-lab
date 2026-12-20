@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 602" width="1040" height="602">
+<title>双缓冲与异步拷贝</title>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0" y="0" width="1040" height="602" rx="5" fill="#f4f8fb"/>
+<text x="32" y="45" font-size="28" fill="#13334d" font-weight="750" text-anchor="start">同样的异步拷贝，什么时候等？</text>
+<text x="32" y="77" font-size="16" fill="#4f667b" font-weight="500" text-anchor="start">ZW-M890P  /  BF16 × BF16 → FP32  /  4096³ GEMM  /  同轮实测，单缓冲为基线</text>
+<text x="32" y="118" font-size="16" fill="#4f667b" font-weight="650" text-anchor="start">实现</text>
+<text x="306" y="118" font-size="16" fill="#4f667b" font-weight="650" text-anchor="start">吞吐  TFLOP/s</text>
+<text x="780" y="118" font-size="16" fill="#4f667b" font-weight="650" text-anchor="start">耗时 ms</text>
+<text x="912" y="118" font-size="16" fill="#4f667b" font-weight="650" text-anchor="start">相对基线</text>
+<rect x="18" y="131" width="1004" height="38" rx="5" fill="white"/>
+<text x="32" y="157" font-size="17" fill="#13334d" font-weight="600" text-anchor="start">单缓冲 · 02.8 基线</text>
+<rect x="306" y="141" width="243" height="21" rx="5" fill="#275db0"/>
+<text x="559" y="157" font-size="17" fill="#275db0" font-weight="650" text-anchor="start">80.89</text>
+<text x="811" y="157" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">1.699</text>
+<text x="946" y="157" font-size="17" fill="#275db0" font-weight="650" text-anchor="middle">1.00×</text>
+<rect x="18" y="173" width="1004" height="38" rx="5" fill="white"/>
+<text x="32" y="199" font-size="17" fill="#13334d" font-weight="600" text-anchor="start">双缓冲 · 计算后搬运</text>
+<rect x="306" y="183" width="163" height="21" rx="5" fill="#275db0"/>
+<text x="479" y="199" font-size="17" fill="#275db0" font-weight="650" text-anchor="start">54.35</text>
+<text x="811" y="199" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">2.529</text>
+<text x="946" y="199" font-size="17" fill="#275db0" font-weight="650" text-anchor="middle">0.67×</text>
+<rect x="18" y="215" width="1004" height="38" rx="5" fill="white"/>
+<text x="32" y="241" font-size="17" fill="#13334d" font-weight="600" text-anchor="start">异步提交后立即等</text>
+<rect x="306" y="225" width="184" height="21" rx="5" fill="#a74016"/>
+<text x="500" y="241" font-size="17" fill="#a74016" font-weight="650" text-anchor="start">61.38</text>
+<text x="811" y="241" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">2.239</text>
+<text x="946" y="241" font-size="17" fill="#a74016" font-weight="650" text-anchor="middle">0.76×</text>
+<rect x="18" y="257" width="1004" height="38" rx="5" fill="white"/>
+<text x="32" y="283" font-size="17" fill="#13334d" font-weight="600" text-anchor="start">异步提交后先计算</text>
+<rect x="306" y="267" width="274" height="21" rx="5" fill="#007466"/>
+<text x="590" y="283" font-size="17" fill="#007466" font-weight="650" text-anchor="start">91.35</text>
+<text x="811" y="283" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">1.504</text>
+<text x="946" y="283" font-size="17" fill="#007466" font-weight="650" text-anchor="middle">1.13×</text>
+<rect x="18" y="299" width="1004" height="38" rx="5" fill="white"/>
+<text x="32" y="325" font-size="17" fill="#13334d" font-weight="600" text-anchor="start">声明 128 线程上限 · 立即等</text>
+<rect x="306" y="309" width="240" height="21" rx="5" fill="#a74016"/>
+<text x="556" y="325" font-size="17" fill="#a74016" font-weight="650" text-anchor="start">79.94</text>
+<text x="811" y="325" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">1.719</text>
+<text x="946" y="325" font-size="17" fill="#a74016" font-weight="650" text-anchor="middle">0.99×</text>
+<rect x="18" y="341" width="1004" height="38" rx="5" fill="#dff4eb"/>
+<text x="32" y="367" font-size="17" fill="#13334d" font-weight="600" text-anchor="start">声明 128 线程上限 · 先计算</text>
+<rect x="306" y="351" width="360" height="21" rx="5" fill="#007466"/>
+<text x="676" y="367" font-size="17" fill="#007466" font-weight="650" text-anchor="start">119.93</text>
+<text x="811" y="367" font-size="17" fill="#13334d" font-weight="500" text-anchor="middle">1.146</text>
+<text x="946" y="367" font-size="17" fill="#007466" font-weight="650" text-anchor="middle">1.48×</text>
+<text x="32" y="424" font-size="20" fill="#13334d" font-weight="700" text-anchor="start">稳态步骤示意    ·    两种写法都要在切换缓冲区前完成同步</text>
+<text x="32" y="472" font-size="18" fill="#13334d" font-weight="650" text-anchor="start">立即等</text>
+<rect x="162" y="446" width="160" height="38" rx="5" fill="#275db0"/>
+<text x="242.0" y="471" font-size="16" fill="white" font-weight="600" text-anchor="middle">提交下一块</text>
+<rect x="328" y="446" width="204" height="38" rx="5" fill="#a74016"/>
+<text x="430.0" y="471" font-size="16" fill="white" font-weight="600" text-anchor="middle">等待拷贝</text>
+<rect x="538" y="446" width="248" height="38" rx="5" fill="#007466"/>
+<text x="662.0" y="471" font-size="16" fill="white" font-weight="600" text-anchor="middle">计算当前块</text>
+<rect x="792" y="446" width="100" height="38" rx="5" fill="#13334d"/>
+<text x="842.0" y="471" font-size="16" fill="white" font-weight="600" text-anchor="middle">同步</text>
+<text x="32" y="525" font-size="18" fill="#13334d" font-weight="650" text-anchor="start">先计算</text>
+<rect x="162" y="499" width="160" height="38" rx="5" fill="#275db0"/>
+<text x="242.0" y="524" font-size="16" fill="white" font-weight="600" text-anchor="middle">提交下一块</text>
+<rect x="328" y="499" width="248" height="38" rx="5" fill="#007466"/>
+<text x="452.0" y="524" font-size="16" fill="white" font-weight="600" text-anchor="middle">计算当前块</text>
+<rect x="582" y="499" width="110" height="38" rx="5" fill="#a74016"/>
+<text x="637.0" y="524" font-size="16" fill="white" font-weight="600" text-anchor="middle">等剩余</text>
+<rect x="698" y="499" width="100" height="38" rx="5" fill="#13334d"/>
+<text x="748.0" y="524" font-size="16" fill="white" font-weight="600" text-anchor="middle">同步</text>
+<text x="32" y="575" font-size="16" fill="#4f667b" font-weight="500" text-anchor="start">色块只说明程序顺序。实测为整个 GEMM 的设备事件耗时，未单独测量各阶段的重叠时间。</text>
+</g></svg>
