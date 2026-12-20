@@ -319,6 +319,7 @@ bash experiments/01-gemm/run.sh
 | [02.292 四组输入的直接读取与中转核序](experiments/02.292-ppu-train-relu-start-291-trace/README.md) | [逐步追踪](experiments/02.292-ppu-train-relu-start-291-trace/scripts/trace.py) | [两次独立构建](experiments/02.292-ppu-train-relu-start-291-trace/data/) | [实测与适用范围](experiments/02.292-ppu-train-relu-start-291-trace/reports/results.md) |
 | [02.293 八组输入时首窗切换判据是否成立](experiments/02.293-ppu-train-relu-start-293/README.md) | [闭环训练](experiments/02.293-ppu-train-relu-start-293/scripts/variants.py) | [两次独立构建](experiments/02.293-ppu-train-relu-start-293/data/) | [实测与适用范围](experiments/02.293-ppu-train-relu-start-293/reports/results.md) |
 | [02.294 八组输入下的单图复制开销](experiments/02.294-ppu-train-relu-start-293-trace/README.md) | [逐步追踪](experiments/02.294-ppu-train-relu-start-293-trace/scripts/trace.py) | [两次独立构建](experiments/02.294-ppu-train-relu-start-293-trace/data/) | [实测与适用范围](experiments/02.294-ppu-train-relu-start-293-trace/reports/results.md) |
+| [02.295 交换执行位置复核四组输入的首窗收益](experiments/02.295-ppu-train-relu-start-295/README.md) | [闭环训练](experiments/02.295-ppu-train-relu-start-295/scripts/variants.py) | [两次独立构建](experiments/02.295-ppu-train-relu-start-295/data/) | [实测与适用范围](experiments/02.295-ppu-train-relu-start-295/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
