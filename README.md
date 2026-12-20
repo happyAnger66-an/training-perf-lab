@@ -6,7 +6,7 @@
 
 ## 第一次运行
 
-在仓库根目录执行。使用 Python 3.10+ 和与设备驱动匹配的 PyTorch。PPU 的型号和软件栈待确认，目前仅提供 CUDA 和 CPU 路径。
+在仓库根目录执行。使用 Python 3.10+ 和与设备驱动匹配的 PyTorch。ZW-M890P 的 PPU SDK、PyTorch 兼容层与 PCCL 环境见 [02.4](experiments/02.4-ppu-m890p/README.md)。
 
 ```bash
 # 无加速卡也能检查计算公式和输出格式
@@ -28,6 +28,7 @@ bash experiments/01-gemm/run.sh
 | [02.1 持续算力](experiments/02.1-gpu-sustained-performance/README.md) | [脚本](experiments/02.1-gpu-sustained-performance/scripts/) | [数据](experiments/02.1-gpu-sustained-performance/data/) | [分析](experiments/02.1-gpu-sustained-performance/reports/h200-sustained-performance.md) |
 | [02.2 Kernel 分析](experiments/02.2-ncu/README.md) | [脚本](experiments/02.2-ncu/scripts/) | [数据](experiments/02.2-ncu/data/) | [分析](experiments/02.2-ncu/reports/kernel-profile.md) |
 | [02.3 手写 GEMM](experiments/02.3-cuda-gemm/README.md) | [脚本](experiments/02.3-cuda-gemm/scripts/) | [实测数据](experiments/02.3-cuda-gemm/data/) | [实测对照](experiments/02.3-cuda-gemm/reports/h200.md) |
+| [02.4 四节点 PPU](experiments/02.4-ppu-m890p/README.md) | [脚本](experiments/02.4-ppu-m890p/scripts/) | [数据](experiments/02.4-ppu-m890p/data/) | [与 H200 对比及通信建模](experiments/02.4-ppu-m890p/reports/ppu.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。
 
@@ -38,4 +39,6 @@ bash experiments/01-gemm/run.sh
 ```bash
 python experiments/02-roofline/scripts/analyze_roofline.py
 python scripts/compare_h200.py > experiments/02-roofline/reports/h200-comparison.md
+python experiments/02.4-ppu-m890p/scripts/analyze.py
+python experiments/02.4-ppu-m890p/scripts/plot.py
 ```
