@@ -75,6 +75,7 @@ bash experiments/01-gemm/run.sh
 | [02.48 PPU 裁剪系数追踪](experiments/02.48-ppu-clip-trace/README.md) | [四个标量内核与写出](experiments/02.48-ppu-clip-trace/scripts/trace.py) | [两次独立构建](experiments/02.48-ppu-clip-trace/data/) | [尺寸变化下的固定开销](experiments/02.48-ppu-clip-trace/reports/results.md) |
 | [02.49 PPU 裁剪系数广播](experiments/02.49-ppu-dw-broadcast/README.md) | [仅替换末尾写出](experiments/02.49-ppu-dw-broadcast/scripts/output.py) | [两次独立构建](experiments/02.49-ppu-dw-broadcast/data/) | [同一范数与系数下比较三种写法](experiments/02.49-ppu-dw-broadcast/reports/results.md) |
 | [02.50 PPU 广播乘法归因](experiments/02.50-ppu-broadcast-trace/README.md) | [追踪实际转换路径](experiments/02.50-ppu-broadcast-trace/scripts/trace.py) | [两次独立构建](experiments/02.50-ppu-broadcast-trace/data/) | [最后一步解释绝大部分差额](experiments/02.50-ppu-broadcast-trace/reports/results.md) |
+| [02.51 PPU 多梯度联合裁剪](experiments/02.51-ppu-dw-global-clip/README.md) | [逐张量、设备指针表与预分配](experiments/02.51-ppu-dw-global-clip/scripts/multi.py) | [两次独立构建](experiments/02.51-ppu-dw-global-clip/data/) | [64 个投影共用一个缩放系数](experiments/02.51-ppu-dw-global-clip/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
