@@ -242,6 +242,7 @@ bash experiments/01-gemm/run.sh
 | [02.215 倒序复验组合提速 14.27%，两项收益接近相加](experiments/02.215-ppu-train-adam-pair-reverse/README.md) | [闭环训练](experiments/02.215-ppu-train-adam-pair-reverse/scripts/variants.py) | [两次独立构建](experiments/02.215-ppu-train-adam-pair-reverse/data/) | [实测与适用范围](experiments/02.215-ppu-train-adam-pair-reverse/reports/results.md) |
 | [02.216 反转配置后校正回退与 dW 归约结论一致](experiments/02.216-ppu-train-adam-pair-reverse-trace/README.md) | [逐步追踪](experiments/02.216-ppu-train-adam-pair-reverse-trace/scripts/trace.py) | [两次独立构建](experiments/02.216-ppu-train-adam-pair-reverse-trace/data/) | [实测与适用范围](experiments/02.216-ppu-train-adam-pair-reverse-trace/reports/results.md) |
 | [02.217 两层训练共用全局裁剪，扩表是否仍有收益](experiments/02.217-ppu-train-two-layer-table/README.md) | [闭环训练](experiments/02.217-ppu-train-two-layer-table/scripts/variants.py) | [两次独立构建](experiments/02.217-ppu-train-two-layer-table/data/) | [实测与适用范围](experiments/02.217-ppu-train-two-layer-table/reports/results.md) |
+| [02.218 两层网络核序与全局裁剪追踪](experiments/02.218-ppu-train-two-layer-table-trace/README.md) | [逐步追踪](experiments/02.218-ppu-train-two-layer-table-trace/scripts/trace.py) | [两次独立构建](experiments/02.218-ppu-train-two-layer-table-trace/data/) | [实测与适用范围](experiments/02.218-ppu-train-two-layer-table-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
