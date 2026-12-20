@@ -12,12 +12,16 @@
     fprintf(stderr,"line %d: %s\n",__LINE__,cudaGetErrorString(e)); exit(1); } } while(0)
 
 constexpr int n=4096, elems=n*n;
+#ifdef RESIDENCY
+#include "residency.cuh"
+#else
 const char *names[]={"reg4","single","bound","s1","s2","s3","s4","s5","s6"
 #ifdef EXTEND
                     ,"s7","s8"
 #endif
 };
 constexpr int count=sizeof(names)/sizeof(names[0]);
+const char *case_name(int i) { return names[i]; }
 
 extern "C" int trace_mm(int mode,BF *a,BF *b,float *c) {
     switch(mode) {
@@ -53,27 +57,32 @@ void resources(FILE *f, const cudaDeviceProp &p,int id,Kernel fn) {
     cudaGetLastError();
 }
 
-int main(int argc,char **argv) {
-    if (argc==2) {
-        cudaDeviceProp p{};
-        CUDA(cudaGetDeviceProperties(&p,0));
-        FILE *out=fopen(argv[1],"wx");
-        if (!out) return 1;
-        fprintf(out,"case,regs,local_B,shared_B,occ_status,blocks_per_sm,max_threads_sm,warp,sm_count,regs_sm,regs_block\n");
-        resources(out,p,1,staged<8,8,false>);
-        resources(out,p,2,bounded);
-        resources(out,p,3,ring<1>);
-        resources(out,p,4,ring<2>);
-        resources(out,p,5,ring<3>);
-        resources(out,p,6,ring<4>);
-        resources(out,p,7,ring<5>);
-        resources(out,p,8,ring<6>);
+int dump_resources(const char *path) {
+    cudaDeviceProp p{};
+    CUDA(cudaGetDeviceProperties(&p,0));
+    FILE *out=fopen(path,"wx");
+    if (!out) return 1;
+    fprintf(out,"case,regs,local_B,shared_B,occ_status,blocks_per_sm,max_threads_sm,warp,sm_count,regs_sm,regs_block\n");
+    resources(out,p,1,staged<8,8,false>);
+    resources(out,p,2,bounded);
+    resources(out,p,3,ring<1>);
+    resources(out,p,4,ring<2>);
+    resources(out,p,5,ring<3>);
+    resources(out,p,6,ring<4>);
+    resources(out,p,7,ring<5>);
+    resources(out,p,8,ring<6>);
 #ifdef EXTEND
-        resources(out,p,9,ring<7>);
-        resources(out,p,10,ring<8>);
+    resources(out,p,9,ring<7>);
+    resources(out,p,10,ring<8>);
 #endif
-        return fclose(out)!=0;
-    }
+    return fclose(out)!=0;
+}
+#endif
+#endif  // RESIDENCY
+
+#ifndef TRACE_ONLY
+int main(int argc,char **argv) {
+    if (argc==2) return dump_resources(argv[1]);
     BF *a,*b;
     float *c;
     auto launch=[&](int v){ CUDA(cudaError_t(trace_mm(v,a,b,c))); };
@@ -111,11 +120,11 @@ int main(int argc,char **argv) {
             CUDA(cudaMemset(c,0xff,elems*sizeof(float)));
             launch(v);
             CUDA(cudaMemcpy(got.data(),c,elems*sizeof(float),cudaMemcpyDeviceToHost));
-            if (got!=ref) {fprintf(stderr,"Mismatch %s\n",names[v]);return 3;}
+            if (got!=ref) {fprintf(stderr,"Mismatch %s\n",case_name(v));return 3;}
             for (int t=0;t<4;++t) launch(v);
             CUDA(cudaDeviceSynchronize());
             fprintf(f,"{\"seed\":%d,\"round\":%d,\"kernel\":\"%s\",\"checked\":%d,\"batch\":2,\"us\":[",
-                    seed,r+1,names[v],elems);
+                    seed,r+1,case_name(v),elems);
             for (int t=0;t<7;++t) {
                 CUDA(cudaEventRecord(start));
                 for (int i=0;i<2;++i) launch(v);
