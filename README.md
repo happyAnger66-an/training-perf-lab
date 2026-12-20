@@ -192,6 +192,7 @@ bash experiments/01-gemm/run.sh
 | [02.165 515、519、527 行采用同一主 GEMM 都可提速](experiments/02.165-ppu-train-dw-tail-transfer/README.md) | [闭环训练](experiments/02.165-ppu-train-dw-tail-transfer/scripts/variants.py) | [两次独立构建](experiments/02.165-ppu-train-dw-tail-transfer/data/) | [实测与适用范围](experiments/02.165-ppu-train-dw-tail-transfer/reports/results.md) |
 | [02.166 跨过 512 行后固定短 dW 仍去掉归约](experiments/02.166-ppu-train-dw-tail-transfer-trace/README.md) | [逐步追踪](experiments/02.166-ppu-train-dw-tail-transfer-trace/scripts/trace.py) | [两次独立构建](experiments/02.166-ppu-train-dw-tail-transfer-trace/data/) | [实测与适用范围](experiments/02.166-ppu-train-dw-tail-transfer-trace/reports/results.md) |
 | [02.167 固定 512 行时回补 32 行仍达标，48 行失去优势](experiments/02.167-ppu-train-dw-tail-limit/README.md) | [闭环训练](experiments/02.167-ppu-train-dw-tail-limit/scripts/variants.py) | [两次独立构建](experiments/02.167-ppu-train-dw-tail-limit/data/) | [实测与适用范围](experiments/02.167-ppu-train-dw-tail-limit/reports/results.md) |
+| [02.168 回补成本上涨时短 dW 仍保持同一网格](experiments/02.168-ppu-train-dw-tail-limit-trace/README.md) | [逐步追踪](experiments/02.168-ppu-train-dw-tail-limit-trace/scripts/trace.py) | [两次独立构建](experiments/02.168-ppu-train-dw-tail-limit-trace/data/) | [实测与适用范围](experiments/02.168-ppu-train-dw-tail-limit-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
