@@ -296,6 +296,7 @@ bash experiments/01-gemm/run.sh
 | [02.269 增加训练样本多样性能否改善留出误差](experiments/02.269-ppu-train-relu-banks-4000/README.md) | [闭环训练](experiments/02.269-ppu-train-relu-banks-4000/scripts/variants.py) | [两次独立构建](experiments/02.269-ppu-train-relu-banks-4000/data/) | [实测与适用范围](experiments/02.269-ppu-train-relu-banks-4000/reports/results.md) |
 | [02.270 多组输入轮换时的训练图核序](experiments/02.270-ppu-train-relu-banks-4000-trace/README.md) | [逐步追踪](experiments/02.270-ppu-train-relu-banks-4000-trace/scripts/trace.py) | [两次独立构建](experiments/02.270-ppu-train-relu-banks-4000-trace/data/) | [实测与适用范围](experiments/02.270-ppu-train-relu-banks-4000-trace/reports/results.md) |
 | [02.271 四组到十六组输入的留出收益与图准备成本](experiments/02.271-ppu-train-relu-banks-4000-set-271/README.md) | [闭环训练](experiments/02.271-ppu-train-relu-banks-4000-set-271/scripts/variants.py) | [两次独立构建](experiments/02.271-ppu-train-relu-banks-4000-set-271/data/) | [实测与适用范围](experiments/02.271-ppu-train-relu-banks-4000-set-271/reports/results.md) |
+| [02.272 扩大驻留集后的核序与间隔](experiments/02.272-ppu-train-relu-banks-4000-set-271-trace/README.md) | [逐步追踪](experiments/02.272-ppu-train-relu-banks-4000-set-271-trace/scripts/trace.py) | [两次独立构建](experiments/02.272-ppu-train-relu-banks-4000-set-271-trace/data/) | [实测与适用范围](experiments/02.272-ppu-train-relu-banks-4000-set-271-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
