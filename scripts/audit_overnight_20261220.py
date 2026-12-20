@@ -1,11 +1,11 @@
-"""Audit Dec 20–21 rounds 1–62. Count groups, not individual output tensors."""
+"""Audit Dec 20–21 rounds 1–74. Count groups, not individual output tensors."""
 import csv
 import json
 from pathlib import Path
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-TRACE_ONLY={19,23,25,28,29,30,31,35,38,41}
+TRACE_ONLY={19,23,25,28,29,30,31,35,38,41,43,44,46,48}
 
 
 def counts(n,x):
@@ -22,6 +22,10 @@ def counts(n,x):
             windows+=len(row["us"])
             gemms+=len(row["us"])*row["batch"]*ops[row["mode"]]
         return checks,0,windows,gemms,0
+    if n in (45,47):
+        # The post-only window consumes an existing D, the full chain computes one GEMM.
+        assert type(x["full"]) is bool and x["batch"]==4 and len(x["us"])==7
+        return int(bool(x.get("checked"))),0,7,28 if x["full"] else 0,0
     if n in (37,39,40):
         # Multiple rounds per shape, with a full output check only on the first.
         trials=x.get("trials",[x])
@@ -93,5 +97,5 @@ def write(out,last=30):
 if __name__=="__main__":
     import argparse
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--last",type=int,choices=(30,36,42),default=30)
+    cli.add_argument("--last",type=int,choices=(30,36,42,48),default=30)
     write(sys.stdout,cli.parse_args().last)

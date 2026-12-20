@@ -37,3 +37,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,42)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-62.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,13680,280,123928,924896,462")
+
+    def test_gradient_delivery_snapshot(self):
+        # Exclude the unprofiled controls around the paired traces and the post-only GEMMs.
+        out=StringIO()
+        M["write"](out,48)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-74.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,14112,280,139048,955136,642")
