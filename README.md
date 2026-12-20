@@ -200,6 +200,7 @@ bash experiments/01-gemm/run.sh
 | [02.173 两行复用小幅缩短整步，回补 48 行仍未达标](experiments/02.173-ppu-train-dw-tail-pair/README.md) | [闭环训练](experiments/02.173-ppu-train-dw-tail-pair/scripts/variants.py) | [两次独立构建](experiments/02.173-ppu-train-dw-tail-pair/data/) | [实测与适用范围](experiments/02.173-ppu-train-dw-tail-pair/reports/results.md) |
 | [02.174 相同 CTA 数下复用输入降低局部核时间](experiments/02.174-ppu-train-dw-tail-pair-trace/README.md) | [逐步追踪](experiments/02.174-ppu-train-dw-tail-pair-trace/scripts/trace.py) | [两次独立构建](experiments/02.174-ppu-train-dw-tail-pair-trace/data/) | [实测与适用范围](experiments/02.174-ppu-train-dw-tail-pair-trace/reports/results.md) |
 | [02.175 七点拟合在四个新形状中错判一个 3% 门槛](experiments/02.175-ppu-train-dw-tail-predict/README.md) | [闭环训练](experiments/02.175-ppu-train-dw-tail-predict/scripts/variants.py) | [两次独立构建](experiments/02.175-ppu-train-dw-tail-predict/data/) | [实测与适用范围](experiments/02.175-ppu-train-dw-tail-predict/reports/results.md) |
+| [02.176 3% 边界附近保持相同的 dW 网格变化](experiments/02.176-ppu-train-dw-tail-predict-trace/README.md) | [逐步追踪](experiments/02.176-ppu-train-dw-tail-predict-trace/scripts/trace.py) | [两次独立构建](experiments/02.176-ppu-train-dw-tail-predict-trace/data/) | [实测与适用范围](experiments/02.176-ppu-train-dw-tail-predict-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
