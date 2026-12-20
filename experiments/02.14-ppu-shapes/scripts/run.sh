@@ -2,6 +2,7 @@
 set -euo pipefail
 ulimit -c 0
 cd "$(dirname "$0")/.."
+if [[ ${3:-} == grid ]]; then cd ../02.15-ppu-grid; fi
 source ../02.5-ppu-gemm/scripts/env.sh
 export CUDA_VISIBLE_DEVICES=7
 out=$1
@@ -21,7 +22,8 @@ flags=(-arch=sm_90 -O3 -std=c++17 -I../02.3-cuda-gemm/scripts -I../02.8-ppu-shar
 head -1 "$PPU_HOME/release.yaml" >> "$out/sdk.txt"
 flags+=(-DTRY_ASYNC -DEXTRA -I../02.9-ppu-pipeline/scripts)
 flags+=(-I../02.10-ppu-stages/scripts -I../02.12-ppu-isa/scripts)
-nvcc "${flags[@]}" scripts/bench.cu -lcublas -o "$out/bench"
+if [[ ${3:-} == grid ]]; then flags+=(-DGRID_SWEEP -Iscripts); fi
+nvcc "${flags[@]}" ../02.14-ppu-shapes/scripts/bench.cu -lcublas -o "$out/bench"
 # Retain only device instructions, with relative offsets and operands.
 hgobjdump --dump-isa "$out/bench" | awk -F '\t' '
 /Disassembly of section/ {

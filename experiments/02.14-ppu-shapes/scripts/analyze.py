@@ -16,7 +16,7 @@ LABELS = ("s5","p5","blas")
 SEEDS = (42,43,142,143)
 
 
-def parse(path, seeds):
+def parse(path, seeds, *, shapes=SHAPES, labels=LABELS, fixed_batch=None):
     snapshots = ["before","after","pre-resource", *(f"pre-{s}" for s in seeds)]
     COMMON["verify"](path, "SHA256SUMS", {
         *(s+".csv" for s in snapshots), "sdk.txt", "compiler.txt", "resources.csv",
@@ -42,13 +42,13 @@ def parse(path, seeds):
             key = seed,shape,row["kernel"],row["round"]
             assert key not in data and row["seed"]==seed
             assert row["checked"]==m*n and row["cpu"]==257
-            assert row["batch"]==max(2,min(32,2*4096*4096//(m*k)))
+            assert row["batch"]==(fixed_batch or max(2,min(32,2*4096*4096//(m*k))))
             assert len(row["us"])==7 and all(isfinite(x) and x>0 for x in row["us"])
             data[key] = median(row["us"])
-    assert set(data)=={(seed,shape,label,r) for seed in seeds for shape in SHAPES
-                       for label in LABELS for r in range(1,6)}
+    assert set(data)=={(seed,shape,label,r) for seed in seeds for shape in shapes
+                       for label in labels for r in range(1,6)}
     return {(seed,shape,label): median(data[seed,shape,label,r] for r in range(1,6))
-            for seed in seeds for shape in SHAPES for label in LABELS}
+            for seed in seeds for shape in shapes for label in labels}
 
 
 def metrics(shape, us):

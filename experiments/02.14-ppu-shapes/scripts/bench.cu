@@ -17,6 +17,9 @@
     fprintf(stderr,"%d: BLAS %d\n",__LINE__,int(status)); exit(2); } } while(0)
 
 struct Shape { int m,n,k; };
+#ifdef GRID_SWEEP
+#include "grid.cuh"
+#endif
 const char *labels[]={"s5","p5","blas"};
 cublasHandle_t handle;
 
@@ -61,8 +64,13 @@ void bench(FILE *out,int seed,Shape shape,std::mt19937 &gen) {
             gold+=__bfloat162float(ha[(idx/n)*k+t])*__bfloat162float(hb[t*n+idx%n]);
         if (gold!=ref[idx]) { fprintf(stderr,"reg4 reference mismatch\n");exit(5); }
     }
+#ifdef GRID_SWEEP
+    std::array<int,2> order={0,1};
+    const int batch=16;
+#else
     std::array<int,3> order={0,1,2};
     const int batch=std::clamp(2*4096*4096/(m*k),2,32);
+#endif
     cudaEvent_t start,end;
     CUDA(cudaEventCreate(&start));
     CUDA(cudaEventCreate(&end));
@@ -124,11 +132,15 @@ int main(int argc,char **argv) {
         }
     } else {
         std::mt19937 gen(seed);
+#ifdef GRID_SWEEP
+        auto shapes=grids();
+#else
         std::vector<Shape> shapes;
         for (int v=128;v<=8192;v*=2) {
             shapes.push_back({v,4096,4096});
             if (v!=4096) shapes.push_back({4096,4096,v});
         }
+#endif
         std::shuffle(shapes.begin(),shapes.end(),gen);
         for (auto shape:shapes) bench(out,seed,shape,gen);
     }
