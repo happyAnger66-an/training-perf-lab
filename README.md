@@ -195,6 +195,7 @@ bash experiments/01-gemm/run.sh
 | [02.168 回补成本上涨时短 dW 仍保持同一网格](experiments/02.168-ppu-train-dw-tail-limit-trace/README.md) | [逐步追踪](experiments/02.168-ppu-train-dw-tail-limit-trace/scripts/trace.py) | [两次独立构建](experiments/02.168-ppu-train-dw-tail-limit-trace/data/) | [实测与适用范围](experiments/02.168-ppu-train-dw-tail-limit-trace/reports/results.md) |
 | [02.169 固定 511 行主 GEMM，543 行达标而 559 行未达标](experiments/02.169-ppu-train-dw-tail-transfer-limit/README.md) | [闭环训练](experiments/02.169-ppu-train-dw-tail-transfer-limit/scripts/variants.py) | [两次独立构建](experiments/02.169-ppu-train-dw-tail-transfer-limit/data/) | [实测与适用范围](experiments/02.169-ppu-train-dw-tail-transfer-limit/reports/results.md) |
 | [02.170 跨四个形状核查短 dW 的后续归约](experiments/02.170-ppu-train-dw-tail-transfer-limit-trace/README.md) | [逐步追踪](experiments/02.170-ppu-train-dw-tail-transfer-limit-trace/scripts/trace.py) | [两次独立构建](experiments/02.170-ppu-train-dw-tail-transfer-limit-trace/data/) | [实测与适用范围](experiments/02.170-ppu-train-dw-tail-transfer-limit-trace/reports/results.md) |
+| [02.171 回补 48 行时减小展开因子没有恢复 3% 收益](experiments/02.171-ppu-train-dw-tail-unroll/README.md) | [闭环训练](experiments/02.171-ppu-train-dw-tail-unroll/scripts/variants.py) | [两次独立构建](experiments/02.171-ppu-train-dw-tail-unroll/data/) | [实测与适用范围](experiments/02.171-ppu-train-dw-tail-unroll/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
