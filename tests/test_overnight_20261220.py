@@ -72,3 +72,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,76)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-130.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,17488,280,257208,3014536,1466")
+
+    def test_inplace_clip_snapshot(self):
+        # Pure clipping restores its inputs before each start event.
+        out=StringIO()
+        M["write"](out,84)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-146.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,18096,280,278488,3025176,1618")

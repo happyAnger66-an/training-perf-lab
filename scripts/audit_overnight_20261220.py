@@ -1,11 +1,11 @@
-"""Audit Dec 20–21 rounds 1–130. Count groups, not individual output tensors."""
+"""Audit Dec 20–21 rounds 1–146. Count groups, not individual output tensors."""
 import csv
 import json
 from pathlib import Path
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-TRACE_ONLY={19,23,25,28,29,30,31,35,38,41,43,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76}
+TRACE_ONLY={19,23,25,28,29,30,31,35,38,41,43,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84}
 
 
 def counts(n,x):
@@ -22,6 +22,11 @@ def counts(n,x):
             windows+=len(row["us"])
             gemms+=len(row["us"])*row["batch"]*ops[row["mode"]]
         return checks,0,windows,gemms,0
+    if n in (77,79,81,83):
+        # In-place updates require a fresh or restored gradient in each window.
+        assert x["stage"] in ("post","chain") and x["batch"]==1 and len(x["us"])==7
+        assert bool(x.get("checked"))==(x["round"]==1)
+        return int(x["round"]==1),0,7,7*int(x["stage"]=="chain"),0
     if n in (69,71,73,75):
         # Only chain timings include a GEMM. Fixed-input checks repeat across order seeds.
         assert x["stage"] in ("norm","post","chain") and x["batch"]==2 and len(x["us"])==7
@@ -140,5 +145,5 @@ def write(out,last=30):
 if __name__=="__main__":
     import argparse
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--last",type=int,choices=(30,36,42,48,56,62,68,76),default=30)
+    cli.add_argument("--last",type=int,choices=(30,36,42,48,56,62,68,76,84),default=30)
     write(sys.stdout,cli.parse_args().last)
