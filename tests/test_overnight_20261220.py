@@ -128,3 +128,9 @@ class AuditTests(unittest.TestCase):
         M["write"](out,162)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-302.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,26168,280,314408,21600876,2236")
+
+    def test_tail_snapshot(self):
+        out=StringIO()
+        M["write"](out,178)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-334.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,28248,280,317528,28789356,2340")
