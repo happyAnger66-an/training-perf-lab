@@ -228,6 +228,7 @@ bash experiments/01-gemm/run.sh
 | [02.201 49 事件图用四实例轮换只提升 2.65%](experiments/02.201-ppu-train-dw-graph-copies-select/README.md) | [闭环训练](experiments/02.201-ppu-train-dw-graph-copies-select/scripts/variants.py) | [两次独立构建](experiments/02.201-ppu-train-dw-graph-copies-select/data/) | [实测与适用范围](experiments/02.201-ppu-train-dw-graph-copies-select/reports/results.md) |
 | [02.202 选择性双行回补轮换时每周期只剩一次 dW 归约](experiments/02.202-ppu-train-dw-graph-copies-select-trace/README.md) | [逐步追踪](experiments/02.202-ppu-train-dw-graph-copies-select-trace/scripts/trace.py) | [两次独立构建](experiments/02.202-ppu-train-dw-graph-copies-select-trace/data/) | [实测与适用范围](experiments/02.202-ppu-train-dw-graph-copies-select-trace/reports/results.md) |
 | [02.203 完整 dW 时新建图到 512 步仍未达到提速门槛](experiments/02.203-ppu-train-graph-break-even/README.md) | [闭环训练](experiments/02.203-ppu-train-graph-break-even/scripts/variants.py) | [两次独立构建](experiments/02.203-ppu-train-graph-break-even/data/) | [实测与适用范围](experiments/02.203-ppu-train-graph-break-even/reports/results.md) |
+| [02.204 逐步提交与图重放每八步均执行 56 个事件](experiments/02.204-ppu-train-graph-break-even-trace/README.md) | [逐步追踪](experiments/02.204-ppu-train-graph-break-even-trace/scripts/trace.py) | [两次独立构建](experiments/02.204-ppu-train-graph-break-even-trace/data/) | [实测与适用范围](experiments/02.204-ppu-train-graph-break-even-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
