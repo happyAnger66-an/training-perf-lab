@@ -115,6 +115,7 @@ bash experiments/01-gemm/run.sh
 | [02.88 PPU 地址重建追踪](experiments/02.88-ppu-clip-refresh-trace/README.md) | [传输与展开](experiments/02.88-ppu-clip-refresh-trace/scripts/trace.py) | [两次独立构建](experiments/02.88-ppu-clip-refresh-trace/data/) | [64 参数额外设备工作约 3 μs](experiments/02.88-ppu-clip-refresh-trace/reports/results.md) |
 | [02.89 PPU 裁剪与 AdamW](experiments/02.89-ppu-clip-adamw/README.md) | [同状态单步更新](experiments/02.89-ppu-clip-adamw/scripts/adam.py) | [两次独立构建](experiments/02.89-ppu-clip-adamw/data/) | [融合本身节约约 31 μs](experiments/02.89-ppu-clip-adamw/reports/results.md) |
 | [02.90 PPU AdamW 分段](experiments/02.90-ppu-clip-adamw-trace/README.md) | [归约、缩放、更新](experiments/02.90-ppu-clip-adamw-trace/scripts/trace.py) | [两次独立构建](experiments/02.90-ppu-clip-adamw-trace/data/) | [取消缩放后更新核多约 18 μs](experiments/02.90-ppu-clip-adamw-trace/reports/results.md) |
+| [02.91 PPU AdamW 权重副本](experiments/02.91-ppu-adamw-weight-copy/README.md) | [融合与独立转换](experiments/02.91-ppu-adamw-weight-copy/scripts/weights.py) | [两次独立构建](experiments/02.91-ppu-adamw-weight-copy/data/) | [全链再快约 10%](experiments/02.91-ppu-adamw-weight-copy/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
