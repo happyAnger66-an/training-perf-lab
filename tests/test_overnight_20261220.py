@@ -93,3 +93,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,100)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-178.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,19224,280,302048,3307116,1824")
+
+    def test_graph_snapshot(self):
+        # Count graph steps, skip data generation, never double count wall samples.
+        out=StringIO()
+        M["write"](out,108)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-194.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,19816,280,303608,3829356,1876")
