@@ -1,0 +1,2 @@
+ppu_sdk_detection_magic
+2.13.0

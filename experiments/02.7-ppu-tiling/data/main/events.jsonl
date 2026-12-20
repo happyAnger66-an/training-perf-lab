@@ -1,0 +1,70 @@
+{"case": "reg4", "kernel": "reg4", "us": 19337.687, "grid": [64, 64, 1], "block": [16, 16, 1], "regs": 72, "occupancy": 88, "shared": 4096}
+{"case": "reg4", "kernel": "reg4", "us": 19797.828, "grid": [64, 64, 1], "block": [16, 16, 1], "regs": 72, "occupancy": 88, "shared": 4096}
+{"case": "reg4", "kernel": "reg4", "us": 19432.69, "grid": [64, 64, 1], "block": [16, 16, 1], "regs": 72, "occupancy": 88, "shared": 4096}
+{"case": "reg4", "kernel": "reg4", "us": 19715.283, "grid": [64, 64, 1], "block": [16, 16, 1], "regs": 72, "occupancy": 88, "shared": 4096}
+{"case": "reg4", "kernel": "reg4", "us": 19691.114, "grid": [64, 64, 1], "block": [16, 16, 1], "regs": 72, "occupancy": 88, "shared": 4096}
+{"case": "reg4", "kernel": "reg4", "us": 19301.839, "grid": [64, 64, 1], "block": [16, 16, 1], "regs": 72, "occupancy": 88, "shared": 4096}
+{"case": "reg4", "kernel": "reg4", "us": 19608.049, "grid": [64, 64, 1], "block": [16, 16, 1], "regs": 72, "occupancy": 88, "shared": 4096}
+{"case": "reg4", "kernel": "reg4", "us": 19632.948, "grid": [64, 64, 1], "block": [16, 16, 1], "regs": 72, "occupancy": 88, "shared": 4096}
+{"case": "reg4", "kernel": "reg4", "us": 19486.527, "grid": [64, 64, 1], "block": [16, 16, 1], "regs": 72, "occupancy": 88, "shared": 4096}
+{"case": "reg4", "kernel": "reg4", "us": 19386.293, "grid": [64, 64, 1], "block": [16, 16, 1], "regs": 72, "occupancy": 88, "shared": 4096}
+{"case": "1x1", "kernel": "void reuse<1, 1>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 23382.793, "grid": [128, 128, 1], "block": [128, 1, 1], "regs": 48, "occupancy": 100, "shared": 0}
+{"case": "1x1", "kernel": "void reuse<1, 1>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 23113.38, "grid": [128, 128, 1], "block": [128, 1, 1], "regs": 48, "occupancy": 100, "shared": 0}
+{"case": "1x1", "kernel": "void reuse<1, 1>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 23077.761, "grid": [128, 128, 1], "block": [128, 1, 1], "regs": 48, "occupancy": 100, "shared": 0}
+{"case": "1x1", "kernel": "void reuse<1, 1>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 23183.549, "grid": [128, 128, 1], "block": [128, 1, 1], "regs": 48, "occupancy": 100, "shared": 0}
+{"case": "1x1", "kernel": "void reuse<1, 1>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 23070.333, "grid": [128, 128, 1], "block": [128, 1, 1], "regs": 48, "occupancy": 100, "shared": 0}
+{"case": "1x1", "kernel": "void reuse<1, 1>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 23129.861, "grid": [128, 128, 1], "block": [128, 1, 1], "regs": 48, "occupancy": 100, "shared": 0}
+{"case": "1x1", "kernel": "void reuse<1, 1>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 23150.601, "grid": [128, 128, 1], "block": [128, 1, 1], "regs": 48, "occupancy": 100, "shared": 0}
+{"case": "1x1", "kernel": "void reuse<1, 1>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 23039.842, "grid": [128, 128, 1], "block": [128, 1, 1], "regs": 48, "occupancy": 100, "shared": 0}
+{"case": "1x1", "kernel": "void reuse<1, 1>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 23143.511, "grid": [128, 128, 1], "block": [128, 1, 1], "regs": 48, "occupancy": 100, "shared": 0}
+{"case": "1x1", "kernel": "void reuse<1, 1>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 23151.181, "grid": [128, 128, 1], "block": [128, 1, 1], "regs": 48, "occupancy": 100, "shared": 0}
+{"case": "1x2", "kernel": "void reuse<1, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 17041.71, "grid": [64, 128, 1], "block": [128, 1, 1], "regs": 64, "occupancy": 100, "shared": 0}
+{"case": "1x2", "kernel": "void reuse<1, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 16758.268, "grid": [64, 128, 1], "block": [128, 1, 1], "regs": 64, "occupancy": 100, "shared": 0}
+{"case": "1x2", "kernel": "void reuse<1, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 16747.809, "grid": [64, 128, 1], "block": [128, 1, 1], "regs": 64, "occupancy": 100, "shared": 0}
+{"case": "1x2", "kernel": "void reuse<1, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 16680.519, "grid": [64, 128, 1], "block": [128, 1, 1], "regs": 64, "occupancy": 100, "shared": 0}
+{"case": "1x2", "kernel": "void reuse<1, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 16654.92, "grid": [64, 128, 1], "block": [128, 1, 1], "regs": 64, "occupancy": 100, "shared": 0}
+{"case": "1x2", "kernel": "void reuse<1, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 16647.869, "grid": [64, 128, 1], "block": [128, 1, 1], "regs": 64, "occupancy": 100, "shared": 0}
+{"case": "1x2", "kernel": "void reuse<1, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 16846.178, "grid": [64, 128, 1], "block": [128, 1, 1], "regs": 64, "occupancy": 100, "shared": 0}
+{"case": "1x2", "kernel": "void reuse<1, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 16682.439, "grid": [64, 128, 1], "block": [128, 1, 1], "regs": 64, "occupancy": 100, "shared": 0}
+{"case": "1x2", "kernel": "void reuse<1, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 16636.71, "grid": [64, 128, 1], "block": [128, 1, 1], "regs": 64, "occupancy": 100, "shared": 0}
+{"case": "1x2", "kernel": "void reuse<1, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 16765.638, "grid": [64, 128, 1], "block": [128, 1, 1], "regs": 64, "occupancy": 100, "shared": 0}
+{"case": "2x2", "kernel": "void reuse<2, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 11508.293, "grid": [64, 64, 1], "block": [128, 1, 1], "regs": 88, "occupancy": 69, "shared": 0}
+{"case": "2x2", "kernel": "void reuse<2, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 11360.974, "grid": [64, 64, 1], "block": [128, 1, 1], "regs": 88, "occupancy": 69, "shared": 0}
+{"case": "2x2", "kernel": "void reuse<2, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 11379.723, "grid": [64, 64, 1], "block": [128, 1, 1], "regs": 88, "occupancy": 69, "shared": 0}
+{"case": "2x2", "kernel": "void reuse<2, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 11326.924, "grid": [64, 64, 1], "block": [128, 1, 1], "regs": 88, "occupancy": 69, "shared": 0}
+{"case": "2x2", "kernel": "void reuse<2, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 11341.513, "grid": [64, 64, 1], "block": [128, 1, 1], "regs": 88, "occupancy": 69, "shared": 0}
+{"case": "2x2", "kernel": "void reuse<2, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 11321.364, "grid": [64, 64, 1], "block": [128, 1, 1], "regs": 88, "occupancy": 69, "shared": 0}
+{"case": "2x2", "kernel": "void reuse<2, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 11363.844, "grid": [64, 64, 1], "block": [128, 1, 1], "regs": 88, "occupancy": 69, "shared": 0}
+{"case": "2x2", "kernel": "void reuse<2, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 11323.463, "grid": [64, 64, 1], "block": [128, 1, 1], "regs": 88, "occupancy": 69, "shared": 0}
+{"case": "2x2", "kernel": "void reuse<2, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 11357.794, "grid": [64, 64, 1], "block": [128, 1, 1], "regs": 88, "occupancy": 69, "shared": 0}
+{"case": "2x2", "kernel": "void reuse<2, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 11271.243, "grid": [64, 64, 1], "block": [128, 1, 1], "regs": 88, "occupancy": 69, "shared": 0}
+{"case": "2x4", "kernel": "void reuse<2, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 8482.111, "grid": [32, 64, 1], "block": [128, 1, 1], "regs": 128, "occupancy": 50, "shared": 0}
+{"case": "2x4", "kernel": "void reuse<2, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 8484.67, "grid": [32, 64, 1], "block": [128, 1, 1], "regs": 128, "occupancy": 50, "shared": 0}
+{"case": "2x4", "kernel": "void reuse<2, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 8539.511, "grid": [32, 64, 1], "block": [128, 1, 1], "regs": 128, "occupancy": 50, "shared": 0}
+{"case": "2x4", "kernel": "void reuse<2, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 8487.25, "grid": [32, 64, 1], "block": [128, 1, 1], "regs": 128, "occupancy": 50, "shared": 0}
+{"case": "2x4", "kernel": "void reuse<2, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 8443.64, "grid": [32, 64, 1], "block": [128, 1, 1], "regs": 128, "occupancy": 50, "shared": 0}
+{"case": "2x4", "kernel": "void reuse<2, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 8470.561, "grid": [32, 64, 1], "block": [128, 1, 1], "regs": 128, "occupancy": 50, "shared": 0}
+{"case": "2x4", "kernel": "void reuse<2, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 8397.04, "grid": [32, 64, 1], "block": [128, 1, 1], "regs": 128, "occupancy": 50, "shared": 0}
+{"case": "2x4", "kernel": "void reuse<2, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 8479.581, "grid": [32, 64, 1], "block": [128, 1, 1], "regs": 128, "occupancy": 50, "shared": 0}
+{"case": "2x4", "kernel": "void reuse<2, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 8466.141, "grid": [32, 64, 1], "block": [128, 1, 1], "regs": 128, "occupancy": 50, "shared": 0}
+{"case": "2x4", "kernel": "void reuse<2, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 8528.681, "grid": [32, 64, 1], "block": [128, 1, 1], "regs": 128, "occupancy": 50, "shared": 0}
+{"case": "4x2", "kernel": "void reuse<4, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 7875.507, "grid": [64, 32, 1], "block": [128, 1, 1], "regs": 160, "occupancy": 38, "shared": 0}
+{"case": "4x2", "kernel": "void reuse<4, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 7873.166, "grid": [64, 32, 1], "block": [128, 1, 1], "regs": 160, "occupancy": 38, "shared": 0}
+{"case": "4x2", "kernel": "void reuse<4, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 7883.657, "grid": [64, 32, 1], "block": [128, 1, 1], "regs": 160, "occupancy": 38, "shared": 0}
+{"case": "4x2", "kernel": "void reuse<4, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 7865.097, "grid": [64, 32, 1], "block": [128, 1, 1], "regs": 160, "occupancy": 38, "shared": 0}
+{"case": "4x2", "kernel": "void reuse<4, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 7864.766, "grid": [64, 32, 1], "block": [128, 1, 1], "regs": 160, "occupancy": 38, "shared": 0}
+{"case": "4x2", "kernel": "void reuse<4, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 7901.977, "grid": [64, 32, 1], "block": [128, 1, 1], "regs": 160, "occupancy": 38, "shared": 0}
+{"case": "4x2", "kernel": "void reuse<4, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 7871.807, "grid": [64, 32, 1], "block": [128, 1, 1], "regs": 160, "occupancy": 38, "shared": 0}
+{"case": "4x2", "kernel": "void reuse<4, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 7906.457, "grid": [64, 32, 1], "block": [128, 1, 1], "regs": 160, "occupancy": 38, "shared": 0}
+{"case": "4x2", "kernel": "void reuse<4, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 7899.466, "grid": [64, 32, 1], "block": [128, 1, 1], "regs": 160, "occupancy": 38, "shared": 0}
+{"case": "4x2", "kernel": "void reuse<4, 2>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 7847.247, "grid": [64, 32, 1], "block": [128, 1, 1], "regs": 160, "occupancy": 38, "shared": 0}
+{"case": "4x4", "kernel": "void reuse<4, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 5913.528, "grid": [32, 32, 1], "block": [128, 1, 1], "regs": 224, "occupancy": 25, "shared": 0}
+{"case": "4x4", "kernel": "void reuse<4, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 5835.848, "grid": [32, 32, 1], "block": [128, 1, 1], "regs": 224, "occupancy": 25, "shared": 0}
+{"case": "4x4", "kernel": "void reuse<4, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 5792.707, "grid": [32, 32, 1], "block": [128, 1, 1], "regs": 224, "occupancy": 25, "shared": 0}
+{"case": "4x4", "kernel": "void reuse<4, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 5879.538, "grid": [32, 32, 1], "block": [128, 1, 1], "regs": 224, "occupancy": 25, "shared": 0}
+{"case": "4x4", "kernel": "void reuse<4, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 5841.947, "grid": [32, 32, 1], "block": [128, 1, 1], "regs": 224, "occupancy": 25, "shared": 0}
+{"case": "4x4", "kernel": "void reuse<4, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 5841.488, "grid": [32, 32, 1], "block": [128, 1, 1], "regs": 224, "occupancy": 25, "shared": 0}
+{"case": "4x4", "kernel": "void reuse<4, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 5894.108, "grid": [32, 32, 1], "block": [128, 1, 1], "regs": 224, "occupancy": 25, "shared": 0}
+{"case": "4x4", "kernel": "void reuse<4, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 5925.687, "grid": [32, 32, 1], "block": [128, 1, 1], "regs": 224, "occupancy": 25, "shared": 0}
+{"case": "4x4", "kernel": "void reuse<4, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 5844.438, "grid": [32, 32, 1], "block": [128, 1, 1], "regs": 224, "occupancy": 25, "shared": 0}
+{"case": "4x4", "kernel": "void reuse<4, 4>(__nv_bfloat16 const*, __nv_bfloat16 const*, float*, int, int)", "us": 5805.617, "grid": [32, 32, 1], "block": [128, 1, 1], "regs": 224, "occupancy": 25, "shared": 0}

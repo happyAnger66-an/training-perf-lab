@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="618" viewBox="0 0 1040 618">
+<title>ZW-M890P 单卡 BF16 GEMM，吞吐在 4×4 达到本次最高值</title>
+<rect width="1040" height="618" fill="#f6f9fc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="32" y="45" fill="#122e49" font-size="28" font-weight="750" text-anchor="start">每个 warp 算多少块，吞吐最高？</text>
+<text x="32" y="80" fill="#52687d" font-size="16" font-weight="500" text-anchor="start">ZW-M890P    /    4096³ GEMM    /    BF16 输入，FP32 累加与输出    /    扩展组，两种子分层中位数</text>
+<text x="32" y="125" fill="#52687d" font-size="16" font-weight="650" text-anchor="start">分块</text>
+<text x="126" y="125" fill="#52687d" font-size="16" font-weight="650" text-anchor="start">实测吞吐  TFLOP/s</text>
+<text x="560" y="125" fill="#52687d" font-size="16" font-weight="650" text-anchor="start">输入强度</text>
+<text x="692" y="125" fill="#52687d" font-size="16" font-weight="650" text-anchor="start">寄存器</text>
+<text x="790" y="125" fill="#52687d" font-size="16" font-weight="650" text-anchor="start">驻留上限</text>
+<text x="908" y="125" fill="#52687d" font-size="16" font-weight="650" text-anchor="start">局部内存</text>
+<rect x="18" y="139" width="1004" height="44" fill="#ffffff" rx="6"/>
+<rect x="126" y="152" width="83.6" height="20" rx="4" fill="#3864b4"/>
+<text x="32" y="168" fill="#3864b4" font-size="18" font-weight="700" text-anchor="start">1×1</text>
+<text x="221" y="168" fill="#3864b4" font-size="17" font-weight="700" text-anchor="start">5.95</text>
+<text x="598" y="168" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">8.00</text>
+<text x="716" y="168" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">48</text>
+<text x="825" y="168" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">100%</text>
+<text x="942" y="168" fill="#52687d" font-size="17" font-weight="650" text-anchor="middle">0 B</text>
+<rect x="18" y="187" width="1004" height="44" fill="#ffffff" rx="6"/>
+<rect x="126" y="200" width="114.6" height="20" rx="4" fill="#3864b4"/>
+<text x="32" y="216" fill="#3864b4" font-size="18" font-weight="700" text-anchor="start">1×2</text>
+<text x="252" y="216" fill="#3864b4" font-size="17" font-weight="700" text-anchor="start">8.16</text>
+<text x="598" y="216" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">10.67</text>
+<text x="716" y="216" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">64</text>
+<text x="825" y="216" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">100%</text>
+<text x="942" y="216" fill="#52687d" font-size="17" font-weight="650" text-anchor="middle">0 B</text>
+<rect x="18" y="235" width="1004" height="44" fill="#ffffff" rx="6"/>
+<rect x="126" y="248" width="171.9" height="20" rx="4" fill="#3864b4"/>
+<text x="32" y="264" fill="#3864b4" font-size="18" font-weight="700" text-anchor="start">2×2</text>
+<text x="309" y="264" fill="#3864b4" font-size="17" font-weight="700" text-anchor="start">12.23</text>
+<text x="598" y="264" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">16.00</text>
+<text x="716" y="264" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">88</text>
+<text x="825" y="264" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">62.5%</text>
+<text x="942" y="264" fill="#52687d" font-size="17" font-weight="650" text-anchor="middle">0 B</text>
+<rect x="18" y="283" width="1004" height="44" fill="#ffffff" rx="6"/>
+<rect x="126" y="296" width="229.4" height="20" rx="4" fill="#3864b4"/>
+<text x="32" y="312" fill="#3864b4" font-size="18" font-weight="700" text-anchor="start">2×4</text>
+<text x="366" y="312" fill="#3864b4" font-size="17" font-weight="700" text-anchor="start">16.32</text>
+<text x="598" y="312" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">21.33</text>
+<text x="716" y="312" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">128</text>
+<text x="825" y="312" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">50%</text>
+<text x="942" y="312" fill="#52687d" font-size="17" font-weight="650" text-anchor="middle">0 B</text>
+<rect x="18" y="331" width="1004" height="44" fill="#ffffff" rx="6"/>
+<rect x="126" y="344" width="249.7" height="20" rx="4" fill="#3864b4"/>
+<text x="32" y="360" fill="#3864b4" font-size="18" font-weight="700" text-anchor="start">4×2</text>
+<text x="387" y="360" fill="#3864b4" font-size="17" font-weight="700" text-anchor="start">17.76</text>
+<text x="598" y="360" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">21.33</text>
+<text x="716" y="360" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">160</text>
+<text x="825" y="360" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">37.5%</text>
+<text x="942" y="360" fill="#52687d" font-size="17" font-weight="650" text-anchor="middle">0 B</text>
+<rect x="18" y="379" width="1004" height="44" fill="#daf2ed" rx="6"/>
+<rect x="126" y="392" width="336.0" height="20" rx="4" fill="#007464"/>
+<text x="32" y="408" fill="#007464" font-size="18" font-weight="700" text-anchor="start">4×4</text>
+<text x="473" y="408" fill="#007464" font-size="17" font-weight="700" text-anchor="start">23.90</text>
+<text x="598" y="408" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">32.00</text>
+<text x="716" y="408" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">224</text>
+<text x="825" y="408" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">25%</text>
+<text x="942" y="408" fill="#52687d" font-size="17" font-weight="650" text-anchor="middle">0 B</text>
+<rect x="18" y="427" width="1004" height="44" fill="#ffede1" rx="6"/>
+<rect x="126" y="440" width="183.0" height="20" rx="4" fill="#ac430d"/>
+<text x="32" y="456" fill="#ac430d" font-size="18" font-weight="700" text-anchor="start">4×8</text>
+<text x="320" y="456" fill="#ac430d" font-size="17" font-weight="700" text-anchor="start">13.02</text>
+<text x="598" y="456" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">42.67</text>
+<text x="716" y="456" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">248</text>
+<text x="825" y="456" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">25%</text>
+<text x="942" y="456" fill="#ac430d" font-size="17" font-weight="650" text-anchor="middle">356 B</text>
+<rect x="18" y="475" width="1004" height="44" fill="#ffede1" rx="6"/>
+<rect x="126" y="488" width="151.9" height="20" rx="4" fill="#ac430d"/>
+<text x="32" y="504" fill="#ac430d" font-size="18" font-weight="700" text-anchor="start">8×4</text>
+<text x="289" y="504" fill="#ac430d" font-size="17" font-weight="700" text-anchor="start">10.81</text>
+<text x="598" y="504" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">42.67</text>
+<text x="716" y="504" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">248</text>
+<text x="825" y="504" fill="#122e49" font-size="17" font-weight="500" text-anchor="middle">25%</text>
+<text x="942" y="504" fill="#ac430d" font-size="17" font-weight="650" text-anchor="middle">524 B</text>
+<text x="32" y="558" fill="#52687d" font-size="16" font-weight="500" text-anchor="start">输入强度只计 WMMA 输入片段，单位 FLOP/B。寄存器与局部内存均按线程列出。</text>
+<text x="32" y="588" fill="#52687d" font-size="16" font-weight="500" text-anchor="start">驻留上限来自运行时接口。末三项同为 25%，橙色两项出现私有栈读写迹象，吞吐下降。</text>
+</g></svg>
