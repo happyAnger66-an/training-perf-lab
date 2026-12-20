@@ -1,0 +1,3 @@
+case,regs,local_B,shared_B,occ_status,blocks_per_sm,max_threads_sm,warp,sm_count,regs_sm,regs_block
+s7,192,0,81664,0,3,2048,32,39,131072,131072
+s8,200,80,83968,0,3,2048,32,39,131072,131072

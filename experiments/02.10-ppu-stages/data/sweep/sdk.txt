@@ -1,0 +1,3 @@
+ppu_sdk_detection_magic
+2.13.0
+version: 2.2.1-184ee6
