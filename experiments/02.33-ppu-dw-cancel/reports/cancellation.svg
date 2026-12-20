@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 480" width="980" height="480">
+<title>Gradient accumulation error under cancellation</title>
+<rect width="980" height="480" fill="#f8fafc"/>
+<g font-family="sans-serif" fill="#172b4d">
+<text x="27" y="36" font-size="25" fill="#172b4d">When microbatch gradients cancel</text>
+<text x="27" y="65" font-size="15" fill="#172b4d">Relative Frobenius error vs. reg4 FP32 · T = 1024 · O = 8192 · H = 4096 · logarithmic scale</text>
+<text x="27" y="105" font-size="16" fill="#0369a1">Independent inputs</text>
+<text x="250" y="105" font-size="16" fill="#b45309">Near cancellation</text>
+<text x="188" y="142" font-size="13" fill="#172b4d">1e-6</text>
+<path d="M201.5 154 v275" stroke="#cbd5e1"/>
+<text x="282" y="142" font-size="13" fill="#172b4d">1e-5</text>
+<path d="M294.5 154 v275" stroke="#cbd5e1"/>
+<text x="374" y="142" font-size="13" fill="#172b4d">1e-4</text>
+<path d="M387.5 154 v275" stroke="#cbd5e1"/>
+<text x="468" y="142" font-size="13" fill="#172b4d">1e-3</text>
+<path d="M480.5 154 v275" stroke="#cbd5e1"/>
+<text x="560" y="142" font-size="13" fill="#172b4d">1e-2</text>
+<path d="M573.5 154 v275" stroke="#cbd5e1"/>
+<text x="654" y="142" font-size="13" fill="#172b4d">1e-1</text>
+<path d="M666.5 154 v275" stroke="#cbd5e1"/>
+<text x="746" y="142" font-size="13" fill="#172b4d">1e0</text>
+<path d="M759.5 154 v275" stroke="#cbd5e1"/>
+<text x="27" y="184" font-size="16" fill="#172b4d">beta32</text>
+<path d="M201.5051228087193 179 L353.1080388925444 179" stroke="#94a3b8" stroke-width="3"/>
+<circle cx="201.5051228087193" cy="175" r="5" fill="#0369a1"/>
+<circle cx="353.1080388925444" cy="183" r="5" fill="#b45309"/>
+<text x="813" y="184" font-size="15" fill="#b45309">0.0043%</text>
+<text x="27" y="230" font-size="16" fill="#172b4d">join32</text>
+<path d="M258.0843891055538 225 L430.6485733570476 225" stroke="#94a3b8" stroke-width="3"/>
+<circle cx="258.0843891055538" cy="221" r="5" fill="#0369a1"/>
+<circle cx="430.6485733570476" cy="229" r="5" fill="#b45309"/>
+<text x="813" y="230" font-size="15" fill="#b45309">0.0291%</text>
+<text x="27" y="276" font-size="16" fill="#172b4d">final16</text>
+<path d="M500.91168430951063 271 L500.91831748735063 271" stroke="#94a3b8" stroke-width="3"/>
+<circle cx="500.91168430951063" cy="267" r="5" fill="#0369a1"/>
+<circle cx="500.91831748735063" cy="275" r="5" fill="#b45309"/>
+<text x="813" y="276" font-size="15" fill="#b45309">0.1658%</text>
+<text x="27" y="322" font-size="16" fill="#172b4d">join16</text>
+<path d="M500.91179933313475 317 L501.51718453146 317" stroke="#94a3b8" stroke-width="3"/>
+<circle cx="500.91179933313475" cy="313" r="5" fill="#0369a1"/>
+<circle cx="501.51718453146" cy="321" r="5" fill="#b45309"/>
+<text x="813" y="322" font-size="15" fill="#b45309">0.1683%</text>
+<text x="27" y="368" font-size="16" fill="#172b4d">pair16</text>
+<path d="M509.12125278815404 363 L682.5774450899886 363" stroke="#94a3b8" stroke-width="3"/>
+<circle cx="509.12125278815404" cy="359" r="5" fill="#0369a1"/>
+<circle cx="682.5774450899886" cy="367" r="5" fill="#b45309"/>
+<text x="813" y="368" font-size="15" fill="#b45309">14.8894%</text>
+<text x="27" y="414" font-size="16" fill="#172b4d">beta16</text>
+<path d="M519.4607449640478 409 L696.1338541689232 409" stroke="#94a3b8" stroke-width="3"/>
+<circle cx="519.4607449640478" cy="405" r="5" fill="#0369a1"/>
+<circle cx="696.1338541689232" cy="413" r="5" fill="#b45309"/>
+<text x="813" y="414" font-size="15" fill="#b45309">20.8278%</text>
+<text x="27" y="459" font-size="14" fill="#172b4d">Right column shows the stress case. Each method uses FP32 computation inside the GEMM.</text>
+</g></svg>

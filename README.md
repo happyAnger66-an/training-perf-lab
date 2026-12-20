@@ -57,6 +57,7 @@ bash experiments/01-gemm/run.sh
 | [02.30 PPU 下游 ReLU 反向](experiments/02.30-ppu-relu/README.md) | [同流与另流消费梯度](experiments/02.30-ppu-relu/scripts/consumer.cuh) | [两次独立构建](experiments/02.30-ppu-relu/data/) | [消费启动与中间标记](experiments/02.30-ppu-relu/reports/results.md) |
 | [02.31 PPU 跨流提交顺序](experiments/02.31-ppu-submit/README.md) | [真实反向消费者](experiments/02.31-ppu-submit/scripts/consumer.cuh) | [两次独立构建](experiments/02.31-ppu-submit/data/) | [固定输入的长尾与次序](experiments/02.31-ppu-submit/reports/results.md) |
 | [02.32 PPU 梯度写回精度](experiments/02.32-ppu-dw-rounding/README.md) | [随机分数与 FP64 抽检](experiments/02.32-ppu-dw-rounding/scripts/bench.cu) | [两次独立构建](experiments/02.32-ppu-dw-rounding/data/) | [BF16 舍入次数与速度](experiments/02.32-ppu-dw-rounding/reports/results.md) |
+| [02.33 PPU 梯度近抵消](experiments/02.33-ppu-dw-cancel/README.md) | [受控的相反贡献](experiments/02.33-ppu-dw-cancel/scripts/bench.cu) | [两次独立构建](experiments/02.33-ppu-dw-cancel/data/) | [舍入误差和累加顺序](experiments/02.33-ppu-dw-cancel/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
