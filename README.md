@@ -208,6 +208,7 @@ bash experiments/01-gemm/run.sh
 | [02.181 四个形状倒序复测后门槛判定全部一致](experiments/02.181-ppu-train-dw-pair-edge-reverse/README.md) | [闭环训练](experiments/02.181-ppu-train-dw-pair-edge-reverse/scripts/variants.py) | [两次独立构建](experiments/02.181-ppu-train-dw-pair-edge-reverse/data/) | [实测与适用范围](experiments/02.181-ppu-train-dw-pair-edge-reverse/reports/results.md) |
 | [02.182 倒序复测中四种双行回补的局部核均较快](experiments/02.182-ppu-train-dw-pair-edge-reverse-trace/README.md) | [逐步追踪](experiments/02.182-ppu-train-dw-pair-edge-reverse-trace/scripts/trace.py) | [两次独立构建](experiments/02.182-ppu-train-dw-pair-edge-reverse-trace/data/) | [实测与适用范围](experiments/02.182-ppu-train-dw-pair-edge-reverse-trace/reports/results.md) |
 | [02.183 八个不同行数共享一条训练轨迹，全部双行回补最快](experiments/02.183-ppu-train-dw-variable-cycle/README.md) | [闭环训练](experiments/02.183-ppu-train-dw-variable-cycle/scripts/variants.py) | [两次独立构建](experiments/02.183-ppu-train-dw-variable-cycle/data/) | [实测与适用范围](experiments/02.183-ppu-train-dw-variable-cycle/reports/results.md) |
+| [02.184 按步追踪八种形状的回补和图间空隙](experiments/02.184-ppu-train-dw-variable-cycle-trace/README.md) | [逐步追踪](experiments/02.184-ppu-train-dw-variable-cycle-trace/scripts/trace.py) | [两次独立构建](experiments/02.184-ppu-train-dw-variable-cycle-trace/data/) | [实测与适用范围](experiments/02.184-ppu-train-dw-variable-cycle-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
