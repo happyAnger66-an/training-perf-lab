@@ -1,0 +1,5 @@
+group,static_inst,input_loads,loads_before_first_fma,wait_before_store,cond_br_before_store
+1,386,32,2,32,0
+4,361,32,5,20,0
+8,359,32,10,18,0
+16,358,32,17,17,0

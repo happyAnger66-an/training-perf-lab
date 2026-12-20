@@ -1,0 +1,2938 @@
+#measure
+@_Z10last_outerILi48ELi1EEvP6float4PK13__nv_bfloat16PK7BFGroupILi4EEPf:
+0 v.mov.alllane.b32 vreg1, 0x0
+8 v.mov.alllane.b32 vreg2, 0x0
+10 v.tid.init vreg3, sreg[36:37]
+18 s.shll.b32 sreg2, sreg38, 0x8
+20 v.and.b32 vreg3, vreg3, 0xfff
+28 s.mov.b32 sreg3, 0xfffffff0
+30 v.madl.i32 vreg7, c0x1, vreg3, sreg2
+38 v.shra.i32 vreg4, vreg7, 0x1f
+40 v.shrl.b32 vreg4, vreg4, 0x19
+48 vmem.ld.b32x4.sign vreg[10:13], [0x0 + vreg7 * 0x10] @sreg[6:7]
+50 v.madl.i32 vreg6, c0x1, vreg7, vreg4
+58 v.mov.b32 vreg4, 0x10
+60 v.and.b32 vreg8, vreg6.reuse, 0xffffff80
+68 v.shra.i32 vreg9, vreg6, 0x7
+70 v.madl.i32 vreg6, c0x1, vreg7, !vreg8
+78 v.mov.b32 vreg8, 0x2
+80 v.madw.i64.i32 vreg[4:5], vreg7, vreg4, sreg[6:7]
+88 s.mov.b32 sreg58, 0x780
+90 v.madl.i32 vreg6, c0x1, vreg6, sreg58
+98 v.madw.i64.i32 vreg[8:9], vreg9, vreg8, sreg[8:9]
+a0 vmem.ld.b16 vreg16, [0x0] @vreg[8:9]
+a8 s.mov.b32 sreg58, 0xfffff880
+b0 v.madl.i32 vreg7, c0x1, vreg6, sreg58
+b8 s.add.i32 sreg3, sreg3, 0x10
+c0 s.cmp.lt.u32 sreg2, sreg3, 0x20
+c8 vmem.ld.b32x2.sign vreg[14:15], [0x0 + vreg7 * 0x8] @sreg[10:11]
+d0 s.wait vldcnt(1)
+d8 v.shll.b32 vreg18, vreg16, 0x10
+e0 s.wait vldcnt(0)
+e8 v.shll.b32 vreg19, vreg14.reuse, 0x10
+f0 v.and.b32 vreg20, vreg14, 0xffff0000
+f8 v.shrl.b64 vreg[16:17], vreg[14:15], 0x10
+100 v.and.b32 vreg15, vreg15, 0xffff0000
+108 v.fma.f32.rtte vreg17, vreg18.reuse, vreg20, vreg11
+110 v.and.b32 vreg14, vreg16, 0xffff0000
+118 v.fma.f32.rtte vreg16, vreg18.reuse, vreg19, vreg10
+120 v.fma.f32.rtte vreg14, vreg18.reuse, vreg14, vreg12
+128 vmem.ld.b16 vreg12, [0x200] @vreg[8:9]
+130 v.fma.f32.rtte vreg15, vreg18, vreg15, vreg13
+138 s.mov.b32 sreg59, 0xfffff900
+140 v.madl.i32 vreg18, c0x1, vreg6, sreg59
+148 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg18 * 0x8] @sreg[10:11]
+150 s.wait vldcnt(1)
+158 v.shll.b32 vreg19, vreg12, 0x10
+160 s.wait vldcnt(0)
+168 v.shll.b32 vreg7, vreg10.reuse, 0x10
+170 v.and.b32 vreg20, vreg10, 0xffff0000
+178 v.fma.f32.rtte vreg7, vreg19.reuse, vreg7, vreg16
+180 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg17
+188 s.mov.b32 sreg60, 0xfffff980
+190 v.madl.i32 vreg17, c0x1, vreg6, sreg60
+198 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+1a0 v.and.b32 vreg11, vreg11, 0xffff0000
+1a8 v.and.b32 vreg10, vreg12, 0xffff0000
+1b0 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+1b8 vmem.ld.b16 vreg12, [0x400] @vreg[8:9]
+1c0 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+1c8 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+1d0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+1d8 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg17 * 0x8] @sreg[10:11]
+1e0 s.wait vldcnt(1)
+1e8 v.shll.b32 vreg19, vreg12, 0x10
+1f0 s.wait vldcnt(0)
+1f8 v.shll.b32 vreg18, vreg10.reuse, 0x10
+200 v.and.b32 vreg20, vreg10, 0xffff0000
+208 v.fma.f32.rtte vreg7, vreg19.reuse, vreg18, vreg7
+210 s.mov.b32 sreg61, 0xfffffa00
+218 v.madl.i32 vreg18, c0x1, vreg6, sreg61
+220 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+228 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+230 v.and.b32 vreg11, vreg11, 0xffff0000
+238 v.and.b32 vreg10, vreg12, 0xffff0000
+240 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+248 vmem.ld.b16 vreg12, [0x600] @vreg[8:9]
+250 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+258 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+260 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+268 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg18 * 0x8] @sreg[10:11]
+270 s.wait vldcnt(1)
+278 v.shll.b32 vreg19, vreg12, 0x10
+280 s.wait vldcnt(0)
+288 v.shll.b32 vreg17, vreg10.reuse, 0x10
+290 v.and.b32 vreg20, vreg10, 0xffff0000
+298 v.fma.f32.rtte vreg7, vreg19.reuse, vreg17, vreg7
+2a0 s.mov.b32 sreg62, 0xfffffa80
+2a8 v.madl.i32 vreg17, c0x1, vreg6, sreg62
+2b0 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+2b8 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+2c0 v.and.b32 vreg11, vreg11, 0xffff0000
+2c8 v.and.b32 vreg10, vreg12, 0xffff0000
+2d0 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+2d8 vmem.ld.b16 vreg12, [0x810] @vreg[8:9]
+2e0 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+2e8 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+2f0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+2f8 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg17 * 0x8] @sreg[10:11]
+300 s.wait vldcnt(1)
+308 v.shll.b32 vreg19, vreg12, 0x10
+310 s.wait vldcnt(0)
+318 v.shll.b32 vreg18, vreg10.reuse, 0x10
+320 v.and.b32 vreg20, vreg10, 0xffff0000
+328 v.fma.f32.rtte vreg7, vreg19.reuse, vreg18, vreg7
+330 s.mov.b32 sreg63, 0xfffffb00
+338 v.madl.i32 vreg18, c0x1, vreg6, sreg63
+340 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+348 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+350 v.and.b32 vreg11, vreg11, 0xffff0000
+358 v.and.b32 vreg10, vreg12, 0xffff0000
+360 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+368 vmem.ld.b16 vreg12, [0x814] @vreg[8:9]
+370 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+378 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+380 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+388 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg18 * 0x8] @sreg[10:11]
+390 s.wait vldcnt(1)
+398 v.shll.b32 vreg19, vreg12, 0x10
+3a0 s.wait vldcnt(0)
+3a8 v.shll.b32 vreg17, vreg10.reuse, 0x10
+3b0 v.and.b32 vreg20, vreg10, 0xffff0000
+3b8 v.fma.f32.rtte vreg7, vreg19.reuse, vreg17, vreg7
+3c0 s.mov.b32 sreg72, 0xfffffb80
+3c8 v.madl.i32 vreg17, c0x1, vreg6, sreg72
+3d0 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+3d8 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+3e0 v.and.b32 vreg11, vreg11, 0xffff0000
+3e8 v.and.b32 vreg10, vreg12, 0xffff0000
+3f0 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+3f8 vmem.ld.b16 vreg12, [0x818] @vreg[8:9]
+400 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+408 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+410 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+418 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg17 * 0x8] @sreg[10:11]
+420 s.wait vldcnt(1)
+428 v.shll.b32 vreg19, vreg12, 0x10
+430 s.wait vldcnt(0)
+438 v.shll.b32 vreg18, vreg10.reuse, 0x10
+440 v.and.b32 vreg20, vreg10, 0xffff0000
+448 v.fma.f32.rtte vreg7, vreg19.reuse, vreg18, vreg7
+450 s.mov.b32 sreg73, 0xfffffc00
+458 v.madl.i32 vreg18, c0x1, vreg6, sreg73
+460 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+468 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+470 v.and.b32 vreg11, vreg11, 0xffff0000
+478 v.and.b32 vreg10, vreg12, 0xffff0000
+480 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+488 vmem.ld.b16 vreg12, [0x81c] @vreg[8:9]
+490 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+498 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+4a0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+4a8 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg18 * 0x8] @sreg[10:11]
+4b0 s.wait vldcnt(1)
+4b8 v.shll.b32 vreg19, vreg12, 0x10
+4c0 s.wait vldcnt(0)
+4c8 v.shll.b32 vreg17, vreg10.reuse, 0x10
+4d0 v.and.b32 vreg20, vreg10, 0xffff0000
+4d8 v.fma.f32.rtte vreg7, vreg19.reuse, vreg17, vreg7
+4e0 s.mov.b32 sreg74, 0xfffffc80
+4e8 v.madl.i32 vreg17, c0x1, vreg6, sreg74
+4f0 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+4f8 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+500 v.and.b32 vreg11, vreg11, 0xffff0000
+508 v.and.b32 vreg10, vreg12, 0xffff0000
+510 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+518 vmem.ld.b16 vreg12, [0x820] @vreg[8:9]
+520 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+528 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+530 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+538 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg17 * 0x8] @sreg[10:11]
+540 s.wait vldcnt(1)
+548 v.shll.b32 vreg19, vreg12, 0x10
+550 s.wait vldcnt(0)
+558 v.shll.b32 vreg18, vreg10.reuse, 0x10
+560 v.and.b32 vreg20, vreg10, 0xffff0000
+568 v.fma.f32.rtte vreg7, vreg19.reuse, vreg18, vreg7
+570 s.mov.b32 sreg75, 0xfffffd00
+578 v.madl.i32 vreg18, c0x1, vreg6, sreg75
+580 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+588 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+590 v.and.b32 vreg11, vreg11, 0xffff0000
+598 v.and.b32 vreg10, vreg12, 0xffff0000
+5a0 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+5a8 vmem.ld.b16 vreg12, [0x824] @vreg[8:9]
+5b0 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+5b8 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+5c0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+5c8 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg18 * 0x8] @sreg[10:11]
+5d0 s.wait vldcnt(1)
+5d8 v.shll.b32 vreg19, vreg12, 0x10
+5e0 s.wait vldcnt(0)
+5e8 v.shll.b32 vreg17, vreg10.reuse, 0x10
+5f0 v.and.b32 vreg20, vreg10, 0xffff0000
+5f8 v.fma.f32.rtte vreg7, vreg19.reuse, vreg17, vreg7
+600 s.mov.b32 sreg76, 0xfffffd80
+608 v.madl.i32 vreg17, c0x1, vreg6, sreg76
+610 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+618 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+620 v.and.b32 vreg11, vreg11, 0xffff0000
+628 v.and.b32 vreg10, vreg12, 0xffff0000
+630 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+638 vmem.ld.b16 vreg12, [0x828] @vreg[8:9]
+640 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+648 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+650 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+658 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg17 * 0x8] @sreg[10:11]
+660 s.wait vldcnt(1)
+668 v.shll.b32 vreg19, vreg12, 0x10
+670 s.wait vldcnt(0)
+678 v.shll.b32 vreg18, vreg10.reuse, 0x10
+680 v.and.b32 vreg20, vreg10, 0xffff0000
+688 v.fma.f32.rtte vreg7, vreg19.reuse, vreg18, vreg7
+690 s.mov.b32 sreg77, 0xfffffe00
+698 v.madl.i32 vreg18, c0x1, vreg6, sreg77
+6a0 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+6a8 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+6b0 v.and.b32 vreg11, vreg11, 0xffff0000
+6b8 v.and.b32 vreg10, vreg12, 0xffff0000
+6c0 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+6c8 vmem.ld.b16 vreg12, [0x82c] @vreg[8:9]
+6d0 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+6d8 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+6e0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+6e8 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg18 * 0x8] @sreg[10:11]
+6f0 s.wait vldcnt(1)
+6f8 v.shll.b32 vreg19, vreg12, 0x10
+700 s.wait vldcnt(0)
+708 v.shll.b32 vreg17, vreg10.reuse, 0x10
+710 v.and.b32 vreg20, vreg10, 0xffff0000
+718 v.fma.f32.rtte vreg7, vreg19.reuse, vreg17, vreg7
+720 s.mov.b32 sreg78, 0xfffffe80
+728 v.madl.i32 vreg17, c0x1, vreg6, sreg78
+730 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+738 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+740 v.and.b32 vreg11, vreg11, 0xffff0000
+748 v.and.b32 vreg10, vreg12, 0xffff0000
+750 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+758 vmem.ld.b16 vreg12, [0x830] @vreg[8:9]
+760 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+768 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+770 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+778 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg17 * 0x8] @sreg[10:11]
+780 s.wait vldcnt(1)
+788 v.shll.b32 vreg19, vreg12, 0x10
+790 s.wait vldcnt(0)
+798 v.shll.b32 vreg18, vreg10.reuse, 0x10
+7a0 v.and.b32 vreg20, vreg10, 0xffff0000
+7a8 v.fma.f32.rtte vreg7, vreg19.reuse, vreg18, vreg7
+7b0 s.mov.b32 sreg79, 0xffffff00
+7b8 v.madl.i32 vreg18, c0x1, vreg6, sreg79
+7c0 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+7c8 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+7d0 v.and.b32 vreg11, vreg11, 0xffff0000
+7d8 v.and.b32 vreg10, vreg12, 0xffff0000
+7e0 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+7e8 vmem.ld.b16 vreg12, [0x834] @vreg[8:9]
+7f0 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+7f8 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+800 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+808 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg18 * 0x8] @sreg[10:11]
+810 s.wait vldcnt(1)
+818 v.shll.b32 vreg19, vreg12, 0x10
+820 s.wait vldcnt(0)
+828 v.shll.b32 vreg17, vreg10.reuse, 0x10
+830 v.and.b32 vreg20, vreg10, 0xffff0000
+838 v.fma.f32.rtte vreg7, vreg19.reuse, vreg17, vreg7
+840 s.mov.b32 sreg88, 0xffffff80
+848 v.madl.i32 vreg17, c0x1, vreg6, sreg88
+850 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+858 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+860 v.and.b32 vreg11, vreg11, 0xffff0000
+868 v.and.b32 vreg10, vreg12, 0xffff0000
+870 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+878 vmem.ld.b16 vreg12, [0x838] @vreg[8:9]
+880 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+888 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+890 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+898 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg17 * 0x8] @sreg[10:11]
+8a0 s.wait vldcnt(1)
+8a8 v.shll.b32 vreg19, vreg12, 0x10
+8b0 s.wait vldcnt(0)
+8b8 v.shll.b32 vreg18, vreg10.reuse, 0x10
+8c0 v.and.b32 vreg20, vreg10, 0xffff0000
+8c8 v.fma.f32.rtte vreg7, vreg19.reuse, vreg18, vreg7
+8d0 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+8d8 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+8e0 v.and.b32 vreg11, vreg11, 0xffff0000
+8e8 v.and.b32 vreg10, vreg12, 0xffff0000
+8f0 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+8f8 vmem.ld.b16 vreg12, [0x83c] @vreg[8:9]
+900 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+908 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+910 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+918 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg6 * 0x8] @sreg[10:11]
+920 s.mov.b32 sreg89, 0x800
+928 v.madl.i32 vreg6, c0x1, vreg6, sreg89
+930 s.wait vldcnt(1)
+938 v.shll.b32 vreg18, vreg12, 0x10
+940 s.wait vldcnt(0)
+948 v.shll.b32 vreg19, vreg10.reuse, 0x10
+950 v.and.b32 vreg17, vreg10, 0xffff0000
+958 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+960 v.and.b32 vreg13, vreg11, 0xffff0000
+968 v.fma.f32.rtte vreg10, vreg18, vreg19, vreg7
+970 v.and.b32 vreg12, vreg12, 0xffff0000
+978 v.mov.b32 vreg7, 0x2000
+980 v.fma.f32.rtte vreg11, vreg18.reuse, vreg17, vreg16
+988 v.fma.f32.rtte vreg12, vreg18.reuse, vreg12, vreg14
+990 v.fma.f32.rtte vreg13, vreg18, vreg13, vreg15
+998 v.madw.i64.i32 vreg[8:9], c0x1, vreg7, vreg[8:9]
+9a0 s.cbr.nz sreg2, 0xffedf <BB45_1>
+9a8 vmem.st.b32x4 vreg[10:13], [0x0] @vreg[4:5]
+9b0 v.mul.f32 vreg6, vreg11, vreg11
+9b8 v.mul.f32 vreg7, vreg13, vreg13
+9c0 v.fma.f32.rtte vreg6, vreg10, vreg10, vreg6
+9c8 v.fma.f32.rtte vreg7, vreg12, vreg12, vreg7
+9d0 v.add.f32 vreg6, vreg6, vreg7
+9d8 s.nop
+9e0 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x10, 0x3e0
+9e8 v.add.f32 vreg6, vreg6, vreg7
+9f0 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x8, 0x3e0
+9f8 v.add.f32 vreg6, vreg6, vreg7
+a00 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x4, 0x3e0
+a08 v.add.f32 vreg6, vreg6, vreg7
+a10 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x2, 0x3e0
+a18 v.add.f32 vreg6, vreg6, vreg7
+a20 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x1, 0x3e0
+a28 v.add.f32 vreg6, vreg6, vreg7
+a30 v.and.b32 vreg7, vreg3, 0x1f
+a38 v.cmp.eq.i32 sreg2, vreg7, 0x0
+a40 s.lop.emsk sreg3, sreg2 # 0x8
+a48 s.cbr.az emsk, 0x3 <BB45_4>
+a50 v.shrl.b32 vreg4, vreg3, 0x3
+a58 v.and.b32 vreg4, vreg4, 0xfc
+a60 tsm.st.b32 vreg6, [0x0 + vreg4 * 0x1]
+a68 s.or.b32 emsk, emsk, sreg3
+a70 s.nop
+a78 vmem.fence.blk
+a80 v.cmp.lt.u32 sreg2, vreg3, 0x20
+a88 s.wait vmem_fence_blk
+a90 s.wait tsmcnt(0)
+a98 s.blksyn.defer 0x0, 0x0
+aa0 s.lop.emsk sreg3, sreg2 # 0x8
+aa8 s.cbr.az emsk, 0xf <BB45_8>
+ab0 v.cmp.lt.u32 sreg2, vreg7, 0x8
+ab8 v.mov.b32 vreg4, 0x0
+ac0 s.lop.emsk sreg4, sreg2 # 0x8
+ac8 s.cbr.az emsk, 0x2 <BB45_7>
+ad0 v.reg.dchk vreg0, !vreg4, vreg0, vreg0
+ad8 tsm.ld.b32 vreg4, [0x0 + vreg7 * 0x4]
+ae0 s.or.b32 emsk, emsk, sreg4
+ae8 s.nop
+af0 s.wait tsmcnt(0)
+af8 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x4, 0x3e0
+b00 v.add.f32 vreg4, vreg4, vreg5
+b08 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x2, 0x3e0
+b10 v.add.f32 vreg4, vreg4, vreg5
+b18 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x1, 0x3e0
+b20 v.add.f32 vreg6, vreg4, vreg5
+b28 s.or.b32 emsk, emsk, sreg3
+b30 v.cmp.eq.i32 sreg2, vreg3, 0x0
+b38 s.lop.emsk sreg3, sreg2 # 0x8
+b40 s.cbr.az emsk, 0x2 <BB45_10>
+b48 v.mov.b32 vreg3, sreg38
+b50 vmem.st.b32 vreg6, [0x0 + vreg3 * 0x4] @sreg[12:13]
+b58 s.or.b32 emsk, emsk, sreg3
+b60 simt.exit
+b68 s.nop
+b70 s.cbr 0xffffe <BB45_11>
+b78 s.nop
+b80 s.nop
+b88 s.nop
+b90 s.nop
+b98 s.nop
+ba0 s.nop
+ba8 s.nop
+bb0 s.nop
+bb8 s.nop
+bc0 s.nop
+bc8 s.nop
+bd0 s.nop
+bd8 s.nop
+be0 s.nop
+be8 s.nop
+bf0 s.nop
+bf8 s.nop
+c00 s.nop
+c08 s.nop
+@_Z10last_outerILi48ELi4EEvP6float4PK13__nv_bfloat16PK7BFGroupILi4EEPf:
+0 v.mov.alllane.b32 vreg1, 0x0
+8 v.mov.alllane.b32 vreg2, 0x0
+10 v.tid.init vreg3, sreg[36:37]
+18 s.shll.b32 sreg2, sreg38, 0x8
+20 v.and.b32 vreg3, vreg3, 0xfff
+28 s.mov.b32 sreg3, 0xfffffff0
+30 v.madl.i32 vreg7, c0x1, vreg3, sreg2
+38 v.shra.i32 vreg4, vreg7, 0x1f
+40 v.shrl.b32 vreg4, vreg4, 0x19
+48 vmem.ld.b32x4.sign vreg[10:13], [0x0 + vreg7 * 0x10] @sreg[6:7]
+50 v.madl.i32 vreg6, c0x1, vreg7, vreg4
+58 v.mov.b32 vreg4, 0x10
+60 v.and.b32 vreg8, vreg6.reuse, 0xffffff80
+68 v.shra.i32 vreg9, vreg6, 0x7
+70 v.madl.i32 vreg6, c0x1, vreg7, !vreg8
+78 v.mov.b32 vreg8, 0x2
+80 v.madw.i64.i32 vreg[4:5], vreg7, vreg4, sreg[6:7]
+88 s.mov.b32 sreg58, 0x780
+90 v.madl.i32 vreg6, c0x1, vreg6, sreg58
+98 v.madw.i64.i32 vreg[8:9], vreg9, vreg8, sreg[8:9]
+a0 vmem.ld.b16 vreg25, [0x0] @vreg[8:9]
+a8 s.mov.b32 sreg58, 0xfffff880
+b0 v.madl.i32 vreg7, c0x1, vreg6.reuse, sreg58
+b8 s.mov.b32 sreg59, 0xfffff900
+c0 v.madl.i32 vreg22, c0x1, vreg6.reuse, sreg59
+c8 s.mov.b32 sreg60, 0xfffff980
+d0 v.madl.i32 vreg23, c0x1, vreg6.reuse, sreg60
+d8 s.mov.b32 sreg61, 0xfffffa00
+e0 v.madl.i32 vreg24, c0x1, vreg6.reuse, sreg61
+e8 s.add.i32 sreg3, sreg3, 0x10
+f0 vmem.ld.b32x2.sign vreg[14:15], [0x0 + vreg7 * 0x8] @sreg[10:11]
+f8 s.cmp.lt.u32 sreg2, sreg3, 0x20
+100 vmem.ld.b32x2.sign vreg[16:17], [0x0 + vreg22 * 0x8] @sreg[10:11]
+108 vmem.ld.b32x2.sign vreg[18:19], [0x0 + vreg23 * 0x8] @sreg[10:11]
+110 vmem.ld.b32x2.sign vreg[20:21], [0x0 + vreg24 * 0x8] @sreg[10:11]
+118 s.mov.b32 sreg62, 0xfffffb00
+120 v.madl.i32 vreg22, c0x1, vreg6.reuse, sreg62
+128 s.mov.b32 sreg63, 0xfffffb80
+130 v.madl.i32 vreg23, c0x1, vreg6.reuse, sreg63
+138 s.mov.b32 sreg72, 0xfffffc00
+140 v.madl.i32 vreg24, c0x1, vreg6, sreg72
+148 s.wait vldcnt(4)
+150 v.shll.b32 vreg25, vreg25, 0x10
+158 s.wait vldcnt(3)
+160 v.shll.b32 vreg26, vreg14, 0x10
+168 v.and.b32 vreg7, vreg15, 0xffff0000
+170 v.fma.f32.rtte vreg26, vreg25.reuse, vreg26, vreg10
+178 v.and.b32 vreg10, vreg14, 0xffff0000
+180 v.fma.f32.rtte vreg7, vreg25.reuse, vreg7, vreg13
+188 v.fma.f32.rtte vreg27, vreg25, vreg10, vreg11
+190 v.shrl.b64 vreg[10:11], vreg[14:15], 0x10
+198 v.and.b32 vreg10, vreg10, 0xffff0000
+1a0 v.fma.f32.rtte vreg12, vreg25, vreg10, vreg12
+1a8 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+1b0 vmem.ld.b16 vreg10, [0x200] @vreg[8:9]
+1b8 vmem.ld.b16 vreg25, [0x810] @vreg[8:9]
+1c0 s.wait vldcnt(1)
+1c8 v.shll.b32 vreg13, vreg10, 0x10
+1d0 v.shll.b32 vreg10, vreg16.reuse, 0x10
+1d8 v.fma.f32.rtte vreg14, vreg13, vreg10, vreg26
+1e0 v.and.b32 vreg10, vreg16, 0xffff0000
+1e8 s.wait vldcnt(0)
+1f0 v.shll.b32 vreg25, vreg25, 0x10
+1f8 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg27
+200 v.shrl.b64 vreg[10:11], vreg[16:17], 0x10
+208 v.and.b32 vreg10, vreg10, 0xffff0000
+210 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+218 v.and.b32 vreg10, vreg17, 0xffff0000
+220 vmem.ld.b32x2.sign vreg[16:17], [0x0 + vreg24 * 0x8] @sreg[10:11]
+228 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+230 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+238 vmem.ld.b16 vreg10, [0x400] @vreg[8:9]
+240 s.mov.b32 sreg73, 0xfffffe00
+248 v.madl.i32 vreg24, c0x1, vreg6, sreg73
+250 s.wait vldcnt(0)
+258 v.shll.b32 vreg13, vreg10, 0x10
+260 v.shll.b32 vreg10, vreg18.reuse, 0x10
+268 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg14
+270 v.and.b32 vreg10, vreg18, 0xffff0000
+278 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg15
+280 v.shrl.b64 vreg[10:11], vreg[18:19], 0x10
+288 v.and.b32 vreg10, vreg10, 0xffff0000
+290 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+298 v.and.b32 vreg10, vreg19, 0xffff0000
+2a0 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+2a8 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+2b0 vmem.ld.b16 vreg10, [0x600] @vreg[8:9]
+2b8 s.wait vldcnt(0)
+2c0 v.shll.b32 vreg13, vreg10, 0x10
+2c8 v.shll.b32 vreg10, vreg20.reuse, 0x10
+2d0 v.fma.f32.rtte vreg18, vreg13.reuse, vreg10, vreg14
+2d8 v.and.b32 vreg10, vreg20, 0xffff0000
+2e0 v.fma.f32.rtte vreg19, vreg13, vreg10, vreg15
+2e8 vmem.ld.b32x2.sign vreg[14:15], [0x0 + vreg23 * 0x8] @sreg[10:11]
+2f0 v.shrl.b64 vreg[10:11], vreg[20:21], 0x10
+2f8 v.and.b32 vreg10, vreg10, 0xffff0000
+300 v.fma.f32.rtte vreg20, vreg13, vreg10, vreg12
+308 v.and.b32 vreg10, vreg21, 0xffff0000
+310 s.mov.b32 sreg74, 0xfffffa80
+318 v.madl.i32 vreg21, c0x1, vreg6.reuse, sreg74
+320 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+328 v.reg.dchk vreg0, !vreg13, vreg0, vreg0
+330 vmem.ld.b32x2.sign vreg[12:13], [0x0 + vreg22 * 0x8] @sreg[10:11]
+338 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg21 * 0x8] @sreg[10:11]
+340 s.mov.b32 sreg75, 0xfffffd80
+348 v.madl.i32 vreg23, c0x1, vreg6.reuse, sreg75
+350 s.mov.b32 sreg76, 0xfffffd00
+358 v.madl.i32 vreg22, c0x1, vreg6, sreg76
+360 s.wait vldcnt(0)
+368 v.shll.b32 vreg26, vreg10.reuse, 0x10
+370 v.fma.f32.rtte vreg26, vreg25.reuse, vreg26, vreg18
+378 v.and.b32 vreg18, vreg10, 0xffff0000
+380 v.fma.f32.rtte vreg27, vreg25, vreg18, vreg19
+388 v.shrl.b64 vreg[18:19], vreg[10:11], 0x10
+390 v.and.b32 vreg10, vreg18, 0xffff0000
+398 v.fma.f32.rtte vreg18, vreg25.reuse, vreg10, vreg20
+3a0 v.and.b32 vreg10, vreg11, 0xffff0000
+3a8 v.fma.f32.rtte vreg7, vreg25, vreg10, vreg7
+3b0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+3b8 vmem.ld.b16 vreg10, [0x814] @vreg[8:9]
+3c0 vmem.ld.b16 vreg25, [0x820] @vreg[8:9]
+3c8 s.wait vldcnt(1)
+3d0 v.shll.b32 vreg19, vreg10, 0x10
+3d8 v.shll.b32 vreg10, vreg12.reuse, 0x10
+3e0 v.fma.f32.rtte vreg20, vreg19, vreg10, vreg26
+3e8 v.and.b32 vreg10, vreg12, 0xffff0000
+3f0 s.wait vldcnt(0)
+3f8 v.shll.b32 vreg25, vreg25, 0x10
+400 v.fma.f32.rtte vreg21, vreg19, vreg10, vreg27
+408 v.shrl.b64 vreg[10:11], vreg[12:13], 0x10
+410 v.and.b32 vreg10, vreg10, 0xffff0000
+418 v.fma.f32.rtte vreg12, vreg19.reuse, vreg10, vreg18
+420 v.and.b32 vreg10, vreg13, 0xffff0000
+428 v.fma.f32.rtte vreg7, vreg19, vreg10, vreg7
+430 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+438 vmem.ld.b16 vreg10, [0x818] @vreg[8:9]
+440 s.wait vldcnt(0)
+448 v.shll.b32 vreg13, vreg10, 0x10
+450 v.shll.b32 vreg10, vreg14.reuse, 0x10
+458 v.fma.f32.rtte vreg18, vreg13.reuse, vreg10, vreg20
+460 v.and.b32 vreg10, vreg14, 0xffff0000
+468 v.fma.f32.rtte vreg19, vreg13, vreg10, vreg21
+470 s.mov.b32 sreg77, 0xfffffc80
+478 v.madl.i32 vreg21, c0x1, vreg6, sreg77
+480 v.shrl.b64 vreg[10:11], vreg[14:15], 0x10
+488 v.and.b32 vreg10, vreg10, 0xffff0000
+490 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+498 v.and.b32 vreg10, vreg15, 0xffff0000
+4a0 vmem.ld.b32x2.sign vreg[14:15], [0x0 + vreg23 * 0x8] @sreg[10:11]
+4a8 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+4b0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+4b8 vmem.ld.b16 vreg10, [0x81c] @vreg[8:9]
+4c0 s.mov.b32 sreg78, 0xffffff80
+4c8 v.madl.i32 vreg23, c0x1, vreg6, sreg78
+4d0 s.wait vldcnt(0)
+4d8 v.shll.b32 vreg13, vreg10, 0x10
+4e0 v.shll.b32 vreg10, vreg16.reuse, 0x10
+4e8 v.fma.f32.rtte vreg18, vreg13.reuse, vreg10, vreg18
+4f0 v.and.b32 vreg10, vreg16, 0xffff0000
+4f8 v.fma.f32.rtte vreg19, vreg13, vreg10, vreg19
+500 v.shrl.b64 vreg[10:11], vreg[16:17], 0x10
+508 v.and.b32 vreg10, vreg10, 0xffff0000
+510 v.fma.f32.rtte vreg20, vreg13.reuse, vreg10, vreg12
+518 v.and.b32 vreg10, vreg17, 0xffff0000
+520 vmem.ld.b32x2.sign vreg[16:17], [0x0 + vreg24 * 0x8] @sreg[10:11]
+528 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+530 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+538 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg21 * 0x8] @sreg[10:11]
+540 vmem.ld.b32x2.sign vreg[12:13], [0x0 + vreg22 * 0x8] @sreg[10:11]
+548 vmem.ld.b16 vreg24, [0x830] @vreg[8:9]
+550 s.mov.b32 sreg79, 0xffffff00
+558 v.madl.i32 vreg22, c0x1, vreg6, sreg79
+560 s.wait vldcnt(2)
+568 v.shll.b32 vreg26, vreg10.reuse, 0x10
+570 v.fma.f32.rtte vreg26, vreg25.reuse, vreg26, vreg18
+578 v.and.b32 vreg18, vreg10, 0xffff0000
+580 v.fma.f32.rtte vreg27, vreg25, vreg18, vreg19
+588 v.shrl.b64 vreg[18:19], vreg[10:11], 0x10
+590 v.and.b32 vreg10, vreg18, 0xffff0000
+598 s.wait vldcnt(0)
+5a0 v.shll.b32 vreg24, vreg24, 0x10
+5a8 v.fma.f32.rtte vreg18, vreg25.reuse, vreg10, vreg20
+5b0 v.and.b32 vreg10, vreg11, 0xffff0000
+5b8 v.fma.f32.rtte vreg7, vreg25, vreg10, vreg7
+5c0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+5c8 vmem.ld.b16 vreg10, [0x824] @vreg[8:9]
+5d0 s.wait vldcnt(0)
+5d8 v.shll.b32 vreg19, vreg10, 0x10
+5e0 v.shll.b32 vreg10, vreg12.reuse, 0x10
+5e8 v.fma.f32.rtte vreg20, vreg19.reuse, vreg10, vreg26
+5f0 v.and.b32 vreg10, vreg12, 0xffff0000
+5f8 v.fma.f32.rtte vreg21, vreg19, vreg10, vreg27
+600 v.shrl.b64 vreg[10:11], vreg[12:13], 0x10
+608 v.and.b32 vreg10, vreg10, 0xffff0000
+610 v.fma.f32.rtte vreg12, vreg19.reuse, vreg10, vreg18
+618 v.and.b32 vreg10, vreg13, 0xffff0000
+620 v.fma.f32.rtte vreg7, vreg19, vreg10, vreg7
+628 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+630 vmem.ld.b16 vreg10, [0x828] @vreg[8:9]
+638 s.wait vldcnt(0)
+640 v.shll.b32 vreg13, vreg10, 0x10
+648 v.shll.b32 vreg10, vreg14.reuse, 0x10
+650 v.fma.f32.rtte vreg18, vreg13.reuse, vreg10, vreg20
+658 v.and.b32 vreg10, vreg14, 0xffff0000
+660 v.fma.f32.rtte vreg19, vreg13, vreg10, vreg21
+668 s.mov.b32 sreg88, 0xfffffe80
+670 v.madl.i32 vreg21, c0x1, vreg6, sreg88
+678 v.shrl.b64 vreg[10:11], vreg[14:15], 0x10
+680 v.and.b32 vreg10, vreg10, 0xffff0000
+688 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+690 v.and.b32 vreg10, vreg15, 0xffff0000
+698 vmem.ld.b32x2.sign vreg[14:15], [0x0 + vreg23 * 0x8] @sreg[10:11]
+6a0 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+6a8 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+6b0 vmem.ld.b16 vreg10, [0x82c] @vreg[8:9]
+6b8 s.wait vldcnt(0)
+6c0 v.shll.b32 vreg13, vreg10, 0x10
+6c8 v.shll.b32 vreg10, vreg16.reuse, 0x10
+6d0 v.fma.f32.rtte vreg18, vreg13.reuse, vreg10, vreg18
+6d8 v.and.b32 vreg10, vreg16, 0xffff0000
+6e0 v.fma.f32.rtte vreg19, vreg13, vreg10, vreg19
+6e8 v.shrl.b64 vreg[10:11], vreg[16:17], 0x10
+6f0 v.and.b32 vreg10, vreg10, 0xffff0000
+6f8 v.fma.f32.rtte vreg20, vreg13.reuse, vreg10, vreg12
+700 v.and.b32 vreg10, vreg17, 0xffff0000
+708 vmem.ld.b32x2.sign vreg[16:17], [0x0 + vreg6 * 0x8] @sreg[10:11]
+710 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+718 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+720 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg21 * 0x8] @sreg[10:11]
+728 vmem.ld.b32x2.sign vreg[12:13], [0x0 + vreg22 * 0x8] @sreg[10:11]
+730 s.mov.b32 sreg89, 0x800
+738 v.madl.i32 vreg6, c0x1, vreg6, sreg89
+740 s.wait vldcnt(1)
+748 v.shll.b32 vreg25, vreg10.reuse, 0x10
+750 v.fma.f32.rtte vreg25, vreg24.reuse, vreg25, vreg18
+758 v.and.b32 vreg18, vreg10, 0xffff0000
+760 v.fma.f32.rtte vreg26, vreg24, vreg18, vreg19
+768 v.shrl.b64 vreg[18:19], vreg[10:11], 0x10
+770 v.and.b32 vreg10, vreg18, 0xffff0000
+778 v.fma.f32.rtte vreg18, vreg24.reuse, vreg10, vreg20
+780 v.and.b32 vreg10, vreg11, 0xffff0000
+788 v.fma.f32.rtte vreg7, vreg24, vreg10, vreg7
+790 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+798 vmem.ld.b16 vreg10, [0x834] @vreg[8:9]
+7a0 s.wait vldcnt(0)
+7a8 v.shll.b32 vreg19, vreg10, 0x10
+7b0 v.shll.b32 vreg10, vreg12.reuse, 0x10
+7b8 v.fma.f32.rtte vreg20, vreg19.reuse, vreg10, vreg25
+7c0 v.and.b32 vreg10, vreg12, 0xffff0000
+7c8 v.fma.f32.rtte vreg21, vreg19, vreg10, vreg26
+7d0 v.shrl.b64 vreg[10:11], vreg[12:13], 0x10
+7d8 v.and.b32 vreg10, vreg10, 0xffff0000
+7e0 v.fma.f32.rtte vreg12, vreg19.reuse, vreg10, vreg18
+7e8 v.and.b32 vreg10, vreg13, 0xffff0000
+7f0 v.fma.f32.rtte vreg7, vreg19, vreg10, vreg7
+7f8 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+800 vmem.ld.b16 vreg10, [0x838] @vreg[8:9]
+808 s.wait vldcnt(0)
+810 v.shll.b32 vreg13, vreg10, 0x10
+818 v.shll.b32 vreg10, vreg14.reuse, 0x10
+820 v.fma.f32.rtte vreg18, vreg13.reuse, vreg10, vreg20
+828 v.and.b32 vreg10, vreg14, 0xffff0000
+830 v.fma.f32.rtte vreg19, vreg13, vreg10, vreg21
+838 v.shrl.b64 vreg[10:11], vreg[14:15], 0x10
+840 v.and.b32 vreg11, vreg16, 0xffff0000
+848 v.and.b32 vreg10, vreg10, 0xffff0000
+850 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg12
+858 v.and.b32 vreg10, vreg15, 0xffff0000
+860 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+868 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+870 vmem.ld.b16 vreg10, [0x83c] @vreg[8:9]
+878 v.shrl.b64 vreg[12:13], vreg[16:17], 0x10
+880 v.and.b32 vreg13, vreg17, 0xffff0000
+888 v.and.b32 vreg12, vreg12, 0xffff0000
+890 s.wait vldcnt(0)
+898 v.shll.b32 vreg15, vreg10, 0x10
+8a0 v.shll.b32 vreg10, vreg16, 0x10
+8a8 v.fma.f32.rtte vreg13, vreg15.reuse, vreg13, vreg7
+8b0 v.mov.b32 vreg7, 0x2000
+8b8 v.fma.f32.rtte vreg10, vreg15.reuse, vreg10, vreg18
+8c0 v.fma.f32.rtte vreg11, vreg15.reuse, vreg11, vreg19
+8c8 v.fma.f32.rtte vreg12, vreg15, vreg12, vreg14
+8d0 v.madw.i64.i32 vreg[8:9], c0x1, vreg7, vreg[8:9]
+8d8 s.cbr.nz sreg2, 0xffef8 <BB46_1>
+8e0 vmem.st.b32x4 vreg[10:13], [0x0] @vreg[4:5]
+8e8 v.mul.f32 vreg6, vreg11, vreg11
+8f0 v.mul.f32 vreg7, vreg13, vreg13
+8f8 v.fma.f32.rtte vreg6, vreg10, vreg10, vreg6
+900 v.fma.f32.rtte vreg7, vreg12, vreg12, vreg7
+908 v.add.f32 vreg6, vreg6, vreg7
+910 s.nop
+918 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x10, 0x3e0
+920 v.add.f32 vreg6, vreg6, vreg7
+928 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x8, 0x3e0
+930 v.add.f32 vreg6, vreg6, vreg7
+938 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x4, 0x3e0
+940 v.add.f32 vreg6, vreg6, vreg7
+948 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x2, 0x3e0
+950 v.add.f32 vreg6, vreg6, vreg7
+958 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x1, 0x3e0
+960 v.add.f32 vreg6, vreg6, vreg7
+968 v.and.b32 vreg7, vreg3, 0x1f
+970 v.cmp.eq.i32 sreg2, vreg7, 0x0
+978 s.lop.emsk sreg3, sreg2 # 0x8
+980 s.cbr.az emsk, 0x3 <BB46_4>
+988 v.shrl.b32 vreg4, vreg3, 0x3
+990 v.and.b32 vreg4, vreg4, 0xfc
+998 tsm.st.b32 vreg6, [0x0 + vreg4 * 0x1]
+9a0 s.or.b32 emsk, emsk, sreg3
+9a8 s.nop
+9b0 vmem.fence.blk
+9b8 v.cmp.lt.u32 sreg2, vreg3, 0x20
+9c0 s.wait vmem_fence_blk
+9c8 s.wait tsmcnt(0)
+9d0 s.blksyn.defer 0x0, 0x0
+9d8 s.lop.emsk sreg3, sreg2 # 0x8
+9e0 s.cbr.az emsk, 0xf <BB46_8>
+9e8 v.cmp.lt.u32 sreg2, vreg7, 0x8
+9f0 v.mov.b32 vreg4, 0x0
+9f8 s.lop.emsk sreg4, sreg2 # 0x8
+a00 s.cbr.az emsk, 0x2 <BB46_7>
+a08 v.reg.dchk vreg0, !vreg4, vreg0, vreg0
+a10 tsm.ld.b32 vreg4, [0x0 + vreg7 * 0x4]
+a18 s.or.b32 emsk, emsk, sreg4
+a20 s.nop
+a28 s.wait tsmcnt(0)
+a30 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x4, 0x3e0
+a38 v.add.f32 vreg4, vreg4, vreg5
+a40 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x2, 0x3e0
+a48 v.add.f32 vreg4, vreg4, vreg5
+a50 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x1, 0x3e0
+a58 v.add.f32 vreg6, vreg4, vreg5
+a60 s.or.b32 emsk, emsk, sreg3
+a68 v.cmp.eq.i32 sreg2, vreg3, 0x0
+a70 s.lop.emsk sreg3, sreg2 # 0x8
+a78 s.cbr.az emsk, 0x2 <BB46_10>
+a80 v.mov.b32 vreg3, sreg38
+a88 vmem.st.b32 vreg6, [0x0 + vreg3 * 0x4] @sreg[12:13]
+a90 s.or.b32 emsk, emsk, sreg3
+a98 simt.exit
+aa0 s.nop
+aa8 s.cbr 0xffffe <BB46_11>
+ab0 s.nop
+ab8 s.nop
+ac0 s.nop
+ac8 s.nop
+ad0 s.nop
+ad8 s.nop
+ae0 s.nop
+ae8 s.nop
+af0 s.nop
+af8 s.nop
+b00 s.nop
+b08 s.nop
+b10 s.nop
+b18 s.nop
+b20 s.nop
+b28 s.nop
+b30 s.nop
+b38 s.nop
+b40 s.nop
+@_Z10last_outerILi48ELi8EEvP6float4PK13__nv_bfloat16PK7BFGroupILi4EEPf:
+0 v.mov.alllane.b32 vreg1, 0x0
+8 v.mov.alllane.b32 vreg2, 0x0
+10 v.tid.init vreg3, sreg[36:37]
+18 s.shll.b32 sreg2, sreg38, 0x8
+20 v.and.b32 vreg3, vreg3, 0xfff
+28 s.mov.b32 sreg3, 0xfffffff0
+30 v.madl.i32 vreg7, c0x1, vreg3, sreg2
+38 v.shra.i32 vreg4, vreg7, 0x1f
+40 v.shrl.b32 vreg4, vreg4, 0x19
+48 vmem.ld.b32x4.sign vreg[10:13], [0x0 + vreg7 * 0x10] @sreg[6:7]
+50 v.madl.i32 vreg6, c0x1, vreg7, vreg4
+58 v.mov.b32 vreg4, 0x10
+60 v.and.b32 vreg8, vreg6.reuse, 0xffffff80
+68 v.shra.i32 vreg9, vreg6, 0x7
+70 v.madl.i32 vreg6, c0x1, vreg7, !vreg8
+78 v.mov.b32 vreg8, 0x2
+80 v.madw.i64.i32 vreg[4:5], vreg7, vreg4, sreg[6:7]
+88 s.mov.b32 sreg58, 0x780
+90 v.madl.i32 vreg6, c0x1, vreg6, sreg58
+98 v.madw.i64.i32 vreg[8:9], vreg9, vreg8, sreg[8:9]
+a0 vmem.ld.b16 vreg37, [0x0] @vreg[8:9]
+a8 s.mov.b32 sreg58, 0xfffff880
+b0 v.madl.i32 vreg7, c0x1, vreg6.reuse, sreg58
+b8 s.mov.b32 sreg59, 0xfffff900
+c0 v.madl.i32 vreg30, c0x1, vreg6.reuse, sreg59
+c8 s.mov.b32 sreg60, 0xfffff980
+d0 v.madl.i32 vreg31, c0x1, vreg6.reuse, sreg60
+d8 s.mov.b32 sreg61, 0xfffffa00
+e0 v.madl.i32 vreg32, c0x1, vreg6.reuse, sreg61
+e8 s.mov.b32 sreg62, 0xfffffa80
+f0 v.madl.i32 vreg33, c0x1, vreg6.reuse, sreg62
+f8 vmem.ld.b32x2.sign vreg[14:15], [0x0 + vreg7 * 0x8] @sreg[10:11]
+100 s.mov.b32 sreg63, 0xfffffb00
+108 v.madl.i32 vreg34, c0x1, vreg6.reuse, sreg63
+110 s.mov.b32 sreg72, 0xfffffb80
+118 v.madl.i32 vreg35, c0x1, vreg6.reuse, sreg72
+120 vmem.ld.b32x2.sign vreg[16:17], [0x0 + vreg30 * 0x8] @sreg[10:11]
+128 s.mov.b32 sreg73, 0xfffffc00
+130 v.madl.i32 vreg36, c0x1, vreg6.reuse, sreg73
+138 s.add.i32 sreg3, sreg3, 0x10
+140 vmem.ld.b32x2.sign vreg[18:19], [0x0 + vreg31 * 0x8] @sreg[10:11]
+148 s.cmp.lt.u32 sreg2, sreg3, 0x20
+150 vmem.ld.b32x2.sign vreg[20:21], [0x0 + vreg32 * 0x8] @sreg[10:11]
+158 vmem.ld.b32x2.sign vreg[22:23], [0x0 + vreg33 * 0x8] @sreg[10:11]
+160 vmem.ld.b32x2.sign vreg[24:25], [0x0 + vreg34 * 0x8] @sreg[10:11]
+168 vmem.ld.b32x2.sign vreg[26:27], [0x0 + vreg35 * 0x8] @sreg[10:11]
+170 vmem.ld.b32x2.sign vreg[28:29], [0x0 + vreg36 * 0x8] @sreg[10:11]
+178 s.mov.b32 sreg74, 0xfffffe00
+180 v.madl.i32 vreg32, c0x1, vreg6.reuse, sreg74
+188 s.mov.b32 sreg75, 0xfffffe80
+190 v.madl.i32 vreg33, c0x1, vreg6.reuse, sreg75
+198 s.mov.b32 sreg76, 0xffffff00
+1a0 v.madl.i32 vreg34, c0x1, vreg6.reuse, sreg76
+1a8 s.mov.b32 sreg77, 0xffffff80
+1b0 v.madl.i32 vreg35, c0x1, vreg6, sreg77
+1b8 vmem.ld.b16 vreg36, [0x820] @vreg[8:9]
+1c0 s.wait vldcnt(9)
+1c8 v.shll.b32 vreg7, vreg37, 0x10
+1d0 s.wait vldcnt(8)
+1d8 v.shll.b32 vreg37, vreg14.reuse, 0x10
+1e0 v.fma.f32.rtte vreg30, vreg7.reuse, vreg37, vreg10
+1e8 v.and.b32 vreg10, vreg14, 0xffff0000
+1f0 v.fma.f32.rtte vreg31, vreg7, vreg10, vreg11
+1f8 v.shrl.b64 vreg[10:11], vreg[14:15], 0x10
+200 v.and.b32 vreg10, vreg10, 0xffff0000
+208 v.fma.f32.rtte vreg12, vreg7.reuse, vreg10, vreg12
+210 v.and.b32 vreg10, vreg15, 0xffff0000
+218 v.fma.f32.rtte vreg7, vreg7, vreg10, vreg13
+220 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+228 vmem.ld.b16 vreg10, [0x200] @vreg[8:9]
+230 s.wait vldcnt(1)
+238 v.shll.b32 vreg36, vreg36, 0x10
+240 s.wait vldcnt(0)
+248 v.shll.b32 vreg13, vreg10, 0x10
+250 v.shll.b32 vreg10, vreg16.reuse, 0x10
+258 v.fma.f32.rtte vreg14, vreg13, vreg10, vreg30
+260 v.and.b32 vreg10, vreg16, 0xffff0000
+268 s.mov.b32 sreg78, 0xfffffd00
+270 v.madl.i32 vreg30, c0x1, vreg6.reuse, sreg78
+278 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg31
+280 s.mov.b32 sreg79, 0xfffffd80
+288 v.madl.i32 vreg31, c0x1, vreg6, sreg79
+290 v.shrl.b64 vreg[10:11], vreg[16:17], 0x10
+298 v.and.b32 vreg10, vreg10, 0xffff0000
+2a0 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+2a8 v.and.b32 vreg10, vreg17, 0xffff0000
+2b0 vmem.ld.b32x2.sign vreg[16:17], [0x0 + vreg32 * 0x8] @sreg[10:11]
+2b8 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+2c0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+2c8 vmem.ld.b16 vreg10, [0x400] @vreg[8:9]
+2d0 s.wait vldcnt(0)
+2d8 v.shll.b32 vreg13, vreg10, 0x10
+2e0 v.shll.b32 vreg10, vreg18.reuse, 0x10
+2e8 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg14
+2f0 v.and.b32 vreg10, vreg18, 0xffff0000
+2f8 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg15
+300 v.shrl.b64 vreg[10:11], vreg[18:19], 0x10
+308 v.and.b32 vreg10, vreg10, 0xffff0000
+310 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+318 v.and.b32 vreg10, vreg19, 0xffff0000
+320 vmem.ld.b32x2.sign vreg[18:19], [0x0 + vreg33 * 0x8] @sreg[10:11]
+328 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+330 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+338 vmem.ld.b16 vreg10, [0x600] @vreg[8:9]
+340 s.wait vldcnt(0)
+348 v.shll.b32 vreg13, vreg10, 0x10
+350 v.shll.b32 vreg10, vreg20.reuse, 0x10
+358 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg14
+360 v.and.b32 vreg10, vreg20, 0xffff0000
+368 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg15
+370 v.shrl.b64 vreg[10:11], vreg[20:21], 0x10
+378 v.and.b32 vreg10, vreg10, 0xffff0000
+380 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+388 v.and.b32 vreg10, vreg21, 0xffff0000
+390 vmem.ld.b32x2.sign vreg[20:21], [0x0 + vreg34 * 0x8] @sreg[10:11]
+398 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+3a0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+3a8 vmem.ld.b16 vreg10, [0x810] @vreg[8:9]
+3b0 s.wait vldcnt(0)
+3b8 v.shll.b32 vreg13, vreg10, 0x10
+3c0 v.shll.b32 vreg10, vreg22.reuse, 0x10
+3c8 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg14
+3d0 v.and.b32 vreg10, vreg22, 0xffff0000
+3d8 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg15
+3e0 v.shrl.b64 vreg[10:11], vreg[22:23], 0x10
+3e8 v.and.b32 vreg10, vreg10, 0xffff0000
+3f0 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+3f8 v.and.b32 vreg10, vreg23, 0xffff0000
+400 vmem.ld.b32x2.sign vreg[22:23], [0x0 + vreg35 * 0x8] @sreg[10:11]
+408 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+410 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+418 vmem.ld.b16 vreg10, [0x814] @vreg[8:9]
+420 s.wait vldcnt(0)
+428 v.shll.b32 vreg13, vreg10, 0x10
+430 v.shll.b32 vreg10, vreg24.reuse, 0x10
+438 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg14
+440 v.and.b32 vreg10, vreg24, 0xffff0000
+448 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg15
+450 v.shrl.b64 vreg[10:11], vreg[24:25], 0x10
+458 v.and.b32 vreg10, vreg10, 0xffff0000
+460 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+468 v.and.b32 vreg10, vreg25, 0xffff0000
+470 vmem.ld.b32x2.sign vreg[24:25], [0x0 + vreg6 * 0x8] @sreg[10:11]
+478 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+480 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+488 vmem.ld.b16 vreg10, [0x818] @vreg[8:9]
+490 s.wait vldcnt(0)
+498 v.shll.b32 vreg13, vreg10, 0x10
+4a0 v.shll.b32 vreg10, vreg26.reuse, 0x10
+4a8 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg14
+4b0 v.and.b32 vreg10, vreg26, 0xffff0000
+4b8 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg15
+4c0 v.shrl.b64 vreg[10:11], vreg[26:27], 0x10
+4c8 v.and.b32 vreg10, vreg10, 0xffff0000
+4d0 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+4d8 v.and.b32 vreg10, vreg27, 0xffff0000
+4e0 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+4e8 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+4f0 vmem.ld.b16 vreg10, [0x81c] @vreg[8:9]
+4f8 s.wait vldcnt(0)
+500 v.shll.b32 vreg13, vreg10, 0x10
+508 v.shll.b32 vreg10, vreg28.reuse, 0x10
+510 v.fma.f32.rtte vreg26, vreg13.reuse, vreg10, vreg14
+518 v.and.b32 vreg10, vreg28, 0xffff0000
+520 v.fma.f32.rtte vreg27, vreg13, vreg10, vreg15
+528 vmem.ld.b32x2.sign vreg[14:15], [0x0 + vreg31 * 0x8] @sreg[10:11]
+530 v.shrl.b64 vreg[10:11], vreg[28:29], 0x10
+538 v.and.b32 vreg10, vreg10, 0xffff0000
+540 v.fma.f32.rtte vreg28, vreg13, vreg10, vreg12
+548 v.and.b32 vreg10, vreg29, 0xffff0000
+550 s.mov.b32 sreg88, 0xfffffc80
+558 v.madl.i32 vreg29, c0x1, vreg6.reuse, sreg88
+560 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+568 v.reg.dchk vreg0, !vreg13, vreg0, vreg0
+570 vmem.ld.b32x2.sign vreg[12:13], [0x0 + vreg30 * 0x8] @sreg[10:11]
+578 s.mov.b32 sreg89, 0x800
+580 v.madl.i32 vreg6, c0x1, vreg6, sreg89
+588 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg29 * 0x8] @sreg[10:11]
+590 s.wait vldcnt(0)
+598 v.shll.b32 vreg29, vreg10.reuse, 0x10
+5a0 v.fma.f32.rtte vreg29, vreg36.reuse, vreg29, vreg26
+5a8 v.and.b32 vreg26, vreg10, 0xffff0000
+5b0 v.fma.f32.rtte vreg30, vreg36, vreg26, vreg27
+5b8 v.shrl.b64 vreg[26:27], vreg[10:11], 0x10
+5c0 v.and.b32 vreg10, vreg26, 0xffff0000
+5c8 v.fma.f32.rtte vreg26, vreg36.reuse, vreg10, vreg28
+5d0 v.and.b32 vreg10, vreg11, 0xffff0000
+5d8 v.fma.f32.rtte vreg7, vreg36, vreg10, vreg7
+5e0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+5e8 vmem.ld.b16 vreg10, [0x824] @vreg[8:9]
+5f0 s.wait vldcnt(0)
+5f8 v.shll.b32 vreg27, vreg10, 0x10
+600 v.shll.b32 vreg10, vreg12.reuse, 0x10
+608 v.fma.f32.rtte vreg28, vreg27.reuse, vreg10, vreg29
+610 v.and.b32 vreg10, vreg12, 0xffff0000
+618 v.fma.f32.rtte vreg29, vreg27, vreg10, vreg30
+620 v.shrl.b64 vreg[10:11], vreg[12:13], 0x10
+628 v.and.b32 vreg10, vreg10, 0xffff0000
+630 v.fma.f32.rtte vreg12, vreg27.reuse, vreg10, vreg26
+638 v.and.b32 vreg10, vreg13, 0xffff0000
+640 v.fma.f32.rtte vreg7, vreg27, vreg10, vreg7
+648 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+650 vmem.ld.b16 vreg10, [0x828] @vreg[8:9]
+658 s.wait vldcnt(0)
+660 v.shll.b32 vreg13, vreg10, 0x10
+668 v.shll.b32 vreg10, vreg14.reuse, 0x10
+670 v.fma.f32.rtte vreg26, vreg13.reuse, vreg10, vreg28
+678 v.and.b32 vreg10, vreg14, 0xffff0000
+680 v.fma.f32.rtte vreg27, vreg13, vreg10, vreg29
+688 v.shrl.b64 vreg[10:11], vreg[14:15], 0x10
+690 v.and.b32 vreg10, vreg10, 0xffff0000
+698 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+6a0 v.and.b32 vreg10, vreg15, 0xffff0000
+6a8 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+6b0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+6b8 vmem.ld.b16 vreg10, [0x82c] @vreg[8:9]
+6c0 s.wait vldcnt(0)
+6c8 v.shll.b32 vreg13, vreg10, 0x10
+6d0 v.shll.b32 vreg10, vreg16.reuse, 0x10
+6d8 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg26
+6e0 v.and.b32 vreg10, vreg16, 0xffff0000
+6e8 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg27
+6f0 v.shrl.b64 vreg[10:11], vreg[16:17], 0x10
+6f8 v.and.b32 vreg10, vreg10, 0xffff0000
+700 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+708 v.and.b32 vreg10, vreg17, 0xffff0000
+710 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+718 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+720 vmem.ld.b16 vreg10, [0x830] @vreg[8:9]
+728 s.wait vldcnt(0)
+730 v.shll.b32 vreg13, vreg10, 0x10
+738 v.shll.b32 vreg10, vreg18.reuse, 0x10
+740 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg14
+748 v.and.b32 vreg10, vreg18, 0xffff0000
+750 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg15
+758 v.shrl.b64 vreg[10:11], vreg[18:19], 0x10
+760 v.and.b32 vreg10, vreg10, 0xffff0000
+768 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+770 v.and.b32 vreg10, vreg19, 0xffff0000
+778 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+780 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+788 vmem.ld.b16 vreg10, [0x834] @vreg[8:9]
+790 s.wait vldcnt(0)
+798 v.shll.b32 vreg13, vreg10, 0x10
+7a0 v.shll.b32 vreg10, vreg20.reuse, 0x10
+7a8 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg14
+7b0 v.and.b32 vreg10, vreg20, 0xffff0000
+7b8 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg15
+7c0 v.shrl.b64 vreg[10:11], vreg[20:21], 0x10
+7c8 v.and.b32 vreg10, vreg10, 0xffff0000
+7d0 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+7d8 v.and.b32 vreg10, vreg21, 0xffff0000
+7e0 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+7e8 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+7f0 vmem.ld.b16 vreg10, [0x838] @vreg[8:9]
+7f8 s.wait vldcnt(0)
+800 v.shll.b32 vreg13, vreg10, 0x10
+808 v.shll.b32 vreg10, vreg22.reuse, 0x10
+810 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg14
+818 v.and.b32 vreg10, vreg22, 0xffff0000
+820 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg15
+828 v.shrl.b64 vreg[10:11], vreg[22:23], 0x10
+830 v.and.b32 vreg11, vreg24, 0xffff0000
+838 v.and.b32 vreg10, vreg10, 0xffff0000
+840 v.fma.f32.rtte vreg16, vreg13.reuse, vreg10, vreg12
+848 v.and.b32 vreg10, vreg23, 0xffff0000
+850 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+858 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+860 vmem.ld.b16 vreg10, [0x83c] @vreg[8:9]
+868 v.shrl.b64 vreg[12:13], vreg[24:25], 0x10
+870 v.and.b32 vreg13, vreg25, 0xffff0000
+878 v.and.b32 vreg12, vreg12, 0xffff0000
+880 s.wait vldcnt(0)
+888 v.shll.b32 vreg17, vreg10, 0x10
+890 v.shll.b32 vreg10, vreg24, 0x10
+898 v.fma.f32.rtte vreg13, vreg17.reuse, vreg13, vreg7
+8a0 v.mov.b32 vreg7, 0x2000
+8a8 v.fma.f32.rtte vreg10, vreg17.reuse, vreg10, vreg14
+8b0 v.fma.f32.rtte vreg11, vreg17.reuse, vreg11, vreg15
+8b8 v.fma.f32.rtte vreg12, vreg17, vreg12, vreg16
+8c0 v.madw.i64.i32 vreg[8:9], c0x1, vreg7, vreg[8:9]
+8c8 s.cbr.nz sreg2, 0xffefa <BB47_1>
+8d0 vmem.st.b32x4 vreg[10:13], [0x0] @vreg[4:5]
+8d8 v.mul.f32 vreg6, vreg11, vreg11
+8e0 v.mul.f32 vreg7, vreg13, vreg13
+8e8 v.fma.f32.rtte vreg6, vreg10, vreg10, vreg6
+8f0 v.fma.f32.rtte vreg7, vreg12, vreg12, vreg7
+8f8 v.add.f32 vreg6, vreg6, vreg7
+900 s.nop
+908 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x10, 0x3e0
+910 v.add.f32 vreg6, vreg6, vreg7
+918 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x8, 0x3e0
+920 v.add.f32 vreg6, vreg6, vreg7
+928 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x4, 0x3e0
+930 v.add.f32 vreg6, vreg6, vreg7
+938 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x2, 0x3e0
+940 v.add.f32 vreg6, vreg6, vreg7
+948 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x1, 0x3e0
+950 v.add.f32 vreg6, vreg6, vreg7
+958 v.and.b32 vreg7, vreg3, 0x1f
+960 v.cmp.eq.i32 sreg2, vreg7, 0x0
+968 s.lop.emsk sreg3, sreg2 # 0x8
+970 s.cbr.az emsk, 0x3 <BB47_4>
+978 v.shrl.b32 vreg4, vreg3, 0x3
+980 v.and.b32 vreg4, vreg4, 0xfc
+988 tsm.st.b32 vreg6, [0x0 + vreg4 * 0x1]
+990 s.or.b32 emsk, emsk, sreg3
+998 s.nop
+9a0 vmem.fence.blk
+9a8 v.cmp.lt.u32 sreg2, vreg3, 0x20
+9b0 s.wait vmem_fence_blk
+9b8 s.wait tsmcnt(0)
+9c0 s.blksyn.defer 0x0, 0x0
+9c8 s.lop.emsk sreg3, sreg2 # 0x8
+9d0 s.cbr.az emsk, 0xf <BB47_8>
+9d8 v.cmp.lt.u32 sreg2, vreg7, 0x8
+9e0 v.mov.b32 vreg4, 0x0
+9e8 s.lop.emsk sreg4, sreg2 # 0x8
+9f0 s.cbr.az emsk, 0x2 <BB47_7>
+9f8 v.reg.dchk vreg0, !vreg4, vreg0, vreg0
+a00 tsm.ld.b32 vreg4, [0x0 + vreg7 * 0x4]
+a08 s.or.b32 emsk, emsk, sreg4
+a10 s.nop
+a18 s.wait tsmcnt(0)
+a20 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x4, 0x3e0
+a28 v.add.f32 vreg4, vreg4, vreg5
+a30 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x2, 0x3e0
+a38 v.add.f32 vreg4, vreg4, vreg5
+a40 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x1, 0x3e0
+a48 v.add.f32 vreg6, vreg4, vreg5
+a50 s.or.b32 emsk, emsk, sreg3
+a58 v.cmp.eq.i32 sreg2, vreg3, 0x0
+a60 s.lop.emsk sreg3, sreg2 # 0x8
+a68 s.cbr.az emsk, 0x2 <BB47_10>
+a70 v.mov.b32 vreg3, sreg38
+a78 vmem.st.b32 vreg6, [0x0 + vreg3 * 0x4] @sreg[12:13]
+a80 s.or.b32 emsk, emsk, sreg3
+a88 simt.exit
+a90 s.nop
+a98 s.cbr 0xffffe <BB47_11>
+aa0 s.nop
+aa8 s.nop
+ab0 s.nop
+ab8 s.nop
+ac0 s.nop
+ac8 s.nop
+ad0 s.nop
+ad8 s.nop
+ae0 s.nop
+ae8 s.nop
+af0 s.nop
+af8 s.nop
+b00 s.nop
+b08 s.nop
+b10 s.nop
+b18 s.nop
+b20 s.nop
+b28 s.nop
+b30 s.nop
+@_Z10last_outerILi48ELi16EEvP6float4PK13__nv_bfloat16PK7BFGroupILi4EEPf:
+0 v.mov.alllane.b32 vreg1, 0x0
+8 v.mov.alllane.b32 vreg2, 0x0
+10 v.tid.init vreg3, sreg[36:37]
+18 s.shll.b32 sreg2, sreg38, 0x8
+20 v.and.b32 vreg3, vreg3, 0xfff
+28 s.mov.b32 sreg3, 0xfffffff0
+30 v.madl.i32 vreg7, c0x1, vreg3, sreg2
+38 v.shra.i32 vreg4, vreg7, 0x1f
+40 v.shrl.b32 vreg4, vreg4, 0x19
+48 vmem.ld.b32x4.sign vreg[10:13], [0x0 + vreg7 * 0x10] @sreg[6:7]
+50 v.madl.i32 vreg6, c0x1, vreg7, vreg4
+58 v.mov.b32 vreg4, 0x10
+60 v.and.b32 vreg8, vreg6.reuse, 0xffffff80
+68 v.shra.i32 vreg9, vreg6, 0x7
+70 v.madl.i32 vreg6, c0x1, vreg7, !vreg8
+78 v.mov.b32 vreg8, 0x2
+80 v.madw.i64.i32 vreg[4:5], vreg7, vreg4, sreg[6:7]
+88 s.mov.b32 sreg58, 0x780
+90 v.madl.i32 vreg6, c0x1, vreg6, sreg58
+98 v.madw.i64.i32 vreg[8:9], vreg9, vreg8, sreg[8:9]
+a0 vmem.ld.b32x2.sign vreg[44:45], [0x0 + vreg6 * 0x8] @sreg[10:11]
+a8 s.mov.b32 sreg58, 0xfffff880
+b0 v.madl.i32 vreg7, c0x1, vreg6.reuse, sreg58
+b8 s.mov.b32 sreg59, 0xfffffc00
+c0 v.madl.i32 vreg46, c0x1, vreg6.reuse, sreg59
+c8 s.mov.b32 sreg60, 0xfffff900
+d0 v.madl.i32 vreg32, c0x1, vreg6.reuse, sreg60
+d8 s.mov.b32 sreg61, 0xfffffc80
+e0 v.madl.i32 vreg47, c0x1, vreg6.reuse, sreg61
+e8 s.mov.b32 sreg62, 0xfffff980
+f0 v.madl.i32 vreg34, c0x1, vreg6.reuse, sreg62
+f8 vmem.ld.b32x2.sign vreg[14:15], [0x0 + vreg7 * 0x8] @sreg[10:11]
+100 s.mov.b32 sreg63, 0xfffffa00
+108 v.madl.i32 vreg36, c0x1, vreg6.reuse, sreg63
+110 s.mov.b32 sreg72, 0xfffffa80
+118 v.madl.i32 vreg38, c0x1, vreg6.reuse, sreg72
+120 vmem.ld.b32x2.sign vreg[28:29], [0x0 + vreg46 * 0x8] @sreg[10:11]
+128 s.mov.b32 sreg73, 0xfffffb00
+130 v.madl.i32 vreg40, c0x1, vreg6.reuse, sreg73
+138 s.mov.b32 sreg74, 0xfffffb80
+140 v.madl.i32 vreg42, c0x1, vreg6.reuse, sreg74
+148 vmem.ld.b32x2.sign vreg[30:31], [0x0 + vreg47 * 0x8] @sreg[10:11]
+150 s.mov.b32 sreg75, 0xfffffd80
+158 v.madl.i32 vreg48, c0x1, vreg6.reuse, sreg75
+160 s.mov.b32 sreg76, 0xfffffe00
+168 v.madl.i32 vreg49, c0x1, vreg6.reuse, sreg76
+170 vmem.ld.b32x2.sign vreg[16:17], [0x0 + vreg32 * 0x8] @sreg[10:11]
+178 s.mov.b32 sreg77, 0xfffffe80
+180 v.madl.i32 vreg50, c0x1, vreg6.reuse, sreg77
+188 s.mov.b32 sreg78, 0xffffff00
+190 v.madl.i32 vreg51, c0x1, vreg6.reuse, sreg78
+198 vmem.ld.b32x2.sign vreg[18:19], [0x0 + vreg34 * 0x8] @sreg[10:11]
+1a0 s.mov.b32 sreg79, 0xffffff80
+1a8 v.madl.i32 vreg52, c0x1, vreg6.reuse, sreg79
+1b0 s.add.i32 sreg3, sreg3, 0x10
+1b8 vmem.ld.b32x2.sign vreg[20:21], [0x0 + vreg36 * 0x8] @sreg[10:11]
+1c0 s.mov.b32 sreg88, 0xfffffd00
+1c8 v.madl.i32 vreg7, c0x1, vreg6.reuse, sreg88
+1d0 s.mov.b32 sreg89, 0x800
+1d8 v.madl.i32 vreg6, c0x1, vreg6, sreg89
+1e0 vmem.ld.b32x2.sign vreg[22:23], [0x0 + vreg38 * 0x8] @sreg[10:11]
+1e8 s.cmp.lt.u32 sreg2, sreg3, 0x20
+1f0 vmem.ld.b16 vreg46, [0x0] @vreg[8:9]
+1f8 vmem.ld.b32x2.sign vreg[24:25], [0x0 + vreg40 * 0x8] @sreg[10:11]
+200 vmem.ld.b32x2.sign vreg[32:33], [0x0 + vreg7 * 0x8] @sreg[10:11]
+208 vmem.ld.b32x2.sign vreg[26:27], [0x0 + vreg42 * 0x8] @sreg[10:11]
+210 vmem.ld.b32x2.sign vreg[34:35], [0x0 + vreg48 * 0x8] @sreg[10:11]
+218 vmem.ld.b32x2.sign vreg[36:37], [0x0 + vreg49 * 0x8] @sreg[10:11]
+220 vmem.ld.b32x2.sign vreg[38:39], [0x0 + vreg50 * 0x8] @sreg[10:11]
+228 vmem.ld.b32x2.sign vreg[40:41], [0x0 + vreg51 * 0x8] @sreg[10:11]
+230 vmem.ld.b32x2.sign vreg[42:43], [0x0 + vreg52 * 0x8] @sreg[10:11]
+238 s.wait vldcnt(15)
+240 v.shll.b32 vreg47, vreg14.reuse, 0x10
+248 v.and.b32 vreg7, vreg14, 0xffff0000
+250 s.wait vldcnt(8)
+258 v.shll.b32 vreg46, vreg46, 0x10
+260 v.fma.f32.rtte vreg47, vreg46.reuse, vreg47, vreg10
+268 v.fma.f32.rtte vreg7, vreg46, vreg7, vreg11
+270 v.shrl.b64 vreg[10:11], vreg[14:15], 0x10
+278 v.and.b32 vreg10, vreg10, 0xffff0000
+280 v.fma.f32.rtte vreg12, vreg46.reuse, vreg10, vreg12
+288 v.and.b32 vreg10, vreg15, 0xffff0000
+290 v.fma.f32.rtte vreg13, vreg46, vreg10, vreg13
+298 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+2a0 vmem.ld.b16 vreg10, [0x200] @vreg[8:9]
+2a8 s.wait vldcnt(0)
+2b0 v.shll.b32 vreg14, vreg10, 0x10
+2b8 v.shll.b32 vreg10, vreg16.reuse, 0x10
+2c0 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg47
+2c8 v.and.b32 vreg10, vreg16, 0xffff0000
+2d0 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+2d8 v.shrl.b64 vreg[10:11], vreg[16:17], 0x10
+2e0 v.and.b32 vreg10, vreg10, 0xffff0000
+2e8 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+2f0 v.and.b32 vreg10, vreg17, 0xffff0000
+2f8 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+300 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+308 vmem.ld.b16 vreg10, [0x400] @vreg[8:9]
+310 s.wait vldcnt(0)
+318 v.shll.b32 vreg14, vreg10, 0x10
+320 v.shll.b32 vreg10, vreg18.reuse, 0x10
+328 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+330 v.and.b32 vreg10, vreg18, 0xffff0000
+338 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+340 v.shrl.b64 vreg[10:11], vreg[18:19], 0x10
+348 v.and.b32 vreg10, vreg10, 0xffff0000
+350 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+358 v.and.b32 vreg10, vreg19, 0xffff0000
+360 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+368 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+370 vmem.ld.b16 vreg10, [0x600] @vreg[8:9]
+378 s.wait vldcnt(0)
+380 v.shll.b32 vreg14, vreg10, 0x10
+388 v.shll.b32 vreg10, vreg20.reuse, 0x10
+390 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+398 v.and.b32 vreg10, vreg20, 0xffff0000
+3a0 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+3a8 v.shrl.b64 vreg[10:11], vreg[20:21], 0x10
+3b0 v.and.b32 vreg10, vreg10, 0xffff0000
+3b8 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+3c0 v.and.b32 vreg10, vreg21, 0xffff0000
+3c8 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+3d0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+3d8 vmem.ld.b16 vreg10, [0x810] @vreg[8:9]
+3e0 s.wait vldcnt(0)
+3e8 v.shll.b32 vreg14, vreg10, 0x10
+3f0 v.shll.b32 vreg10, vreg22.reuse, 0x10
+3f8 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+400 v.and.b32 vreg10, vreg22, 0xffff0000
+408 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+410 v.shrl.b64 vreg[10:11], vreg[22:23], 0x10
+418 v.and.b32 vreg10, vreg10, 0xffff0000
+420 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+428 v.and.b32 vreg10, vreg23, 0xffff0000
+430 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+438 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+440 vmem.ld.b16 vreg10, [0x814] @vreg[8:9]
+448 s.wait vldcnt(0)
+450 v.shll.b32 vreg14, vreg10, 0x10
+458 v.shll.b32 vreg10, vreg24.reuse, 0x10
+460 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+468 v.and.b32 vreg10, vreg24, 0xffff0000
+470 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+478 v.shrl.b64 vreg[10:11], vreg[24:25], 0x10
+480 v.and.b32 vreg10, vreg10, 0xffff0000
+488 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+490 v.and.b32 vreg10, vreg25, 0xffff0000
+498 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+4a0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+4a8 vmem.ld.b16 vreg10, [0x818] @vreg[8:9]
+4b0 s.wait vldcnt(0)
+4b8 v.shll.b32 vreg14, vreg10, 0x10
+4c0 v.shll.b32 vreg10, vreg26.reuse, 0x10
+4c8 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+4d0 v.and.b32 vreg10, vreg26, 0xffff0000
+4d8 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+4e0 v.shrl.b64 vreg[10:11], vreg[26:27], 0x10
+4e8 v.and.b32 vreg10, vreg10, 0xffff0000
+4f0 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+4f8 v.and.b32 vreg10, vreg27, 0xffff0000
+500 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+508 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+510 vmem.ld.b16 vreg10, [0x81c] @vreg[8:9]
+518 s.wait vldcnt(0)
+520 v.shll.b32 vreg14, vreg10, 0x10
+528 v.shll.b32 vreg10, vreg28.reuse, 0x10
+530 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+538 v.and.b32 vreg10, vreg28, 0xffff0000
+540 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+548 v.shrl.b64 vreg[10:11], vreg[28:29], 0x10
+550 v.and.b32 vreg10, vreg10, 0xffff0000
+558 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+560 v.and.b32 vreg10, vreg29, 0xffff0000
+568 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+570 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+578 vmem.ld.b16 vreg10, [0x820] @vreg[8:9]
+580 s.wait vldcnt(0)
+588 v.shll.b32 vreg14, vreg10, 0x10
+590 v.shll.b32 vreg10, vreg30.reuse, 0x10
+598 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+5a0 v.and.b32 vreg10, vreg30, 0xffff0000
+5a8 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+5b0 v.shrl.b64 vreg[10:11], vreg[30:31], 0x10
+5b8 v.and.b32 vreg10, vreg10, 0xffff0000
+5c0 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+5c8 v.and.b32 vreg10, vreg31, 0xffff0000
+5d0 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+5d8 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+5e0 vmem.ld.b16 vreg10, [0x824] @vreg[8:9]
+5e8 s.wait vldcnt(0)
+5f0 v.shll.b32 vreg14, vreg10, 0x10
+5f8 v.shll.b32 vreg10, vreg32.reuse, 0x10
+600 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+608 v.and.b32 vreg10, vreg32, 0xffff0000
+610 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+618 v.shrl.b64 vreg[10:11], vreg[32:33], 0x10
+620 v.and.b32 vreg10, vreg10, 0xffff0000
+628 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+630 v.and.b32 vreg10, vreg33, 0xffff0000
+638 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+640 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+648 vmem.ld.b16 vreg10, [0x828] @vreg[8:9]
+650 s.wait vldcnt(0)
+658 v.shll.b32 vreg14, vreg10, 0x10
+660 v.shll.b32 vreg10, vreg34.reuse, 0x10
+668 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+670 v.and.b32 vreg10, vreg34, 0xffff0000
+678 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+680 v.shrl.b64 vreg[10:11], vreg[34:35], 0x10
+688 v.and.b32 vreg10, vreg10, 0xffff0000
+690 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+698 v.and.b32 vreg10, vreg35, 0xffff0000
+6a0 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+6a8 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+6b0 vmem.ld.b16 vreg10, [0x82c] @vreg[8:9]
+6b8 s.wait vldcnt(0)
+6c0 v.shll.b32 vreg14, vreg10, 0x10
+6c8 v.shll.b32 vreg10, vreg36.reuse, 0x10
+6d0 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+6d8 v.and.b32 vreg10, vreg36, 0xffff0000
+6e0 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+6e8 v.shrl.b64 vreg[10:11], vreg[36:37], 0x10
+6f0 v.and.b32 vreg10, vreg10, 0xffff0000
+6f8 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+700 v.and.b32 vreg10, vreg37, 0xffff0000
+708 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+710 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+718 vmem.ld.b16 vreg10, [0x830] @vreg[8:9]
+720 s.wait vldcnt(0)
+728 v.shll.b32 vreg14, vreg10, 0x10
+730 v.shll.b32 vreg10, vreg38.reuse, 0x10
+738 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+740 v.and.b32 vreg10, vreg38, 0xffff0000
+748 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+750 v.shrl.b64 vreg[10:11], vreg[38:39], 0x10
+758 v.and.b32 vreg10, vreg10, 0xffff0000
+760 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+768 v.and.b32 vreg10, vreg39, 0xffff0000
+770 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+778 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+780 vmem.ld.b16 vreg10, [0x834] @vreg[8:9]
+788 s.wait vldcnt(0)
+790 v.shll.b32 vreg14, vreg10, 0x10
+798 v.shll.b32 vreg10, vreg40.reuse, 0x10
+7a0 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+7a8 v.and.b32 vreg10, vreg40, 0xffff0000
+7b0 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+7b8 v.shrl.b64 vreg[10:11], vreg[40:41], 0x10
+7c0 v.and.b32 vreg10, vreg10, 0xffff0000
+7c8 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+7d0 v.and.b32 vreg10, vreg41, 0xffff0000
+7d8 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+7e0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+7e8 vmem.ld.b16 vreg10, [0x838] @vreg[8:9]
+7f0 s.wait vldcnt(0)
+7f8 v.shll.b32 vreg14, vreg10, 0x10
+800 v.shll.b32 vreg10, vreg42.reuse, 0x10
+808 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+810 v.and.b32 vreg10, vreg42, 0xffff0000
+818 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+820 v.shrl.b64 vreg[10:11], vreg[42:43], 0x10
+828 v.and.b32 vreg11, vreg44, 0xffff0000
+830 v.and.b32 vreg10, vreg10, 0xffff0000
+838 v.fma.f32.rtte vreg16, vreg14.reuse, vreg10, vreg12
+840 v.and.b32 vreg10, vreg43, 0xffff0000
+848 v.fma.f32.rtte vreg14, vreg14, vreg10, vreg13
+850 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+858 vmem.ld.b16 vreg10, [0x83c] @vreg[8:9]
+860 v.shrl.b64 vreg[12:13], vreg[44:45], 0x10
+868 s.wait vldcnt(0)
+870 v.shll.b32 vreg17, vreg10, 0x10
+878 v.shll.b32 vreg10, vreg44, 0x10
+880 v.fma.f32.rtte vreg11, vreg17.reuse, vreg11, vreg7
+888 v.and.b32 vreg7, vreg12, 0xffff0000
+890 v.fma.f32.rtte vreg10, vreg17.reuse, vreg10, vreg15
+898 v.fma.f32.rtte vreg12, vreg17.reuse, vreg7, vreg16
+8a0 v.and.b32 vreg7, vreg45, 0xffff0000
+8a8 v.fma.f32.rtte vreg13, vreg17, vreg7, vreg14
+8b0 v.mov.b32 vreg7, 0x2000
+8b8 v.madw.i64.i32 vreg[8:9], c0x1, vreg7, vreg[8:9]
+8c0 s.cbr.nz sreg2, 0xffefb <BB48_1>
+8c8 vmem.st.b32x4 vreg[10:13], [0x0] @vreg[4:5]
+8d0 v.mul.f32 vreg6, vreg11, vreg11
+8d8 v.mul.f32 vreg7, vreg13, vreg13
+8e0 v.fma.f32.rtte vreg6, vreg10, vreg10, vreg6
+8e8 v.fma.f32.rtte vreg7, vreg12, vreg12, vreg7
+8f0 v.add.f32 vreg6, vreg6, vreg7
+8f8 s.nop
+900 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x10, 0x3e0
+908 v.add.f32 vreg6, vreg6, vreg7
+910 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x8, 0x3e0
+918 v.add.f32 vreg6, vreg6, vreg7
+920 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x4, 0x3e0
+928 v.add.f32 vreg6, vreg6, vreg7
+930 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x2, 0x3e0
+938 v.add.f32 vreg6, vreg6, vreg7
+940 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x1, 0x3e0
+948 v.add.f32 vreg6, vreg6, vreg7
+950 v.and.b32 vreg7, vreg3, 0x1f
+958 v.cmp.eq.i32 sreg2, vreg7, 0x0
+960 s.lop.emsk sreg3, sreg2 # 0x8
+968 s.cbr.az emsk, 0x3 <BB48_4>
+970 v.shrl.b32 vreg4, vreg3, 0x3
+978 v.and.b32 vreg4, vreg4, 0xfc
+980 tsm.st.b32 vreg6, [0x0 + vreg4 * 0x1]
+988 s.or.b32 emsk, emsk, sreg3
+990 s.nop
+998 vmem.fence.blk
+9a0 v.cmp.lt.u32 sreg2, vreg3, 0x20
+9a8 s.wait vmem_fence_blk
+9b0 s.wait tsmcnt(0)
+9b8 s.blksyn.defer 0x0, 0x0
+9c0 s.lop.emsk sreg3, sreg2 # 0x8
+9c8 s.cbr.az emsk, 0xf <BB48_8>
+9d0 v.cmp.lt.u32 sreg2, vreg7, 0x8
+9d8 v.mov.b32 vreg4, 0x0
+9e0 s.lop.emsk sreg4, sreg2 # 0x8
+9e8 s.cbr.az emsk, 0x2 <BB48_7>
+9f0 v.reg.dchk vreg0, !vreg4, vreg0, vreg0
+9f8 tsm.ld.b32 vreg4, [0x0 + vreg7 * 0x4]
+a00 s.or.b32 emsk, emsk, sreg4
+a08 s.nop
+a10 s.wait tsmcnt(0)
+a18 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x4, 0x3e0
+a20 v.add.f32 vreg4, vreg4, vreg5
+a28 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x2, 0x3e0
+a30 v.add.f32 vreg4, vreg4, vreg5
+a38 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x1, 0x3e0
+a40 v.add.f32 vreg6, vreg4, vreg5
+a48 s.or.b32 emsk, emsk, sreg3
+a50 v.cmp.eq.i32 sreg2, vreg3, 0x0
+a58 s.lop.emsk sreg3, sreg2 # 0x8
+a60 s.cbr.az emsk, 0x2 <BB48_10>
+a68 v.mov.b32 vreg3, sreg38
+a70 vmem.st.b32 vreg6, [0x0 + vreg3 * 0x4] @sreg[12:13]
+a78 s.or.b32 emsk, emsk, sreg3
+a80 simt.exit
+a88 s.nop
+a90 s.cbr 0xffffe <BB48_11>
+a98 s.nop
+aa0 s.nop
+aa8 s.nop
+ab0 s.nop
+ab8 s.nop
+ac0 s.nop
+ac8 s.nop
+ad0 s.nop
+ad8 s.nop
+ae0 s.nop
+ae8 s.nop
+af0 s.nop
+af8 s.nop
+b00 s.nop
+b08 s.nop
+b10 s.nop
+b18 s.nop
+b20 s.nop
+b28 s.nop
+#replicate
+@_Z10last_outerILi48ELi1EEvP6float4PK13__nv_bfloat16PK7BFGroupILi4EEPf:
+0 v.mov.alllane.b32 vreg1, 0x0
+8 v.mov.alllane.b32 vreg2, 0x0
+10 v.tid.init vreg3, sreg[36:37]
+18 s.shll.b32 sreg2, sreg38, 0x8
+20 v.and.b32 vreg3, vreg3, 0xfff
+28 s.mov.b32 sreg3, 0xfffffff0
+30 v.madl.i32 vreg7, c0x1, vreg3, sreg2
+38 v.shra.i32 vreg4, vreg7, 0x1f
+40 v.shrl.b32 vreg4, vreg4, 0x19
+48 vmem.ld.b32x4.sign vreg[10:13], [0x0 + vreg7 * 0x10] @sreg[6:7]
+50 v.madl.i32 vreg6, c0x1, vreg7, vreg4
+58 v.mov.b32 vreg4, 0x10
+60 v.and.b32 vreg8, vreg6.reuse, 0xffffff80
+68 v.shra.i32 vreg9, vreg6, 0x7
+70 v.madl.i32 vreg6, c0x1, vreg7, !vreg8
+78 v.mov.b32 vreg8, 0x2
+80 v.madw.i64.i32 vreg[4:5], vreg7, vreg4, sreg[6:7]
+88 s.mov.b32 sreg58, 0x780
+90 v.madl.i32 vreg6, c0x1, vreg6, sreg58
+98 v.madw.i64.i32 vreg[8:9], vreg9, vreg8, sreg[8:9]
+a0 vmem.ld.b16 vreg16, [0x0] @vreg[8:9]
+a8 s.mov.b32 sreg58, 0xfffff880
+b0 v.madl.i32 vreg7, c0x1, vreg6, sreg58
+b8 s.add.i32 sreg3, sreg3, 0x10
+c0 s.cmp.lt.u32 sreg2, sreg3, 0x20
+c8 vmem.ld.b32x2.sign vreg[14:15], [0x0 + vreg7 * 0x8] @sreg[10:11]
+d0 s.wait vldcnt(1)
+d8 v.shll.b32 vreg18, vreg16, 0x10
+e0 s.wait vldcnt(0)
+e8 v.shll.b32 vreg19, vreg14.reuse, 0x10
+f0 v.and.b32 vreg20, vreg14, 0xffff0000
+f8 v.shrl.b64 vreg[16:17], vreg[14:15], 0x10
+100 v.and.b32 vreg15, vreg15, 0xffff0000
+108 v.fma.f32.rtte vreg17, vreg18.reuse, vreg20, vreg11
+110 v.and.b32 vreg14, vreg16, 0xffff0000
+118 v.fma.f32.rtte vreg16, vreg18.reuse, vreg19, vreg10
+120 v.fma.f32.rtte vreg14, vreg18.reuse, vreg14, vreg12
+128 vmem.ld.b16 vreg12, [0x200] @vreg[8:9]
+130 v.fma.f32.rtte vreg15, vreg18, vreg15, vreg13
+138 s.mov.b32 sreg59, 0xfffff900
+140 v.madl.i32 vreg18, c0x1, vreg6, sreg59
+148 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg18 * 0x8] @sreg[10:11]
+150 s.wait vldcnt(1)
+158 v.shll.b32 vreg19, vreg12, 0x10
+160 s.wait vldcnt(0)
+168 v.shll.b32 vreg7, vreg10.reuse, 0x10
+170 v.and.b32 vreg20, vreg10, 0xffff0000
+178 v.fma.f32.rtte vreg7, vreg19.reuse, vreg7, vreg16
+180 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg17
+188 s.mov.b32 sreg60, 0xfffff980
+190 v.madl.i32 vreg17, c0x1, vreg6, sreg60
+198 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+1a0 v.and.b32 vreg11, vreg11, 0xffff0000
+1a8 v.and.b32 vreg10, vreg12, 0xffff0000
+1b0 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+1b8 vmem.ld.b16 vreg12, [0x400] @vreg[8:9]
+1c0 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+1c8 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+1d0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+1d8 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg17 * 0x8] @sreg[10:11]
+1e0 s.wait vldcnt(1)
+1e8 v.shll.b32 vreg19, vreg12, 0x10
+1f0 s.wait vldcnt(0)
+1f8 v.shll.b32 vreg18, vreg10.reuse, 0x10
+200 v.and.b32 vreg20, vreg10, 0xffff0000
+208 v.fma.f32.rtte vreg7, vreg19.reuse, vreg18, vreg7
+210 s.mov.b32 sreg61, 0xfffffa00
+218 v.madl.i32 vreg18, c0x1, vreg6, sreg61
+220 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+228 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+230 v.and.b32 vreg11, vreg11, 0xffff0000
+238 v.and.b32 vreg10, vreg12, 0xffff0000
+240 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+248 vmem.ld.b16 vreg12, [0x600] @vreg[8:9]
+250 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+258 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+260 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+268 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg18 * 0x8] @sreg[10:11]
+270 s.wait vldcnt(1)
+278 v.shll.b32 vreg19, vreg12, 0x10
+280 s.wait vldcnt(0)
+288 v.shll.b32 vreg17, vreg10.reuse, 0x10
+290 v.and.b32 vreg20, vreg10, 0xffff0000
+298 v.fma.f32.rtte vreg7, vreg19.reuse, vreg17, vreg7
+2a0 s.mov.b32 sreg62, 0xfffffa80
+2a8 v.madl.i32 vreg17, c0x1, vreg6, sreg62
+2b0 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+2b8 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+2c0 v.and.b32 vreg11, vreg11, 0xffff0000
+2c8 v.and.b32 vreg10, vreg12, 0xffff0000
+2d0 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+2d8 vmem.ld.b16 vreg12, [0x810] @vreg[8:9]
+2e0 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+2e8 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+2f0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+2f8 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg17 * 0x8] @sreg[10:11]
+300 s.wait vldcnt(1)
+308 v.shll.b32 vreg19, vreg12, 0x10
+310 s.wait vldcnt(0)
+318 v.shll.b32 vreg18, vreg10.reuse, 0x10
+320 v.and.b32 vreg20, vreg10, 0xffff0000
+328 v.fma.f32.rtte vreg7, vreg19.reuse, vreg18, vreg7
+330 s.mov.b32 sreg63, 0xfffffb00
+338 v.madl.i32 vreg18, c0x1, vreg6, sreg63
+340 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+348 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+350 v.and.b32 vreg11, vreg11, 0xffff0000
+358 v.and.b32 vreg10, vreg12, 0xffff0000
+360 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+368 vmem.ld.b16 vreg12, [0x814] @vreg[8:9]
+370 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+378 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+380 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+388 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg18 * 0x8] @sreg[10:11]
+390 s.wait vldcnt(1)
+398 v.shll.b32 vreg19, vreg12, 0x10
+3a0 s.wait vldcnt(0)
+3a8 v.shll.b32 vreg17, vreg10.reuse, 0x10
+3b0 v.and.b32 vreg20, vreg10, 0xffff0000
+3b8 v.fma.f32.rtte vreg7, vreg19.reuse, vreg17, vreg7
+3c0 s.mov.b32 sreg72, 0xfffffb80
+3c8 v.madl.i32 vreg17, c0x1, vreg6, sreg72
+3d0 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+3d8 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+3e0 v.and.b32 vreg11, vreg11, 0xffff0000
+3e8 v.and.b32 vreg10, vreg12, 0xffff0000
+3f0 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+3f8 vmem.ld.b16 vreg12, [0x818] @vreg[8:9]
+400 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+408 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+410 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+418 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg17 * 0x8] @sreg[10:11]
+420 s.wait vldcnt(1)
+428 v.shll.b32 vreg19, vreg12, 0x10
+430 s.wait vldcnt(0)
+438 v.shll.b32 vreg18, vreg10.reuse, 0x10
+440 v.and.b32 vreg20, vreg10, 0xffff0000
+448 v.fma.f32.rtte vreg7, vreg19.reuse, vreg18, vreg7
+450 s.mov.b32 sreg73, 0xfffffc00
+458 v.madl.i32 vreg18, c0x1, vreg6, sreg73
+460 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+468 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+470 v.and.b32 vreg11, vreg11, 0xffff0000
+478 v.and.b32 vreg10, vreg12, 0xffff0000
+480 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+488 vmem.ld.b16 vreg12, [0x81c] @vreg[8:9]
+490 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+498 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+4a0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+4a8 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg18 * 0x8] @sreg[10:11]
+4b0 s.wait vldcnt(1)
+4b8 v.shll.b32 vreg19, vreg12, 0x10
+4c0 s.wait vldcnt(0)
+4c8 v.shll.b32 vreg17, vreg10.reuse, 0x10
+4d0 v.and.b32 vreg20, vreg10, 0xffff0000
+4d8 v.fma.f32.rtte vreg7, vreg19.reuse, vreg17, vreg7
+4e0 s.mov.b32 sreg74, 0xfffffc80
+4e8 v.madl.i32 vreg17, c0x1, vreg6, sreg74
+4f0 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+4f8 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+500 v.and.b32 vreg11, vreg11, 0xffff0000
+508 v.and.b32 vreg10, vreg12, 0xffff0000
+510 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+518 vmem.ld.b16 vreg12, [0x820] @vreg[8:9]
+520 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+528 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+530 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+538 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg17 * 0x8] @sreg[10:11]
+540 s.wait vldcnt(1)
+548 v.shll.b32 vreg19, vreg12, 0x10
+550 s.wait vldcnt(0)
+558 v.shll.b32 vreg18, vreg10.reuse, 0x10
+560 v.and.b32 vreg20, vreg10, 0xffff0000
+568 v.fma.f32.rtte vreg7, vreg19.reuse, vreg18, vreg7
+570 s.mov.b32 sreg75, 0xfffffd00
+578 v.madl.i32 vreg18, c0x1, vreg6, sreg75
+580 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+588 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+590 v.and.b32 vreg11, vreg11, 0xffff0000
+598 v.and.b32 vreg10, vreg12, 0xffff0000
+5a0 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+5a8 vmem.ld.b16 vreg12, [0x824] @vreg[8:9]
+5b0 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+5b8 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+5c0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+5c8 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg18 * 0x8] @sreg[10:11]
+5d0 s.wait vldcnt(1)
+5d8 v.shll.b32 vreg19, vreg12, 0x10
+5e0 s.wait vldcnt(0)
+5e8 v.shll.b32 vreg17, vreg10.reuse, 0x10
+5f0 v.and.b32 vreg20, vreg10, 0xffff0000
+5f8 v.fma.f32.rtte vreg7, vreg19.reuse, vreg17, vreg7
+600 s.mov.b32 sreg76, 0xfffffd80
+608 v.madl.i32 vreg17, c0x1, vreg6, sreg76
+610 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+618 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+620 v.and.b32 vreg11, vreg11, 0xffff0000
+628 v.and.b32 vreg10, vreg12, 0xffff0000
+630 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+638 vmem.ld.b16 vreg12, [0x828] @vreg[8:9]
+640 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+648 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+650 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+658 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg17 * 0x8] @sreg[10:11]
+660 s.wait vldcnt(1)
+668 v.shll.b32 vreg19, vreg12, 0x10
+670 s.wait vldcnt(0)
+678 v.shll.b32 vreg18, vreg10.reuse, 0x10
+680 v.and.b32 vreg20, vreg10, 0xffff0000
+688 v.fma.f32.rtte vreg7, vreg19.reuse, vreg18, vreg7
+690 s.mov.b32 sreg77, 0xfffffe00
+698 v.madl.i32 vreg18, c0x1, vreg6, sreg77
+6a0 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+6a8 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+6b0 v.and.b32 vreg11, vreg11, 0xffff0000
+6b8 v.and.b32 vreg10, vreg12, 0xffff0000
+6c0 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+6c8 vmem.ld.b16 vreg12, [0x82c] @vreg[8:9]
+6d0 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+6d8 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+6e0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+6e8 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg18 * 0x8] @sreg[10:11]
+6f0 s.wait vldcnt(1)
+6f8 v.shll.b32 vreg19, vreg12, 0x10
+700 s.wait vldcnt(0)
+708 v.shll.b32 vreg17, vreg10.reuse, 0x10
+710 v.and.b32 vreg20, vreg10, 0xffff0000
+718 v.fma.f32.rtte vreg7, vreg19.reuse, vreg17, vreg7
+720 s.mov.b32 sreg78, 0xfffffe80
+728 v.madl.i32 vreg17, c0x1, vreg6, sreg78
+730 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+738 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+740 v.and.b32 vreg11, vreg11, 0xffff0000
+748 v.and.b32 vreg10, vreg12, 0xffff0000
+750 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+758 vmem.ld.b16 vreg12, [0x830] @vreg[8:9]
+760 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+768 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+770 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+778 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg17 * 0x8] @sreg[10:11]
+780 s.wait vldcnt(1)
+788 v.shll.b32 vreg19, vreg12, 0x10
+790 s.wait vldcnt(0)
+798 v.shll.b32 vreg18, vreg10.reuse, 0x10
+7a0 v.and.b32 vreg20, vreg10, 0xffff0000
+7a8 v.fma.f32.rtte vreg7, vreg19.reuse, vreg18, vreg7
+7b0 s.mov.b32 sreg79, 0xffffff00
+7b8 v.madl.i32 vreg18, c0x1, vreg6, sreg79
+7c0 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+7c8 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+7d0 v.and.b32 vreg11, vreg11, 0xffff0000
+7d8 v.and.b32 vreg10, vreg12, 0xffff0000
+7e0 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+7e8 vmem.ld.b16 vreg12, [0x834] @vreg[8:9]
+7f0 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+7f8 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+800 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+808 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg18 * 0x8] @sreg[10:11]
+810 s.wait vldcnt(1)
+818 v.shll.b32 vreg19, vreg12, 0x10
+820 s.wait vldcnt(0)
+828 v.shll.b32 vreg17, vreg10.reuse, 0x10
+830 v.and.b32 vreg20, vreg10, 0xffff0000
+838 v.fma.f32.rtte vreg7, vreg19.reuse, vreg17, vreg7
+840 s.mov.b32 sreg88, 0xffffff80
+848 v.madl.i32 vreg17, c0x1, vreg6, sreg88
+850 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+858 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+860 v.and.b32 vreg11, vreg11, 0xffff0000
+868 v.and.b32 vreg10, vreg12, 0xffff0000
+870 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+878 vmem.ld.b16 vreg12, [0x838] @vreg[8:9]
+880 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+888 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+890 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+898 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg17 * 0x8] @sreg[10:11]
+8a0 s.wait vldcnt(1)
+8a8 v.shll.b32 vreg19, vreg12, 0x10
+8b0 s.wait vldcnt(0)
+8b8 v.shll.b32 vreg18, vreg10.reuse, 0x10
+8c0 v.and.b32 vreg20, vreg10, 0xffff0000
+8c8 v.fma.f32.rtte vreg7, vreg19.reuse, vreg18, vreg7
+8d0 v.fma.f32.rtte vreg16, vreg19, vreg20, vreg16
+8d8 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+8e0 v.and.b32 vreg11, vreg11, 0xffff0000
+8e8 v.and.b32 vreg10, vreg12, 0xffff0000
+8f0 v.reg.dchk vreg0, !vreg12, vreg0, vreg0
+8f8 vmem.ld.b16 vreg12, [0x83c] @vreg[8:9]
+900 v.fma.f32.rtte vreg14, vreg19.reuse, vreg10, vreg14
+908 v.fma.f32.rtte vreg15, vreg19, vreg11, vreg15
+910 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+918 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg6 * 0x8] @sreg[10:11]
+920 s.mov.b32 sreg89, 0x800
+928 v.madl.i32 vreg6, c0x1, vreg6, sreg89
+930 s.wait vldcnt(1)
+938 v.shll.b32 vreg18, vreg12, 0x10
+940 s.wait vldcnt(0)
+948 v.shll.b32 vreg19, vreg10.reuse, 0x10
+950 v.and.b32 vreg17, vreg10, 0xffff0000
+958 v.shrl.b64 vreg[12:13], vreg[10:11], 0x10
+960 v.and.b32 vreg13, vreg11, 0xffff0000
+968 v.fma.f32.rtte vreg10, vreg18, vreg19, vreg7
+970 v.and.b32 vreg12, vreg12, 0xffff0000
+978 v.mov.b32 vreg7, 0x2000
+980 v.fma.f32.rtte vreg11, vreg18.reuse, vreg17, vreg16
+988 v.fma.f32.rtte vreg12, vreg18.reuse, vreg12, vreg14
+990 v.fma.f32.rtte vreg13, vreg18, vreg13, vreg15
+998 v.madw.i64.i32 vreg[8:9], c0x1, vreg7, vreg[8:9]
+9a0 s.cbr.nz sreg2, 0xffedf <BB45_1>
+9a8 vmem.st.b32x4 vreg[10:13], [0x0] @vreg[4:5]
+9b0 v.mul.f32 vreg6, vreg11, vreg11
+9b8 v.mul.f32 vreg7, vreg13, vreg13
+9c0 v.fma.f32.rtte vreg6, vreg10, vreg10, vreg6
+9c8 v.fma.f32.rtte vreg7, vreg12, vreg12, vreg7
+9d0 v.add.f32 vreg6, vreg6, vreg7
+9d8 s.nop
+9e0 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x10, 0x3e0
+9e8 v.add.f32 vreg6, vreg6, vreg7
+9f0 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x8, 0x3e0
+9f8 v.add.f32 vreg6, vreg6, vreg7
+a00 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x4, 0x3e0
+a08 v.add.f32 vreg6, vreg6, vreg7
+a10 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x2, 0x3e0
+a18 v.add.f32 vreg6, vreg6, vreg7
+a20 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x1, 0x3e0
+a28 v.add.f32 vreg6, vreg6, vreg7
+a30 v.and.b32 vreg7, vreg3, 0x1f
+a38 v.cmp.eq.i32 sreg2, vreg7, 0x0
+a40 s.lop.emsk sreg3, sreg2 # 0x8
+a48 s.cbr.az emsk, 0x3 <BB45_4>
+a50 v.shrl.b32 vreg4, vreg3, 0x3
+a58 v.and.b32 vreg4, vreg4, 0xfc
+a60 tsm.st.b32 vreg6, [0x0 + vreg4 * 0x1]
+a68 s.or.b32 emsk, emsk, sreg3
+a70 s.nop
+a78 vmem.fence.blk
+a80 v.cmp.lt.u32 sreg2, vreg3, 0x20
+a88 s.wait vmem_fence_blk
+a90 s.wait tsmcnt(0)
+a98 s.blksyn.defer 0x0, 0x0
+aa0 s.lop.emsk sreg3, sreg2 # 0x8
+aa8 s.cbr.az emsk, 0xf <BB45_8>
+ab0 v.cmp.lt.u32 sreg2, vreg7, 0x8
+ab8 v.mov.b32 vreg4, 0x0
+ac0 s.lop.emsk sreg4, sreg2 # 0x8
+ac8 s.cbr.az emsk, 0x2 <BB45_7>
+ad0 v.reg.dchk vreg0, !vreg4, vreg0, vreg0
+ad8 tsm.ld.b32 vreg4, [0x0 + vreg7 * 0x4]
+ae0 s.or.b32 emsk, emsk, sreg4
+ae8 s.nop
+af0 s.wait tsmcnt(0)
+af8 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x4, 0x3e0
+b00 v.add.f32 vreg4, vreg4, vreg5
+b08 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x2, 0x3e0
+b10 v.add.f32 vreg4, vreg4, vreg5
+b18 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x1, 0x3e0
+b20 v.add.f32 vreg6, vreg4, vreg5
+b28 s.or.b32 emsk, emsk, sreg3
+b30 v.cmp.eq.i32 sreg2, vreg3, 0x0
+b38 s.lop.emsk sreg3, sreg2 # 0x8
+b40 s.cbr.az emsk, 0x2 <BB45_10>
+b48 v.mov.b32 vreg3, sreg38
+b50 vmem.st.b32 vreg6, [0x0 + vreg3 * 0x4] @sreg[12:13]
+b58 s.or.b32 emsk, emsk, sreg3
+b60 simt.exit
+b68 s.nop
+b70 s.cbr 0xffffe <BB45_11>
+b78 s.nop
+b80 s.nop
+b88 s.nop
+b90 s.nop
+b98 s.nop
+ba0 s.nop
+ba8 s.nop
+bb0 s.nop
+bb8 s.nop
+bc0 s.nop
+bc8 s.nop
+bd0 s.nop
+bd8 s.nop
+be0 s.nop
+be8 s.nop
+bf0 s.nop
+bf8 s.nop
+c00 s.nop
+c08 s.nop
+@_Z10last_outerILi48ELi4EEvP6float4PK13__nv_bfloat16PK7BFGroupILi4EEPf:
+0 v.mov.alllane.b32 vreg1, 0x0
+8 v.mov.alllane.b32 vreg2, 0x0
+10 v.tid.init vreg3, sreg[36:37]
+18 s.shll.b32 sreg2, sreg38, 0x8
+20 v.and.b32 vreg3, vreg3, 0xfff
+28 s.mov.b32 sreg3, 0xfffffff0
+30 v.madl.i32 vreg7, c0x1, vreg3, sreg2
+38 v.shra.i32 vreg4, vreg7, 0x1f
+40 v.shrl.b32 vreg4, vreg4, 0x19
+48 vmem.ld.b32x4.sign vreg[10:13], [0x0 + vreg7 * 0x10] @sreg[6:7]
+50 v.madl.i32 vreg6, c0x1, vreg7, vreg4
+58 v.mov.b32 vreg4, 0x10
+60 v.and.b32 vreg8, vreg6.reuse, 0xffffff80
+68 v.shra.i32 vreg9, vreg6, 0x7
+70 v.madl.i32 vreg6, c0x1, vreg7, !vreg8
+78 v.mov.b32 vreg8, 0x2
+80 v.madw.i64.i32 vreg[4:5], vreg7, vreg4, sreg[6:7]
+88 s.mov.b32 sreg58, 0x780
+90 v.madl.i32 vreg6, c0x1, vreg6, sreg58
+98 v.madw.i64.i32 vreg[8:9], vreg9, vreg8, sreg[8:9]
+a0 vmem.ld.b16 vreg25, [0x0] @vreg[8:9]
+a8 s.mov.b32 sreg58, 0xfffff880
+b0 v.madl.i32 vreg7, c0x1, vreg6.reuse, sreg58
+b8 s.mov.b32 sreg59, 0xfffff900
+c0 v.madl.i32 vreg22, c0x1, vreg6.reuse, sreg59
+c8 s.mov.b32 sreg60, 0xfffff980
+d0 v.madl.i32 vreg23, c0x1, vreg6.reuse, sreg60
+d8 s.mov.b32 sreg61, 0xfffffa00
+e0 v.madl.i32 vreg24, c0x1, vreg6.reuse, sreg61
+e8 s.add.i32 sreg3, sreg3, 0x10
+f0 vmem.ld.b32x2.sign vreg[14:15], [0x0 + vreg7 * 0x8] @sreg[10:11]
+f8 s.cmp.lt.u32 sreg2, sreg3, 0x20
+100 vmem.ld.b32x2.sign vreg[16:17], [0x0 + vreg22 * 0x8] @sreg[10:11]
+108 vmem.ld.b32x2.sign vreg[18:19], [0x0 + vreg23 * 0x8] @sreg[10:11]
+110 vmem.ld.b32x2.sign vreg[20:21], [0x0 + vreg24 * 0x8] @sreg[10:11]
+118 s.mov.b32 sreg62, 0xfffffb00
+120 v.madl.i32 vreg22, c0x1, vreg6.reuse, sreg62
+128 s.mov.b32 sreg63, 0xfffffb80
+130 v.madl.i32 vreg23, c0x1, vreg6.reuse, sreg63
+138 s.mov.b32 sreg72, 0xfffffc00
+140 v.madl.i32 vreg24, c0x1, vreg6, sreg72
+148 s.wait vldcnt(4)
+150 v.shll.b32 vreg25, vreg25, 0x10
+158 s.wait vldcnt(3)
+160 v.shll.b32 vreg26, vreg14, 0x10
+168 v.and.b32 vreg7, vreg15, 0xffff0000
+170 v.fma.f32.rtte vreg26, vreg25.reuse, vreg26, vreg10
+178 v.and.b32 vreg10, vreg14, 0xffff0000
+180 v.fma.f32.rtte vreg7, vreg25.reuse, vreg7, vreg13
+188 v.fma.f32.rtte vreg27, vreg25, vreg10, vreg11
+190 v.shrl.b64 vreg[10:11], vreg[14:15], 0x10
+198 v.and.b32 vreg10, vreg10, 0xffff0000
+1a0 v.fma.f32.rtte vreg12, vreg25, vreg10, vreg12
+1a8 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+1b0 vmem.ld.b16 vreg10, [0x200] @vreg[8:9]
+1b8 vmem.ld.b16 vreg25, [0x810] @vreg[8:9]
+1c0 s.wait vldcnt(1)
+1c8 v.shll.b32 vreg13, vreg10, 0x10
+1d0 v.shll.b32 vreg10, vreg16.reuse, 0x10
+1d8 v.fma.f32.rtte vreg14, vreg13, vreg10, vreg26
+1e0 v.and.b32 vreg10, vreg16, 0xffff0000
+1e8 s.wait vldcnt(0)
+1f0 v.shll.b32 vreg25, vreg25, 0x10
+1f8 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg27
+200 v.shrl.b64 vreg[10:11], vreg[16:17], 0x10
+208 v.and.b32 vreg10, vreg10, 0xffff0000
+210 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+218 v.and.b32 vreg10, vreg17, 0xffff0000
+220 vmem.ld.b32x2.sign vreg[16:17], [0x0 + vreg24 * 0x8] @sreg[10:11]
+228 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+230 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+238 vmem.ld.b16 vreg10, [0x400] @vreg[8:9]
+240 s.mov.b32 sreg73, 0xfffffe00
+248 v.madl.i32 vreg24, c0x1, vreg6, sreg73
+250 s.wait vldcnt(0)
+258 v.shll.b32 vreg13, vreg10, 0x10
+260 v.shll.b32 vreg10, vreg18.reuse, 0x10
+268 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg14
+270 v.and.b32 vreg10, vreg18, 0xffff0000
+278 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg15
+280 v.shrl.b64 vreg[10:11], vreg[18:19], 0x10
+288 v.and.b32 vreg10, vreg10, 0xffff0000
+290 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+298 v.and.b32 vreg10, vreg19, 0xffff0000
+2a0 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+2a8 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+2b0 vmem.ld.b16 vreg10, [0x600] @vreg[8:9]
+2b8 s.wait vldcnt(0)
+2c0 v.shll.b32 vreg13, vreg10, 0x10
+2c8 v.shll.b32 vreg10, vreg20.reuse, 0x10
+2d0 v.fma.f32.rtte vreg18, vreg13.reuse, vreg10, vreg14
+2d8 v.and.b32 vreg10, vreg20, 0xffff0000
+2e0 v.fma.f32.rtte vreg19, vreg13, vreg10, vreg15
+2e8 vmem.ld.b32x2.sign vreg[14:15], [0x0 + vreg23 * 0x8] @sreg[10:11]
+2f0 v.shrl.b64 vreg[10:11], vreg[20:21], 0x10
+2f8 v.and.b32 vreg10, vreg10, 0xffff0000
+300 v.fma.f32.rtte vreg20, vreg13, vreg10, vreg12
+308 v.and.b32 vreg10, vreg21, 0xffff0000
+310 s.mov.b32 sreg74, 0xfffffa80
+318 v.madl.i32 vreg21, c0x1, vreg6.reuse, sreg74
+320 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+328 v.reg.dchk vreg0, !vreg13, vreg0, vreg0
+330 vmem.ld.b32x2.sign vreg[12:13], [0x0 + vreg22 * 0x8] @sreg[10:11]
+338 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg21 * 0x8] @sreg[10:11]
+340 s.mov.b32 sreg75, 0xfffffd80
+348 v.madl.i32 vreg23, c0x1, vreg6.reuse, sreg75
+350 s.mov.b32 sreg76, 0xfffffd00
+358 v.madl.i32 vreg22, c0x1, vreg6, sreg76
+360 s.wait vldcnt(0)
+368 v.shll.b32 vreg26, vreg10.reuse, 0x10
+370 v.fma.f32.rtte vreg26, vreg25.reuse, vreg26, vreg18
+378 v.and.b32 vreg18, vreg10, 0xffff0000
+380 v.fma.f32.rtte vreg27, vreg25, vreg18, vreg19
+388 v.shrl.b64 vreg[18:19], vreg[10:11], 0x10
+390 v.and.b32 vreg10, vreg18, 0xffff0000
+398 v.fma.f32.rtte vreg18, vreg25.reuse, vreg10, vreg20
+3a0 v.and.b32 vreg10, vreg11, 0xffff0000
+3a8 v.fma.f32.rtte vreg7, vreg25, vreg10, vreg7
+3b0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+3b8 vmem.ld.b16 vreg10, [0x814] @vreg[8:9]
+3c0 vmem.ld.b16 vreg25, [0x820] @vreg[8:9]
+3c8 s.wait vldcnt(1)
+3d0 v.shll.b32 vreg19, vreg10, 0x10
+3d8 v.shll.b32 vreg10, vreg12.reuse, 0x10
+3e0 v.fma.f32.rtte vreg20, vreg19, vreg10, vreg26
+3e8 v.and.b32 vreg10, vreg12, 0xffff0000
+3f0 s.wait vldcnt(0)
+3f8 v.shll.b32 vreg25, vreg25, 0x10
+400 v.fma.f32.rtte vreg21, vreg19, vreg10, vreg27
+408 v.shrl.b64 vreg[10:11], vreg[12:13], 0x10
+410 v.and.b32 vreg10, vreg10, 0xffff0000
+418 v.fma.f32.rtte vreg12, vreg19.reuse, vreg10, vreg18
+420 v.and.b32 vreg10, vreg13, 0xffff0000
+428 v.fma.f32.rtte vreg7, vreg19, vreg10, vreg7
+430 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+438 vmem.ld.b16 vreg10, [0x818] @vreg[8:9]
+440 s.wait vldcnt(0)
+448 v.shll.b32 vreg13, vreg10, 0x10
+450 v.shll.b32 vreg10, vreg14.reuse, 0x10
+458 v.fma.f32.rtte vreg18, vreg13.reuse, vreg10, vreg20
+460 v.and.b32 vreg10, vreg14, 0xffff0000
+468 v.fma.f32.rtte vreg19, vreg13, vreg10, vreg21
+470 s.mov.b32 sreg77, 0xfffffc80
+478 v.madl.i32 vreg21, c0x1, vreg6, sreg77
+480 v.shrl.b64 vreg[10:11], vreg[14:15], 0x10
+488 v.and.b32 vreg10, vreg10, 0xffff0000
+490 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+498 v.and.b32 vreg10, vreg15, 0xffff0000
+4a0 vmem.ld.b32x2.sign vreg[14:15], [0x0 + vreg23 * 0x8] @sreg[10:11]
+4a8 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+4b0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+4b8 vmem.ld.b16 vreg10, [0x81c] @vreg[8:9]
+4c0 s.mov.b32 sreg78, 0xffffff80
+4c8 v.madl.i32 vreg23, c0x1, vreg6, sreg78
+4d0 s.wait vldcnt(0)
+4d8 v.shll.b32 vreg13, vreg10, 0x10
+4e0 v.shll.b32 vreg10, vreg16.reuse, 0x10
+4e8 v.fma.f32.rtte vreg18, vreg13.reuse, vreg10, vreg18
+4f0 v.and.b32 vreg10, vreg16, 0xffff0000
+4f8 v.fma.f32.rtte vreg19, vreg13, vreg10, vreg19
+500 v.shrl.b64 vreg[10:11], vreg[16:17], 0x10
+508 v.and.b32 vreg10, vreg10, 0xffff0000
+510 v.fma.f32.rtte vreg20, vreg13.reuse, vreg10, vreg12
+518 v.and.b32 vreg10, vreg17, 0xffff0000
+520 vmem.ld.b32x2.sign vreg[16:17], [0x0 + vreg24 * 0x8] @sreg[10:11]
+528 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+530 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+538 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg21 * 0x8] @sreg[10:11]
+540 vmem.ld.b32x2.sign vreg[12:13], [0x0 + vreg22 * 0x8] @sreg[10:11]
+548 vmem.ld.b16 vreg24, [0x830] @vreg[8:9]
+550 s.mov.b32 sreg79, 0xffffff00
+558 v.madl.i32 vreg22, c0x1, vreg6, sreg79
+560 s.wait vldcnt(2)
+568 v.shll.b32 vreg26, vreg10.reuse, 0x10
+570 v.fma.f32.rtte vreg26, vreg25.reuse, vreg26, vreg18
+578 v.and.b32 vreg18, vreg10, 0xffff0000
+580 v.fma.f32.rtte vreg27, vreg25, vreg18, vreg19
+588 v.shrl.b64 vreg[18:19], vreg[10:11], 0x10
+590 v.and.b32 vreg10, vreg18, 0xffff0000
+598 s.wait vldcnt(0)
+5a0 v.shll.b32 vreg24, vreg24, 0x10
+5a8 v.fma.f32.rtte vreg18, vreg25.reuse, vreg10, vreg20
+5b0 v.and.b32 vreg10, vreg11, 0xffff0000
+5b8 v.fma.f32.rtte vreg7, vreg25, vreg10, vreg7
+5c0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+5c8 vmem.ld.b16 vreg10, [0x824] @vreg[8:9]
+5d0 s.wait vldcnt(0)
+5d8 v.shll.b32 vreg19, vreg10, 0x10
+5e0 v.shll.b32 vreg10, vreg12.reuse, 0x10
+5e8 v.fma.f32.rtte vreg20, vreg19.reuse, vreg10, vreg26
+5f0 v.and.b32 vreg10, vreg12, 0xffff0000
+5f8 v.fma.f32.rtte vreg21, vreg19, vreg10, vreg27
+600 v.shrl.b64 vreg[10:11], vreg[12:13], 0x10
+608 v.and.b32 vreg10, vreg10, 0xffff0000
+610 v.fma.f32.rtte vreg12, vreg19.reuse, vreg10, vreg18
+618 v.and.b32 vreg10, vreg13, 0xffff0000
+620 v.fma.f32.rtte vreg7, vreg19, vreg10, vreg7
+628 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+630 vmem.ld.b16 vreg10, [0x828] @vreg[8:9]
+638 s.wait vldcnt(0)
+640 v.shll.b32 vreg13, vreg10, 0x10
+648 v.shll.b32 vreg10, vreg14.reuse, 0x10
+650 v.fma.f32.rtte vreg18, vreg13.reuse, vreg10, vreg20
+658 v.and.b32 vreg10, vreg14, 0xffff0000
+660 v.fma.f32.rtte vreg19, vreg13, vreg10, vreg21
+668 s.mov.b32 sreg88, 0xfffffe80
+670 v.madl.i32 vreg21, c0x1, vreg6, sreg88
+678 v.shrl.b64 vreg[10:11], vreg[14:15], 0x10
+680 v.and.b32 vreg10, vreg10, 0xffff0000
+688 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+690 v.and.b32 vreg10, vreg15, 0xffff0000
+698 vmem.ld.b32x2.sign vreg[14:15], [0x0 + vreg23 * 0x8] @sreg[10:11]
+6a0 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+6a8 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+6b0 vmem.ld.b16 vreg10, [0x82c] @vreg[8:9]
+6b8 s.wait vldcnt(0)
+6c0 v.shll.b32 vreg13, vreg10, 0x10
+6c8 v.shll.b32 vreg10, vreg16.reuse, 0x10
+6d0 v.fma.f32.rtte vreg18, vreg13.reuse, vreg10, vreg18
+6d8 v.and.b32 vreg10, vreg16, 0xffff0000
+6e0 v.fma.f32.rtte vreg19, vreg13, vreg10, vreg19
+6e8 v.shrl.b64 vreg[10:11], vreg[16:17], 0x10
+6f0 v.and.b32 vreg10, vreg10, 0xffff0000
+6f8 v.fma.f32.rtte vreg20, vreg13.reuse, vreg10, vreg12
+700 v.and.b32 vreg10, vreg17, 0xffff0000
+708 vmem.ld.b32x2.sign vreg[16:17], [0x0 + vreg6 * 0x8] @sreg[10:11]
+710 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+718 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+720 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg21 * 0x8] @sreg[10:11]
+728 vmem.ld.b32x2.sign vreg[12:13], [0x0 + vreg22 * 0x8] @sreg[10:11]
+730 s.mov.b32 sreg89, 0x800
+738 v.madl.i32 vreg6, c0x1, vreg6, sreg89
+740 s.wait vldcnt(1)
+748 v.shll.b32 vreg25, vreg10.reuse, 0x10
+750 v.fma.f32.rtte vreg25, vreg24.reuse, vreg25, vreg18
+758 v.and.b32 vreg18, vreg10, 0xffff0000
+760 v.fma.f32.rtte vreg26, vreg24, vreg18, vreg19
+768 v.shrl.b64 vreg[18:19], vreg[10:11], 0x10
+770 v.and.b32 vreg10, vreg18, 0xffff0000
+778 v.fma.f32.rtte vreg18, vreg24.reuse, vreg10, vreg20
+780 v.and.b32 vreg10, vreg11, 0xffff0000
+788 v.fma.f32.rtte vreg7, vreg24, vreg10, vreg7
+790 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+798 vmem.ld.b16 vreg10, [0x834] @vreg[8:9]
+7a0 s.wait vldcnt(0)
+7a8 v.shll.b32 vreg19, vreg10, 0x10
+7b0 v.shll.b32 vreg10, vreg12.reuse, 0x10
+7b8 v.fma.f32.rtte vreg20, vreg19.reuse, vreg10, vreg25
+7c0 v.and.b32 vreg10, vreg12, 0xffff0000
+7c8 v.fma.f32.rtte vreg21, vreg19, vreg10, vreg26
+7d0 v.shrl.b64 vreg[10:11], vreg[12:13], 0x10
+7d8 v.and.b32 vreg10, vreg10, 0xffff0000
+7e0 v.fma.f32.rtte vreg12, vreg19.reuse, vreg10, vreg18
+7e8 v.and.b32 vreg10, vreg13, 0xffff0000
+7f0 v.fma.f32.rtte vreg7, vreg19, vreg10, vreg7
+7f8 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+800 vmem.ld.b16 vreg10, [0x838] @vreg[8:9]
+808 s.wait vldcnt(0)
+810 v.shll.b32 vreg13, vreg10, 0x10
+818 v.shll.b32 vreg10, vreg14.reuse, 0x10
+820 v.fma.f32.rtte vreg18, vreg13.reuse, vreg10, vreg20
+828 v.and.b32 vreg10, vreg14, 0xffff0000
+830 v.fma.f32.rtte vreg19, vreg13, vreg10, vreg21
+838 v.shrl.b64 vreg[10:11], vreg[14:15], 0x10
+840 v.and.b32 vreg11, vreg16, 0xffff0000
+848 v.and.b32 vreg10, vreg10, 0xffff0000
+850 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg12
+858 v.and.b32 vreg10, vreg15, 0xffff0000
+860 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+868 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+870 vmem.ld.b16 vreg10, [0x83c] @vreg[8:9]
+878 v.shrl.b64 vreg[12:13], vreg[16:17], 0x10
+880 v.and.b32 vreg13, vreg17, 0xffff0000
+888 v.and.b32 vreg12, vreg12, 0xffff0000
+890 s.wait vldcnt(0)
+898 v.shll.b32 vreg15, vreg10, 0x10
+8a0 v.shll.b32 vreg10, vreg16, 0x10
+8a8 v.fma.f32.rtte vreg13, vreg15.reuse, vreg13, vreg7
+8b0 v.mov.b32 vreg7, 0x2000
+8b8 v.fma.f32.rtte vreg10, vreg15.reuse, vreg10, vreg18
+8c0 v.fma.f32.rtte vreg11, vreg15.reuse, vreg11, vreg19
+8c8 v.fma.f32.rtte vreg12, vreg15, vreg12, vreg14
+8d0 v.madw.i64.i32 vreg[8:9], c0x1, vreg7, vreg[8:9]
+8d8 s.cbr.nz sreg2, 0xffef8 <BB46_1>
+8e0 vmem.st.b32x4 vreg[10:13], [0x0] @vreg[4:5]
+8e8 v.mul.f32 vreg6, vreg11, vreg11
+8f0 v.mul.f32 vreg7, vreg13, vreg13
+8f8 v.fma.f32.rtte vreg6, vreg10, vreg10, vreg6
+900 v.fma.f32.rtte vreg7, vreg12, vreg12, vreg7
+908 v.add.f32 vreg6, vreg6, vreg7
+910 s.nop
+918 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x10, 0x3e0
+920 v.add.f32 vreg6, vreg6, vreg7
+928 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x8, 0x3e0
+930 v.add.f32 vreg6, vreg6, vreg7
+938 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x4, 0x3e0
+940 v.add.f32 vreg6, vreg6, vreg7
+948 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x2, 0x3e0
+950 v.add.f32 vreg6, vreg6, vreg7
+958 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x1, 0x3e0
+960 v.add.f32 vreg6, vreg6, vreg7
+968 v.and.b32 vreg7, vreg3, 0x1f
+970 v.cmp.eq.i32 sreg2, vreg7, 0x0
+978 s.lop.emsk sreg3, sreg2 # 0x8
+980 s.cbr.az emsk, 0x3 <BB46_4>
+988 v.shrl.b32 vreg4, vreg3, 0x3
+990 v.and.b32 vreg4, vreg4, 0xfc
+998 tsm.st.b32 vreg6, [0x0 + vreg4 * 0x1]
+9a0 s.or.b32 emsk, emsk, sreg3
+9a8 s.nop
+9b0 vmem.fence.blk
+9b8 v.cmp.lt.u32 sreg2, vreg3, 0x20
+9c0 s.wait vmem_fence_blk
+9c8 s.wait tsmcnt(0)
+9d0 s.blksyn.defer 0x0, 0x0
+9d8 s.lop.emsk sreg3, sreg2 # 0x8
+9e0 s.cbr.az emsk, 0xf <BB46_8>
+9e8 v.cmp.lt.u32 sreg2, vreg7, 0x8
+9f0 v.mov.b32 vreg4, 0x0
+9f8 s.lop.emsk sreg4, sreg2 # 0x8
+a00 s.cbr.az emsk, 0x2 <BB46_7>
+a08 v.reg.dchk vreg0, !vreg4, vreg0, vreg0
+a10 tsm.ld.b32 vreg4, [0x0 + vreg7 * 0x4]
+a18 s.or.b32 emsk, emsk, sreg4
+a20 s.nop
+a28 s.wait tsmcnt(0)
+a30 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x4, 0x3e0
+a38 v.add.f32 vreg4, vreg4, vreg5
+a40 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x2, 0x3e0
+a48 v.add.f32 vreg4, vreg4, vreg5
+a50 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x1, 0x3e0
+a58 v.add.f32 vreg6, vreg4, vreg5
+a60 s.or.b32 emsk, emsk, sreg3
+a68 v.cmp.eq.i32 sreg2, vreg3, 0x0
+a70 s.lop.emsk sreg3, sreg2 # 0x8
+a78 s.cbr.az emsk, 0x2 <BB46_10>
+a80 v.mov.b32 vreg3, sreg38
+a88 vmem.st.b32 vreg6, [0x0 + vreg3 * 0x4] @sreg[12:13]
+a90 s.or.b32 emsk, emsk, sreg3
+a98 simt.exit
+aa0 s.nop
+aa8 s.cbr 0xffffe <BB46_11>
+ab0 s.nop
+ab8 s.nop
+ac0 s.nop
+ac8 s.nop
+ad0 s.nop
+ad8 s.nop
+ae0 s.nop
+ae8 s.nop
+af0 s.nop
+af8 s.nop
+b00 s.nop
+b08 s.nop
+b10 s.nop
+b18 s.nop
+b20 s.nop
+b28 s.nop
+b30 s.nop
+b38 s.nop
+b40 s.nop
+@_Z10last_outerILi48ELi8EEvP6float4PK13__nv_bfloat16PK7BFGroupILi4EEPf:
+0 v.mov.alllane.b32 vreg1, 0x0
+8 v.mov.alllane.b32 vreg2, 0x0
+10 v.tid.init vreg3, sreg[36:37]
+18 s.shll.b32 sreg2, sreg38, 0x8
+20 v.and.b32 vreg3, vreg3, 0xfff
+28 s.mov.b32 sreg3, 0xfffffff0
+30 v.madl.i32 vreg7, c0x1, vreg3, sreg2
+38 v.shra.i32 vreg4, vreg7, 0x1f
+40 v.shrl.b32 vreg4, vreg4, 0x19
+48 vmem.ld.b32x4.sign vreg[10:13], [0x0 + vreg7 * 0x10] @sreg[6:7]
+50 v.madl.i32 vreg6, c0x1, vreg7, vreg4
+58 v.mov.b32 vreg4, 0x10
+60 v.and.b32 vreg8, vreg6.reuse, 0xffffff80
+68 v.shra.i32 vreg9, vreg6, 0x7
+70 v.madl.i32 vreg6, c0x1, vreg7, !vreg8
+78 v.mov.b32 vreg8, 0x2
+80 v.madw.i64.i32 vreg[4:5], vreg7, vreg4, sreg[6:7]
+88 s.mov.b32 sreg58, 0x780
+90 v.madl.i32 vreg6, c0x1, vreg6, sreg58
+98 v.madw.i64.i32 vreg[8:9], vreg9, vreg8, sreg[8:9]
+a0 vmem.ld.b16 vreg37, [0x0] @vreg[8:9]
+a8 s.mov.b32 sreg58, 0xfffff880
+b0 v.madl.i32 vreg7, c0x1, vreg6.reuse, sreg58
+b8 s.mov.b32 sreg59, 0xfffff900
+c0 v.madl.i32 vreg30, c0x1, vreg6.reuse, sreg59
+c8 s.mov.b32 sreg60, 0xfffff980
+d0 v.madl.i32 vreg31, c0x1, vreg6.reuse, sreg60
+d8 s.mov.b32 sreg61, 0xfffffa00
+e0 v.madl.i32 vreg32, c0x1, vreg6.reuse, sreg61
+e8 s.mov.b32 sreg62, 0xfffffa80
+f0 v.madl.i32 vreg33, c0x1, vreg6.reuse, sreg62
+f8 vmem.ld.b32x2.sign vreg[14:15], [0x0 + vreg7 * 0x8] @sreg[10:11]
+100 s.mov.b32 sreg63, 0xfffffb00
+108 v.madl.i32 vreg34, c0x1, vreg6.reuse, sreg63
+110 s.mov.b32 sreg72, 0xfffffb80
+118 v.madl.i32 vreg35, c0x1, vreg6.reuse, sreg72
+120 vmem.ld.b32x2.sign vreg[16:17], [0x0 + vreg30 * 0x8] @sreg[10:11]
+128 s.mov.b32 sreg73, 0xfffffc00
+130 v.madl.i32 vreg36, c0x1, vreg6.reuse, sreg73
+138 s.add.i32 sreg3, sreg3, 0x10
+140 vmem.ld.b32x2.sign vreg[18:19], [0x0 + vreg31 * 0x8] @sreg[10:11]
+148 s.cmp.lt.u32 sreg2, sreg3, 0x20
+150 vmem.ld.b32x2.sign vreg[20:21], [0x0 + vreg32 * 0x8] @sreg[10:11]
+158 vmem.ld.b32x2.sign vreg[22:23], [0x0 + vreg33 * 0x8] @sreg[10:11]
+160 vmem.ld.b32x2.sign vreg[24:25], [0x0 + vreg34 * 0x8] @sreg[10:11]
+168 vmem.ld.b32x2.sign vreg[26:27], [0x0 + vreg35 * 0x8] @sreg[10:11]
+170 vmem.ld.b32x2.sign vreg[28:29], [0x0 + vreg36 * 0x8] @sreg[10:11]
+178 s.mov.b32 sreg74, 0xfffffe00
+180 v.madl.i32 vreg32, c0x1, vreg6.reuse, sreg74
+188 s.mov.b32 sreg75, 0xfffffe80
+190 v.madl.i32 vreg33, c0x1, vreg6.reuse, sreg75
+198 s.mov.b32 sreg76, 0xffffff00
+1a0 v.madl.i32 vreg34, c0x1, vreg6.reuse, sreg76
+1a8 s.mov.b32 sreg77, 0xffffff80
+1b0 v.madl.i32 vreg35, c0x1, vreg6, sreg77
+1b8 vmem.ld.b16 vreg36, [0x820] @vreg[8:9]
+1c0 s.wait vldcnt(9)
+1c8 v.shll.b32 vreg7, vreg37, 0x10
+1d0 s.wait vldcnt(8)
+1d8 v.shll.b32 vreg37, vreg14.reuse, 0x10
+1e0 v.fma.f32.rtte vreg30, vreg7.reuse, vreg37, vreg10
+1e8 v.and.b32 vreg10, vreg14, 0xffff0000
+1f0 v.fma.f32.rtte vreg31, vreg7, vreg10, vreg11
+1f8 v.shrl.b64 vreg[10:11], vreg[14:15], 0x10
+200 v.and.b32 vreg10, vreg10, 0xffff0000
+208 v.fma.f32.rtte vreg12, vreg7.reuse, vreg10, vreg12
+210 v.and.b32 vreg10, vreg15, 0xffff0000
+218 v.fma.f32.rtte vreg7, vreg7, vreg10, vreg13
+220 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+228 vmem.ld.b16 vreg10, [0x200] @vreg[8:9]
+230 s.wait vldcnt(1)
+238 v.shll.b32 vreg36, vreg36, 0x10
+240 s.wait vldcnt(0)
+248 v.shll.b32 vreg13, vreg10, 0x10
+250 v.shll.b32 vreg10, vreg16.reuse, 0x10
+258 v.fma.f32.rtte vreg14, vreg13, vreg10, vreg30
+260 v.and.b32 vreg10, vreg16, 0xffff0000
+268 s.mov.b32 sreg78, 0xfffffd00
+270 v.madl.i32 vreg30, c0x1, vreg6.reuse, sreg78
+278 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg31
+280 s.mov.b32 sreg79, 0xfffffd80
+288 v.madl.i32 vreg31, c0x1, vreg6, sreg79
+290 v.shrl.b64 vreg[10:11], vreg[16:17], 0x10
+298 v.and.b32 vreg10, vreg10, 0xffff0000
+2a0 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+2a8 v.and.b32 vreg10, vreg17, 0xffff0000
+2b0 vmem.ld.b32x2.sign vreg[16:17], [0x0 + vreg32 * 0x8] @sreg[10:11]
+2b8 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+2c0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+2c8 vmem.ld.b16 vreg10, [0x400] @vreg[8:9]
+2d0 s.wait vldcnt(0)
+2d8 v.shll.b32 vreg13, vreg10, 0x10
+2e0 v.shll.b32 vreg10, vreg18.reuse, 0x10
+2e8 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg14
+2f0 v.and.b32 vreg10, vreg18, 0xffff0000
+2f8 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg15
+300 v.shrl.b64 vreg[10:11], vreg[18:19], 0x10
+308 v.and.b32 vreg10, vreg10, 0xffff0000
+310 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+318 v.and.b32 vreg10, vreg19, 0xffff0000
+320 vmem.ld.b32x2.sign vreg[18:19], [0x0 + vreg33 * 0x8] @sreg[10:11]
+328 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+330 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+338 vmem.ld.b16 vreg10, [0x600] @vreg[8:9]
+340 s.wait vldcnt(0)
+348 v.shll.b32 vreg13, vreg10, 0x10
+350 v.shll.b32 vreg10, vreg20.reuse, 0x10
+358 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg14
+360 v.and.b32 vreg10, vreg20, 0xffff0000
+368 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg15
+370 v.shrl.b64 vreg[10:11], vreg[20:21], 0x10
+378 v.and.b32 vreg10, vreg10, 0xffff0000
+380 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+388 v.and.b32 vreg10, vreg21, 0xffff0000
+390 vmem.ld.b32x2.sign vreg[20:21], [0x0 + vreg34 * 0x8] @sreg[10:11]
+398 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+3a0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+3a8 vmem.ld.b16 vreg10, [0x810] @vreg[8:9]
+3b0 s.wait vldcnt(0)
+3b8 v.shll.b32 vreg13, vreg10, 0x10
+3c0 v.shll.b32 vreg10, vreg22.reuse, 0x10
+3c8 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg14
+3d0 v.and.b32 vreg10, vreg22, 0xffff0000
+3d8 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg15
+3e0 v.shrl.b64 vreg[10:11], vreg[22:23], 0x10
+3e8 v.and.b32 vreg10, vreg10, 0xffff0000
+3f0 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+3f8 v.and.b32 vreg10, vreg23, 0xffff0000
+400 vmem.ld.b32x2.sign vreg[22:23], [0x0 + vreg35 * 0x8] @sreg[10:11]
+408 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+410 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+418 vmem.ld.b16 vreg10, [0x814] @vreg[8:9]
+420 s.wait vldcnt(0)
+428 v.shll.b32 vreg13, vreg10, 0x10
+430 v.shll.b32 vreg10, vreg24.reuse, 0x10
+438 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg14
+440 v.and.b32 vreg10, vreg24, 0xffff0000
+448 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg15
+450 v.shrl.b64 vreg[10:11], vreg[24:25], 0x10
+458 v.and.b32 vreg10, vreg10, 0xffff0000
+460 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+468 v.and.b32 vreg10, vreg25, 0xffff0000
+470 vmem.ld.b32x2.sign vreg[24:25], [0x0 + vreg6 * 0x8] @sreg[10:11]
+478 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+480 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+488 vmem.ld.b16 vreg10, [0x818] @vreg[8:9]
+490 s.wait vldcnt(0)
+498 v.shll.b32 vreg13, vreg10, 0x10
+4a0 v.shll.b32 vreg10, vreg26.reuse, 0x10
+4a8 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg14
+4b0 v.and.b32 vreg10, vreg26, 0xffff0000
+4b8 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg15
+4c0 v.shrl.b64 vreg[10:11], vreg[26:27], 0x10
+4c8 v.and.b32 vreg10, vreg10, 0xffff0000
+4d0 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+4d8 v.and.b32 vreg10, vreg27, 0xffff0000
+4e0 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+4e8 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+4f0 vmem.ld.b16 vreg10, [0x81c] @vreg[8:9]
+4f8 s.wait vldcnt(0)
+500 v.shll.b32 vreg13, vreg10, 0x10
+508 v.shll.b32 vreg10, vreg28.reuse, 0x10
+510 v.fma.f32.rtte vreg26, vreg13.reuse, vreg10, vreg14
+518 v.and.b32 vreg10, vreg28, 0xffff0000
+520 v.fma.f32.rtte vreg27, vreg13, vreg10, vreg15
+528 vmem.ld.b32x2.sign vreg[14:15], [0x0 + vreg31 * 0x8] @sreg[10:11]
+530 v.shrl.b64 vreg[10:11], vreg[28:29], 0x10
+538 v.and.b32 vreg10, vreg10, 0xffff0000
+540 v.fma.f32.rtte vreg28, vreg13, vreg10, vreg12
+548 v.and.b32 vreg10, vreg29, 0xffff0000
+550 s.mov.b32 sreg88, 0xfffffc80
+558 v.madl.i32 vreg29, c0x1, vreg6.reuse, sreg88
+560 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+568 v.reg.dchk vreg0, !vreg13, vreg0, vreg0
+570 vmem.ld.b32x2.sign vreg[12:13], [0x0 + vreg30 * 0x8] @sreg[10:11]
+578 s.mov.b32 sreg89, 0x800
+580 v.madl.i32 vreg6, c0x1, vreg6, sreg89
+588 vmem.ld.b32x2.sign vreg[10:11], [0x0 + vreg29 * 0x8] @sreg[10:11]
+590 s.wait vldcnt(0)
+598 v.shll.b32 vreg29, vreg10.reuse, 0x10
+5a0 v.fma.f32.rtte vreg29, vreg36.reuse, vreg29, vreg26
+5a8 v.and.b32 vreg26, vreg10, 0xffff0000
+5b0 v.fma.f32.rtte vreg30, vreg36, vreg26, vreg27
+5b8 v.shrl.b64 vreg[26:27], vreg[10:11], 0x10
+5c0 v.and.b32 vreg10, vreg26, 0xffff0000
+5c8 v.fma.f32.rtte vreg26, vreg36.reuse, vreg10, vreg28
+5d0 v.and.b32 vreg10, vreg11, 0xffff0000
+5d8 v.fma.f32.rtte vreg7, vreg36, vreg10, vreg7
+5e0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+5e8 vmem.ld.b16 vreg10, [0x824] @vreg[8:9]
+5f0 s.wait vldcnt(0)
+5f8 v.shll.b32 vreg27, vreg10, 0x10
+600 v.shll.b32 vreg10, vreg12.reuse, 0x10
+608 v.fma.f32.rtte vreg28, vreg27.reuse, vreg10, vreg29
+610 v.and.b32 vreg10, vreg12, 0xffff0000
+618 v.fma.f32.rtte vreg29, vreg27, vreg10, vreg30
+620 v.shrl.b64 vreg[10:11], vreg[12:13], 0x10
+628 v.and.b32 vreg10, vreg10, 0xffff0000
+630 v.fma.f32.rtte vreg12, vreg27.reuse, vreg10, vreg26
+638 v.and.b32 vreg10, vreg13, 0xffff0000
+640 v.fma.f32.rtte vreg7, vreg27, vreg10, vreg7
+648 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+650 vmem.ld.b16 vreg10, [0x828] @vreg[8:9]
+658 s.wait vldcnt(0)
+660 v.shll.b32 vreg13, vreg10, 0x10
+668 v.shll.b32 vreg10, vreg14.reuse, 0x10
+670 v.fma.f32.rtte vreg26, vreg13.reuse, vreg10, vreg28
+678 v.and.b32 vreg10, vreg14, 0xffff0000
+680 v.fma.f32.rtte vreg27, vreg13, vreg10, vreg29
+688 v.shrl.b64 vreg[10:11], vreg[14:15], 0x10
+690 v.and.b32 vreg10, vreg10, 0xffff0000
+698 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+6a0 v.and.b32 vreg10, vreg15, 0xffff0000
+6a8 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+6b0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+6b8 vmem.ld.b16 vreg10, [0x82c] @vreg[8:9]
+6c0 s.wait vldcnt(0)
+6c8 v.shll.b32 vreg13, vreg10, 0x10
+6d0 v.shll.b32 vreg10, vreg16.reuse, 0x10
+6d8 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg26
+6e0 v.and.b32 vreg10, vreg16, 0xffff0000
+6e8 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg27
+6f0 v.shrl.b64 vreg[10:11], vreg[16:17], 0x10
+6f8 v.and.b32 vreg10, vreg10, 0xffff0000
+700 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+708 v.and.b32 vreg10, vreg17, 0xffff0000
+710 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+718 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+720 vmem.ld.b16 vreg10, [0x830] @vreg[8:9]
+728 s.wait vldcnt(0)
+730 v.shll.b32 vreg13, vreg10, 0x10
+738 v.shll.b32 vreg10, vreg18.reuse, 0x10
+740 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg14
+748 v.and.b32 vreg10, vreg18, 0xffff0000
+750 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg15
+758 v.shrl.b64 vreg[10:11], vreg[18:19], 0x10
+760 v.and.b32 vreg10, vreg10, 0xffff0000
+768 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+770 v.and.b32 vreg10, vreg19, 0xffff0000
+778 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+780 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+788 vmem.ld.b16 vreg10, [0x834] @vreg[8:9]
+790 s.wait vldcnt(0)
+798 v.shll.b32 vreg13, vreg10, 0x10
+7a0 v.shll.b32 vreg10, vreg20.reuse, 0x10
+7a8 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg14
+7b0 v.and.b32 vreg10, vreg20, 0xffff0000
+7b8 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg15
+7c0 v.shrl.b64 vreg[10:11], vreg[20:21], 0x10
+7c8 v.and.b32 vreg10, vreg10, 0xffff0000
+7d0 v.fma.f32.rtte vreg12, vreg13.reuse, vreg10, vreg12
+7d8 v.and.b32 vreg10, vreg21, 0xffff0000
+7e0 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+7e8 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+7f0 vmem.ld.b16 vreg10, [0x838] @vreg[8:9]
+7f8 s.wait vldcnt(0)
+800 v.shll.b32 vreg13, vreg10, 0x10
+808 v.shll.b32 vreg10, vreg22.reuse, 0x10
+810 v.fma.f32.rtte vreg14, vreg13.reuse, vreg10, vreg14
+818 v.and.b32 vreg10, vreg22, 0xffff0000
+820 v.fma.f32.rtte vreg15, vreg13, vreg10, vreg15
+828 v.shrl.b64 vreg[10:11], vreg[22:23], 0x10
+830 v.and.b32 vreg11, vreg24, 0xffff0000
+838 v.and.b32 vreg10, vreg10, 0xffff0000
+840 v.fma.f32.rtte vreg16, vreg13.reuse, vreg10, vreg12
+848 v.and.b32 vreg10, vreg23, 0xffff0000
+850 v.fma.f32.rtte vreg7, vreg13, vreg10, vreg7
+858 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+860 vmem.ld.b16 vreg10, [0x83c] @vreg[8:9]
+868 v.shrl.b64 vreg[12:13], vreg[24:25], 0x10
+870 v.and.b32 vreg13, vreg25, 0xffff0000
+878 v.and.b32 vreg12, vreg12, 0xffff0000
+880 s.wait vldcnt(0)
+888 v.shll.b32 vreg17, vreg10, 0x10
+890 v.shll.b32 vreg10, vreg24, 0x10
+898 v.fma.f32.rtte vreg13, vreg17.reuse, vreg13, vreg7
+8a0 v.mov.b32 vreg7, 0x2000
+8a8 v.fma.f32.rtte vreg10, vreg17.reuse, vreg10, vreg14
+8b0 v.fma.f32.rtte vreg11, vreg17.reuse, vreg11, vreg15
+8b8 v.fma.f32.rtte vreg12, vreg17, vreg12, vreg16
+8c0 v.madw.i64.i32 vreg[8:9], c0x1, vreg7, vreg[8:9]
+8c8 s.cbr.nz sreg2, 0xffefa <BB47_1>
+8d0 vmem.st.b32x4 vreg[10:13], [0x0] @vreg[4:5]
+8d8 v.mul.f32 vreg6, vreg11, vreg11
+8e0 v.mul.f32 vreg7, vreg13, vreg13
+8e8 v.fma.f32.rtte vreg6, vreg10, vreg10, vreg6
+8f0 v.fma.f32.rtte vreg7, vreg12, vreg12, vreg7
+8f8 v.add.f32 vreg6, vreg6, vreg7
+900 s.nop
+908 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x10, 0x3e0
+910 v.add.f32 vreg6, vreg6, vreg7
+918 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x8, 0x3e0
+920 v.add.f32 vreg6, vreg6, vreg7
+928 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x4, 0x3e0
+930 v.add.f32 vreg6, vreg6, vreg7
+938 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x2, 0x3e0
+940 v.add.f32 vreg6, vreg6, vreg7
+948 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x1, 0x3e0
+950 v.add.f32 vreg6, vreg6, vreg7
+958 v.and.b32 vreg7, vreg3, 0x1f
+960 v.cmp.eq.i32 sreg2, vreg7, 0x0
+968 s.lop.emsk sreg3, sreg2 # 0x8
+970 s.cbr.az emsk, 0x3 <BB47_4>
+978 v.shrl.b32 vreg4, vreg3, 0x3
+980 v.and.b32 vreg4, vreg4, 0xfc
+988 tsm.st.b32 vreg6, [0x0 + vreg4 * 0x1]
+990 s.or.b32 emsk, emsk, sreg3
+998 s.nop
+9a0 vmem.fence.blk
+9a8 v.cmp.lt.u32 sreg2, vreg3, 0x20
+9b0 s.wait vmem_fence_blk
+9b8 s.wait tsmcnt(0)
+9c0 s.blksyn.defer 0x0, 0x0
+9c8 s.lop.emsk sreg3, sreg2 # 0x8
+9d0 s.cbr.az emsk, 0xf <BB47_8>
+9d8 v.cmp.lt.u32 sreg2, vreg7, 0x8
+9e0 v.mov.b32 vreg4, 0x0
+9e8 s.lop.emsk sreg4, sreg2 # 0x8
+9f0 s.cbr.az emsk, 0x2 <BB47_7>
+9f8 v.reg.dchk vreg0, !vreg4, vreg0, vreg0
+a00 tsm.ld.b32 vreg4, [0x0 + vreg7 * 0x4]
+a08 s.or.b32 emsk, emsk, sreg4
+a10 s.nop
+a18 s.wait tsmcnt(0)
+a20 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x4, 0x3e0
+a28 v.add.f32 vreg4, vreg4, vreg5
+a30 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x2, 0x3e0
+a38 v.add.f32 vreg4, vreg4, vreg5
+a40 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x1, 0x3e0
+a48 v.add.f32 vreg6, vreg4, vreg5
+a50 s.or.b32 emsk, emsk, sreg3
+a58 v.cmp.eq.i32 sreg2, vreg3, 0x0
+a60 s.lop.emsk sreg3, sreg2 # 0x8
+a68 s.cbr.az emsk, 0x2 <BB47_10>
+a70 v.mov.b32 vreg3, sreg38
+a78 vmem.st.b32 vreg6, [0x0 + vreg3 * 0x4] @sreg[12:13]
+a80 s.or.b32 emsk, emsk, sreg3
+a88 simt.exit
+a90 s.nop
+a98 s.cbr 0xffffe <BB47_11>
+aa0 s.nop
+aa8 s.nop
+ab0 s.nop
+ab8 s.nop
+ac0 s.nop
+ac8 s.nop
+ad0 s.nop
+ad8 s.nop
+ae0 s.nop
+ae8 s.nop
+af0 s.nop
+af8 s.nop
+b00 s.nop
+b08 s.nop
+b10 s.nop
+b18 s.nop
+b20 s.nop
+b28 s.nop
+b30 s.nop
+@_Z10last_outerILi48ELi16EEvP6float4PK13__nv_bfloat16PK7BFGroupILi4EEPf:
+0 v.mov.alllane.b32 vreg1, 0x0
+8 v.mov.alllane.b32 vreg2, 0x0
+10 v.tid.init vreg3, sreg[36:37]
+18 s.shll.b32 sreg2, sreg38, 0x8
+20 v.and.b32 vreg3, vreg3, 0xfff
+28 s.mov.b32 sreg3, 0xfffffff0
+30 v.madl.i32 vreg7, c0x1, vreg3, sreg2
+38 v.shra.i32 vreg4, vreg7, 0x1f
+40 v.shrl.b32 vreg4, vreg4, 0x19
+48 vmem.ld.b32x4.sign vreg[10:13], [0x0 + vreg7 * 0x10] @sreg[6:7]
+50 v.madl.i32 vreg6, c0x1, vreg7, vreg4
+58 v.mov.b32 vreg4, 0x10
+60 v.and.b32 vreg8, vreg6.reuse, 0xffffff80
+68 v.shra.i32 vreg9, vreg6, 0x7
+70 v.madl.i32 vreg6, c0x1, vreg7, !vreg8
+78 v.mov.b32 vreg8, 0x2
+80 v.madw.i64.i32 vreg[4:5], vreg7, vreg4, sreg[6:7]
+88 s.mov.b32 sreg58, 0x780
+90 v.madl.i32 vreg6, c0x1, vreg6, sreg58
+98 v.madw.i64.i32 vreg[8:9], vreg9, vreg8, sreg[8:9]
+a0 vmem.ld.b32x2.sign vreg[44:45], [0x0 + vreg6 * 0x8] @sreg[10:11]
+a8 s.mov.b32 sreg58, 0xfffff880
+b0 v.madl.i32 vreg7, c0x1, vreg6.reuse, sreg58
+b8 s.mov.b32 sreg59, 0xfffffc00
+c0 v.madl.i32 vreg46, c0x1, vreg6.reuse, sreg59
+c8 s.mov.b32 sreg60, 0xfffff900
+d0 v.madl.i32 vreg32, c0x1, vreg6.reuse, sreg60
+d8 s.mov.b32 sreg61, 0xfffffc80
+e0 v.madl.i32 vreg47, c0x1, vreg6.reuse, sreg61
+e8 s.mov.b32 sreg62, 0xfffff980
+f0 v.madl.i32 vreg34, c0x1, vreg6.reuse, sreg62
+f8 vmem.ld.b32x2.sign vreg[14:15], [0x0 + vreg7 * 0x8] @sreg[10:11]
+100 s.mov.b32 sreg63, 0xfffffa00
+108 v.madl.i32 vreg36, c0x1, vreg6.reuse, sreg63
+110 s.mov.b32 sreg72, 0xfffffa80
+118 v.madl.i32 vreg38, c0x1, vreg6.reuse, sreg72
+120 vmem.ld.b32x2.sign vreg[28:29], [0x0 + vreg46 * 0x8] @sreg[10:11]
+128 s.mov.b32 sreg73, 0xfffffb00
+130 v.madl.i32 vreg40, c0x1, vreg6.reuse, sreg73
+138 s.mov.b32 sreg74, 0xfffffb80
+140 v.madl.i32 vreg42, c0x1, vreg6.reuse, sreg74
+148 vmem.ld.b32x2.sign vreg[30:31], [0x0 + vreg47 * 0x8] @sreg[10:11]
+150 s.mov.b32 sreg75, 0xfffffd80
+158 v.madl.i32 vreg48, c0x1, vreg6.reuse, sreg75
+160 s.mov.b32 sreg76, 0xfffffe00
+168 v.madl.i32 vreg49, c0x1, vreg6.reuse, sreg76
+170 vmem.ld.b32x2.sign vreg[16:17], [0x0 + vreg32 * 0x8] @sreg[10:11]
+178 s.mov.b32 sreg77, 0xfffffe80
+180 v.madl.i32 vreg50, c0x1, vreg6.reuse, sreg77
+188 s.mov.b32 sreg78, 0xffffff00
+190 v.madl.i32 vreg51, c0x1, vreg6.reuse, sreg78
+198 vmem.ld.b32x2.sign vreg[18:19], [0x0 + vreg34 * 0x8] @sreg[10:11]
+1a0 s.mov.b32 sreg79, 0xffffff80
+1a8 v.madl.i32 vreg52, c0x1, vreg6.reuse, sreg79
+1b0 s.add.i32 sreg3, sreg3, 0x10
+1b8 vmem.ld.b32x2.sign vreg[20:21], [0x0 + vreg36 * 0x8] @sreg[10:11]
+1c0 s.mov.b32 sreg88, 0xfffffd00
+1c8 v.madl.i32 vreg7, c0x1, vreg6.reuse, sreg88
+1d0 s.mov.b32 sreg89, 0x800
+1d8 v.madl.i32 vreg6, c0x1, vreg6, sreg89
+1e0 vmem.ld.b32x2.sign vreg[22:23], [0x0 + vreg38 * 0x8] @sreg[10:11]
+1e8 s.cmp.lt.u32 sreg2, sreg3, 0x20
+1f0 vmem.ld.b16 vreg46, [0x0] @vreg[8:9]
+1f8 vmem.ld.b32x2.sign vreg[24:25], [0x0 + vreg40 * 0x8] @sreg[10:11]
+200 vmem.ld.b32x2.sign vreg[32:33], [0x0 + vreg7 * 0x8] @sreg[10:11]
+208 vmem.ld.b32x2.sign vreg[26:27], [0x0 + vreg42 * 0x8] @sreg[10:11]
+210 vmem.ld.b32x2.sign vreg[34:35], [0x0 + vreg48 * 0x8] @sreg[10:11]
+218 vmem.ld.b32x2.sign vreg[36:37], [0x0 + vreg49 * 0x8] @sreg[10:11]
+220 vmem.ld.b32x2.sign vreg[38:39], [0x0 + vreg50 * 0x8] @sreg[10:11]
+228 vmem.ld.b32x2.sign vreg[40:41], [0x0 + vreg51 * 0x8] @sreg[10:11]
+230 vmem.ld.b32x2.sign vreg[42:43], [0x0 + vreg52 * 0x8] @sreg[10:11]
+238 s.wait vldcnt(15)
+240 v.shll.b32 vreg47, vreg14.reuse, 0x10
+248 v.and.b32 vreg7, vreg14, 0xffff0000
+250 s.wait vldcnt(8)
+258 v.shll.b32 vreg46, vreg46, 0x10
+260 v.fma.f32.rtte vreg47, vreg46.reuse, vreg47, vreg10
+268 v.fma.f32.rtte vreg7, vreg46, vreg7, vreg11
+270 v.shrl.b64 vreg[10:11], vreg[14:15], 0x10
+278 v.and.b32 vreg10, vreg10, 0xffff0000
+280 v.fma.f32.rtte vreg12, vreg46.reuse, vreg10, vreg12
+288 v.and.b32 vreg10, vreg15, 0xffff0000
+290 v.fma.f32.rtte vreg13, vreg46, vreg10, vreg13
+298 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+2a0 vmem.ld.b16 vreg10, [0x200] @vreg[8:9]
+2a8 s.wait vldcnt(0)
+2b0 v.shll.b32 vreg14, vreg10, 0x10
+2b8 v.shll.b32 vreg10, vreg16.reuse, 0x10
+2c0 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg47
+2c8 v.and.b32 vreg10, vreg16, 0xffff0000
+2d0 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+2d8 v.shrl.b64 vreg[10:11], vreg[16:17], 0x10
+2e0 v.and.b32 vreg10, vreg10, 0xffff0000
+2e8 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+2f0 v.and.b32 vreg10, vreg17, 0xffff0000
+2f8 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+300 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+308 vmem.ld.b16 vreg10, [0x400] @vreg[8:9]
+310 s.wait vldcnt(0)
+318 v.shll.b32 vreg14, vreg10, 0x10
+320 v.shll.b32 vreg10, vreg18.reuse, 0x10
+328 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+330 v.and.b32 vreg10, vreg18, 0xffff0000
+338 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+340 v.shrl.b64 vreg[10:11], vreg[18:19], 0x10
+348 v.and.b32 vreg10, vreg10, 0xffff0000
+350 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+358 v.and.b32 vreg10, vreg19, 0xffff0000
+360 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+368 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+370 vmem.ld.b16 vreg10, [0x600] @vreg[8:9]
+378 s.wait vldcnt(0)
+380 v.shll.b32 vreg14, vreg10, 0x10
+388 v.shll.b32 vreg10, vreg20.reuse, 0x10
+390 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+398 v.and.b32 vreg10, vreg20, 0xffff0000
+3a0 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+3a8 v.shrl.b64 vreg[10:11], vreg[20:21], 0x10
+3b0 v.and.b32 vreg10, vreg10, 0xffff0000
+3b8 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+3c0 v.and.b32 vreg10, vreg21, 0xffff0000
+3c8 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+3d0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+3d8 vmem.ld.b16 vreg10, [0x810] @vreg[8:9]
+3e0 s.wait vldcnt(0)
+3e8 v.shll.b32 vreg14, vreg10, 0x10
+3f0 v.shll.b32 vreg10, vreg22.reuse, 0x10
+3f8 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+400 v.and.b32 vreg10, vreg22, 0xffff0000
+408 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+410 v.shrl.b64 vreg[10:11], vreg[22:23], 0x10
+418 v.and.b32 vreg10, vreg10, 0xffff0000
+420 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+428 v.and.b32 vreg10, vreg23, 0xffff0000
+430 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+438 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+440 vmem.ld.b16 vreg10, [0x814] @vreg[8:9]
+448 s.wait vldcnt(0)
+450 v.shll.b32 vreg14, vreg10, 0x10
+458 v.shll.b32 vreg10, vreg24.reuse, 0x10
+460 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+468 v.and.b32 vreg10, vreg24, 0xffff0000
+470 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+478 v.shrl.b64 vreg[10:11], vreg[24:25], 0x10
+480 v.and.b32 vreg10, vreg10, 0xffff0000
+488 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+490 v.and.b32 vreg10, vreg25, 0xffff0000
+498 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+4a0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+4a8 vmem.ld.b16 vreg10, [0x818] @vreg[8:9]
+4b0 s.wait vldcnt(0)
+4b8 v.shll.b32 vreg14, vreg10, 0x10
+4c0 v.shll.b32 vreg10, vreg26.reuse, 0x10
+4c8 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+4d0 v.and.b32 vreg10, vreg26, 0xffff0000
+4d8 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+4e0 v.shrl.b64 vreg[10:11], vreg[26:27], 0x10
+4e8 v.and.b32 vreg10, vreg10, 0xffff0000
+4f0 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+4f8 v.and.b32 vreg10, vreg27, 0xffff0000
+500 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+508 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+510 vmem.ld.b16 vreg10, [0x81c] @vreg[8:9]
+518 s.wait vldcnt(0)
+520 v.shll.b32 vreg14, vreg10, 0x10
+528 v.shll.b32 vreg10, vreg28.reuse, 0x10
+530 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+538 v.and.b32 vreg10, vreg28, 0xffff0000
+540 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+548 v.shrl.b64 vreg[10:11], vreg[28:29], 0x10
+550 v.and.b32 vreg10, vreg10, 0xffff0000
+558 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+560 v.and.b32 vreg10, vreg29, 0xffff0000
+568 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+570 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+578 vmem.ld.b16 vreg10, [0x820] @vreg[8:9]
+580 s.wait vldcnt(0)
+588 v.shll.b32 vreg14, vreg10, 0x10
+590 v.shll.b32 vreg10, vreg30.reuse, 0x10
+598 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+5a0 v.and.b32 vreg10, vreg30, 0xffff0000
+5a8 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+5b0 v.shrl.b64 vreg[10:11], vreg[30:31], 0x10
+5b8 v.and.b32 vreg10, vreg10, 0xffff0000
+5c0 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+5c8 v.and.b32 vreg10, vreg31, 0xffff0000
+5d0 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+5d8 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+5e0 vmem.ld.b16 vreg10, [0x824] @vreg[8:9]
+5e8 s.wait vldcnt(0)
+5f0 v.shll.b32 vreg14, vreg10, 0x10
+5f8 v.shll.b32 vreg10, vreg32.reuse, 0x10
+600 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+608 v.and.b32 vreg10, vreg32, 0xffff0000
+610 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+618 v.shrl.b64 vreg[10:11], vreg[32:33], 0x10
+620 v.and.b32 vreg10, vreg10, 0xffff0000
+628 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+630 v.and.b32 vreg10, vreg33, 0xffff0000
+638 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+640 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+648 vmem.ld.b16 vreg10, [0x828] @vreg[8:9]
+650 s.wait vldcnt(0)
+658 v.shll.b32 vreg14, vreg10, 0x10
+660 v.shll.b32 vreg10, vreg34.reuse, 0x10
+668 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+670 v.and.b32 vreg10, vreg34, 0xffff0000
+678 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+680 v.shrl.b64 vreg[10:11], vreg[34:35], 0x10
+688 v.and.b32 vreg10, vreg10, 0xffff0000
+690 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+698 v.and.b32 vreg10, vreg35, 0xffff0000
+6a0 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+6a8 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+6b0 vmem.ld.b16 vreg10, [0x82c] @vreg[8:9]
+6b8 s.wait vldcnt(0)
+6c0 v.shll.b32 vreg14, vreg10, 0x10
+6c8 v.shll.b32 vreg10, vreg36.reuse, 0x10
+6d0 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+6d8 v.and.b32 vreg10, vreg36, 0xffff0000
+6e0 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+6e8 v.shrl.b64 vreg[10:11], vreg[36:37], 0x10
+6f0 v.and.b32 vreg10, vreg10, 0xffff0000
+6f8 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+700 v.and.b32 vreg10, vreg37, 0xffff0000
+708 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+710 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+718 vmem.ld.b16 vreg10, [0x830] @vreg[8:9]
+720 s.wait vldcnt(0)
+728 v.shll.b32 vreg14, vreg10, 0x10
+730 v.shll.b32 vreg10, vreg38.reuse, 0x10
+738 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+740 v.and.b32 vreg10, vreg38, 0xffff0000
+748 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+750 v.shrl.b64 vreg[10:11], vreg[38:39], 0x10
+758 v.and.b32 vreg10, vreg10, 0xffff0000
+760 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+768 v.and.b32 vreg10, vreg39, 0xffff0000
+770 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+778 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+780 vmem.ld.b16 vreg10, [0x834] @vreg[8:9]
+788 s.wait vldcnt(0)
+790 v.shll.b32 vreg14, vreg10, 0x10
+798 v.shll.b32 vreg10, vreg40.reuse, 0x10
+7a0 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+7a8 v.and.b32 vreg10, vreg40, 0xffff0000
+7b0 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+7b8 v.shrl.b64 vreg[10:11], vreg[40:41], 0x10
+7c0 v.and.b32 vreg10, vreg10, 0xffff0000
+7c8 v.fma.f32.rtte vreg12, vreg14.reuse, vreg10, vreg12
+7d0 v.and.b32 vreg10, vreg41, 0xffff0000
+7d8 v.fma.f32.rtte vreg13, vreg14, vreg10, vreg13
+7e0 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+7e8 vmem.ld.b16 vreg10, [0x838] @vreg[8:9]
+7f0 s.wait vldcnt(0)
+7f8 v.shll.b32 vreg14, vreg10, 0x10
+800 v.shll.b32 vreg10, vreg42.reuse, 0x10
+808 v.fma.f32.rtte vreg15, vreg14.reuse, vreg10, vreg15
+810 v.and.b32 vreg10, vreg42, 0xffff0000
+818 v.fma.f32.rtte vreg7, vreg14, vreg10, vreg7
+820 v.shrl.b64 vreg[10:11], vreg[42:43], 0x10
+828 v.and.b32 vreg11, vreg44, 0xffff0000
+830 v.and.b32 vreg10, vreg10, 0xffff0000
+838 v.fma.f32.rtte vreg16, vreg14.reuse, vreg10, vreg12
+840 v.and.b32 vreg10, vreg43, 0xffff0000
+848 v.fma.f32.rtte vreg14, vreg14, vreg10, vreg13
+850 v.reg.dchk vreg0, !vreg10, vreg0, vreg0
+858 vmem.ld.b16 vreg10, [0x83c] @vreg[8:9]
+860 v.shrl.b64 vreg[12:13], vreg[44:45], 0x10
+868 s.wait vldcnt(0)
+870 v.shll.b32 vreg17, vreg10, 0x10
+878 v.shll.b32 vreg10, vreg44, 0x10
+880 v.fma.f32.rtte vreg11, vreg17.reuse, vreg11, vreg7
+888 v.and.b32 vreg7, vreg12, 0xffff0000
+890 v.fma.f32.rtte vreg10, vreg17.reuse, vreg10, vreg15
+898 v.fma.f32.rtte vreg12, vreg17.reuse, vreg7, vreg16
+8a0 v.and.b32 vreg7, vreg45, 0xffff0000
+8a8 v.fma.f32.rtte vreg13, vreg17, vreg7, vreg14
+8b0 v.mov.b32 vreg7, 0x2000
+8b8 v.madw.i64.i32 vreg[8:9], c0x1, vreg7, vreg[8:9]
+8c0 s.cbr.nz sreg2, 0xffefb <BB48_1>
+8c8 vmem.st.b32x4 vreg[10:13], [0x0] @vreg[4:5]
+8d0 v.mul.f32 vreg6, vreg11, vreg11
+8d8 v.mul.f32 vreg7, vreg13, vreg13
+8e0 v.fma.f32.rtte vreg6, vreg10, vreg10, vreg6
+8e8 v.fma.f32.rtte vreg7, vreg12, vreg12, vreg7
+8f0 v.add.f32 vreg6, vreg6, vreg7
+8f8 s.nop
+900 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x10, 0x3e0
+908 v.add.f32 vreg6, vreg6, vreg7
+910 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x8, 0x3e0
+918 v.add.f32 vreg6, vreg6, vreg7
+920 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x4, 0x3e0
+928 v.add.f32 vreg6, vreg6, vreg7
+930 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x2, 0x3e0
+938 v.add.f32 vreg6, vreg6, vreg7
+940 v.shuffle.down.b32 vreg7, vreg6.reuse, 0x1, 0x3e0
+948 v.add.f32 vreg6, vreg6, vreg7
+950 v.and.b32 vreg7, vreg3, 0x1f
+958 v.cmp.eq.i32 sreg2, vreg7, 0x0
+960 s.lop.emsk sreg3, sreg2 # 0x8
+968 s.cbr.az emsk, 0x3 <BB48_4>
+970 v.shrl.b32 vreg4, vreg3, 0x3
+978 v.and.b32 vreg4, vreg4, 0xfc
+980 tsm.st.b32 vreg6, [0x0 + vreg4 * 0x1]
+988 s.or.b32 emsk, emsk, sreg3
+990 s.nop
+998 vmem.fence.blk
+9a0 v.cmp.lt.u32 sreg2, vreg3, 0x20
+9a8 s.wait vmem_fence_blk
+9b0 s.wait tsmcnt(0)
+9b8 s.blksyn.defer 0x0, 0x0
+9c0 s.lop.emsk sreg3, sreg2 # 0x8
+9c8 s.cbr.az emsk, 0xf <BB48_8>
+9d0 v.cmp.lt.u32 sreg2, vreg7, 0x8
+9d8 v.mov.b32 vreg4, 0x0
+9e0 s.lop.emsk sreg4, sreg2 # 0x8
+9e8 s.cbr.az emsk, 0x2 <BB48_7>
+9f0 v.reg.dchk vreg0, !vreg4, vreg0, vreg0
+9f8 tsm.ld.b32 vreg4, [0x0 + vreg7 * 0x4]
+a00 s.or.b32 emsk, emsk, sreg4
+a08 s.nop
+a10 s.wait tsmcnt(0)
+a18 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x4, 0x3e0
+a20 v.add.f32 vreg4, vreg4, vreg5
+a28 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x2, 0x3e0
+a30 v.add.f32 vreg4, vreg4, vreg5
+a38 v.shuffle.down.b32 vreg5, vreg4.reuse, 0x1, 0x3e0
+a40 v.add.f32 vreg6, vreg4, vreg5
+a48 s.or.b32 emsk, emsk, sreg3
+a50 v.cmp.eq.i32 sreg2, vreg3, 0x0
+a58 s.lop.emsk sreg3, sreg2 # 0x8
+a60 s.cbr.az emsk, 0x2 <BB48_10>
+a68 v.mov.b32 vreg3, sreg38
+a70 vmem.st.b32 vreg6, [0x0 + vreg3 * 0x4] @sreg[12:13]
+a78 s.or.b32 emsk, emsk, sreg3
+a80 simt.exit
+a88 s.nop
+a90 s.cbr 0xffffe <BB48_11>
+a98 s.nop
+aa0 s.nop
+aa8 s.nop
+ab0 s.nop
+ab8 s.nop
+ac0 s.nop
+ac8 s.nop
+ad0 s.nop
+ad8 s.nop
+ae0 s.nop
+ae8 s.nop
+af0 s.nop
+af8 s.nop
+b00 s.nop
+b08 s.nop
+b10 s.nop
+b18 s.nop
+b20 s.nop
+b28 s.nop
