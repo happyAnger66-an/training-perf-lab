@@ -1,0 +1,9 @@
+{"seed":42,"t":256,"h":4096,"o":8192,"mode":"fp32","query":0,"returned":2,"attempts":[{"rank":0,"bytes":0,"status":0,"checked":33554432,"bad":0,"us":[339.450002,336.365014,337.725013,334.405005,335.014999,335.759997,333.999991]}]}
+{"seed":42,"t":256,"h":4096,"o":8192,"mode":"bf16","query":0,"returned":2,"attempts":[{"rank":0,"bytes":0,"status":0,"checked":33554432,"bad":0,"us":[250.615001,248.899996,249.66,248.820007,249.009997,249.359995,248.919994]}]}
+{"seed":42,"t":256,"h":4096,"o":8192,"mode":"mixed","query":0,"returned":2,"attempts":[{"rank":0,"bytes":0,"status":15},{"rank":1,"bytes":0,"status":15}]}
+{"seed":42,"t":128,"h":4096,"o":8192,"mode":"fp32","query":0,"returned":2,"attempts":[{"rank":0,"bytes":0,"status":0,"checked":33554432,"bad":0,"us":[308.180004,306.425005,304.244995,306.115001,307.255,306.755006,306.07]}]}
+{"seed":42,"t":128,"h":4096,"o":8192,"mode":"bf16","query":0,"returned":2,"attempts":[{"rank":0,"bytes":0,"status":0,"checked":33554432,"bad":0,"us":[220.459998,219.919994,220.709994,221.575007,220.575005,218.559995,220.155001]}]}
+{"seed":42,"t":128,"h":4096,"o":8192,"mode":"mixed","query":0,"returned":2,"attempts":[{"rank":0,"bytes":0,"status":15},{"rank":1,"bytes":0,"status":15}]}
+{"seed":42,"t":1024,"h":4096,"o":8192,"mode":"fp32","query":0,"returned":2,"attempts":[{"rank":0,"bytes":0,"status":0,"checked":33554432,"bad":0,"us":[469.475001,468.995005,466.98001,470.230013,468.944997,469.619989,470.355004]}]}
+{"seed":42,"t":1024,"h":4096,"o":8192,"mode":"bf16","query":0,"returned":2,"attempts":[{"rank":0,"bytes":0,"status":0,"checked":33554432,"bad":0,"us":[385.760009,385.729998,385.949999,384.425014,385.639995,385.904998,385.684997]}]}
+{"seed":42,"t":1024,"h":4096,"o":8192,"mode":"mixed","query":0,"returned":2,"attempts":[{"rank":0,"bytes":0,"status":15},{"rank":1,"bytes":0,"status":15}]}
