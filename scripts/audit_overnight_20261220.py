@@ -1,11 +1,11 @@
-"""Audit Dec 20–21 rounds 1–370. Count groups, not individual output tensors."""
+"""Audit Dec 20–21 rounds 1–410. Count groups, not individual output tensors."""
 import csv
 import json
 from pathlib import Path
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-TRACE_ONLY={19,23,25,28,29,30,31,35,38,41,43,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,100,102,104,106,108,110,112,114,116,118,120,122,124,126,128,130,132,134,136,138,140,142,144,146,148,150,152,154,156,158,160,162,164,166,168,170,172,174,176,178,180,182,184,186,188,190,192,194,196}
+TRACE_ONLY={19,23,25,28,29,30,31,35,38,41,43,44,46,48,50,52,54,56,58,60,62,64,66,68,70,72,74,76,78,80,82,84,86,88,90,92,94,96,98,100,102,104,106,108,110,112,114,116,118,120,122,124,126,128,130,132,134,136,138,140,142,144,146,148,150,152,154,156,158,160,162,164,166,168,170,172,174,176,178,180,182,184,186,188,190,192,194,196,198,200,202,204,206,208,210,212,214,216}
 
 
 def counts(n,x):
@@ -22,7 +22,7 @@ def counts(n,x):
             windows+=len(row["us"])
             gemms+=len(row["us"])*row["batch"]*ops[row["mode"]]
         return checks,0,windows,gemms,0
-    if n in (117,119,121,123,125,127,129,131,133,135,137,139,141,143,145,147,149,151,153,155,157,159,161,163,165,167,169,171,173,175,177,179,181,183,185,187,189,191,193,195):
+    if n in (117,119,121,123,125,127,129,131,133,135,137,139,141,143,145,147,149,151,153,155,157,159,161,163,165,167,169,171,173,175,177,179,181,183,185,187,189,191,193,195,197,199,201,203,205,207,209,211,213,215):
         # Per-trajectory checks include matched probes, never additional timed steps.
         assert x["batch"]==768 and len(x["us"])==len(x["wall"])==3
         assert x["labels_changed"]==0
@@ -39,6 +39,12 @@ def counts(n,x):
             t=int(x["case"][1:].split("_")[0]) if 145<=n<=151 or n==157 or n>=163 else 513 if n==161 else 512
             assert all(v["dx_checked"]==slots*t*512 and v["dx_diff"]==0 and
                        0<=v["dx_rel"]<.01 for v in checks)
+        if n in (203,205,207) and x["round"]==1 and x["case"]=="t540_0":
+            # Extra short windows each include an independently verified terminal state.
+            rows=x["probe"]["short"]
+            assert len(rows)==7*7*(4 if n==207 else 3)
+            assert all(r["byte_diff"]==0 and r["checked"]>0 and r["wall_ns"]>0 for r in rows)
+            return len(checks)+len(rows),0,3+len(rows),3*(3*768+sum(r["steps"] for r in rows)),0
         # A third GEMM computes dX. Extra ring outputs change storage only.
         return len(checks),0,3,3*768*(3 if n>=139 else 2),0
     if n in (109,111,113,115):
@@ -203,5 +209,5 @@ def write(out,last=30):
 if __name__=="__main__":
     import argparse
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--last",type=int,choices=(30,36,42,48,56,62,68,76,84,92,100,108,116,126,144,162,178,196),default=30)
+    cli.add_argument("--last",type=int,choices=(30,36,42,48,56,62,68,76,84,92,100,108,116,126,144,162,178,196,216),default=30)
     write(sys.stdout,cli.parse_args().last)

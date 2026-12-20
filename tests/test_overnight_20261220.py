@@ -141,3 +141,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,196)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-370.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,30728,280,321248,37360236,2464")
+
+    def test_lookup_snapshot(self):
+        # Include all randomized short windows, but not capture warmups.
+        out=StringIO()
+        M["write"](out,216)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-410.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,34008,280,325188,42775596,2530")
