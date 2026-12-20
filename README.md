@@ -131,6 +131,7 @@ bash experiments/01-gemm/run.sh
 | [02.104 PPU 冻结梯度追踪](experiments/02.104-ppu-train-stages-trace/README.md) | [逐步复制检查](experiments/02.104-ppu-train-stages-trace/scripts/trace.py) | [两次独立构建](experiments/02.104-ppu-train-stages-trace/data/) | [4608 次恢复均为 512 KiB](experiments/02.104-ppu-train-stages-trace/reports/results.md) |
 | [02.105 PPU 训练图重放](experiments/02.105-ppu-train-graph/README.md) | [非默认流捕获](experiments/02.105-ppu-train-graph/scripts/graph.py) | [两次独立构建](experiments/02.105-ppu-train-graph/data/) | [tensor 1.335×，combo 未过门槛](experiments/02.105-ppu-train-graph/reports/results.md) |
 | [02.106 PPU 训练图追踪](experiments/02.106-ppu-train-graph-trace/README.md) | [逐步核验](experiments/02.106-ppu-train-graph-trace/scripts/trace.py) | [两次独立构建](experiments/02.106-ppu-train-graph-trace/data/) | [图重放后设备事件数不变](experiments/02.106-ppu-train-graph-trace/reports/results.md) |
+| [02.107 PPU 前向残差](experiments/02.107-ppu-train-residual/README.md) | [逐步与图对照](experiments/02.107-ppu-train-residual/scripts/residual.py) | [两次独立构建](experiments/02.107-ppu-train-residual/data/) | [残差误差下降，速度未过门槛](experiments/02.107-ppu-train-residual/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
