@@ -134,3 +134,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,178)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-334.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,28248,280,317528,28789356,2340")
+
+    def test_cycle_snapshot(self):
+        # Multiply by total useful rows across the cycle, not the last slot length.
+        out=StringIO()
+        M["write"](out,196)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-370.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,30728,280,321248,37360236,2464")
