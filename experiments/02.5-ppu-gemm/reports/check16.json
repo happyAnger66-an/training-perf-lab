@@ -1,0 +1,22 @@
+{
+  "prediction": {
+    "fixed_weight_us": 54.59,
+    "calibrated_serial_us": 92.91936666666666,
+    "flop_per_byte": 227.55555555555554,
+    "math_us": 24.304159869493677,
+    "copy_us": 15.580634690529438,
+    "roofline_us": 24.304159869493677,
+    "payload_MiB": 2.0,
+    "communication_us": 38.329366666666665,
+    "serial_us": 62.633526536160346
+  },
+  "measured_us": {
+    "compute": 52.38031371845864,
+    "reduce": 36.112061934545636,
+    "serial": 89.35799996834248
+  },
+  "error_pct": {
+    "serial_us": -29.90719738764298,
+    "calibrated_serial_us": 3.985504039465848
+  }
+}

@@ -1,0 +1,402 @@
+[
+  {
+    "m": 1,
+    "kernel": "void gemvn_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, int4, cutlass::bfloat16_t, 32, 4, 1, 8, 32, 1, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 23.758,
+    "grid": [
+      16,
+      32,
+      1
+    ],
+    "block": [
+      32,
+      4,
+      1
+    ],
+    "registers per thread": 72,
+    "shared memory": 4096,
+    "blocks per SM": 13.128205,
+    "warps per SM": 52.512821,
+    "est. achieved occupancy %": 82
+  },
+  {
+    "m": 1,
+    "kernel": "void gemv_reduce_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, float, 128, 32, 32, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 5.219,
+    "grid": [
+      4096,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 105.025642,
+    "warps per SM": 420.10257,
+    "est. achieved occupancy %": 100
+  },
+  {
+    "m": 1,
+    "kernel": "void gemvn_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, int4, cutlass::bfloat16_t, 32, 4, 1, 8, 32, 1, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 22.218,
+    "grid": [
+      16,
+      32,
+      1
+    ],
+    "block": [
+      32,
+      4,
+      1
+    ],
+    "registers per thread": 72,
+    "shared memory": 4096,
+    "blocks per SM": 13.128205,
+    "warps per SM": 52.512821,
+    "est. achieved occupancy %": 82
+  },
+  {
+    "m": 1,
+    "kernel": "void gemv_reduce_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, float, 128, 32, 32, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 4.819,
+    "grid": [
+      4096,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 105.025642,
+    "warps per SM": 420.10257,
+    "est. achieved occupancy %": 100
+  },
+  {
+    "m": 1,
+    "kernel": "void gemvn_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, int4, cutlass::bfloat16_t, 32, 4, 1, 8, 32, 1, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 21.418,
+    "grid": [
+      16,
+      32,
+      1
+    ],
+    "block": [
+      32,
+      4,
+      1
+    ],
+    "registers per thread": 72,
+    "shared memory": 4096,
+    "blocks per SM": 13.128205,
+    "warps per SM": 52.512821,
+    "est. achieved occupancy %": 82
+  },
+  {
+    "m": 1,
+    "kernel": "void gemv_reduce_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, float, 128, 32, 32, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 5.34,
+    "grid": [
+      4096,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 105.025642,
+    "warps per SM": 420.10257,
+    "est. achieved occupancy %": 100
+  },
+  {
+    "m": 1,
+    "kernel": "void gemvn_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, int4, cutlass::bfloat16_t, 32, 4, 1, 8, 32, 1, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 21.678,
+    "grid": [
+      16,
+      32,
+      1
+    ],
+    "block": [
+      32,
+      4,
+      1
+    ],
+    "registers per thread": 72,
+    "shared memory": 4096,
+    "blocks per SM": 13.128205,
+    "warps per SM": 52.512821,
+    "est. achieved occupancy %": 82
+  },
+  {
+    "m": 1,
+    "kernel": "void gemv_reduce_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, float, 128, 32, 32, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 5.409,
+    "grid": [
+      4096,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 105.025642,
+    "warps per SM": 420.10257,
+    "est. achieved occupancy %": 100
+  },
+  {
+    "m": 1,
+    "kernel": "void gemvn_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, int4, cutlass::bfloat16_t, 32, 4, 1, 8, 32, 1, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 21.758,
+    "grid": [
+      16,
+      32,
+      1
+    ],
+    "block": [
+      32,
+      4,
+      1
+    ],
+    "registers per thread": 72,
+    "shared memory": 4096,
+    "blocks per SM": 13.128205,
+    "warps per SM": 52.512821,
+    "est. achieved occupancy %": 82
+  },
+  {
+    "m": 1,
+    "kernel": "void gemv_reduce_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, float, 128, 32, 32, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 5.17,
+    "grid": [
+      4096,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 105.025642,
+    "warps per SM": 420.10257,
+    "est. achieved occupancy %": 100
+  },
+  {
+    "m": 1,
+    "kernel": "void gemvn_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, int4, cutlass::bfloat16_t, 32, 4, 1, 8, 32, 1, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 21.498,
+    "grid": [
+      16,
+      32,
+      1
+    ],
+    "block": [
+      32,
+      4,
+      1
+    ],
+    "registers per thread": 72,
+    "shared memory": 4096,
+    "blocks per SM": 13.128205,
+    "warps per SM": 52.512821,
+    "est. achieved occupancy %": 82
+  },
+  {
+    "m": 1,
+    "kernel": "void gemv_reduce_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, float, 128, 32, 32, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 4.9,
+    "grid": [
+      4096,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 105.025642,
+    "warps per SM": 420.10257,
+    "est. achieved occupancy %": 100
+  },
+  {
+    "m": 1,
+    "kernel": "void gemvn_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, int4, cutlass::bfloat16_t, 32, 4, 1, 8, 32, 1, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 22.868,
+    "grid": [
+      16,
+      32,
+      1
+    ],
+    "block": [
+      32,
+      4,
+      1
+    ],
+    "registers per thread": 72,
+    "shared memory": 4096,
+    "blocks per SM": 13.128205,
+    "warps per SM": 52.512821,
+    "est. achieved occupancy %": 82
+  },
+  {
+    "m": 1,
+    "kernel": "void gemv_reduce_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, float, 128, 32, 32, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 4.999,
+    "grid": [
+      4096,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 105.025642,
+    "warps per SM": 420.10257,
+    "est. achieved occupancy %": 100
+  },
+  {
+    "m": 1,
+    "kernel": "void gemvn_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, int4, cutlass::bfloat16_t, 32, 4, 1, 8, 32, 1, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 21.098,
+    "grid": [
+      16,
+      32,
+      1
+    ],
+    "block": [
+      32,
+      4,
+      1
+    ],
+    "registers per thread": 72,
+    "shared memory": 4096,
+    "blocks per SM": 13.128205,
+    "warps per SM": 52.512821,
+    "est. achieved occupancy %": 82
+  },
+  {
+    "m": 1,
+    "kernel": "void gemv_reduce_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, float, 128, 32, 32, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 4.79,
+    "grid": [
+      4096,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 105.025642,
+    "warps per SM": 420.10257,
+    "est. achieved occupancy %": 100
+  },
+  {
+    "m": 1,
+    "kernel": "void gemvn_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, int4, cutlass::bfloat16_t, 32, 4, 1, 8, 32, 1, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 22.598,
+    "grid": [
+      16,
+      32,
+      1
+    ],
+    "block": [
+      32,
+      4,
+      1
+    ],
+    "registers per thread": 72,
+    "shared memory": 4096,
+    "blocks per SM": 13.128205,
+    "warps per SM": 52.512821,
+    "est. achieved occupancy %": 82
+  },
+  {
+    "m": 1,
+    "kernel": "void gemv_reduce_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, float, 128, 32, 32, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 5.209,
+    "grid": [
+      4096,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 105.025642,
+    "warps per SM": 420.10257,
+    "est. achieved occupancy %": 100
+  },
+  {
+    "m": 1,
+    "kernel": "void gemvn_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, int4, cutlass::bfloat16_t, 32, 4, 1, 8, 32, 1, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 21.209,
+    "grid": [
+      16,
+      32,
+      1
+    ],
+    "block": [
+      32,
+      4,
+      1
+    ],
+    "registers per thread": 72,
+    "shared memory": 4096,
+    "blocks per SM": 13.128205,
+    "warps per SM": 52.512821,
+    "est. achieved occupancy %": 82
+  },
+  {
+    "m": 1,
+    "kernel": "void gemv_reduce_op<cutlass::bfloat16_t, float, cutlass::bfloat16_t, float, 128, 32, 32, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false> >(int, int, float, cutlass::bfloat16_t const*, int, cutlass::bfloat16_t const*, int, float, cutlass::bfloat16_t const*, cutlass::bfloat16_t*, int, float*, acfusion::FusionDelegator<cutlass::bfloat16_t, float, cutlass::bfloat16_t, 0, false>::DefaultImpl::Params)",
+    "duration_us": 4.94,
+    "grid": [
+      4096,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 32,
+    "shared memory": 0,
+    "blocks per SM": 105.025642,
+    "warps per SM": 420.10257,
+    "est. achieved occupancy %": 100
+  }
+]

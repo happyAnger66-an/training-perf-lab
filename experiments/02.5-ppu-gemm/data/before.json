@@ -1,0 +1,203 @@
+{
+  "cards": [
+    {
+      "index": "0",
+      "name": "ZW-M890P",
+      "memory.total": "147456",
+      "memory.used": "1",
+      "utilization.ppu": "0",
+      "power.draw": "230.16",
+      "power.limit": "950.00",
+      "temperature.ppu": "31",
+      "clocks.sm": "1300",
+      "clocks.mem": "1600"
+    },
+    {
+      "index": "1",
+      "name": "ZW-M890P",
+      "memory.total": "147456",
+      "memory.used": "1",
+      "utilization.ppu": "0",
+      "power.draw": "225.26",
+      "power.limit": "950.00",
+      "temperature.ppu": "30",
+      "clocks.sm": "1300",
+      "clocks.mem": "1600"
+    },
+    {
+      "index": "2",
+      "name": "ZW-M890P",
+      "memory.total": "147456",
+      "memory.used": "1",
+      "utilization.ppu": "0",
+      "power.draw": "228.11",
+      "power.limit": "950.00",
+      "temperature.ppu": "31",
+      "clocks.sm": "1300",
+      "clocks.mem": "1600"
+    },
+    {
+      "index": "3",
+      "name": "ZW-M890P",
+      "memory.total": "147456",
+      "memory.used": "1",
+      "utilization.ppu": "0",
+      "power.draw": "225.57",
+      "power.limit": "950.00",
+      "temperature.ppu": "31",
+      "clocks.sm": "1300",
+      "clocks.mem": "1600"
+    },
+    {
+      "index": "4",
+      "name": "ZW-M890P",
+      "memory.total": "147456",
+      "memory.used": "1",
+      "utilization.ppu": "0",
+      "power.draw": "228.91",
+      "power.limit": "950.00",
+      "temperature.ppu": "30",
+      "clocks.sm": "1300",
+      "clocks.mem": "1600"
+    },
+    {
+      "index": "5",
+      "name": "ZW-M890P",
+      "memory.total": "147456",
+      "memory.used": "1",
+      "utilization.ppu": "0",
+      "power.draw": "227.19",
+      "power.limit": "950.00",
+      "temperature.ppu": "29",
+      "clocks.sm": "1300",
+      "clocks.mem": "1600"
+    },
+    {
+      "index": "6",
+      "name": "ZW-M890P",
+      "memory.total": "147456",
+      "memory.used": "1",
+      "utilization.ppu": "0",
+      "power.draw": "233.06",
+      "power.limit": "950.00",
+      "temperature.ppu": "31",
+      "clocks.sm": "1300",
+      "clocks.mem": "1600"
+    },
+    {
+      "index": "7",
+      "name": "ZW-M890P",
+      "memory.total": "147456",
+      "memory.used": "1",
+      "utilization.ppu": "0",
+      "power.draw": "227.96",
+      "power.limit": "950.00",
+      "temperature.ppu": "30",
+      "clocks.sm": "1300",
+      "clocks.mem": "1600"
+    }
+  ],
+  "links": [
+    [
+      "PPU0",
+      "X",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8"
+    ],
+    [
+      "PPU1",
+      "ICN8",
+      "X",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8"
+    ],
+    [
+      "PPU2",
+      "ICN8",
+      "ICN8",
+      "X",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8"
+    ],
+    [
+      "PPU3",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "X",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8"
+    ],
+    [
+      "PPU4",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "X",
+      "ICN8",
+      "ICN8",
+      "ICN8"
+    ],
+    [
+      "PPU5",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "X",
+      "ICN8",
+      "ICN8"
+    ],
+    [
+      "PPU6",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "X",
+      "ICN8"
+    ],
+    [
+      "PPU7",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "ICN8",
+      "X"
+    ]
+  ],
+  "torch": "2.13.0",
+  "cuda": "13.0",
+  "count": 8,
+  "logical_units": 39,
+  "compatibility": [
+    8,
+    9
+  ],
+  "versions": [
+    "Driver Version                              : 2.3.1-r684ce111119",
+    "HGGC Version                                : 13.3",
+    "SDK Version                                 : 2.2.1-184ee6"
+  ]
+}

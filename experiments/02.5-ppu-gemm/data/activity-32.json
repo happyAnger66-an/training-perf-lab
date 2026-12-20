@@ -1,0 +1,402 @@
+[
+  {
+    "m": 32,
+    "kernel": "gemm_ktype0_aiu1_mtype1_dtypeBF16xBF16xFP32xBF16xBF16_tile32x64x16x32x64x4_layout0x0x0x0_align1x1x4x4_splitk2_fusion0_prefetch0_fp32tc0_ptrhost1_schedule0_algnBias0",
+    "duration_us": 20.819,
+    "grid": [
+      1,
+      64,
+      3
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 64,
+    "shared memory": 49152,
+    "blocks per SM": 4.923077,
+    "warps per SM": 19.692308,
+    "est. achieved occupancy %": 31
+  },
+  {
+    "m": 32,
+    "kernel": "reduction_dtypeFP32xBF16xBF16_align8x4_fusion0_prefetch0_rtype0_ptrhost1(acrtc::ReduceKernelArgument<float>)",
+    "duration_us": 4.369,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 40,
+    "shared memory": 0,
+    "blocks per SM": 3.282051,
+    "warps per SM": 13.128205,
+    "est. achieved occupancy %": 21
+  },
+  {
+    "m": 32,
+    "kernel": "gemm_ktype0_aiu1_mtype1_dtypeBF16xBF16xFP32xBF16xBF16_tile32x64x16x32x64x4_layout0x0x0x0_align1x1x4x4_splitk2_fusion0_prefetch0_fp32tc0_ptrhost1_schedule0_algnBias0",
+    "duration_us": 21.869,
+    "grid": [
+      1,
+      64,
+      3
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 64,
+    "shared memory": 49152,
+    "blocks per SM": 4.923077,
+    "warps per SM": 19.692308,
+    "est. achieved occupancy %": 31
+  },
+  {
+    "m": 32,
+    "kernel": "reduction_dtypeFP32xBF16xBF16_align8x4_fusion0_prefetch0_rtype0_ptrhost1(acrtc::ReduceKernelArgument<float>)",
+    "duration_us": 3.46,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 40,
+    "shared memory": 0,
+    "blocks per SM": 3.282051,
+    "warps per SM": 13.128205,
+    "est. achieved occupancy %": 21
+  },
+  {
+    "m": 32,
+    "kernel": "gemm_ktype0_aiu1_mtype1_dtypeBF16xBF16xFP32xBF16xBF16_tile32x64x16x32x64x4_layout0x0x0x0_align1x1x4x4_splitk2_fusion0_prefetch0_fp32tc0_ptrhost1_schedule0_algnBias0",
+    "duration_us": 20.739,
+    "grid": [
+      1,
+      64,
+      3
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 64,
+    "shared memory": 49152,
+    "blocks per SM": 4.923077,
+    "warps per SM": 19.692308,
+    "est. achieved occupancy %": 31
+  },
+  {
+    "m": 32,
+    "kernel": "reduction_dtypeFP32xBF16xBF16_align8x4_fusion0_prefetch0_rtype0_ptrhost1(acrtc::ReduceKernelArgument<float>)",
+    "duration_us": 4.089,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 40,
+    "shared memory": 0,
+    "blocks per SM": 3.282051,
+    "warps per SM": 13.128205,
+    "est. achieved occupancy %": 21
+  },
+  {
+    "m": 32,
+    "kernel": "gemm_ktype0_aiu1_mtype1_dtypeBF16xBF16xFP32xBF16xBF16_tile32x64x16x32x64x4_layout0x0x0x0_align1x1x4x4_splitk2_fusion0_prefetch0_fp32tc0_ptrhost1_schedule0_algnBias0",
+    "duration_us": 20.989,
+    "grid": [
+      1,
+      64,
+      3
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 64,
+    "shared memory": 49152,
+    "blocks per SM": 4.923077,
+    "warps per SM": 19.692308,
+    "est. achieved occupancy %": 31
+  },
+  {
+    "m": 32,
+    "kernel": "reduction_dtypeFP32xBF16xBF16_align8x4_fusion0_prefetch0_rtype0_ptrhost1(acrtc::ReduceKernelArgument<float>)",
+    "duration_us": 3.68,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 40,
+    "shared memory": 0,
+    "blocks per SM": 3.282051,
+    "warps per SM": 13.128205,
+    "est. achieved occupancy %": 21
+  },
+  {
+    "m": 32,
+    "kernel": "gemm_ktype0_aiu1_mtype1_dtypeBF16xBF16xFP32xBF16xBF16_tile32x64x16x32x64x4_layout0x0x0x0_align1x1x4x4_splitk2_fusion0_prefetch0_fp32tc0_ptrhost1_schedule0_algnBias0",
+    "duration_us": 20.699,
+    "grid": [
+      1,
+      64,
+      3
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 64,
+    "shared memory": 49152,
+    "blocks per SM": 4.923077,
+    "warps per SM": 19.692308,
+    "est. achieved occupancy %": 31
+  },
+  {
+    "m": 32,
+    "kernel": "reduction_dtypeFP32xBF16xBF16_align8x4_fusion0_prefetch0_rtype0_ptrhost1(acrtc::ReduceKernelArgument<float>)",
+    "duration_us": 3.949,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 40,
+    "shared memory": 0,
+    "blocks per SM": 3.282051,
+    "warps per SM": 13.128205,
+    "est. achieved occupancy %": 21
+  },
+  {
+    "m": 32,
+    "kernel": "gemm_ktype0_aiu1_mtype1_dtypeBF16xBF16xFP32xBF16xBF16_tile32x64x16x32x64x4_layout0x0x0x0_align1x1x4x4_splitk2_fusion0_prefetch0_fp32tc0_ptrhost1_schedule0_algnBias0",
+    "duration_us": 20.559,
+    "grid": [
+      1,
+      64,
+      3
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 64,
+    "shared memory": 49152,
+    "blocks per SM": 4.923077,
+    "warps per SM": 19.692308,
+    "est. achieved occupancy %": 31
+  },
+  {
+    "m": 32,
+    "kernel": "reduction_dtypeFP32xBF16xBF16_align8x4_fusion0_prefetch0_rtype0_ptrhost1(acrtc::ReduceKernelArgument<float>)",
+    "duration_us": 3.13,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 40,
+    "shared memory": 0,
+    "blocks per SM": 3.282051,
+    "warps per SM": 13.128205,
+    "est. achieved occupancy %": 21
+  },
+  {
+    "m": 32,
+    "kernel": "gemm_ktype0_aiu1_mtype1_dtypeBF16xBF16xFP32xBF16xBF16_tile32x64x16x32x64x4_layout0x0x0x0_align1x1x4x4_splitk2_fusion0_prefetch0_fp32tc0_ptrhost1_schedule0_algnBias0",
+    "duration_us": 20.939,
+    "grid": [
+      1,
+      64,
+      3
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 64,
+    "shared memory": 49152,
+    "blocks per SM": 4.923077,
+    "warps per SM": 19.692308,
+    "est. achieved occupancy %": 31
+  },
+  {
+    "m": 32,
+    "kernel": "reduction_dtypeFP32xBF16xBF16_align8x4_fusion0_prefetch0_rtype0_ptrhost1(acrtc::ReduceKernelArgument<float>)",
+    "duration_us": 4.361,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 40,
+    "shared memory": 0,
+    "blocks per SM": 3.282051,
+    "warps per SM": 13.128205,
+    "est. achieved occupancy %": 21
+  },
+  {
+    "m": 32,
+    "kernel": "gemm_ktype0_aiu1_mtype1_dtypeBF16xBF16xFP32xBF16xBF16_tile32x64x16x32x64x4_layout0x0x0x0_align1x1x4x4_splitk2_fusion0_prefetch0_fp32tc0_ptrhost1_schedule0_algnBias0",
+    "duration_us": 20.359,
+    "grid": [
+      1,
+      64,
+      3
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 64,
+    "shared memory": 49152,
+    "blocks per SM": 4.923077,
+    "warps per SM": 19.692308,
+    "est. achieved occupancy %": 31
+  },
+  {
+    "m": 32,
+    "kernel": "reduction_dtypeFP32xBF16xBF16_align8x4_fusion0_prefetch0_rtype0_ptrhost1(acrtc::ReduceKernelArgument<float>)",
+    "duration_us": 3.19,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 40,
+    "shared memory": 0,
+    "blocks per SM": 3.282051,
+    "warps per SM": 13.128205,
+    "est. achieved occupancy %": 21
+  },
+  {
+    "m": 32,
+    "kernel": "gemm_ktype0_aiu1_mtype1_dtypeBF16xBF16xFP32xBF16xBF16_tile32x64x16x32x64x4_layout0x0x0x0_align1x1x4x4_splitk2_fusion0_prefetch0_fp32tc0_ptrhost1_schedule0_algnBias0",
+    "duration_us": 20.909,
+    "grid": [
+      1,
+      64,
+      3
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 64,
+    "shared memory": 49152,
+    "blocks per SM": 4.923077,
+    "warps per SM": 19.692308,
+    "est. achieved occupancy %": 31
+  },
+  {
+    "m": 32,
+    "kernel": "reduction_dtypeFP32xBF16xBF16_align8x4_fusion0_prefetch0_rtype0_ptrhost1(acrtc::ReduceKernelArgument<float>)",
+    "duration_us": 3.929,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 40,
+    "shared memory": 0,
+    "blocks per SM": 3.282051,
+    "warps per SM": 13.128205,
+    "est. achieved occupancy %": 21
+  },
+  {
+    "m": 32,
+    "kernel": "gemm_ktype0_aiu1_mtype1_dtypeBF16xBF16xFP32xBF16xBF16_tile32x64x16x32x64x4_layout0x0x0x0_align1x1x4x4_splitk2_fusion0_prefetch0_fp32tc0_ptrhost1_schedule0_algnBias0",
+    "duration_us": 20.769,
+    "grid": [
+      1,
+      64,
+      3
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 64,
+    "shared memory": 49152,
+    "blocks per SM": 4.923077,
+    "warps per SM": 19.692308,
+    "est. achieved occupancy %": 31
+  },
+  {
+    "m": 32,
+    "kernel": "reduction_dtypeFP32xBF16xBF16_align8x4_fusion0_prefetch0_rtype0_ptrhost1(acrtc::ReduceKernelArgument<float>)",
+    "duration_us": 3.4,
+    "grid": [
+      128,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers per thread": 40,
+    "shared memory": 0,
+    "blocks per SM": 3.282051,
+    "warps per SM": 13.128205,
+    "est. achieved occupancy %": 21
+  }
+]

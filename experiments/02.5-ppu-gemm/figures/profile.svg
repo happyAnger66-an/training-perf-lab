@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 634" role="img">
+<title>H200 and ZW-M890P BF16 performance by input rows</title>
+<rect width="1020" height="634" fill="#f6f9fc"/>
+<g font-family="system-ui,sans-serif" fill="#193651">
+<text x="30" y="42" font-size="25" fill="#193651" text-anchor="start" font-weight="bold">BF16 projection   /   H200 vs. ZW-M890P</text>
+<text x="30" y="70" font-size="14" fill="#193651" text-anchor="start" font-weight="normal">K = N = 4096    ·    64 warmups    ·    5 rounds × 100 events    ·    Separate kernel traces</text>
+<rect x="30" y="91" width="12.00" height="12" fill="#2859ad"/>
+<text x="49" y="103" font-size="14" fill="#2859ad" text-anchor="start" font-weight="normal">H200</text>
+<rect x="122" y="91" width="12.00" height="12" fill="#b34424"/>
+<text x="141" y="103" font-size="14" fill="#b34424" text-anchor="start" font-weight="normal">ZW-M890P</text>
+<text x="72" y="145" font-size="14" fill="#193651" text-anchor="end" font-weight="bold">M</text>
+<text x="103" y="145" font-size="14" fill="#193651" text-anchor="start" font-weight="bold">Throughput (TFLOP/s)</text>
+<text x="554" y="145" font-size="14" fill="#193651" text-anchor="start" font-weight="bold">H200 / PPU</text>
+<text x="726" y="116" font-size="15" fill="#193651" text-anchor="start" font-weight="bold">Separate reduction kernel</text>
+<text x="744" y="145" font-size="14" fill="#2859ad" text-anchor="start" font-weight="normal">H200</text>
+<text x="867" y="145" font-size="14" fill="#b34424" text-anchor="start" font-weight="normal">ZW-M890P</text>
+<rect x="23" y="155" width="974.00" height="40" fill="#eaf0f6"/>
+<text x="72" y="179" font-size="14" fill="#193651" text-anchor="end" font-weight="normal">1</text>
+<rect x="103" y="164" width="0.82" height="8" fill="#2859ad"/>
+<text x="111.81635225" y="172" font-size="12" fill="#2859ad" text-anchor="start" font-weight="normal">1.6</text>
+<text x="764" y="179" font-size="14" fill="#2859ad" text-anchor="middle" font-weight="normal">1.59 μs</text>
+<rect x="103" y="177" width="0.56" height="8" fill="#b34424"/>
+<text x="111.56105645" y="185" font-size="12" fill="#b34424" text-anchor="start" font-weight="normal">1.1</text>
+<text x="909" y="179" font-size="14" fill="#b34424" text-anchor="middle" font-weight="normal">5.08 μs</text>
+<text x="597" y="179" font-size="16" fill="#08675e" text-anchor="middle" font-weight="bold">1.46×</text>
+<text x="72" y="221" font-size="14" fill="#193651" text-anchor="end" font-weight="normal">8</text>
+<rect x="103" y="206" width="6.91" height="8" fill="#2859ad"/>
+<text x="117.9066856" y="214" font-size="12" fill="#2859ad" text-anchor="start" font-weight="normal">13.4</text>
+<text x="764" y="221" font-size="14" fill="#2859ad" text-anchor="middle" font-weight="normal">1.60 μs</text>
+<rect x="103" y="219" width="4.61" height="8" fill="#b34424"/>
+<text x="115.61429185" y="227" font-size="12" fill="#b34424" text-anchor="start" font-weight="normal">9.0</text>
+<text x="909" y="221" font-size="14" fill="#b34424" text-anchor="middle" font-weight="normal">3.00 μs</text>
+<text x="597" y="221" font-size="16" fill="#08675e" text-anchor="middle" font-weight="bold">1.50×</text>
+<rect x="23" y="239" width="974.00" height="40" fill="#eaf0f6"/>
+<text x="72" y="263" font-size="14" fill="#193651" text-anchor="end" font-weight="normal">32</text>
+<rect x="103" y="248" width="26.40" height="8" fill="#2859ad"/>
+<text x="137.40264919999998" y="256" font-size="12" fill="#2859ad" text-anchor="start" font-weight="normal">51.3</text>
+<text x="764" y="263" font-size="14" fill="#2859ad" text-anchor="middle" font-weight="normal">1.85 μs</text>
+<rect x="103" y="261" width="18.74" height="8" fill="#b34424"/>
+<text x="129.7418079" y="269" font-size="12" fill="#b34424" text-anchor="start" font-weight="normal">36.4</text>
+<text x="909" y="263" font-size="14" fill="#b34424" text-anchor="middle" font-weight="normal">3.76 μs</text>
+<text x="597" y="263" font-size="16" fill="#08675e" text-anchor="middle" font-weight="bold">1.41×</text>
+<text x="72" y="305" font-size="14" fill="#193651" text-anchor="end" font-weight="normal">64</text>
+<rect x="103" y="290" width="53.09" height="8" fill="#2859ad"/>
+<text x="164.08919215" y="298" font-size="12" fill="#2859ad" text-anchor="start" font-weight="normal">103.1</text>
+<text x="764" y="305" font-size="14" fill="#8095a3" text-anchor="middle" font-weight="normal">—</text>
+<rect x="103" y="303" width="34.47" height="8" fill="#b34424"/>
+<text x="145.4695062" y="311" font-size="12" fill="#b34424" text-anchor="start" font-weight="normal">66.9</text>
+<text x="909" y="305" font-size="14" fill="#b34424" text-anchor="middle" font-weight="normal">4.52 μs</text>
+<text x="597" y="305" font-size="16" fill="#08675e" text-anchor="middle" font-weight="bold">1.54×</text>
+<rect x="23" y="323" width="974.00" height="40" fill="#eaf0f6"/>
+<text x="72" y="347" font-size="14" fill="#193651" text-anchor="end" font-weight="normal">128</text>
+<rect x="103" y="332" width="91.67" height="8" fill="#2859ad"/>
+<text x="202.673914" y="340" font-size="12" fill="#2859ad" text-anchor="start" font-weight="normal">178.0</text>
+<text x="764" y="347" font-size="14" fill="#8095a3" text-anchor="middle" font-weight="normal">—</text>
+<rect x="103" y="345" width="57.22" height="8" fill="#b34424"/>
+<text x="168.22178904999998" y="353" font-size="12" fill="#b34424" text-anchor="start" font-weight="normal">111.1</text>
+<text x="909" y="347" font-size="14" fill="#b34424" text-anchor="middle" font-weight="normal">6.41 μs</text>
+<text x="597" y="347" font-size="16" fill="#08675e" text-anchor="middle" font-weight="bold">1.60×</text>
+<text x="72" y="389" font-size="14" fill="#193651" text-anchor="end" font-weight="normal">256</text>
+<rect x="103" y="374" width="168.59" height="8" fill="#2859ad"/>
+<text x="279.59055965000005" y="382" font-size="12" fill="#2859ad" text-anchor="start" font-weight="normal">327.4</text>
+<text x="764" y="389" font-size="14" fill="#8095a3" text-anchor="middle" font-weight="normal">—</text>
+<rect x="103" y="387" width="81.04" height="8" fill="#b34424"/>
+<text x="192.03711429999998" y="395" font-size="12" fill="#b34424" text-anchor="start" font-weight="normal">157.4</text>
+<text x="909" y="389" font-size="14" fill="#b34424" text-anchor="middle" font-weight="normal">7.27 μs</text>
+<text x="597" y="389" font-size="16" fill="#08675e" text-anchor="middle" font-weight="bold">2.08×</text>
+<rect x="23" y="407" width="974.00" height="40" fill="#eaf0f6"/>
+<text x="72" y="431" font-size="14" fill="#193651" text-anchor="end" font-weight="normal">512</text>
+<rect x="103" y="416" width="246.86" height="8" fill="#2859ad"/>
+<text x="357.8647453" y="424" font-size="12" fill="#2859ad" text-anchor="start" font-weight="normal">479.3</text>
+<text x="764" y="431" font-size="14" fill="#8095a3" text-anchor="middle" font-weight="normal">—</text>
+<rect x="103" y="429" width="116.63" height="8" fill="#b34424"/>
+<text x="227.63107150000002" y="437" font-size="12" fill="#b34424" text-anchor="start" font-weight="normal">226.5</text>
+<text x="909" y="431" font-size="14" fill="#8095a3" text-anchor="middle" font-weight="normal">—</text>
+<text x="597" y="431" font-size="16" fill="#08675e" text-anchor="middle" font-weight="bold">2.12×</text>
+<text x="72" y="473" font-size="14" fill="#193651" text-anchor="end" font-weight="normal">1024</text>
+<rect x="103" y="458" width="311.89" height="8" fill="#2859ad"/>
+<text x="422.88778525" y="466" font-size="12" fill="#2859ad" text-anchor="start" font-weight="normal">605.6</text>
+<text x="764" y="473" font-size="14" fill="#8095a3" text-anchor="middle" font-weight="normal">—</text>
+<rect x="103" y="471" width="137.50" height="8" fill="#b34424"/>
+<text x="248.49768699999998" y="479" font-size="12" fill="#b34424" text-anchor="start" font-weight="normal">267.0</text>
+<text x="909" y="473" font-size="14" fill="#8095a3" text-anchor="middle" font-weight="normal">—</text>
+<text x="597" y="473" font-size="16" fill="#08675e" text-anchor="middle" font-weight="bold">2.27×</text>
+<rect x="23" y="491" width="974.00" height="40" fill="#eaf0f6"/>
+<text x="72" y="515" font-size="14" fill="#193651" text-anchor="end" font-weight="normal">2048</text>
+<rect x="103" y="500" width="353.40" height="8" fill="#2859ad"/>
+<text x="464.39640414999997" y="508" font-size="12" fill="#2859ad" text-anchor="start" font-weight="normal">686.2</text>
+<text x="764" y="515" font-size="14" fill="#8095a3" text-anchor="middle" font-weight="normal">—</text>
+<rect x="103" y="513" width="142.30" height="8" fill="#b34424"/>
+<text x="253.29923285" y="521" font-size="12" fill="#b34424" text-anchor="start" font-weight="normal">276.3</text>
+<text x="909" y="515" font-size="14" fill="#8095a3" text-anchor="middle" font-weight="normal">—</text>
+<text x="597" y="515" font-size="16" fill="#08675e" text-anchor="middle" font-weight="bold">2.48×</text>
+<text x="72" y="557" font-size="14" fill="#193651" text-anchor="end" font-weight="normal">4096</text>
+<rect x="103" y="542" width="360.01" height="8" fill="#2859ad"/>
+<text x="471.0110796" y="550" font-size="12" fill="#2859ad" text-anchor="start" font-weight="normal">699.1</text>
+<text x="764" y="557" font-size="14" fill="#8095a3" text-anchor="middle" font-weight="normal">—</text>
+<rect x="103" y="555" width="164.83" height="8" fill="#b34424"/>
+<text x="275.8294477" y="563" font-size="12" fill="#b34424" text-anchor="start" font-weight="normal">320.1</text>
+<text x="909" y="557" font-size="14" fill="#8095a3" text-anchor="middle" font-weight="normal">—</text>
+<text x="597" y="557" font-size="16" fill="#08675e" text-anchor="middle" font-weight="bold">2.18×</text>
+<text x="30" y="605" font-size="14" fill="#193651" text-anchor="start" font-weight="normal">—  No separate reduction observed. Kernel time and event latency were sampled independently.</text>
+</g></svg>
