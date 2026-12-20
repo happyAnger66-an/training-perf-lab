@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="580" viewBox="0 0 1100 580">
+<title>Producer and consumer device intervals, seed 42, call 2</title>
+<rect width="1100" height="580" fill="#f8fafc"/>
+<g font-family="sans-serif" fill="#14273c">
+<text x="24" y="32" font-size="24" fill="#14273c">Where is the next microbatch waiting?</text>
+<text x="24" y="59" font-size="14" fill="#14273c">Measured device trace · T = 1024, L = 8192 · seed 42, call 2 · time in µs</text>
+<text x="137.0" y="92" font-size="14" fill="#14273c">0</text>
+<path stroke="#cbd5e1" d="M143.0 101 v390"/>
+<text x="262.0" y="92" font-size="14" fill="#14273c">500</text>
+<path stroke="#cbd5e1" d="M268.0 101 v390"/>
+<text x="387.0" y="92" font-size="14" fill="#14273c">1000</text>
+<path stroke="#cbd5e1" d="M393.0 101 v390"/>
+<text x="512.0" y="92" font-size="14" fill="#14273c">1500</text>
+<path stroke="#cbd5e1" d="M518.0 101 v390"/>
+<text x="637.0" y="92" font-size="14" fill="#14273c">2000</text>
+<path stroke="#cbd5e1" d="M643.0 101 v390"/>
+<text x="762.0" y="92" font-size="14" fill="#14273c">2500</text>
+<path stroke="#cbd5e1" d="M768.0 101 v390"/>
+<text x="887.0" y="92" font-size="14" fill="#14273c">3000</text>
+<path stroke="#cbd5e1" d="M893.0 101 v390"/>
+<text x="1012.0" y="92" font-size="14" fill="#14273c">3500</text>
+<path stroke="#cbd5e1" d="M1018.0 101 v390"/>
+<text x="22" y="143" font-size="17" fill="#14273c">serial</text>
+<text x="103" y="126" font-size="14" fill="#14273c">G</text>
+<text x="103" y="151" font-size="14" fill="#14273c">dW</text>
+<rect x="143.000" y="112" width="115.537" height="18" fill="#0369a1"><title>462.1 µs</title></rect>
+<rect x="259.770" y="112" width="115.645" height="18" fill="#0369a1"><title>462.6 µs</title></rect>
+<rect x="376.590" y="112" width="115.427" height="18" fill="#0369a1"><title>461.7 µs</title></rect>
+<rect x="493.117" y="112" width="115.655" height="18" fill="#0369a1"><title>462.6 µs</title></rect>
+<rect x="609.877" y="137" width="76.575" height="18" fill="#0f766e"><title>306.3 µs</title></rect>
+<rect x="687.700" y="137" width="116.425" height="18" fill="#0f766e"><title>465.7 µs</title></rect>
+<rect x="805.042" y="137" width="115.863" height="18" fill="#0f766e"><title>463.5 µs</title></rect>
+<rect x="921.845" y="137" width="116.995" height="18" fill="#0f766e"><title>468.0 µs</title></rect>
+<text x="1045.840225" y="152" font-size="14" fill="#14273c">3583</text>
+<text x="22" y="222" font-size="17" fill="#14273c">beta</text>
+<text x="103" y="205" font-size="14" fill="#14273c">G</text>
+<text x="103" y="230" font-size="14" fill="#14273c">dW</text>
+<rect x="143.000" y="191" width="115.567" height="18" fill="#0369a1"><title>462.3 µs</title></rect>
+<rect x="330.370" y="191" width="117.263" height="18" fill="#0369a1"><title>469.1 µs</title></rect>
+<rect x="448.580" y="191" width="117.465" height="18" fill="#0369a1"><title>469.9 µs</title></rect>
+<rect x="654.343" y="191" width="117.400" height="18" fill="#0369a1"><title>469.6 µs</title></rect>
+<rect x="259.527" y="216" width="76.455" height="18" fill="#0f766e"><title>305.8 µs</title></rect>
+<rect x="535.097" y="216" width="127.585" height="18" fill="#0f766e"><title>510.3 µs</title></rect>
+<rect x="743.408" y="216" width="129.827" height="18" fill="#0f766e"><title>519.3 µs</title></rect>
+<rect x="874.185" y="216" width="116.222" height="18" fill="#0f766e"><title>464.9 µs</title></rect>
+<text x="997.4078000000001" y="231" font-size="14" fill="#14273c">3390</text>
+<text x="22" y="301" font-size="17" fill="#14273c">pairs</text>
+<text x="103" y="284" font-size="14" fill="#14273c">G</text>
+<text x="103" y="309" font-size="14" fill="#14273c">dW</text>
+<rect x="143.000" y="270" width="115.545" height="18" fill="#0369a1"><title>462.2 µs</title></rect>
+<rect x="259.715" y="270" width="115.780" height="18" fill="#0369a1"><title>463.1 µs</title></rect>
+<rect x="378.978" y="270" width="117.645" height="18" fill="#0369a1"><title>470.6 µs</title></rect>
+<rect x="597.003" y="270" width="120.112" height="18" fill="#0369a1"><title>480.4 µs</title></rect>
+<rect x="376.025" y="295" width="3.557" height="18" fill="#ef9500"><title>14.2 µs</title></rect>
+<rect x="465.788" y="295" width="2.475" height="18" fill="#ef9500"><title>9.9 µs</title></rect>
+<rect x="468.343" y="295" width="5.245" height="18" fill="#ef9500"><title>21.0 µs</title></rect>
+<rect x="473.673" y="295" width="2.790" height="18" fill="#ef9500"><title>11.2 µs</title></rect>
+<rect x="477.038" y="295" width="128.415" height="18" fill="#0f766e"><title>513.7 µs</title></rect>
+<rect x="717.465" y="295" width="3.433" height="18" fill="#ef9500"><title>13.7 µs</title></rect>
+<rect x="720.960" y="295" width="2.263" height="18" fill="#ef9500"><title>9.1 µs</title></rect>
+<rect x="723.293" y="295" width="4.085" height="18" fill="#ef9500"><title>16.3 µs</title></rect>
+<rect x="727.458" y="295" width="2.300" height="18" fill="#ef9500"><title>9.2 µs</title></rect>
+<rect x="730.258" y="295" width="160.912" height="18" fill="#0f766e"><title>643.6 µs</title></rect>
+<text x="898.170325" y="310" font-size="14" fill="#14273c">2993</text>
+<text x="22" y="380" font-size="17" fill="#14273c">pack</text>
+<text x="103" y="363" font-size="14" fill="#14273c">G</text>
+<text x="103" y="388" font-size="14" fill="#14273c">dW</text>
+<rect x="143.000" y="349" width="115.645" height="18" fill="#0369a1"><title>462.6 µs</title></rect>
+<rect x="259.820" y="349" width="115.510" height="18" fill="#0369a1"><title>462.0 µs</title></rect>
+<rect x="376.653" y="349" width="115.588" height="18" fill="#0369a1"><title>462.4 µs</title></rect>
+<rect x="493.493" y="349" width="115.510" height="18" fill="#0369a1"><title>462.0 µs</title></rect>
+<rect x="609.590" y="374" width="3.415" height="18" fill="#ef9500"><title>13.7 µs</title></rect>
+<rect x="613.090" y="374" width="2.103" height="18" fill="#ef9500"><title>8.4 µs</title></rect>
+<rect x="615.273" y="374" width="3.895" height="18" fill="#ef9500"><title>15.6 µs</title></rect>
+<rect x="619.240" y="374" width="2.092" height="18" fill="#ef9500"><title>8.4 µs</title></rect>
+<rect x="621.405" y="374" width="4.013" height="18" fill="#ef9500"><title>16.1 µs</title></rect>
+<rect x="625.490" y="374" width="2.163" height="18" fill="#ef9500"><title>8.7 µs</title></rect>
+<rect x="627.715" y="374" width="3.985" height="18" fill="#ef9500"><title>15.9 µs</title></rect>
+<rect x="631.760" y="374" width="2.235" height="18" fill="#ef9500"><title>8.9 µs</title></rect>
+<rect x="634.633" y="374" width="216.192" height="18" fill="#0f766e"><title>864.8 µs</title></rect>
+<text x="857.8250499999998" y="389" font-size="14" fill="#14273c">2831</text>
+<text x="22" y="459" font-size="17" fill="#14273c">early</text>
+<text x="103" y="442" font-size="14" fill="#14273c">G</text>
+<text x="103" y="467" font-size="14" fill="#14273c">dW</text>
+<rect x="143.000" y="428" width="115.580" height="18" fill="#0369a1"><title>462.3 µs</title></rect>
+<rect x="261.285" y="428" width="116.485" height="18" fill="#0369a1"><title>465.9 µs</title></rect>
+<rect x="380.318" y="428" width="116.480" height="18" fill="#0369a1"><title>465.9 µs</title></rect>
+<rect x="499.498" y="428" width="116.855" height="18" fill="#0369a1"><title>467.4 µs</title></rect>
+<rect x="259.117" y="453" width="3.090" height="18" fill="#ef9500"><title>12.4 µs</title></rect>
+<rect x="348.228" y="453" width="2.350" height="18" fill="#ef9500"><title>9.4 µs</title></rect>
+<rect x="378.123" y="453" width="3.072" height="18" fill="#ef9500"><title>12.3 µs</title></rect>
+<rect x="467.378" y="453" width="2.600" height="18" fill="#ef9500"><title>10.4 µs</title></rect>
+<rect x="497.378" y="453" width="3.220" height="18" fill="#ef9500"><title>12.9 µs</title></rect>
+<rect x="586.878" y="453" width="2.605" height="18" fill="#ef9500"><title>10.4 µs</title></rect>
+<rect x="616.888" y="453" width="3.190" height="18" fill="#ef9500"><title>12.8 µs</title></rect>
+<rect x="620.158" y="453" width="2.333" height="18" fill="#ef9500"><title>9.3 µs</title></rect>
+<rect x="623.075" y="453" width="215.838" height="18" fill="#0f766e"><title>863.4 µs</title></rect>
+<text x="845.9129499999999" y="468" font-size="14" fill="#14273c">2784</text>
+<text x="24" y="532" font-size="16" fill="#0369a1">Upstream G</text>
+<text x="170" y="532" font-size="16" fill="#0f766e">Gradient dW</text>
+<text x="325" y="532" font-size="16" fill="#a85c00">Device copy</text>
+<text x="24" y="561" font-size="14" fill="#14273c">Blank intervals indicate gaps on this stream. They do not imply an idle device.</text>
+</g></svg>
