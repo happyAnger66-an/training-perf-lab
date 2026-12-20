@@ -1,11 +1,11 @@
-"""Audit Dec 20–21 rounds 1–50. Count groups, not individual output tensors."""
+"""Audit Dec 20–21 rounds 1–62. Count groups, not individual output tensors."""
 import csv
 import json
 from pathlib import Path
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-TRACE_ONLY={19,23,25,28,29,30,31,35}
+TRACE_ONLY={19,23,25,28,29,30,31,35,38,41}
 
 
 def counts(n,x):
@@ -21,6 +21,14 @@ def counts(n,x):
             checks+=int(bool(row.get("checked")))
             windows+=len(row["us"])
             gemms+=len(row["us"])*row["batch"]*ops[row["mode"]]
+        return checks,0,windows,gemms,0
+    if n in (37,39,40):
+        # Multiple rounds per shape, with a full output check only on the first.
+        trials=x.get("trials",[x])
+        checks=sum(bool(row.get("checked")) for row in trials)
+        windows=sum(len(row["us"]) for row in trials)
+        gemms=sum(len(row["us"])*row["batch"]*(1 if row["mode"] in ("pack","join") else 4)
+                  for row in trials)
         return checks,0,windows,gemms,0
     if n==36:
         timed=[a for a in x["attempts"] if "us" in a]
@@ -43,6 +51,9 @@ def counts(n,x):
         per=len(x["plan"])
     elif n==22:
         per={"serial":8,"beta":8,"pairs":6,"pack":5,"early":5}[mode]
+    elif n==42:
+        # Four producer GEMMs, plus either one joined or four per-batch consumers.
+        per=5 if mode in ("pack","early") else 8
     elif n==24:
         per=5
     elif n in (26,27):
@@ -82,5 +93,5 @@ def write(out,last=30):
 if __name__=="__main__":
     import argparse
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--last",type=int,choices=(30,36),default=30)
+    cli.add_argument("--last",type=int,choices=(30,36,42),default=30)
     write(sys.stdout,cli.parse_args().last)

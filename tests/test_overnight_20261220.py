@@ -30,3 +30,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,36)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-50.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,12492,280,102508,783776,372")
+
+    def test_partial_snapshot(self):
+        # Count joined consumers and four producers separately from the trace-only studies.
+        out=StringIO()
+        M["write"](out,42)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-62.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,13680,280,123928,924896,462")
