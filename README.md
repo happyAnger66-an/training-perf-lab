@@ -111,6 +111,7 @@ bash experiments/01-gemm/run.sh
 | [02.84 PPU 混合路径追踪](experiments/02.84-ppu-clip-hybrid-trace/README.md) | [分尺寸核时间](experiments/02.84-ppu-clip-hybrid-trace/scripts/trace.py) | [两次独立构建](experiments/02.84-ppu-clip-hybrid-trace/data/) | [32 到 128 MiB 缩放差值与全链相符](experiments/02.84-ppu-clip-hybrid-trace/reports/results.md) |
 | [02.85 PPU 分散梯度裁剪](experiments/02.85-ppu-clip-scatter/README.md) | [直接访问与打包](experiments/02.85-ppu-clip-scatter/scripts/scatter.py) | [两次独立构建](experiments/02.85-ppu-clip-scatter/data/) | [去除打包约快两倍](experiments/02.85-ppu-clip-scatter/reports/results.md) |
 | [02.86 PPU 分散裁剪追踪](experiments/02.86-ppu-clip-scatter-trace/README.md) | [逐核时间](experiments/02.86-ppu-clip-scatter-trace/scripts/trace.py) | [两次独立构建](experiments/02.86-ppu-clip-scatter-trace/data/) | [打包拆回合计约 127 μs](experiments/02.86-ppu-clip-scatter-trace/reports/results.md) |
+| [02.87 PPU 梯度地址轮换](experiments/02.87-ppu-clip-refresh/README.md) | [缓存与重建](experiments/02.87-ppu-clip-refresh/scripts/refresh.py) | [两次独立构建](experiments/02.87-ppu-clip-refresh/data/) | [256 参数逐个核对增加约 24 μs](experiments/02.87-ppu-clip-refresh/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
