@@ -12,7 +12,7 @@ SEEDS=BASE["SEEDS"]
 MODES=("separate","beta","joined")
 
 
-def parse(path,seeds):
+def parse(path,seeds,modes=MODES):
     BASE["verify_device"](path,seeds)
     samples={}
     for seed in seeds:
@@ -25,7 +25,7 @@ def parse(path,seeds):
             assert x["batch"]==2 and x["micro"]==4 and x["cpu"]==257 and x["checked"]==h*o
             assert len(x["us"])==7 and all(isfinite(y) and y>0 for y in x["us"])
             samples[key]=median(x["us"])
-    keys={(s,sh,v) for s in seeds for sh in SHAPES for v in MODES}
+    keys={(s,sh,v) for s in seeds for sh in SHAPES for v in modes}
     assert set(samples)=={(*key,r) for key in keys for r in range(1,6)}
     return {key:median(samples[(*key,r)] for r in range(1,6)) for key in keys}
 
