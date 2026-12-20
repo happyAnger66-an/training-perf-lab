@@ -257,6 +257,7 @@ bash experiments/01-gemm/run.sh
 | [02.230 新教师下回补核序复验](experiments/02.230-ppu-train-two-layer-new-seeds-trace/README.md) | [逐步追踪](experiments/02.230-ppu-train-two-layer-new-seeds-trace/scripts/trace.py) | [两次独立构建](experiments/02.230-ppu-train-two-layer-new-seeds-trace/data/) | [实测与适用范围](experiments/02.230-ppu-train-two-layer-new-seeds-trace/reports/results.md) |
 | [02.231 短尾形状的双层联合回补](experiments/02.231-ppu-train-two-layer-small-tail/README.md) | [闭环训练](experiments/02.231-ppu-train-two-layer-small-tail/scripts/variants.py) | [两次独立构建](experiments/02.231-ppu-train-two-layer-small-tail/data/) | [实测与适用范围](experiments/02.231-ppu-train-two-layer-small-tail/reports/results.md) |
 | [02.232 短尾区间的回补和归约](experiments/02.232-ppu-train-two-layer-small-tail-trace/README.md) | [逐步追踪](experiments/02.232-ppu-train-two-layer-small-tail-trace/scripts/trace.py) | [两次独立构建](experiments/02.232-ppu-train-two-layer-small-tail-trace/data/) | [实测与适用范围](experiments/02.232-ppu-train-two-layer-small-tail-trace/reports/results.md) |
+| [02.233 长尾形状的双层联合回补](experiments/02.233-ppu-train-two-layer-large-tail/README.md) | [闭环训练](experiments/02.233-ppu-train-two-layer-large-tail/scripts/variants.py) | [两次独立构建](experiments/02.233-ppu-train-two-layer-large-tail/data/) | [实测与适用范围](experiments/02.233-ppu-train-two-layer-large-tail/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
