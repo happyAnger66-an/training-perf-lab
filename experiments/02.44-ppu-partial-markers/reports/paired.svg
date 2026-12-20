@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="565" viewBox="0 0 1060 565" role="img">
+<title>交付前的尾部，按内核或事件边界配对</title>
+<rect width="1060" height="565" fill="#f8fafc"/>
+<g font-family="system-ui, sans-serif" font-size="16" fill="#1e304c">
+<text x="36" y="41" font-size="25" fill="#1e304c" text-anchor="start">同样的四槽优化，为什么尾部一会儿变长，一会儿变短？</text>
+<text x="36" y="72" font-size="16" fill="#1e304c" text-anchor="start">ZW-M890P  ·  T = 256  ·  L = 2048  ·  构建 A  ·  两条路径各取追踪内第一次调用</text>
+<text x="36" y="104" font-size="16" fill="#1e304c" text-anchor="start">每条横线的右端为各自记录的交付终点。向左回看，到第四批 G 结束还隔了多久？</text>
+<path d="M987 156V450" stroke="#d3dce9"/>
+<text x="987" y="145" font-size="14" fill="#1e304c" text-anchor="middle">终点</text>
+<path d="M882 156V450" stroke="#d3dce9"/>
+<text x="882" y="145" font-size="14" fill="#1e304c" text-anchor="middle">−100</text>
+<path d="M777 156V450" stroke="#d3dce9"/>
+<text x="777" y="145" font-size="14" fill="#1e304c" text-anchor="middle">−200</text>
+<path d="M672 156V450" stroke="#d3dce9"/>
+<text x="672" y="145" font-size="14" fill="#1e304c" text-anchor="middle">−300</text>
+<path d="M567 156V450" stroke="#d3dce9"/>
+<text x="567" y="145" font-size="14" fill="#1e304c" text-anchor="middle">−400</text>
+<path d="M462 156V450" stroke="#d3dce9"/>
+<text x="462" y="145" font-size="14" fill="#1e304c" text-anchor="middle">−500</text>
+<path d="M357 156V450" stroke="#d3dce9"/>
+<text x="357" y="145" font-size="14" fill="#1e304c" text-anchor="middle">−600</text>
+<path d="M252 156V450" stroke="#d3dce9"/>
+<text x="252" y="145" font-size="14" fill="#1e304c" text-anchor="middle">−700</text>
+<text x="36" y="145" font-size="14" fill="#1e304c" text-anchor="start">相对终点时间（μs）</text>
+<text x="36" y="192" font-size="19" fill="#1e304c" text-anchor="start">单槽 p1</text>
+<text x="165" y="197" font-size="16" fill="#1e304c" text-anchor="start">内核</text>
+<rect x="303.67" y="178" width="683.33" height="28" fill="#19678b"/>
+<text x="975" y="197" font-size="15" fill="#fff" text-anchor="end">650.79 μs</text>
+<text x="165" y="239" font-size="16" fill="#1e304c" text-anchor="start">事件</text>
+<rect x="610.89" y="220" width="376.11" height="28" fill="#ae5022"/>
+<text x="975" y="239" font-size="15" fill="#fff" text-anchor="end">358.20 μs</text>
+<path d="M303.67 208V270H610.89V250" stroke="#354764" fill="none" stroke-dasharray="4 3"/>
+<text x="457.27945534005" y="291" font-size="15" fill="#1e304c" text-anchor="middle">差 292.59 μs</text>
+<text x="36" y="340" font-size="19" fill="#1e304c" text-anchor="start">四槽 p4</text>
+<text x="165" y="345" font-size="16" fill="#1e304c" text-anchor="start">内核</text>
+<rect x="334.49" y="326" width="652.51" height="28" fill="#19678b"/>
+<text x="975" y="345" font-size="15" fill="#fff" text-anchor="end">621.44 μs</text>
+<text x="165" y="387" font-size="16" fill="#1e304c" text-anchor="start">事件</text>
+<rect x="478.74" y="368" width="508.26" height="28" fill="#ae5022"/>
+<text x="975" y="387" font-size="15" fill="#fff" text-anchor="end">484.06 μs</text>
+<path d="M334.49 356V418H478.74V398" stroke="#354764" fill="none" stroke-dasharray="4 3"/>
+<text x="406.611949245075" y="439" font-size="15" fill="#1e304c" text-anchor="middle">差 137.38 μs</text>
+<text x="36" y="491" font-size="20" fill="#19678b" text-anchor="start">内核尾部变化   -29.35 μs</text>
+<text x="532" y="491" font-size="20" fill="#ae5022" text-anchor="start">事件尾部变化   +125.86 μs</text>
+<text x="36" y="536" font-size="15" fill="#1e304c" text-anchor="start">两段长度来自同一次调用。右端对齐仅为比较区间，不假设事件时钟和追踪时钟共享原点。</text>
+</g></svg>

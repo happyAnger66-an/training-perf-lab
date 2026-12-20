@@ -11,3 +11,5 @@ bash scripts/run.sh new/data/measure 42
 bash scripts/run.sh new/data/replicate 142
 python3 -B -c 'from pathlib import Path as P; from scripts.analyze import analyze; analyze(P("new/data"),P("new/reports"))'
 ```
+
+运行 `python3 -B scripts/plot.py` 可用本课逐次配对表重建[同一调用的两种尾部长度](reports/paired.svg)。

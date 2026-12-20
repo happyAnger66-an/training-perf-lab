@@ -24,3 +24,11 @@ class ClipTraceTests(unittest.TestCase):
             with (dest/"summary.csv").open() as f:
                 self.assertLess(max(abs(float(r["span_diff"])) for r in csv.DictReader(f)
                                     if r["tag"]=="both"),.05)
+
+    def test_figure(self):
+        # Ensure the generated plot is well-formed and uses the archived timing data.
+        from xml.etree import ElementTree
+        plot=run_path(str(ROOT/"scripts/plot.py"))
+        svg=plot["render"](ROOT.parent)
+        ElementTree.fromstring(svg)
+        self.assertEqual(svg,(ROOT/"reports/delivery.svg").read_text())

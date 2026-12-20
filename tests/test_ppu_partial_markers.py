@@ -27,3 +27,11 @@ class MarkerPairTests(unittest.TestCase):
                     self.assertAlmostEqual(float(r["k_tail"])-float(r["tail"]),float(r["paired"]),places=5)
             with (dest/"summary.csv").open() as f:
                 self.assertEqual(sum(r["flagged"]=="True" for r in csv.DictReader(f)),1)
+
+    def test_figure(self):
+        # Ensure the generated plot is well-formed and uses the archived timing data.
+        from xml.etree import ElementTree
+        plot=run_path(str(ROOT/"scripts/plot.py"))
+        svg=plot["render"](ROOT/"reports/calls.csv")
+        ElementTree.fromstring(svg)
+        self.assertEqual(svg,(ROOT/"reports/paired.svg").read_text())

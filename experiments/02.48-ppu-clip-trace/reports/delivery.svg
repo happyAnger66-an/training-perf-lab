@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600" role="img">
+<title>定比缩放和范数裁剪的分步实测</title>
+<rect width="1100" height="600" fill="#f9fafb"/>
+<g font-family="system-ui, sans-serif" fill="#19304b">
+<text x="36" y="40" font-size="24" fill="#19304b" text-anchor="start">梯度副本输出，定比缩放与按本张量范数裁剪</text>
+<text x="36" y="70" font-size="16" fill="#19304b" text-anchor="start">ZW-M890P  ·  T = 256  ·  H = 4096  ·  O = 8192  ·  标准分布  ·  两次追踪的中位数（μs）</text>
+<rect x="36" y="91" width="17" height="14" fill="#36578c"/>
+<text x="61" y="104" font-size="15" fill="#19304b" text-anchor="start">dW 矩阵乘</text>
+<rect x="225" y="91" width="17" height="14" fill="#14746c"/>
+<text x="250" y="104" font-size="15" fill="#19304b" text-anchor="start">范数首段或融合写出</text>
+<rect x="466" y="91" width="17" height="14" fill="#8548a2"/>
+<text x="491" y="104" font-size="15" fill="#19304b" text-anchor="start">归约末段和独立标量操作</text>
+<rect x="755" y="91" width="17" height="14" fill="#b1501f"/>
+<text x="780" y="104" font-size="15" fill="#19304b" text-anchor="start">另起副本写出</text>
+<path d="M154 143V503" stroke="#d7e0ec"/>
+<text x="154" y="134" font-size="14" fill="#19304b" text-anchor="middle">0</text>
+<path d="M254 143V503" stroke="#d7e0ec"/>
+<text x="254" y="134" font-size="14" fill="#19304b" text-anchor="middle">100</text>
+<path d="M354 143V503" stroke="#d7e0ec"/>
+<text x="354" y="134" font-size="14" fill="#19304b" text-anchor="middle">200</text>
+<path d="M454 143V503" stroke="#d7e0ec"/>
+<text x="454" y="134" font-size="14" fill="#19304b" text-anchor="middle">300</text>
+<path d="M554 143V503" stroke="#d7e0ec"/>
+<text x="554" y="134" font-size="14" fill="#19304b" text-anchor="middle">400</text>
+<path d="M654 143V503" stroke="#d7e0ec"/>
+<text x="654" y="134" font-size="14" fill="#19304b" text-anchor="middle">500</text>
+<path d="M754 143V503" stroke="#d7e0ec"/>
+<text x="754" y="134" font-size="14" fill="#19304b" text-anchor="middle">600</text>
+<path d="M854 143V503" stroke="#d7e0ec"/>
+<text x="854" y="134" font-size="14" fill="#19304b" text-anchor="middle">700</text>
+<text x="965" y="134" font-size="14" fill="#19304b" text-anchor="end">内核合计</text>
+<text x="1062" y="134" font-size="14" fill="#19304b" text-anchor="end">组内倍数</text>
+<text x="36" y="161" font-size="18" fill="#19304b" text-anchor="start">固定比例 1/128</text>
+<text x="36" y="198" font-size="16" fill="#19304b" text-anchor="start">torch</text>
+<rect x="154.00" y="178" width="166.26" height="30" fill="#36578c" stroke="white"/>
+<text x="237.13" y="198" font-size="14" fill="#ffffff" text-anchor="middle">166.3</text>
+<rect x="320.26" y="178" width="87.94" height="30" fill="#14746c" stroke="white"/>
+<text x="364.23" y="198" font-size="14" fill="#ffffff" text-anchor="middle">87.9</text>
+<rect x="408.20" y="178" width="256.55" height="30" fill="#b1501f" stroke="white"/>
+<text x="536.48" y="198" font-size="14" fill="#ffffff" text-anchor="middle">256.5</text>
+<text x="965" y="198" font-size="16" fill="#19304b" text-anchor="end">511.2</text>
+<text x="1062" y="198" font-size="16" fill="#19304b" text-anchor="end">1.000×</text>
+<text x="36" y="244" font-size="16" fill="#19304b" text-anchor="start">split</text>
+<rect x="154.00" y="224" width="166.46" height="30" fill="#36578c" stroke="white"/>
+<text x="237.23" y="244" font-size="14" fill="#ffffff" text-anchor="middle">166.5</text>
+<rect x="320.46" y="224" width="74.54" height="30" fill="#14746c" stroke="white"/>
+<text x="357.73" y="244" font-size="14" fill="#ffffff" text-anchor="middle">74.5</text>
+<rect x="395.00" y="224" width="8.41" height="30" fill="#8548a2" stroke="white"/>
+<rect x="403.41" y="224" width="79.08" height="30" fill="#b1501f" stroke="white"/>
+<text x="442.94" y="244" font-size="14" fill="#ffffff" text-anchor="middle">79.1</text>
+<text x="965" y="244" font-size="16" fill="#19304b" text-anchor="end">328.6</text>
+<text x="1062" y="244" font-size="16" fill="#19304b" text-anchor="end">1.556×</text>
+<text x="36" y="290" font-size="16" fill="#19304b" text-anchor="start">fused</text>
+<rect x="154.00" y="270" width="166.60" height="30" fill="#36578c" stroke="white"/>
+<text x="237.3" y="290" font-size="14" fill="#ffffff" text-anchor="middle">166.6</text>
+<rect x="320.60" y="270" width="90.78" height="30" fill="#14746c" stroke="white"/>
+<text x="365.99" y="290" font-size="14" fill="#ffffff" text-anchor="middle">90.8</text>
+<rect x="411.38" y="270" width="8.24" height="30" fill="#8548a2" stroke="white"/>
+<text x="965" y="290" font-size="16" fill="#19304b" text-anchor="end">265.7</text>
+<text x="1062" y="290" font-size="16" fill="#19304b" text-anchor="end">1.924×</text>
+<text x="36" y="347" font-size="18" fill="#19304b" text-anchor="start">当次范数裁剪</text>
+<text x="36" y="384" font-size="16" fill="#19304b" text-anchor="start">torch</text>
+<rect x="154.00" y="364" width="166.59" height="30" fill="#36578c" stroke="white"/>
+<text x="237.3" y="384" font-size="14" fill="#ffffff" text-anchor="middle">166.6</text>
+<rect x="320.59" y="364" width="88.08" height="30" fill="#14746c" stroke="white"/>
+<text x="364.63" y="384" font-size="14" fill="#ffffff" text-anchor="middle">88.1</text>
+<rect x="408.67" y="364" width="11.18" height="30" fill="#8548a2" stroke="white"/>
+<rect x="419.85" y="364" width="418.68" height="30" fill="#b1501f" stroke="white"/>
+<text x="629.19" y="384" font-size="14" fill="#ffffff" text-anchor="middle">418.7</text>
+<text x="965" y="384" font-size="16" fill="#19304b" text-anchor="end">684.7</text>
+<text x="1062" y="384" font-size="16" fill="#19304b" text-anchor="end">1.000×</text>
+<text x="36" y="430" font-size="16" fill="#19304b" text-anchor="start">split</text>
+<rect x="154.00" y="410" width="166.48" height="30" fill="#36578c" stroke="white"/>
+<text x="237.24" y="430" font-size="14" fill="#ffffff" text-anchor="middle">166.5</text>
+<rect x="320.48" y="410" width="74.70" height="30" fill="#14746c" stroke="white"/>
+<text x="357.83" y="430" font-size="14" fill="#ffffff" text-anchor="middle">74.7</text>
+<rect x="395.18" y="410" width="19.90" height="30" fill="#8548a2" stroke="white"/>
+<rect x="415.07" y="410" width="86.59" height="30" fill="#b1501f" stroke="white"/>
+<text x="458.37" y="430" font-size="14" fill="#ffffff" text-anchor="middle">86.6</text>
+<text x="965" y="430" font-size="16" fill="#19304b" text-anchor="end">347.8</text>
+<text x="1062" y="430" font-size="16" fill="#19304b" text-anchor="end">1.969×</text>
+<text x="36" y="476" font-size="16" fill="#19304b" text-anchor="start">fused</text>
+<rect x="154.00" y="456" width="166.30" height="30" fill="#36578c" stroke="white"/>
+<text x="237.15" y="476" font-size="14" fill="#ffffff" text-anchor="middle">166.3</text>
+<rect x="320.30" y="456" width="74.49" height="30" fill="#14746c" stroke="white"/>
+<text x="357.54" y="476" font-size="14" fill="#ffffff" text-anchor="middle">74.5</text>
+<rect x="394.78" y="456" width="9.04" height="30" fill="#8548a2" stroke="white"/>
+<rect x="403.82" y="456" width="86.61" height="30" fill="#b1501f" stroke="white"/>
+<text x="447.13" y="476" font-size="14" fill="#ffffff" text-anchor="middle">86.6</text>
+<text x="965" y="476" font-size="16" fill="#19304b" text-anchor="end">336.7</text>
+<text x="1062" y="476" font-size="16" fill="#19304b" text-anchor="end">2.034×</text>
+<text x="36" y="545" font-size="16" fill="#19304b" text-anchor="start">定比缩放可以在首遍归约时输出副本。当前范数决定系数时，两次访问之间必须传递归约结果。</text>
+<text x="36" y="575" font-size="14" fill="#19304b" text-anchor="start">内核合计不含启动间隔。各阶段独立取中位数，倍数分别以本组 torch 为基线。两组输出的数学含义不同。</text>
+</g></svg>
