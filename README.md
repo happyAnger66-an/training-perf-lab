@@ -108,6 +108,7 @@ bash experiments/01-gemm/run.sh
 | [02.81 PPU 多参数梯度裁剪](experiments/02.81-ppu-clip-views/README.md) | [列表与连续缓冲](experiments/02.81-ppu-clip-views/scripts/views.py) | [两次独立构建](experiments/02.81-ppu-clip-views/data/) | [4 到 16 个视图间反转](experiments/02.81-ppu-clip-views/reports/results.md) |
 | [02.82 PPU 多参数裁剪追踪](experiments/02.82-ppu-clip-views-trace/README.md) | [逐核时间](experiments/02.82-ppu-clip-views-trace/scripts/trace.py) | [两次独立构建](experiments/02.82-ppu-clip-views-trace/data/) | [256 参数关闭后 520 个事件](experiments/02.82-ppu-clip-views-trace/reports/results.md) |
 | [02.83 PPU 单梯度混合路径](experiments/02.83-ppu-clip-hybrid/README.md) | [普通归约和多张量乘法](experiments/02.83-ppu-clip-hybrid/scripts/shared.py) | [两次独立构建](experiments/02.83-ppu-clip-hybrid/data/) | [32 到 64 MiB 间发生反转](experiments/02.83-ppu-clip-hybrid/reports/results.md) |
+| [02.84 PPU 混合路径追踪](experiments/02.84-ppu-clip-hybrid-trace/README.md) | [分尺寸核时间](experiments/02.84-ppu-clip-hybrid-trace/scripts/trace.py) | [两次独立构建](experiments/02.84-ppu-clip-hybrid-trace/data/) | [32 到 128 MiB 缩放差值与全链相符](experiments/02.84-ppu-clip-hybrid-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
