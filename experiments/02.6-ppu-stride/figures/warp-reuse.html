@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02.6 · 一个 warp 怎样复用输入块</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f8;color:#142d47;font-family:system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+main{width:min(1120px,98vw,max(760px,calc(145vh - 195px)));margin:1.8vh auto}
+section{border:1px solid #d8e3ec;border-radius:20px;overflow:hidden;background:white;box-shadow:0 12px 40px #1838560d}
+canvas{display:block;width:100%;height:auto}
+nav{padding:12px 2.4% 18px;border-top:1px solid #e2e8f0;display:grid;gap:14px}
+.controls,.steps{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,select{cursor:pointer;color:#233c55;font:inherit;font-size:15px;font-weight:600;background:#f0f5f9;border:1px solid transparent;border-radius:9px;padding:8px 15px}
+button:hover,select:hover{border-color:#7796b2}
+:focus-visible{outline:3px solid #548ee2;outline-offset:1px}
+button:disabled{opacity:.4;cursor:default}
+#play{color:white;background:#193856;min-width:90px}
+input{accent-color:#097e74;flex:1;min-width:100px;cursor:pointer}
+.steps{gap:5px}
+.steps button{flex:1;padding:6px 3px;font-size:14px;min-width:60px}
+.steps .now{color:#075c53;background:#d4f4e9;border-color:#55a997}
+.steps button:nth-child(2),.steps button:nth-child(3){color:#1a54aa}
+.steps button:nth-child(4),.steps button:nth-child(5){color:#944211}
+#clock{font-variant-numeric:tabular-nums;color:#516981;font-size:14px}
+footer{padding:10px 2%;font-size:14px;line-height:1.8;color:#496077}
+@media(max-width:700px){main{margin:0 auto}section{border-radius:8px}nav{padding:8px}button,select{padding:6px 9px;font-size:13px}.steps button{min-width:17%;font-size:12px}#seek{order:5;flex-basis:100%}footer{font-size:12px}}
+</style>
+<main>
+<section>
+<canvas width="2240" height="1480" aria-label="相同 32×32 输出区域，左边四个 warp 分别加载 A、B，右边一个 warp 保存四块输入并组合使用。">在一个 K 步中，4 个 warp 各加载两个输入片段，共 8 次。一个 warp 可以加载两个 A 片段和两个 B 片段，组合计算出同样的四个输出块。</canvas>
+<nav aria-label="动画控制">
+<div class="controls">
+<button id="play">暂停</button><button id="prev">上一步</button><button id="next">下一步</button>
+<input id="seek" type="range" min="0" step="0.01" value="0" aria-label="播放进度">
+<span id="clock"></span>
+<select id="speed" aria-label="播放速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<button id="restart">重播</button>
+</div>
+<div class="steps" aria-label="直接查看各步骤"></div>
+</nav>
+</section>
+<footer>点步骤可停在该步结束时。空格播放或暂停，方向键逐步查看。为方便观察，动画按输入块和输出块依次演示，硬件可并行调度。图中只跟踪同一片 32×32 输出。实际 2×2 版本的一个线程块仍有 4 个 warp，另外 3 个负责别的输出区域。</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const canvas=document.querySelector("canvas"),ctx=canvas.getContext("2d");
+const bg="#eff4f9",ink="#18324c",quiet="#516980",blue="#245bbc",amber="#a64a0a",teal="#007265";
+const blocks=["A0","A1","B0","B1"],pairs=[[0,2],[0,3],[1,2],[1,3]],outputs=["C00","C01","C10","C11"];
+const colors=[blue,blue,amber,amber],pales=["#e1ebff","#e1ebff","#ffecd8","#ffecd8"];
+const steps=["分工","加载 A0","加载 A1","加载 B0","加载 B1","算 C00","算 C01","算 C10","算 C11","回顾"];
+const cues=[
+ ["A0、A1 分别对应上、下两行块，B0、B1 分别对应左、右两列块。","每块是 16×16 的小矩阵。左右两边要更新同样的四块 C。"],
+ ["看 A0。左边的 warp 0 和 warp 1 各加载一份。","右边只加载一次 A0，留在这个 warp 的寄存器里，稍后可以用两次。"],
+ ["A1 也一样。左边的 warp 2 和 warp 3 各拿一份。","现在左边已经加载了 4 次，右边只加载了 2 次。"],
+ ["接着看 B0。左边的 warp 0 和 warp 2 都需要它。","右边只取一份 B0，后面会分别配上 A0 和 A1。"],
+ ["B1 到位。左边每个 warp 各有一对输入。","右边一个 warp 存着全部四块。下面停止加载，只看它们怎样配对。"],
+ ["C00 += A0 × B0","左边由 warp 0 更新左上角。右边也用 A0、B0，算完后把两块输入留下。"],
+ ["C01 += A0 × B1","看蓝色 A0。左边换到 warp 1 的另一份 A0，右边再次使用原来那份 A0。"],
+ ["C10 += A1 × B0","看橙色 B0。右边把刚才用过的 B0 和 A1 配对，更新左下角。"],
+ ["C11 += A1 × B1","最后一对。右边的 A0、A1、B0、B1 都各用了两次，加载计数一直是 4。"],
+ ["同样 4 次矩阵乘加，输入片段加载从 8 次降到 4 次。","“交叉”就是每块 A 都和两块 B 分别配对。这里数的是片段加载，实际显存流量还受缓存影响。"]
+];
+const durations=[3.2,3.5,2.8,3.2,3.6,3.5,4.3,3.8,3.4,4.8];
+const edges=[0];for(const d of durations) edges.push(edges[edges.length-1]+d);
+const total=edges[10],clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>t*t*(3-2*t);
+function box(x,y,w,h,r,fill,stroke=null,width=1){
+ ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();
+ if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
+}
+function text(s,x,y,size,color=ink,weight=500,align="center",limit=1100){
+ ctx.fillStyle=color;ctx.font=weight+" "+size+'px "Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+ ctx.textBaseline="middle";ctx.textAlign=align;ctx.fillText(s,x,y,limit);
+}
+function path(x,y,u,v,color,progress,k){
+ const a=(v-y)*.52;
+ ctx.save();ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x,y+a,u,v-a,u,v);
+ ctx.strokeStyle=color;ctx.lineWidth=2.7;ctx.globalAlpha=.62;ctx.stroke();
+ const t=ease(clamp(progress)),s=1-t;
+ const cx=x+(u-x)*(3*t*t-2*t*t*t),cy=s*s*s*y+3*s*s*t*(y+a)+3*s*t*t*(v-a)+t*t*t*v;
+ ctx.globalAlpha=1;ctx.fillStyle=color;ctx.beginPath();ctx.arc(cx,cy,5,0,Math.PI*2);ctx.fill();
+ ctx.restore();
+ if(k!=null && progress>0 && progress<1)chip(cx,cy,k,"hot",46,30)
+}
+function chip(x,y,k,mode,w=50,h=36){
+ const hot=mode==="hot",empty=mode==="empty",cold=mode==="dim";
+ box(x-w/2,y-h/2,w,h,8,hot?colors[k]:empty?"#fff":cold?"#eef2f7":pales[k],empty?"#d6dfe8":null);
+ text(blocks[k],x,y,20,hot?"#fff":empty?"#a2b2c3":cold?"#788c9e":colors[k],700)
+}
+function panel(x,right,s,p){
+ const count=s<=4?Math.max(0,s-(p<.48?1:0)):4;
+ const key=s-5,calc=s>=5&&s<=8,loading=s>=1&&s<=4;
+ const nwarps=right?1:4;
+ const cx=x+263,accent=right?teal:ink;
+ box(x,97,526,504,16,"#fff","#d4e0ea");
+ text(right?"复用版 · 1 个 warp":"原版 · 4 个 warp",x+21,132,23,accent,750,"left");
+ box(x+355,111,151,42,10,right?"#d9f5ed":"#e8eff6");
+ text("加载  "+count*(right?1:2)+" 次",x+430,132,22,accent,750);
+ text("输入块",x+20,190,17,quiet,600,"left");
+ const source=k=>x+141+k*97;
+ for(let k=0;k<4;k++)chip(source(k),190,k,loading&&k===s-1?"hot":calc?"dim":"base",78,39);
+ const slots=[];
+ for(let w=0;w<nwarps;w++){
+   const start=x+15+w*125,ww=right?496:121;
+   const active=calc&&(right||key===w);
+   const filling=loading&&(right||pairs[w].includes(s-1));
+   box(start,266,ww,136,12,active?"#f0fbf7":"#f5f8fb",active?teal:filling?colors[s-1]:"#d8e3ed",active||filling?2:1);
+   text(right?"同一个 warp 的寄存器":"warp "+w,start+ww/2,289,17,active?teal:ink,650);
+   const items=right?[0,1,2,3]:pairs[w];
+   items.forEach((k,j)=>{
+     const px=right?x+82+121*j:start+32+57*j;
+     const py=337;
+     const used=active&&pairs[key].includes(k),arrive=loading&&k===s-1;
+     const mode=k>=count?"empty":used||arrive?"hot":calc?"dim":"base";
+     slots.push({x:px,k,w,used,arrive});
+     chip(px,py,k,mode,right?78:51,38);
+     if(right){
+       let completed=calc?key+(p>=.50?1:0):s===9?4:0;
+       let times=pairs.slice(0,completed).filter(pair=>pair.includes(k)).length;
+       text(k<count?"使用 "+times+" 次":"待加载",px,380,15,used?colors[k]:quiet,used?700:500)
+     }
+   });
+   if(!right)text("负责 "+outputs[w],start+ww/2,380,15,active?teal:quiet,active?700:500)
+ }
+ if(loading){
+    const k=s-1;
+    for(const r of slots)if(r.arrive)path(source(k),213,r.x,263,colors[k],(p-.06)/.40,k);
+    // A single warp's long container needs a marker above the active slot.
+    if(right){const slot=slots[k];box(slot.x-22,265,44,4,2,colors[k])}
+ }else{
+    text(s===0?"从输入块加载到各自的寄存器":"已加载完毕",cx,237,16,quiet,500)
+ }
+ const loc=i=>[cx+(i%2?60:-60),i<2?497:554];
+ if(calc){
+    let [tx,ty]=loc(key);
+    // Route to the chosen output from outside the 2x2 grid to avoid crossing prior tiles.
+    const side=key%2?1:-1;
+    for(const r of slots) if(r.used){
+      const lane=r.k<2?0:1;
+      const via=tx+side*(78+lane*12),dest=ty+(lane?6:-6);
+      const move=clamp((p-.025)/.45);
+      path(r.x,404,via,456,colors[r.k],move*2);
+      ctx.save();ctx.strokeStyle=colors[r.k];ctx.globalAlpha=.64;ctx.lineWidth=2.7;
+      ctx.beginPath();ctx.moveTo(via,456);ctx.lineTo(via,dest);ctx.lineTo(tx+side*55,dest);ctx.stroke();ctx.restore();
+      if(move>.5){const q=clamp((move-.5)*2);const dx=via+(tx+side*55-via)*clamp((q-.7)/.3);
+        ctx.fillStyle=colors[r.k];ctx.beginPath();ctx.arc(dx,456+(dest-456)*clamp(q/.7),5,0,Math.PI*2);ctx.fill()}
+    }
+ }else text(s===9?"本步完成 4 次矩阵乘加":right?"1 个 warp 负责四块":"每个 warp 负责一块",cx,436,18,accent,600)
+ if(s!==9)text("输出 C",x+16,524,16,quiet,600,"left");
+ for(let i=0;i<4;i++){
+   const [tx,ty]=loc(i),hot=calc&&i===key,done=s===9||(calc&&(i<key||i===key&&p>=.5));
+   if(s===9){
+     const mx=cx+(i%2?101:-101);
+     box(mx-96,ty-23,192,46,9,"#e3f6ef","#cde6df");
+     text(outputs[i]+" +=",mx-53,ty,18,teal,700);
+     text(blocks[pairs[i][0]],mx+4,ty,18,blue,700);
+     text("×",mx+34,ty,18,ink,600);
+     text(blocks[pairs[i][1]],mx+64,ty,18,amber,700);
+     continue;
+   }
+   box(tx-54,ty-23,108,46,9,hot&&done?teal:done?"#d9f4e9":"#f2f6fa",hot?teal:"#dae4ed",hot?2:1);
+   text(outputs[i],tx,ty,21,hot&&done?"white":done||hot?teal:"#71869a",700)
+ }
+}
+function draw(t,scale=2){
+ const s=t>=total?9:edges.findIndex(edge=>edge>t)-1,p=clamp((t-edges[s])/durations[s]);
+ ctx.setTransform(scale,0,0,scale,0,0);ctx.fillStyle=bg;ctx.fillRect(0,0,1120,740);
+ text("同样四块输出，为什么能少加载一半？",26,37,29,ink,750,"left");
+ text("只看 K 方向的一步    ·    每块 16 × 16    ·    蓝色为 A，橙色为 B，绿色为已更新的 C",28,75,17,quiet,500,"left");
+ text((s+1)+" / 10    "+steps[s],1092,40,19,teal,700,"right");
+ panel(25,false,s,p);panel(569,true,s,p);
+ box(25,616,1070,103,15,"#16344e");
+ text(cues[s][0],560,647,24,"#ffffff",700,"center",1020);
+ text(cues[s][1],560,689,19,"#d4e5f3",500,"center",1020);
+ box(25,729,1070,5,2,"#d8e3ed"); if(t>0)box(25,729,1070*t/total,5,2,teal);
+ return s
+}
+let time=0,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,last=performance.now(),phase=-1;
+const buttons=steps.map((label,i)=>{
+ const b=document.createElement("button");b.textContent=label;b.onclick=()=>go(i);
+ document.querySelector(".steps").append(b);return b
+});
+$("seek").max=total;
+function show(){
+ phase=draw(time);$("seek").value=time;
+ $("clock").textContent=Math.floor(time)+" / "+Math.round(total)+" 秒";
+ $("play").textContent=playing?"暂停":time>=total?"重播":"播放";
+ $("prev").disabled=phase===0;$("next").disabled=phase===9;
+ buttons.forEach((b,i)=>{b.classList.toggle("now",i===phase);b.setAttribute("aria-pressed",String(i===phase))})
+}
+function go(i){playing=false;time=edges[Math.max(0,Math.min(i,9))+1]-.02;show()}
+function play(){if(time>=total)time=0;playing=!playing;last=performance.now();show()}
+$("play").onclick=play;$("prev").onclick=()=>go(phase-1);$("next").onclick=()=>go(phase+1);
+$("restart").onclick=()=>{time=0;playing=false;play()};
+$("seek").oninput=()=>{playing=false;time=Number($("seek").value);show()};
+addEventListener("keydown",e=>{
+ if(e.target.matches("input,select")||e.key===" "&&e.target.matches("button"))return;
+ if(e.key===" "){e.preventDefault();play()}
+ if(e.key==="ArrowLeft")go(phase-1);
+ if(e.key==="ArrowRight")go(phase+1)
+});
+function animate(now){
+ if(playing&&!document.hidden&&now-last>=33){
+   time=Math.min(total,time+Math.min(now-last,180)*Number($("speed").value)/1000);
+   last=now;if(time>=total)playing=false;show()
+ }else if(document.hidden||!playing)last=now;
+ requestAnimationFrame(animate)
+}
+show();requestAnimationFrame(animate);
+</script>
+</html>
