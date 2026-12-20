@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 565" width="1000" height="565">
+<title>Modeled dW completion at two release intervals</title>
+<rect width="1000" height="565" fill="#f8fafc"/>
+<g font-family="sans-serif" font-size="15" fill="#172b4d">
+<text x="25.0" y="35" font-weight="700" fill="#172b4d" font-size="23">When does waiting for all four microbatches pay off?</text>
+<text x="25.0" y="62" font-weight="400" fill="#172b4d" font-size="15">Single-stream model · T = 1024, H = 4096, O = 8192 · dashed lines mark input releases · time in µs</text>
+<text x="25.0" y="103" font-weight="700" fill="#172b4d" font-size="17">Input gap   200 µs</text>
+<path d="M125.0 137 v145" stroke="#e2e8f0"/>
+<text x="118.0" y="130" font-weight="400" fill="#172b4d" font-size="13">0</text>
+<path d="M275.0 137 v145" stroke="#e2e8f0"/>
+<text x="268.0" y="130" font-weight="400" fill="#172b4d" font-size="13">500</text>
+<path d="M425.0 137 v145" stroke="#e2e8f0"/>
+<text x="418.0" y="130" font-weight="400" fill="#172b4d" font-size="13">1000</text>
+<path d="M575.0 137 v145" stroke="#e2e8f0"/>
+<text x="568.0" y="130" font-weight="400" fill="#172b4d" font-size="13">1500</text>
+<path d="M725.0 137 v145" stroke="#e2e8f0"/>
+<text x="718.0" y="130" font-weight="400" fill="#172b4d" font-size="13">2000</text>
+<path d="M875.0 137 v145" stroke="#e2e8f0"/>
+<text x="868.0" y="130" font-weight="400" fill="#172b4d" font-size="13">2500</text>
+<path d="M125.0 137 v145" stroke="#64748b" stroke-dasharray="4,4"/>
+<path d="M185.0 137 v145" stroke="#64748b" stroke-dasharray="4,4"/>
+<path d="M245.0 137 v145" stroke="#64748b" stroke-dasharray="4,4"/>
+<path d="M305.0 137 v145" stroke="#64748b" stroke-dasharray="4,4"/>
+<text x="25.0" y="166" font-weight="600" fill="#172b4d" font-size="16">1+1+1+1</text>
+<rect x="125.00" y="145" width="93.52" height="31" rx="4" fill="#475569" stroke="white"/>
+<text x="159.8" y="166" font-weight="600" fill="white" font-size="14">312</text>
+<rect x="218.52" y="145" width="140.66" height="31" rx="4" fill="#475569" stroke="white"/>
+<text x="276.9" y="166" font-weight="600" fill="white" font-size="14">469</text>
+<rect x="359.18" y="145" width="140.03" height="31" rx="4" fill="#475569" stroke="white"/>
+<text x="417.2" y="166" font-weight="600" fill="white" font-size="14">467</text>
+<rect x="499.21" y="145" width="140.26" height="31" rx="4" fill="#475569" stroke="white"/>
+<text x="557.3" y="166" font-weight="600" fill="white" font-size="14">468</text>
+<text x="649.5" y="166" font-weight="700" fill="#475569" font-size="15">1714.9</text>
+<text x="25.0" y="214" font-weight="600" fill="#172b4d" font-size="16">2+2</text>
+<rect x="185.00" y="193" width="164.48" height="31" rx="4" fill="#0e766e" stroke="white"/>
+<text x="255.2" y="214" font-weight="600" fill="white" font-size="14">548</text>
+<rect x="349.48" y="193" width="209.76" height="31" rx="4" fill="#0e766e" stroke="white"/>
+<text x="442.4" y="214" font-weight="600" fill="white" font-size="14">699</text>
+<text x="569.2" y="214" font-weight="700" fill="#0e766e" font-size="15">1447.5</text>
+<text x="25.0" y="262" font-weight="600" fill="#172b4d" font-size="16">4</text>
+<rect x="305.00" y="241" width="291.26" height="31" rx="4" fill="#b45309" stroke="white"/>
+<text x="438.6" y="262" font-weight="600" fill="white" font-size="14">971</text>
+<text x="606.3" y="262" font-weight="700" fill="#b45309" font-size="15">1570.9</text>
+<text x="25.0" y="330" font-weight="700" fill="#172b4d" font-size="17">Input gap   500 µs</text>
+<path d="M125.0 364 v145" stroke="#e2e8f0"/>
+<text x="118.0" y="357" font-weight="400" fill="#172b4d" font-size="13">0</text>
+<path d="M275.0 364 v145" stroke="#e2e8f0"/>
+<text x="268.0" y="357" font-weight="400" fill="#172b4d" font-size="13">500</text>
+<path d="M425.0 364 v145" stroke="#e2e8f0"/>
+<text x="418.0" y="357" font-weight="400" fill="#172b4d" font-size="13">1000</text>
+<path d="M575.0 364 v145" stroke="#e2e8f0"/>
+<text x="568.0" y="357" font-weight="400" fill="#172b4d" font-size="13">1500</text>
+<path d="M725.0 364 v145" stroke="#e2e8f0"/>
+<text x="718.0" y="357" font-weight="400" fill="#172b4d" font-size="13">2000</text>
+<path d="M875.0 364 v145" stroke="#e2e8f0"/>
+<text x="868.0" y="357" font-weight="400" fill="#172b4d" font-size="13">2500</text>
+<path d="M125.0 364 v145" stroke="#64748b" stroke-dasharray="4,4"/>
+<path d="M275.0 364 v145" stroke="#64748b" stroke-dasharray="4,4"/>
+<path d="M425.0 364 v145" stroke="#64748b" stroke-dasharray="4,4"/>
+<path d="M575.0 364 v145" stroke="#64748b" stroke-dasharray="4,4"/>
+<text x="25.0" y="393" font-weight="600" fill="#172b4d" font-size="16">1+1+1+1</text>
+<rect x="125.00" y="372" width="93.52" height="31" rx="4" fill="#475569" stroke="white"/>
+<text x="159.8" y="393" font-weight="600" fill="white" font-size="14">312</text>
+<rect x="275.00" y="372" width="140.66" height="31" rx="4" fill="#475569" stroke="white"/>
+<text x="333.3" y="393" font-weight="600" fill="white" font-size="14">469</text>
+<rect x="425.00" y="372" width="140.03" height="31" rx="4" fill="#475569" stroke="white"/>
+<text x="483.0" y="393" font-weight="600" fill="white" font-size="14">467</text>
+<rect x="575.00" y="372" width="140.26" height="31" rx="4" fill="#475569" stroke="white"/>
+<text x="633.1" y="393" font-weight="600" fill="white" font-size="14">468</text>
+<text x="725.3" y="393" font-weight="700" fill="#475569" font-size="15">1967.5</text>
+<text x="25.0" y="441" font-weight="600" fill="#172b4d" font-size="16">2+2</text>
+<rect x="275.00" y="420" width="164.48" height="31" rx="4" fill="#0e766e" stroke="white"/>
+<text x="345.2" y="441" font-weight="600" fill="white" font-size="14">548</text>
+<rect x="575.00" y="420" width="209.76" height="31" rx="4" fill="#0e766e" stroke="white"/>
+<text x="667.9" y="441" font-weight="600" fill="white" font-size="14">699</text>
+<text x="794.8" y="441" font-weight="700" fill="#0e766e" font-size="15">2199.2</text>
+<text x="25.0" y="489" font-weight="600" fill="#172b4d" font-size="16">4</text>
+<rect x="575.00" y="468" width="291.26" height="31" rx="4" fill="#b45309" stroke="white"/>
+<text x="708.6" y="489" font-weight="600" fill="white" font-size="14">971</text>
+<text x="876.3" y="489" font-weight="700" fill="#b45309" font-size="15">2470.9</text>
+<text x="25.0" y="545" font-weight="400" fill="#172b4d" font-size="14">Each bar includes required copies and one GEMM. No shared-resource interference is modeled.</text>
+</g></svg>
