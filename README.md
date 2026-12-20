@@ -231,6 +231,7 @@ bash experiments/01-gemm/run.sh
 | [02.204 逐步提交与图重放每八步均执行 56 个事件](experiments/02.204-ppu-train-graph-break-even-trace/README.md) | [逐步追踪](experiments/02.204-ppu-train-graph-break-even-trace/scripts/trace.py) | [两次独立构建](experiments/02.204-ppu-train-graph-break-even-trace/data/) | [实测与适用范围](experiments/02.204-ppu-train-graph-break-even-trace/reports/results.md) |
 | [02.205 全双行回补时复用图仅 8 和 16 步通过门槛](experiments/02.205-ppu-train-graph-break-even-pair/README.md) | [闭环训练](experiments/02.205-ppu-train-graph-break-even-pair/scripts/variants.py) | [两次独立构建](experiments/02.205-ppu-train-graph-break-even-pair/data/) | [实测与适用范围](experiments/02.205-ppu-train-graph-break-even-pair/reports/results.md) |
 | [02.206 逐步提交全回补时追踪明显扰动时延](experiments/02.206-ppu-train-graph-break-even-pair-trace/README.md) | [逐步追踪](experiments/02.206-ppu-train-graph-break-even-pair-trace/scripts/trace.py) | [两次独立构建](experiments/02.206-ppu-train-graph-break-even-pair-trace/data/) | [实测与适用范围](experiments/02.206-ppu-train-graph-break-even-pair-trace/reports/results.md) |
+| [02.207 显式捕获缩短准备时间，新图仍未超过直接提交](experiments/02.207-ppu-train-graph-manual-pair/README.md) | [闭环训练](experiments/02.207-ppu-train-graph-manual-pair/scripts/variants.py) | [两次独立构建](experiments/02.207-ppu-train-graph-manual-pair/data/) | [实测与适用范围](experiments/02.207-ppu-train-graph-manual-pair/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
