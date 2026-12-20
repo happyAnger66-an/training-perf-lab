@@ -1,0 +1,25 @@
+"""Count archived timing windows and exclude profiler-only calls and rejected data."""
+from io import StringIO
+from pathlib import Path
+from runpy import run_path
+import unittest
+
+ROOT=Path(__file__).resolve().parents[1]
+M=run_path(str(ROOT/"scripts/audit_overnight_20261220.py"))
+
+
+class AuditTests(unittest.TestCase):
+    def test_units(self):
+        # One timing record can contain copies, a segmented replay or several GEMMs.
+        samples={"us":[1]*7,"batch":2}
+        self.assertEqual(M["counts"](17,dict(samples,mode="transpose")),(0,1,7,0,0))
+        self.assertEqual(M["counts"](20,dict(samples,mode="pack2")),(1,0,7,28,0))
+        self.assertEqual(M["counts"](21,dict(samples,batch=1,plan="211",stages_us=[[1]*3]*7)),
+                         (1,0,14,42,0))
+
+    def test_snapshot(self):
+        # Rebuild the fixed first 38 rounds from the included raw files.
+        out=StringIO()
+        M["write"](out)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-38.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,12240,280,94360,743120,304")
