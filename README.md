@@ -59,6 +59,7 @@ bash experiments/01-gemm/run.sh
 | [02.32 PPU 梯度写回精度](experiments/02.32-ppu-dw-rounding/README.md) | [随机分数与 FP64 抽检](experiments/02.32-ppu-dw-rounding/scripts/bench.cu) | [两次独立构建](experiments/02.32-ppu-dw-rounding/data/) | [BF16 舍入次数与速度](experiments/02.32-ppu-dw-rounding/reports/results.md) |
 | [02.33 PPU 梯度近抵消](experiments/02.33-ppu-dw-cancel/README.md) | [受控的相反贡献](experiments/02.33-ppu-dw-cancel/scripts/bench.cu) | [两次独立构建](experiments/02.33-ppu-dw-cancel/data/) | [舍入误差和累加顺序](experiments/02.33-ppu-dw-cancel/reports/results.md) |
 | [02.34 PPU 向量转换](experiments/02.34-ppu-cast/README.md) | [连续 FP32 至 BF16](experiments/02.34-ppu-cast/scripts/bench.cu) | [两次独立构建](experiments/02.34-ppu-cast/data/) | [转换和整组时间](experiments/02.34-ppu-cast/reports/results.md) |
+| [02.35 PPU 写回追踪](experiments/02.35-ppu-dw-trace/README.md) | [库调用及转换](experiments/02.35-ppu-dw-trace/scripts/trace.cu) | [两次独立构建](experiments/02.35-ppu-dw-trace/data/) | [内核时间差分解](experiments/02.35-ppu-dw-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
