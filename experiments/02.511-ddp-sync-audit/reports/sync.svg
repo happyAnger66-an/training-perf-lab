@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" role="img" aria-labelledby="title">
+<title id="title">梯度为空时，四种同步策略在十二次更新内的最大分配增量</title>
+<rect width="1000" height="440" fill="#f6f9fc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="26" y="38" font-size="25" font-weight="700" fill="#102d48" text-anchor="start">梯度从空开始，何时同步第一段？</text>
+<text x="26" y="70" font-size="16" font-weight="400" fill="#425d73" text-anchor="start">每卡 2048 + 2048 行，每格为一次反向。深色同步梯度，浅色只在本地累积。</text>
+<text x="26" y="114" font-size="16" font-weight="600" fill="#425d73" text-anchor="start">策略</text>
+<text x="319" y="114" font-size="16" font-weight="600" fill="#425d73" text-anchor="start">更新 1</text>
+<text x="445" y="114" font-size="16" font-weight="600" fill="#425d73" text-anchor="start">更新 2</text>
+<text x="590" y="114" font-size="16" font-weight="600" fill="#425d73" text-anchor="start">12 步同步次数</text>
+<text x="758" y="114" font-size="16" font-weight="600" fill="#425d73" text-anchor="start">H200</text>
+<text x="870" y="114" font-size="16" font-weight="600" fill="#425d73" text-anchor="start">PPU</text>
+<rect x="18" y="132" width="964" height="51" rx="7" fill="#ffffff"/>
+<text x="28" y="164" font-size="18" font-weight="600" fill="#102d48" text-anchor="start">N   每步置空</text>
+<rect x="300" y="140" width="47" height="35" rx="5" fill="#dde6ee"/>
+<text x="323" y="163" font-size="14" font-weight="500" fill="#102d48" text-anchor="middle">本地</text>
+<rect x="352" y="140" width="47" height="35" rx="5" fill="#1b518c"/>
+<text x="375" y="163" font-size="14" font-weight="500" fill="white" text-anchor="middle">同步</text>
+<rect x="426" y="140" width="47" height="35" rx="5" fill="#dde6ee"/>
+<text x="449" y="163" font-size="14" font-weight="500" fill="#102d48" text-anchor="middle">本地</text>
+<rect x="478" y="140" width="47" height="35" rx="5" fill="#1b518c"/>
+<text x="501" y="163" font-size="14" font-weight="500" fill="white" text-anchor="middle">同步</text>
+<text x="640" y="164" font-size="18" font-weight="600" fill="#102d48" text-anchor="middle">12</text>
+<text x="780" y="164" font-size="18" font-weight="700" fill="#a64c18" text-anchor="middle">282.0</text>
+<text x="890" y="164" font-size="18" font-weight="700" fill="#a64c18" text-anchor="middle">282.0</text>
+<rect x="18" y="191" width="964" height="51" rx="7" fill="#ffffff"/>
+<text x="28" y="223" font-size="18" font-weight="600" fill="#102d48" text-anchor="start">Z   原地清零</text>
+<rect x="300" y="199" width="47" height="35" rx="5" fill="#dde6ee"/>
+<text x="323" y="222" font-size="14" font-weight="500" fill="#102d48" text-anchor="middle">本地</text>
+<rect x="352" y="199" width="47" height="35" rx="5" fill="#1b518c"/>
+<text x="375" y="222" font-size="14" font-weight="500" fill="white" text-anchor="middle">同步</text>
+<rect x="426" y="199" width="47" height="35" rx="5" fill="#dde6ee"/>
+<text x="449" y="222" font-size="14" font-weight="500" fill="#102d48" text-anchor="middle">本地</text>
+<rect x="478" y="199" width="47" height="35" rx="5" fill="#1b518c"/>
+<text x="501" y="222" font-size="14" font-weight="500" fill="white" text-anchor="middle">同步</text>
+<text x="640" y="223" font-size="18" font-weight="600" fill="#102d48" text-anchor="middle">12</text>
+<text x="780" y="223" font-size="18" font-weight="700" fill="#a64c18" text-anchor="middle">282.0</text>
+<text x="890" y="223" font-size="18" font-weight="700" fill="#a64c18" text-anchor="middle">282.0</text>
+<rect x="18" y="250" width="964" height="51" rx="7" fill="#e2f3ed"/>
+<text x="28" y="282" font-size="18" font-weight="600" fill="#102d48" text-anchor="start">G   首步额外同步</text>
+<rect x="300" y="258" width="47" height="35" rx="5" fill="#1b518c"/>
+<text x="323" y="281" font-size="14" font-weight="500" fill="white" text-anchor="middle">同步</text>
+<rect x="352" y="258" width="47" height="35" rx="5" fill="#1b518c"/>
+<text x="375" y="281" font-size="14" font-weight="500" fill="white" text-anchor="middle">同步</text>
+<rect x="426" y="258" width="47" height="35" rx="5" fill="#dde6ee"/>
+<text x="449" y="281" font-size="14" font-weight="500" fill="#102d48" text-anchor="middle">本地</text>
+<rect x="478" y="258" width="47" height="35" rx="5" fill="#1b518c"/>
+<text x="501" y="281" font-size="14" font-weight="500" fill="white" text-anchor="middle">同步</text>
+<text x="640" y="282" font-size="18" font-weight="600" fill="#102d48" text-anchor="middle">13</text>
+<text x="780" y="282" font-size="18" font-weight="700" fill="#007465" text-anchor="middle">218.0</text>
+<text x="890" y="282" font-size="18" font-weight="700" fill="#007465" text-anchor="middle">218.0</text>
+<rect x="18" y="309" width="964" height="51" rx="7" fill="#ffffff"/>
+<text x="28" y="341" font-size="18" font-weight="600" fill="#102d48" text-anchor="start">E   每段同步</text>
+<rect x="300" y="317" width="47" height="35" rx="5" fill="#1b518c"/>
+<text x="323" y="340" font-size="14" font-weight="500" fill="white" text-anchor="middle">同步</text>
+<rect x="352" y="317" width="47" height="35" rx="5" fill="#1b518c"/>
+<text x="375" y="340" font-size="14" font-weight="500" fill="white" text-anchor="middle">同步</text>
+<rect x="426" y="317" width="47" height="35" rx="5" fill="#1b518c"/>
+<text x="449" y="340" font-size="14" font-weight="500" fill="white" text-anchor="middle">同步</text>
+<rect x="478" y="317" width="47" height="35" rx="5" fill="#1b518c"/>
+<text x="501" y="340" font-size="14" font-weight="500" fill="white" text-anchor="middle">同步</text>
+<text x="640" y="341" font-size="18" font-weight="600" fill="#102d48" text-anchor="middle">24</text>
+<text x="780" y="341" font-size="18" font-weight="700" fill="#007465" text-anchor="middle">218.0</text>
+<text x="890" y="341" font-size="18" font-weight="700" fill="#007465" text-anchor="middle">218.0</text>
+<text x="26" y="393" font-size="15" font-weight="400" fill="#425d73" text-anchor="start">右列为最大额外分配（MiB），绿色表示未超过 260 MiB。N 以外的策略都原地清零。</text>
+<text x="26" y="419" font-size="14" font-weight="400" fill="#425d73" text-anchor="start">数据来自 02.509，双节点 16 卡，两种子各 7 个窗口。同步次数按反向计，不等于通信内核数。</text>
+</g></svg>
