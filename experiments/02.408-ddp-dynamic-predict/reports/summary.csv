@@ -1,0 +1,9 @@
+platform,pattern,method,n,mae_us,mape_pct,bias_us
+h,aligned,avg,8,188.216992,4.12686,-43.46784
+h,aligned,slow,8,188.216992,4.12686,-43.46784
+h,rotating,avg,8,343.543306,8.308402,90.842952
+h,rotating,slow,8,555.686644,13.577644,541.746906
+p,aligned,avg,8,66.768258,1.353248,9.182056
+p,aligned,slow,8,66.768258,1.353248,9.182056
+p,rotating,avg,8,490.104308,7.559285,-490.104308
+p,rotating,slow,8,100.730138,1.987008,72.825721
