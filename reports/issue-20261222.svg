@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 650" role="img">
+<title>下一批请求时机对更新间隔各段的影响</title>
+<rect width="980" height="650" fill="#fafbfd"/>
+<g font-family="sans-serif" fill="#182f42" font-size="15">
+<text x="34" y="41" font-size="25" font-weight="bold">改变下一批请求时机，等待去了哪里？</text>
+<text x="34" y="73" >同一进程的计算流时间分解  /  CPU 组 001  /  第 2–12 步平均  /  单位 ms</text>
+<rect x="34" y="96" width="17" height="17" fill="#b34837"/>
+<text x="59" y="110" >等本批可读</text>
+<rect x="210" y="96" width="17" height="17" fill="#edaa3d"/>
+<text x="235" y="110" >可读至前向前</text>
+<rect x="412" y="96" width="17" height="17" fill="#147976"/>
+<text x="437" y="110" >前向及损失</text>
+<rect x="590" y="96" width="17" height="17" fill="#3154a0"/>
+<text x="615" y="110" >反传区段</text>
+<rect x="767" y="96" width="17" height="17" fill="#795698"/>
+<text x="792" y="110" >更新区段</text>
+<path d="M170 149V569" stroke="#c8d3dd" stroke-dasharray="3 4"/>
+<text x="170" y="142" text-anchor="middle">0</text>
+<path d="M258 149V569" stroke="#c8d3dd" stroke-dasharray="3 4"/>
+<text x="258" y="142" text-anchor="middle">1</text>
+<path d="M346 149V569" stroke="#c8d3dd" stroke-dasharray="3 4"/>
+<text x="346" y="142" text-anchor="middle">2</text>
+<path d="M434 149V569" stroke="#c8d3dd" stroke-dasharray="3 4"/>
+<text x="434" y="142" text-anchor="middle">3</text>
+<path d="M522 149V569" stroke="#c8d3dd" stroke-dasharray="3 4"/>
+<text x="522" y="142" text-anchor="middle">4</text>
+<path d="M610 149V569" stroke="#c8d3dd" stroke-dasharray="3 4"/>
+<text x="610" y="142" text-anchor="middle">5</text>
+<path d="M698 149V569" stroke="#c8d3dd" stroke-dasharray="3 4"/>
+<text x="698" y="142" text-anchor="middle">6</text>
+<path d="M786 149V569" stroke="#c8d3dd" stroke-dasharray="3 4"/>
+<text x="786" y="142" text-anchor="middle">7</text>
+<path d="M874 149V569" stroke="#c8d3dd" stroke-dasharray="3 4"/>
+<text x="874" y="142" text-anchor="middle">8</text>
+<text x="34" y="173" font-size="19" font-weight="bold">H200</text>
+<text x="34" y="207" >a  前向前</text>
+<rect x="170.000" y="187" width="2.580" height="29" fill="#b34837"><title>等本批可读 0.029 ms</title></rect>
+<rect x="172.580" y="187" width="162.358" height="29" fill="#edaa3d"><title>可读至前向前 1.845 ms</title></rect>
+<text x="253.76" y="207" text-anchor="middle" fill="#182f42">1.84</text>
+<rect x="334.938" y="187" width="140.513" height="29" fill="#147976"><title>前向及损失 1.597 ms</title></rect>
+<text x="405.19" y="207" text-anchor="middle" fill="#ffffff">1.60</text>
+<rect x="475.451" y="187" width="275.080" height="29" fill="#3154a0"><title>反传区段 3.126 ms</title></rect>
+<text x="612.99" y="207" text-anchor="middle" fill="#ffffff">3.13</text>
+<rect x="750.531" y="187" width="22.207" height="29" fill="#795698"><title>更新区段 0.252 ms</title></rect>
+<text x="780.74" y="207" font-weight="bold">6.85</text>
+<text x="34" y="250" >b  前向后</text>
+<rect x="170.000" y="230" width="1.367" height="29" fill="#b34837"><title>等本批可读 0.016 ms</title></rect>
+<rect x="171.367" y="230" width="0.541" height="29" fill="#edaa3d"><title>可读至前向前 0.006 ms</title></rect>
+<rect x="171.908" y="230" width="96.288" height="29" fill="#147976"><title>前向及损失 1.094 ms</title></rect>
+<text x="220.05" y="250" text-anchor="middle" fill="#ffffff">1.09</text>
+<rect x="268.195" y="230" width="480.795" height="29" fill="#3154a0"><title>反传区段 5.464 ms</title></rect>
+<text x="508.59" y="250" text-anchor="middle" fill="#ffffff">5.46</text>
+<rect x="748.990" y="230" width="14.865" height="29" fill="#795698"><title>更新区段 0.169 ms</title></rect>
+<text x="771.85" y="250" font-weight="bold">6.75</text>
+<text x="34" y="293" >c  反传后</text>
+<rect x="170.000" y="273" width="54.041" height="29" fill="#b34837"><title>等本批可读 0.614 ms</title></rect>
+<rect x="224.041" y="273" width="0.386" height="29" fill="#edaa3d"><title>可读至前向前 0.004 ms</title></rect>
+<rect x="224.427" y="273" width="89.308" height="29" fill="#147976"><title>前向及损失 1.015 ms</title></rect>
+<text x="269.08" y="293" text-anchor="middle" fill="#ffffff">1.01</text>
+<rect x="313.735" y="273" width="245.560" height="29" fill="#3154a0"><title>反传区段 2.790 ms</title></rect>
+<text x="436.51" y="293" text-anchor="middle" fill="#ffffff">2.79</text>
+<rect x="559.295" y="273" width="211.450" height="29" fill="#795698"><title>更新区段 2.403 ms</title></rect>
+<text x="665.02" y="293" text-anchor="middle" fill="#ffffff">2.40</text>
+<text x="778.74" y="293" font-weight="bold">6.83</text>
+<text x="34" y="336" >d  更新后</text>
+<rect x="170.000" y="316" width="249.960" height="29" fill="#b34837"><title>等本批可读 2.840 ms</title></rect>
+<text x="294.98" y="336" text-anchor="middle" fill="#ffffff">2.84</text>
+<rect x="419.960" y="316" width="0.304" height="29" fill="#edaa3d"><title>可读至前向前 0.003 ms</title></rect>
+<rect x="420.264" y="316" width="88.125" height="29" fill="#147976"><title>前向及损失 1.001 ms</title></rect>
+<text x="464.33" y="336" text-anchor="middle" fill="#ffffff">1.00</text>
+<rect x="508.389" y="316" width="259.325" height="29" fill="#3154a0"><title>反传区段 2.947 ms</title></rect>
+<text x="638.05" y="336" text-anchor="middle" fill="#ffffff">2.95</text>
+<rect x="767.714" y="316" width="18.406" height="29" fill="#795698"><title>更新区段 0.209 ms</title></rect>
+<text x="794.12" y="336" font-weight="bold">7.00</text>
+<text x="34" y="391" font-size="19" font-weight="bold">ZW-M890P</text>
+<text x="34" y="425" >a  前向前</text>
+<rect x="170.000" y="405" width="0.160" height="29" fill="#b34837"><title>等本批可读 0.002 ms</title></rect>
+<rect x="170.160" y="405" width="0.129" height="29" fill="#edaa3d"><title>可读至前向前 0.001 ms</title></rect>
+<rect x="170.289" y="405" width="122.029" height="29" fill="#147976"><title>前向及损失 1.387 ms</title></rect>
+<text x="231.3" y="425" text-anchor="middle" fill="#ffffff">1.39</text>
+<rect x="292.318" y="405" width="272.181" height="29" fill="#3154a0"><title>反传区段 3.093 ms</title></rect>
+<text x="428.41" y="425" text-anchor="middle" fill="#ffffff">3.09</text>
+<rect x="564.499" y="405" width="12.691" height="29" fill="#795698"><title>更新区段 0.144 ms</title></rect>
+<text x="585.19" y="425" font-weight="bold">4.63</text>
+<text x="34" y="468" >b  前向后</text>
+<rect x="170.000" y="448" width="0.123" height="29" fill="#b34837"><title>等本批可读 0.001 ms</title></rect>
+<rect x="170.123" y="448" width="0.133" height="29" fill="#edaa3d"><title>可读至前向前 0.002 ms</title></rect>
+<rect x="170.256" y="448" width="121.409" height="29" fill="#147976"><title>前向及损失 1.380 ms</title></rect>
+<text x="230.96" y="468" text-anchor="middle" fill="#ffffff">1.38</text>
+<rect x="291.665" y="448" width="276.961" height="29" fill="#3154a0"><title>反传区段 3.147 ms</title></rect>
+<text x="430.15" y="468" text-anchor="middle" fill="#ffffff">3.15</text>
+<rect x="568.626" y="448" width="12.610" height="29" fill="#795698"><title>更新区段 0.143 ms</title></rect>
+<text x="589.24" y="468" font-weight="bold">4.67</text>
+<text x="34" y="511" >c  反传后</text>
+<rect x="170.000" y="491" width="40.627" height="29" fill="#b34837"><title>等本批可读 0.462 ms</title></rect>
+<rect x="210.627" y="491" width="0.097" height="29" fill="#edaa3d"><title>可读至前向前 0.001 ms</title></rect>
+<rect x="210.725" y="491" width="120.339" height="29" fill="#147976"><title>前向及损失 1.367 ms</title></rect>
+<text x="270.89" y="511" text-anchor="middle" fill="#ffffff">1.37</text>
+<rect x="331.064" y="491" width="318.754" height="29" fill="#3154a0"><title>反传区段 3.622 ms</title></rect>
+<text x="490.44" y="511" text-anchor="middle" fill="#ffffff">3.62</text>
+<rect x="649.817" y="491" width="12.443" height="29" fill="#795698"><title>更新区段 0.141 ms</title></rect>
+<text x="670.26" y="511" font-weight="bold">5.59</text>
+<text x="34" y="554" >d  更新后</text>
+<rect x="170.000" y="534" width="42.104" height="29" fill="#b34837"><title>等本批可读 0.478 ms</title></rect>
+<rect x="212.104" y="534" width="0.095" height="29" fill="#edaa3d"><title>可读至前向前 0.001 ms</title></rect>
+<rect x="212.199" y="534" width="120.465" height="29" fill="#147976"><title>前向及损失 1.369 ms</title></rect>
+<text x="272.43" y="554" text-anchor="middle" fill="#ffffff">1.37</text>
+<rect x="332.664" y="534" width="316.287" height="29" fill="#3154a0"><title>反传区段 3.594 ms</title></rect>
+<text x="490.81" y="554" text-anchor="middle" fill="#ffffff">3.59</text>
+<rect x="648.951" y="534" width="12.420" height="29" fill="#795698"><title>更新区段 0.141 ms</title></rect>
+<text x="669.37" y="554" font-weight="bold">5.58</text>
+<text x="34" y="600" >每块取 16 卡中整窗最慢进程的事件，两个种子各 7 块等权。右侧为相邻更新间隔，未含首步。</text>
+<text x="34" y="626" >各段可能包含主机提交延迟和通信等待。不同段的长度不能直接解读为算子执行时间。</text>
+</g></svg>
