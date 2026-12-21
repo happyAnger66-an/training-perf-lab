@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 508" role="img">
+<title>跨机均分在重卡触发重算后更有价值</title>
+<rect width="1080" height="508" fill="#f7fafc"/>
+<g fill="#162e45" font-size="17" font-family="sans-serif">
+<text x="34" y="42" font-size="25" font-weight="bold">按行重平衡的收益随初始分片变化</text>
+<text x="34" y="77">速度比 = 本地自选重算耗时 ÷ 真正搬运后均分耗时　·　双机 16 卡，预算为 360 MiB 活跃增量</text>
+<text x="68" y="122" font-size="21" font-weight="bold">H200</text>
+<rect x="182" y="142" width="344" height="248" fill="#e6f0ed"/>
+<path d="M68 390.0h458" stroke="#c7d5dd"/>
+<text x="60" y="395.0" text-anchor="end" font-size="14">0.8×</text>
+<path d="M68 341.2h458" stroke="#476377"/>
+<text x="60" y="346.2" text-anchor="end" font-size="14">1.0×</text>
+<path d="M68 292.40000000000003h458" stroke="#c7d5dd"/>
+<text x="60" y="297.40000000000003" text-anchor="end" font-size="14">1.2×</text>
+<path d="M68 243.60000000000002h458" stroke="#c7d5dd"/>
+<text x="60" y="248.60000000000002" text-anchor="end" font-size="14">1.4×</text>
+<path d="M68 194.79999999999998h458" stroke="#c7d5dd"/>
+<text x="60" y="199.79999999999998" text-anchor="end" font-size="14">1.6×</text>
+<path d="M68 146.0h458" stroke="#c7d5dd"/>
+<text x="60" y="151.0" text-anchor="end" font-size="14">1.8×</text>
+<text x="96" y="413" text-anchor="middle" font-size="14">4224</text>
+<path d="M88 327.762676V354.31988" stroke="#1f60a0" stroke-width="2"/>
+<circle cx="88" cy="327.762676" r="4" fill="#1f60a0"/>
+<circle cx="88" cy="354.31988" r="4" fill="#1f60a0"/>
+<path d="M104 349.334472V371.600692" stroke="#b54a14" stroke-width="2"/>
+<circle cx="104" cy="349.334472" r="4" fill="#b54a14"/>
+<circle cx="104" cy="371.600692" r="4" fill="#b54a14"/>
+<text x="153" y="413" text-anchor="middle" font-size="14">4352</text>
+<path d="M145 345.922132V356.011044" stroke="#1f60a0" stroke-width="2"/>
+<circle cx="145" cy="345.922132" r="4" fill="#1f60a0"/>
+<circle cx="145" cy="356.011044" r="4" fill="#1f60a0"/>
+<path d="M161 354.002436V322.31000800000004" stroke="#b54a14" stroke-width="2"/>
+<circle cx="161" cy="354.002436" r="4" fill="#b54a14"/>
+<circle cx="161" cy="322.31000800000004" r="4" fill="#b54a14"/>
+<text x="210" y="413" text-anchor="middle" font-size="14">4480</text>
+<path d="M202 339.672804V289.9295" stroke="#1f60a0" stroke-width="2"/>
+<circle cx="202" cy="339.672804" r="4" fill="#1f60a0"/>
+<circle cx="202" cy="289.9295" r="4" fill="#1f60a0"/>
+<path d="M218 287.936996V320.925064" stroke="#b54a14" stroke-width="2"/>
+<circle cx="218" cy="287.936996" r="4" fill="#b54a14"/>
+<circle cx="218" cy="320.925064" r="4" fill="#b54a14"/>
+<text x="267" y="413" text-anchor="middle" font-size="14">4608</text>
+<path d="M259 320.547108V276.36188" stroke="#1f60a0" stroke-width="2"/>
+<circle cx="259" cy="320.547108" r="4" fill="#1f60a0"/>
+<circle cx="259" cy="276.36188" r="4" fill="#1f60a0"/>
+<path d="M275 320.76475600000003V297.30171600000006" stroke="#b54a14" stroke-width="2"/>
+<circle cx="275" cy="320.76475600000003" r="4" fill="#b54a14"/>
+<circle cx="275" cy="297.30171600000006" r="4" fill="#b54a14"/>
+<text x="324" y="413" text-anchor="middle" font-size="14">5120</text>
+<path d="M316 315.07614V317.940944" stroke="#1f60a0" stroke-width="2"/>
+<circle cx="316" cy="315.07614" r="4" fill="#1f60a0"/>
+<circle cx="316" cy="317.940944" r="4" fill="#1f60a0"/>
+<path d="M332 310.59264V315.838884" stroke="#b54a14" stroke-width="2"/>
+<circle cx="332" cy="310.59264" r="4" fill="#b54a14"/>
+<circle cx="332" cy="315.838884" r="4" fill="#b54a14"/>
+<text x="381" y="413" text-anchor="middle" font-size="14">6144</text>
+<path d="M373 260.28228V261.32733199999996" stroke="#1f60a0" stroke-width="2"/>
+<circle cx="373" cy="260.28228" r="4" fill="#1f60a0"/>
+<circle cx="373" cy="261.32733199999996" r="4" fill="#1f60a0"/>
+<path d="M389 245.40584400000003V288.847848" stroke="#b54a14" stroke-width="2"/>
+<circle cx="389" cy="245.40584400000003" r="4" fill="#b54a14"/>
+<circle cx="389" cy="288.847848" r="4" fill="#b54a14"/>
+<text x="438" y="413" text-anchor="middle" font-size="14">7168</text>
+<path d="M430 222.27025200000003V291.904924" stroke="#1f60a0" stroke-width="2"/>
+<circle cx="430" cy="222.27025200000003" r="4" fill="#1f60a0"/>
+<circle cx="430" cy="291.904924" r="4" fill="#1f60a0"/>
+<path d="M446 241.88980400000003V278.384884" stroke="#b54a14" stroke-width="2"/>
+<circle cx="446" cy="241.88980400000003" r="4" fill="#b54a14"/>
+<circle cx="446" cy="278.384884" r="4" fill="#b54a14"/>
+<text x="495" y="413" text-anchor="middle" font-size="14">7680</text>
+<path d="M487 249.73733200000004V219.419844" stroke="#1f60a0" stroke-width="2"/>
+<circle cx="487" cy="249.73733200000004" r="4" fill="#1f60a0"/>
+<circle cx="487" cy="219.419844" r="4" fill="#1f60a0"/>
+<path d="M503 211.96393600000005V224.95766800000004" stroke="#b54a14" stroke-width="2"/>
+<circle cx="503" cy="211.96393600000005" r="4" fill="#b54a14"/>
+<circle cx="503" cy="224.95766800000004" r="4" fill="#b54a14"/>
+<text x="588" y="122" font-size="21" font-weight="bold">PPU</text>
+<rect x="702" y="142" width="344" height="248" fill="#e6f0ed"/>
+<path d="M588 390.0h458" stroke="#c7d5dd"/>
+<text x="580" y="395.0" text-anchor="end" font-size="14">0.8×</text>
+<path d="M588 341.2h458" stroke="#476377"/>
+<text x="580" y="346.2" text-anchor="end" font-size="14">1.0×</text>
+<path d="M588 292.40000000000003h458" stroke="#c7d5dd"/>
+<text x="580" y="297.40000000000003" text-anchor="end" font-size="14">1.2×</text>
+<path d="M588 243.60000000000002h458" stroke="#c7d5dd"/>
+<text x="580" y="248.60000000000002" text-anchor="end" font-size="14">1.4×</text>
+<path d="M588 194.79999999999998h458" stroke="#c7d5dd"/>
+<text x="580" y="199.79999999999998" text-anchor="end" font-size="14">1.6×</text>
+<path d="M588 146.0h458" stroke="#c7d5dd"/>
+<text x="580" y="151.0" text-anchor="end" font-size="14">1.8×</text>
+<text x="616" y="413" text-anchor="middle" font-size="14">4224</text>
+<path d="M608 341.394956V341.423992" stroke="#1f60a0" stroke-width="2"/>
+<circle cx="608" cy="341.394956" r="4" fill="#1f60a0"/>
+<circle cx="608" cy="341.423992" r="4" fill="#1f60a0"/>
+<path d="M624 341.854408V338.13950800000003" stroke="#b54a14" stroke-width="2"/>
+<circle cx="624" cy="341.854408" r="4" fill="#b54a14"/>
+<circle cx="624" cy="338.13950800000003" r="4" fill="#b54a14"/>
+<text x="673" y="413" text-anchor="middle" font-size="14">4352</text>
+<path d="M665 340.493376V339.63230000000004" stroke="#1f60a0" stroke-width="2"/>
+<circle cx="665" cy="340.493376" r="4" fill="#1f60a0"/>
+<circle cx="665" cy="339.63230000000004" r="4" fill="#1f60a0"/>
+<path d="M681 341.407156V343.881804" stroke="#b54a14" stroke-width="2"/>
+<circle cx="681" cy="341.407156" r="4" fill="#b54a14"/>
+<circle cx="681" cy="343.881804" r="4" fill="#b54a14"/>
+<text x="730" y="413" text-anchor="middle" font-size="14">4480</text>
+<path d="M722 322.980276V322.839732" stroke="#1f60a0" stroke-width="2"/>
+<circle cx="722" cy="322.980276" r="4" fill="#1f60a0"/>
+<circle cx="722" cy="322.839732" r="4" fill="#1f60a0"/>
+<path d="M738 324.48307200000005V324.202716" stroke="#b54a14" stroke-width="2"/>
+<circle cx="738" cy="324.48307200000005" r="4" fill="#b54a14"/>
+<circle cx="738" cy="324.202716" r="4" fill="#b54a14"/>
+<text x="787" y="413" text-anchor="middle" font-size="14">4608</text>
+<path d="M779 321.450884V322.25510800000006" stroke="#1f60a0" stroke-width="2"/>
+<circle cx="779" cy="321.450884" r="4" fill="#1f60a0"/>
+<circle cx="779" cy="322.25510800000006" r="4" fill="#1f60a0"/>
+<path d="M795 323.03054000000003V303.069632" stroke="#b54a14" stroke-width="2"/>
+<circle cx="795" cy="323.03054000000003" r="4" fill="#b54a14"/>
+<circle cx="795" cy="303.069632" r="4" fill="#b54a14"/>
+<text x="844" y="413" text-anchor="middle" font-size="14">5120</text>
+<path d="M836 291.96812V292.755508" stroke="#1f60a0" stroke-width="2"/>
+<circle cx="836" cy="291.96812" r="4" fill="#1f60a0"/>
+<circle cx="836" cy="292.755508" r="4" fill="#1f60a0"/>
+<path d="M852 294.25562V294.049928" stroke="#b54a14" stroke-width="2"/>
+<circle cx="852" cy="294.25562" r="4" fill="#b54a14"/>
+<circle cx="852" cy="294.049928" r="4" fill="#b54a14"/>
+<text x="901" y="413" text-anchor="middle" font-size="14">6144</text>
+<path d="M893 251.86330400000003V251.89112" stroke="#1f60a0" stroke-width="2"/>
+<circle cx="893" cy="251.86330400000003" r="4" fill="#1f60a0"/>
+<circle cx="893" cy="251.89112" r="4" fill="#1f60a0"/>
+<path d="M909 252.70242000000002V252.86248400000002" stroke="#b54a14" stroke-width="2"/>
+<circle cx="909" cy="252.70242000000002" r="4" fill="#b54a14"/>
+<circle cx="909" cy="252.86248400000002" r="4" fill="#b54a14"/>
+<text x="958" y="413" text-anchor="middle" font-size="14">7168</text>
+<path d="M950 232.67416800000004V231.54932800000003" stroke="#1f60a0" stroke-width="2"/>
+<circle cx="950" cy="232.67416800000004" r="4" fill="#1f60a0"/>
+<circle cx="950" cy="231.54932800000003" r="4" fill="#1f60a0"/>
+<path d="M966 232.48043199999998V234.01568000000003" stroke="#b54a14" stroke-width="2"/>
+<circle cx="966" cy="232.48043199999998" r="4" fill="#b54a14"/>
+<circle cx="966" cy="234.01568000000003" r="4" fill="#b54a14"/>
+<text x="1015" y="413" text-anchor="middle" font-size="14">7680</text>
+<path d="M1007 166.052164V165.176204" stroke="#1f60a0" stroke-width="2"/>
+<circle cx="1007" cy="166.052164" r="4" fill="#1f60a0"/>
+<circle cx="1007" cy="165.176204" r="4" fill="#1f60a0"/>
+<path d="M1023 167.166756V169.88760000000002" stroke="#b54a14" stroke-width="2"/>
+<circle cx="1023" cy="167.166756" r="4" fill="#b54a14"/>
+<circle cx="1023" cy="169.88760000000002" r="4" fill="#b54a14"/>
+<text x="35" y="457" fill="#1f60a0">蓝色 · 节点内</text>
+<text x="185" y="457" fill="#b54a14">橙色 · 跨节点</text>
+<text x="355" y="457">竖线连接两次独立采集值，浅绿区域为本地开始重算的测试点。</text>
+<text x="35" y="489">横轴为重卡原始行数，按测试点等距排列。大于 1 表示包含传输的整步更快。</text>
+</g></svg>
