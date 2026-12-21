@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="465" viewBox="0 0 990 465" font-family="sans-serif">
+<rect width="990" height="465" fill="#f7f9fc"/>
+<text x="35" y="44" font-size="26" fill="#192f48" text-anchor="start">Two nodes · BF16 · 256 MiB per rank</text>
+<text x="35" y="75" font-size="16" fill="#192f48" text-anchor="start">H200 / ZW-M890P throughput    |    teal: H200 faster    ·    rust: PPU faster</text>
+<text x="323" y="119" font-size="17" fill="#192f48" text-anchor="middle">2 × 1 GPUs</text>
+<text x="503" y="119" font-size="17" fill="#192f48" text-anchor="middle">2 × 2 GPUs</text>
+<text x="683" y="119" font-size="17" fill="#192f48" text-anchor="middle">2 × 4 GPUs</text>
+<text x="863" y="119" font-size="17" fill="#192f48" text-anchor="middle">2 × 8 GPUs</text>
+<text x="36" y="170" font-size="18" fill="#192f48" text-anchor="start">all_reduce</text>
+<rect x="238" y="133" width="170" height="56" rx="5" fill="#a13f23" opacity="0.93"/>
+<text x="323" y="169" font-size="21" fill="white" text-anchor="middle">0.10×</text>
+<rect x="418" y="133" width="170" height="56" rx="5" fill="#a13f23" opacity="0.7535275210140664"/>
+<text x="503" y="169" font-size="21" fill="white" text-anchor="middle">0.26×</text>
+<rect x="598" y="133" width="170" height="56" rx="5" fill="#a13f23" opacity="0.17427120757595277"/>
+<text x="683" y="169" font-size="21" fill="#15263f" text-anchor="middle">0.91×</text>
+<rect x="778" y="133" width="170" height="56" rx="5" fill="#06736c" opacity="0.20561581831201475"/>
+<text x="863" y="169" font-size="21" fill="#15263f" text-anchor="middle">1.18×</text>
+<text x="36" y="234" font-size="18" fill="#192f48" text-anchor="start">all_gather</text>
+<rect x="238" y="197" width="170" height="56" rx="5" fill="#a13f23" opacity="0.93"/>
+<text x="323" y="233" font-size="21" fill="white" text-anchor="middle">0.09×</text>
+<rect x="418" y="197" width="170" height="56" rx="5" fill="#a13f23" opacity="0.7849531403476501"/>
+<text x="503" y="233" font-size="21" fill="white" text-anchor="middle">0.24×</text>
+<rect x="598" y="197" width="170" height="56" rx="5" fill="#a13f23" opacity="0.45638029666339897"/>
+<text x="683" y="233" font-size="21" fill="#15263f" text-anchor="middle">0.49×</text>
+<rect x="778" y="197" width="170" height="56" rx="5" fill="#a13f23" opacity="0.24996421904474306"/>
+<text x="863" y="233" font-size="21" fill="#15263f" text-anchor="middle">0.77×</text>
+<text x="36" y="298" font-size="18" fill="#192f48" text-anchor="start">reduce_scatter</text>
+<rect x="238" y="261" width="170" height="56" rx="5" fill="#a13f23" opacity="0.93"/>
+<text x="323" y="297" font-size="21" fill="white" text-anchor="middle">0.10×</text>
+<rect x="418" y="261" width="170" height="56" rx="5" fill="#a13f23" opacity="0.7275989695352914"/>
+<text x="503" y="297" font-size="21" fill="white" text-anchor="middle">0.27×</text>
+<rect x="598" y="261" width="170" height="56" rx="5" fill="#a13f23" opacity="0.4359709708886875"/>
+<text x="683" y="297" font-size="21" fill="#15263f" text-anchor="middle">0.52×</text>
+<rect x="778" y="261" width="170" height="56" rx="5" fill="#a13f23" opacity="0.22106757385162243"/>
+<text x="863" y="297" font-size="21" fill="#15263f" text-anchor="middle">0.82×</text>
+<text x="36" y="362" font-size="18" fill="#192f48" text-anchor="start">all_to_all</text>
+<rect x="238" y="325" width="170" height="56" rx="5" fill="#a13f23" opacity="0.93"/>
+<text x="323" y="361" font-size="21" fill="white" text-anchor="middle">0.07×</text>
+<rect x="418" y="325" width="170" height="56" rx="5" fill="#a13f23" opacity="0.9194583023616777"/>
+<text x="503" y="361" font-size="21" fill="white" text-anchor="middle">0.18×</text>
+<rect x="598" y="325" width="170" height="56" rx="5" fill="#a13f23" opacity="0.801596755795204"/>
+<text x="683" y="361" font-size="21" fill="white" text-anchor="middle">0.23×</text>
+<rect x="778" y="325" width="170" height="56" rx="5" fill="#a13f23" opacity="0.7892836934541447"/>
+<text x="863" y="361" font-size="21" fill="white" text-anchor="middle">0.24×</text>
+<text x="35" y="422" font-size="15" fill="#192f48" text-anchor="start">Two trials per platform. Ratios use median time per platform.</text>
+</svg>
