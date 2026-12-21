@@ -32,7 +32,7 @@ def metrics(r):
         raise ValueError('invalid allocation')
     before=t['before']['active_bytes.current']
     extra=t['allocator']['active_bytes.peak']-before
-    if extra<t['buffer_bytes']:
+    if before<r['pinned'] or extra<0 or extra+before-r['pinned']<t['buffer_bytes']:
         raise ValueError('short allocation')
     return dict(LIB['R']['LIB']['stats'](r),joined_us=t['join_ns']/12000,extra=extra/2**20,
                 logical=t['buffer_bytes']/2**20,baseline=before/2**20)
@@ -57,8 +57,35 @@ def paired(dest,groups,steps=12,reps=7,platforms='hp',root=ROOT):
 
 
 
+def audit(dest,root,cases):
+    import json
+    out=[]
+    for p in 'hp':
+        for t in 'AB':
+            by={k:[] for k in cases}
+            for f in (root/'data'/p/('28'+t)).glob('rank-*.jsonl'):
+                for r in map(json.loads,f.read_text().splitlines()):
+                    tr=r['trace']
+                    start=tr['before']['active_bytes.current']-r['pinned']
+                    peak=tr['allocator']['active_bytes.peak']-r['pinned']
+                    logical=tr['buffer_bytes']
+                    if start<0 or peak<max(start,logical):
+                        raise ValueError('impossible peak')
+                    by[r['case']].append((start,peak,logical))
+            for c,values in by.items():
+                clean=[peak for base,peak,_ in values if not base]
+                if not clean:
+                    raise ValueError('no clean baseline')
+                out.append(dict(platform=p,trial=t,case=c,n=len(values),carry=len(values)-len(clean),
+                                short_delta=sum(b-a<v for a,b,v in values),
+                                requested=max(v for a,b,v in values)/2**20,
+                                clean_max=max(clean)/2**20,all_max=max(b for a,b,v in values)/2**20))
+    LIB['BASE']['write'](dest/'allocator.csv',out)
+
+
 def analyze(dest,root,n,layout,cases=CASES,check=metrics):
     rows=LIB['replay'](dest,root,n,cases,check,layout)
+    audit(dest,root,cases)
     pairs=[(k.split('_')[0]+'_cap2',k) for k in cases if k.split('_')[1] in CUSTOM]
     paired(dest,pairs,root=root)
     return rows
