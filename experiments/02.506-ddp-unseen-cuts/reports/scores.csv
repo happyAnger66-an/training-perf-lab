@@ -1,0 +1,5 @@
+p,method,n,mae,under,false_fit,false_reject,fits,req_error
+h,nominal,32,4.606079,13.00293,6,0,8,0.001476
+h,kept,32,0.529297,1.375,2,0,8,0.001476
+p,nominal,32,4.0784,14.752441,2,0,12,0.000607
+p,kept,32,1.652344,9.0,0,2,12,0.000607
