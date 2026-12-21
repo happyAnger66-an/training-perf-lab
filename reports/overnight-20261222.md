@@ -219,3 +219,24 @@ H200 和 PPU 两边原分配各双机 16 卡，每平台 6 项 × 2 个完整独
 ### 下一轮建议
 
 从 02.379 继续。把 02.378 的第二段进一步拆为损失反向、MLP 逐层反传与 SGD。尤其检查固定重卡多出的 56 MiB 是否与两个 FP32 的 7168×1024 临时量有关，设计等价损失实现对照并验证梯度。改变行数与宽度做独立外推，避免把 02.377 的方向误判写成机制。
+
+## 03:45 起 · 损失反向、跨形状验证与重算预算
+
+|课次|结论|本地提交|
+|---|---|---|
+|[02.379](../experiments/02.379-ddp-backward-peaks/README.md)|损失反向和最后四层重算分别控制两种布局的峰值|69dac0d|
+|[02.380](../experiments/02.380-ddp-loss-paths/README.md)|框架 MSE 使损失反向降低 56 MiB，整步仅降 28 或 0|0ce8a8d|
+|[02.381](../experiments/02.381-ddp-loss-training/README.md)|移除钩子后峰值差复现，速度增益受布局影响|f918fdb|
+|[02.382](../experiments/02.382-ddp-loss-lifetime/README.md)|仅释放预测降低前向 28 MiB，联合残差反向才降低整步 56 MiB|ec46d124|
+|[02.383](../experiments/02.383-ddp-loss-window/README.md)|连续 12 步显存改善稳定，H200 时间收益跨过 1|e0786a14|
+|[02.384](../experiments/02.384-ddp-peak-prediction/README.md)|冻结预测再测，宽度变化时整体 MAE 从 20.448 降至 2.127 MiB|83b5337 / 0da092b1|
+|[02.385](../experiments/02.385-ddp-holdout-rows/README.md)|重卡 5120 行，手写无重算 450 MiB|7dd8cbfd|
+|[02.386](../experiments/02.386-ddp-holdout-width/README.md)|宽 1536 时 PPU 无重算比 H200 高 5.5 MiB|ab41d2a4|
+|[02.387](../experiments/02.387-ddp-joint-budget/README.md)|同预算前 8 层分两段加残差反向优于前 12 层手写|656efd15|
+|[02.388](../experiments/02.388-ppu-weight-allocation/README.md)|PPU 独立探针排除总按整 MiB 计费|b293918d|
+
+H200 16 轮，PPU 18 轮，各平台内时间无交叉。训练仓 145 项测试通过。[图表](loss-20261222.svg)及[复算](scripts/loss_20261222.py)，练习至第 55 题。 H200 空档健康检查仍在运行，最近双节点记录通过。AiInfraKB 2d1d682，新增 0567～0575 私有待审草稿，关联 0565、0566 等，lint 和 441 项回归通过。未推送。
+
+### 下一轮建议
+
+从 02.389 继续。可用保存张量的元数据、统计 requested_bytes 和 allocated_bytes 做宽度 1536 的逐层对照，确认额外 5.5 MiB 来源。另可将 02.387 预算法外推到其他行数，与固定分配比较，在训练图中验证精度、耗时和显存。优先复核两个平台实际占用，H200 健康进程与采集共用独占锁。

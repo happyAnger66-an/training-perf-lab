@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 454" role="img">
+<title>同一损失，整步峰值由最高的阶段决定</title>
+<rect width="980" height="454" fill="#f6f9fc"/>
+<g fill="#142b46" font-family="sans-serif" font-size="17">
+<text x="34" y="42" font-size="25" font-weight="bold">只降低一个阶段，整步能省多少？</text>
+<text x="34" y="76">重卡 7168 × 1024 · 额外活跃峰值（MiB）· 深色为每行最高值，按整数比较</text>
+<text x="335" y="118" text-anchor="middle">前向与损失</text>
+<text x="490" y="118" text-anchor="middle">损失反向</text>
+<text x="645" y="118" text-anchor="middle">末四层反向</text>
+<text x="800" y="118" text-anchor="middle">整步峰值</text>
+<text x="34" y="157">手写平方和</text>
+<rect x="262" y="133" width="146" height="36" rx="4" fill="#dfeaf1"/>
+<text x="335" y="157" fill="#142b46" text-anchor="middle">590</text>
+<rect x="417" y="133" width="146" height="36" rx="4" fill="#155c80"/>
+<text x="490" y="157" fill="white" text-anchor="middle">618</text>
+<rect x="572" y="133" width="146" height="36" rx="4" fill="#dfeaf1"/>
+<text x="645" y="157" fill="#142b46" text-anchor="middle">548</text>
+<rect x="727" y="133" width="146" height="36" rx="4" fill="#8a401c"/>
+<text x="800" y="157" fill="white" text-anchor="middle">618</text>
+<text x="34" y="199">提早释放预测</text>
+<rect x="262" y="175" width="146" height="36" rx="4" fill="#dfeaf1"/>
+<text x="335" y="199" fill="#142b46" text-anchor="middle">562</text>
+<rect x="417" y="175" width="146" height="36" rx="4" fill="#155c80"/>
+<text x="490" y="199" fill="white" text-anchor="middle">618</text>
+<rect x="572" y="175" width="146" height="36" rx="4" fill="#dfeaf1"/>
+<text x="645" y="199" fill="#142b46" text-anchor="middle">548</text>
+<rect x="727" y="175" width="146" height="36" rx="4" fill="#8a401c"/>
+<text x="800" y="199" fill="white" text-anchor="middle">618</text>
+<text x="34" y="241">框架 MSE</text>
+<rect x="262" y="217" width="146" height="36" rx="4" fill="#155c80"/>
+<text x="335" y="241" fill="white" text-anchor="middle">590</text>
+<rect x="417" y="217" width="146" height="36" rx="4" fill="#dfeaf1"/>
+<text x="490" y="241" fill="#142b46" text-anchor="middle">562</text>
+<rect x="572" y="217" width="146" height="36" rx="4" fill="#dfeaf1"/>
+<text x="645" y="241" fill="#142b46" text-anchor="middle">548</text>
+<rect x="727" y="217" width="146" height="36" rx="4" fill="#8a401c"/>
+<text x="800" y="241" fill="white" text-anchor="middle">590</text>
+<text x="34" y="283">释放 + 残差反向</text>
+<rect x="262" y="259" width="146" height="36" rx="4" fill="#155c80"/>
+<text x="335" y="283" fill="white" text-anchor="middle">562</text>
+<rect x="417" y="259" width="146" height="36" rx="4" fill="#155c80"/>
+<text x="490" y="283" fill="white" text-anchor="middle">562</text>
+<rect x="572" y="259" width="146" height="36" rx="4" fill="#dfeaf1"/>
+<text x="645" y="283" fill="#142b46" text-anchor="middle">548</text>
+<rect x="727" y="259" width="146" height="36" rx="4" fill="#8a401c"/>
+<text x="800" y="283" fill="white" text-anchor="middle">562</text>
+<text x="34" y="338">后 8 层重算 + 平方和</text>
+<rect x="262" y="314" width="146" height="36" rx="4" fill="#dfeaf1"/>
+<text x="335" y="338" fill="#142b46" text-anchor="middle">378</text>
+<rect x="417" y="314" width="146" height="36" rx="4" fill="#dfeaf1"/>
+<text x="490" y="338" fill="#142b46" text-anchor="middle">406</text>
+<rect x="572" y="314" width="146" height="36" rx="4" fill="#155c80"/>
+<text x="645" y="338" fill="white" text-anchor="middle">442</text>
+<rect x="727" y="314" width="146" height="36" rx="4" fill="#8a401c"/>
+<text x="800" y="338" fill="white" text-anchor="middle">442</text>
+<text x="34" y="380">后 8 层重算 + 残差反向</text>
+<rect x="262" y="356" width="146" height="36" rx="4" fill="#dfeaf1"/>
+<text x="335" y="380" fill="#142b46" text-anchor="middle">350</text>
+<rect x="417" y="356" width="146" height="36" rx="4" fill="#dfeaf1"/>
+<text x="490" y="380" fill="#142b46" text-anchor="middle">350</text>
+<rect x="572" y="356" width="146" height="36" rx="4" fill="#155c80"/>
+<text x="645" y="380" fill="white" text-anchor="middle">442</text>
+<rect x="727" y="356" width="146" height="36" rx="4" fill="#8a401c"/>
+<text x="800" y="380" fill="white" text-anchor="middle">442</text>
+<text x="34" y="433">H200 与 PPU 各两轮取整一致。整步还检查了未展示的其余阶段。</text>
+</g></svg>
