@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 370" role="img">
+<title>16 卡 DDP 吞吐比，共享槽直接输出对每次新建张量</title>
+<rect width="900" height="370" rx="16" fill="#f7f9fc"/>
+<g font-family="sans-serif" fill="#172b48">
+<text x="24" y="35" font-size="22" fill="#172b48" text-anchor="start">16 卡 DDP 吞吐比，复用共享槽 ÷ 每批新建张量</text>
+<text x="24" y="61" font-size="14" fill="#172b48" text-anchor="start">每个点代表一轮，右侧列出 A / B 轮结果。虚线表示两种方案等速。</text>
+<path d="M310.0 92V320" stroke="#536882" stroke-dasharray="4 4"/>
+<text x="310.0" y="86" font-size="13" fill="#172b48" text-anchor="middle">1×</text>
+<path d="M385.0 92V320" stroke="#d6e0ec" stroke-dasharray="4 4"/>
+<text x="385.0" y="86" font-size="13" fill="#172b48" text-anchor="middle">1.25×</text>
+<path d="M460.0 92V320" stroke="#d6e0ec" stroke-dasharray="4 4"/>
+<text x="460.0" y="86" font-size="13" fill="#172b48" text-anchor="middle">1.5×</text>
+<path d="M535.0 92V320" stroke="#d6e0ec" stroke-dasharray="4 4"/>
+<text x="535.0" y="86" font-size="13" fill="#172b48" text-anchor="middle">1.75×</text>
+<path d="M610.0 92V320" stroke="#d6e0ec" stroke-dasharray="4 4"/>
+<text x="610.0" y="86" font-size="13" fill="#172b48" text-anchor="middle">2×</text>
+<text x="24" y="124" font-size="14" fill="#172b48" text-anchor="start">02.339  共享输出</text>
+<path d="M597.4413844680066 109H612.1833381700064" stroke="#2452be" stroke-width="2"/>
+<circle cx="597.4413844680066" cy="109" r="4.5" fill="#2452be"/>
+<circle cx="612.1833381700064" cy="109" r="4.5" fill="#2452be"/>
+<text x="685" y="114" font-size="14" fill="#2452be" text-anchor="start">H200</text>
+<text x="748" y="114" font-size="14" fill="#2452be" text-anchor="start">1.958 / 2.007</text>
+<path d="M309.92158614022134 130H313.41571690073005" stroke="#a74b0d" stroke-width="2"/>
+<circle cx="309.92158614022134" cy="130" r="4.5" fill="#a74b0d"/>
+<circle cx="313.41571690073005" cy="130" r="4.5" fill="#a74b0d"/>
+<text x="685" y="135" font-size="14" fill="#a74b0d" text-anchor="start">PPU</text>
+<text x="748" y="135" font-size="14" fill="#a74b0d" text-anchor="start">1.000 / 1.011</text>
+<text x="24" y="181" font-size="14" fill="#172b48" text-anchor="start">02.340  同一索引操作</text>
+<path d="M607.2324187367838 166H630.6373029460553" stroke="#2452be" stroke-width="2"/>
+<circle cx="607.2324187367838" cy="166" r="4.5" fill="#2452be"/>
+<circle cx="630.6373029460553" cy="166" r="4.5" fill="#2452be"/>
+<text x="685" y="171" font-size="14" fill="#2452be" text-anchor="start">H200</text>
+<text x="748" y="171" font-size="14" fill="#2452be" text-anchor="start">1.991 / 2.069</text>
+<path d="M308.0614530721604 187H305.1593699968588" stroke="#a74b0d" stroke-width="2"/>
+<circle cx="308.0614530721604" cy="187" r="4.5" fill="#a74b0d"/>
+<circle cx="305.1593699968588" cy="187" r="4.5" fill="#a74b0d"/>
+<text x="685" y="192" font-size="14" fill="#a74b0d" text-anchor="start">PPU</text>
+<text x="748" y="192" font-size="14" fill="#a74b0d" text-anchor="start">0.994 / 0.984</text>
+<text x="24" y="238" font-size="14" fill="#172b48" text-anchor="start">02.341  变化排列和逐批核验</text>
+<path d="M573.5753818758794 223H593.1230723026063" stroke="#2452be" stroke-width="2"/>
+<circle cx="573.5753818758794" cy="223" r="4.5" fill="#2452be"/>
+<circle cx="593.1230723026063" cy="223" r="4.5" fill="#2452be"/>
+<text x="685" y="228" font-size="14" fill="#2452be" text-anchor="start">H200</text>
+<text x="748" y="228" font-size="14" fill="#2452be" text-anchor="start">1.879 / 1.944</text>
+<path d="M318.9693714983129 244H297.33523886657287" stroke="#a74b0d" stroke-width="2"/>
+<circle cx="318.9693714983129" cy="244" r="4.5" fill="#a74b0d"/>
+<circle cx="297.33523886657287" cy="244" r="4.5" fill="#a74b0d"/>
+<text x="685" y="249" font-size="14" fill="#a74b0d" text-anchor="start">PPU</text>
+<text x="748" y="249" font-size="14" fill="#a74b0d" text-anchor="start">1.030 / 0.958</text>
+<text x="24" y="295" font-size="14" fill="#172b48" text-anchor="start">02.342  进程间共享方式</text>
+<path d="M595.1138221442661 280H609.2194814799486" stroke="#2452be" stroke-width="2"/>
+<circle cx="595.1138221442661" cy="280" r="4.5" fill="#2452be"/>
+<circle cx="609.2194814799486" cy="280" r="4.5" fill="#2452be"/>
+<text x="685" y="285" font-size="14" fill="#2452be" text-anchor="start">H200</text>
+<text x="748" y="285" font-size="14" fill="#2452be" text-anchor="start">1.950 / 1.997</text>
+<path d="M308.82146626147335 301H313.6925443593275" stroke="#a74b0d" stroke-width="2"/>
+<circle cx="308.82146626147335" cy="301" r="4.5" fill="#a74b0d"/>
+<circle cx="313.6925443593275" cy="301" r="4.5" fill="#a74b0d"/>
+<text x="685" y="306" font-size="14" fill="#a74b0d" text-anchor="start">PPU</text>
+<text x="748" y="306" font-size="14" fill="#a74b0d" text-anchor="start">0.996 / 1.012</text>
+<text x="24" y="348" font-size="15" fill="#2452be" text-anchor="start">H200    8 轮中位数 1.974×，超过 1.03× 的有 8 轮</text>
+<text x="466" y="348" font-size="15" fill="#a74b0d" text-anchor="start">PPU    8 轮中位数 0.998×，超过 1.03× 的有 0 轮</text>
+</g></svg>
