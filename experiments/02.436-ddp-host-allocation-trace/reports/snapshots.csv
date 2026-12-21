@@ -1,0 +1,9 @@
+platform,trial,case,waits,unchanged,decreased,after_pair_max,vs_cap2,max_peak
+h,A,fixed_trace,1120,1120,0,96.0,1.017965,118.0
+h,A,fixed_padded,1120,1120,0,96.0,1.064228,96.0
+h,B,fixed_trace,1120,1120,0,96.0,0.995825,118.0
+h,B,fixed_padded,1120,1120,0,96.0,0.980358,96.0
+p,A,fixed_trace,1120,1120,0,96.0,0.996495,118.0
+p,A,fixed_padded,1120,1120,0,96.0,0.994011,96.0
+p,B,fixed_trace,1120,1120,0,96.0,0.995387,118.0
+p,B,fixed_padded,1120,1120,0,96.0,0.995745,96.0
