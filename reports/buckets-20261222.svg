@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 602" width="1080" height="602" role="img">
+  <title>同一次迟到可计入多个梯度桶。各行共用本步的设备时间轴。</title>
+  <rect x="0" y="0" width="1080" height="602" rx="3" fill="#f7fafc" />
+  <text x="24" y="39" fill="#152c45" style="font: bold 26px sans-serif" text-anchor="start">同一次 12 ms 迟到，会被几个桶计入？</text>
+  <text x="24" y="70" fill="#152c45" style="font: normal 17px sans-serif" text-anchor="start">H200 双机 16 卡 · rank 0 在反向中暂停 · 观察 rank 1 的就绪至回调区间 · A 轮第一个配对块</text>
+  <rect x="167" y="118" width="1" height="418" rx="3" fill="#d4e1eb" />
+  <text x="167" y="108" fill="#152c45" style="font: normal 15px sans-serif" text-anchor="middle">0</text>
+  <rect x="269" y="118" width="1" height="418" rx="3" fill="#d4e1eb" />
+  <text x="269" y="108" fill="#152c45" style="font: normal 15px sans-serif" text-anchor="middle">3</text>
+  <rect x="371" y="118" width="1" height="418" rx="3" fill="#d4e1eb" />
+  <text x="371" y="108" fill="#152c45" style="font: normal 15px sans-serif" text-anchor="middle">6</text>
+  <rect x="473" y="118" width="1" height="418" rx="3" fill="#d4e1eb" />
+  <text x="473" y="108" fill="#152c45" style="font: normal 15px sans-serif" text-anchor="middle">9</text>
+  <rect x="575" y="118" width="1" height="418" rx="3" fill="#d4e1eb" />
+  <text x="575" y="108" fill="#152c45" style="font: normal 15px sans-serif" text-anchor="middle">12</text>
+  <rect x="677" y="118" width="1" height="418" rx="3" fill="#d4e1eb" />
+  <text x="677" y="108" fill="#152c45" style="font: normal 15px sans-serif" text-anchor="middle">15</text>
+  <rect x="779" y="118" width="1" height="418" rx="3" fill="#d4e1eb" />
+  <text x="779" y="108" fill="#152c45" style="font: normal 15px sans-serif" text-anchor="middle">18</text>
+  <text x="25" y="108" fill="#152c45" style="font: normal 15px sans-serif" text-anchor="start">设备时间 (ms)</text>
+  <text x="850" y="108" fill="#152c45" style="font: bold 16px sans-serif" text-anchor="middle">区间和</text>
+  <text x="936" y="108" fill="#152c45" style="font: bold 16px sans-serif" text-anchor="middle">并集</text>
+  <text x="1022" y="108" fill="#152c45" style="font: bold 16px sans-serif" text-anchor="middle">整步</text>
+  <text x="24" y="171" fill="#152c45" style="font: bold 18px sans-serif" text-anchor="start">无暂停</text>
+  <text x="151" y="142" fill="#152c45" style="font: normal 14px sans-serif" text-anchor="end">桶 1</text>
+  <rect x="253.52755451202393" y="128" width="89.72627353668213" height="17" rx="3" fill="#2c55b4" />
+  <text x="151" y="167" fill="#152c45" style="font: normal 14px sans-serif" text-anchor="end">桶 2</text>
+  <rect x="283.9045147895813" y="153" width="88.27922201156616" height="17" rx="3" fill="#008672" />
+  <text x="151" y="192" fill="#152c45" style="font: normal 14px sans-serif" text-anchor="end">桶 3</text>
+  <rect x="297.455548286438" y="178" width="84.608323097229" height="17" rx="3" fill="#bc521b" />
+  <rect x="382.2172737121582" y="124" width="2" height="77" rx="3" fill="#1b334e" />
+  <text x="850" y="171" fill="#152c45" style="font: bold 18px sans-serif" text-anchor="middle">7.72</text>
+  <text x="936" y="171" fill="#152c45" style="font: bold 18px sans-serif" text-anchor="middle">3.78</text>
+  <text x="1022" y="171" fill="#152c45" style="font: bold 18px sans-serif" text-anchor="middle">6.33</text>
+  <rect x="24" y="215" width="1032" height="1" rx="3" fill="#d4e1eb" />
+  <text x="24" y="276" fill="#152c45" style="font: bold 18px sans-serif" text-anchor="start">桶一末</text>
+  <text x="151" y="247" fill="#152c45" style="font: normal 14px sans-serif" text-anchor="end">桶 1</text>
+  <rect x="235.97593355178833" y="233" width="429.923198223114" height="17" rx="3" fill="#2c55b4" />
+  <text x="151" y="272" fill="#152c45" style="font: normal 14px sans-serif" text-anchor="end">桶 2</text>
+  <rect x="265.19526720046997" y="258" width="429.1724638938904" height="17" rx="3" fill="#008672" />
+  <text x="151" y="297" fill="#152c45" style="font: normal 14px sans-serif" text-anchor="end">桶 3</text>
+  <rect x="277.7094407081604" y="283" width="426.78540563583374" height="17" rx="3" fill="#bc521b" />
+  <rect x="704.6993827819824" y="229" width="2" height="77" rx="3" fill="#1b334e" />
+  <text x="850" y="276" fill="#152c45" style="font: bold 18px sans-serif" text-anchor="middle">37.82</text>
+  <text x="936" y="276" fill="#152c45" style="font: bold 18px sans-serif" text-anchor="middle">13.78</text>
+  <text x="1022" y="276" fill="#152c45" style="font: bold 18px sans-serif" text-anchor="middle">15.81</text>
+  <rect x="24" y="320" width="1032" height="1" rx="3" fill="#d4e1eb" />
+  <text x="24" y="381" fill="#152c45" style="font: bold 18px sans-serif" text-anchor="start">桶二末</text>
+  <text x="151" y="352" fill="#152c45" style="font: normal 14px sans-serif" text-anchor="end">桶 1</text>
+  <rect x="229.2760317325592" y="338" width="21.604416608810425" height="17" rx="3" fill="#2c55b4" />
+  <text x="151" y="377" fill="#152c45" style="font: normal 14px sans-serif" text-anchor="end">桶 2</text>
+  <rect x="257.59667205810547" y="363" width="423.18631172180176" height="17" rx="3" fill="#008672" />
+  <text x="151" y="402" fill="#152c45" style="font: normal 14px sans-serif" text-anchor="end">桶 3</text>
+  <rect x="270.37958335876465" y="388" width="421.78931617736816" height="17" rx="3" fill="#bc521b" />
+  <rect x="692.2700653076172" y="334" width="2" height="77" rx="3" fill="#1b334e" />
+  <text x="850" y="381" fill="#152c45" style="font: bold 18px sans-serif" text-anchor="middle">25.49</text>
+  <text x="936" y="381" fill="#152c45" style="font: bold 18px sans-serif" text-anchor="middle">13.42</text>
+  <text x="1022" y="381" fill="#152c45" style="font: bold 18px sans-serif" text-anchor="middle">15.45</text>
+  <rect x="24" y="425" width="1032" height="1" rx="3" fill="#d4e1eb" />
+  <text x="24" y="486" fill="#152c45" style="font: bold 18px sans-serif" text-anchor="start">桶三末</text>
+  <text x="151" y="457" fill="#152c45" style="font: normal 14px sans-serif" text-anchor="end">桶 1</text>
+  <rect x="229.0105607509613" y="443" width="25.59954857826233" height="17" rx="3" fill="#2c55b4" />
+  <text x="151" y="482" fill="#152c45" style="font: normal 14px sans-serif" text-anchor="end">桶 2</text>
+  <rect x="255.5762586593628" y="468" width="36.087865352630615" height="17" rx="3" fill="#008672" />
+  <text x="151" y="507" fill="#152c45" style="font: normal 14px sans-serif" text-anchor="end">桶 3</text>
+  <rect x="267.8956799507141" y="493" width="427.23585271835327" height="17" rx="3" fill="#bc521b" />
+  <rect x="695.3436889648438" y="439" width="2" height="77" rx="3" fill="#1b334e" />
+  <text x="850" y="486" fill="#152c45" style="font: bold 18px sans-serif" text-anchor="middle">14.38</text>
+  <text x="936" y="486" fill="#152c45" style="font: bold 18px sans-serif" text-anchor="middle">13.68</text>
+  <text x="1022" y="486" fill="#152c45" style="font: bold 18px sans-serif" text-anchor="middle">15.54</text>
+  <rect x="24" y="530" width="1032" height="1" rx="3" fill="#d4e1eb" />
+  <text x="24" y="573" fill="#152c45" style="font: normal 17px sans-serif" text-anchor="start">竖线为本步结束。彩条重叠处在并集中只算一次。单个样本用于读图，结论请看两轮完整统计。</text>
+</svg>
