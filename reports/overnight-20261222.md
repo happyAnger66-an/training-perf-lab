@@ -326,3 +326,25 @@ H200 18 轮，PPU 20 轮，逐平台时间区间无重叠，原分配和空闲�
 ### 下一轮建议
 
 02.429 双平台独立复测 02.428 长窗，注意 H200 没有 02.428 的远端依赖。进一步在不同卡对布局和错峰行数中联合验证动态锁页额度、直接写入固定槽与方向轮换。分开对照预锁页源和真实按步主机复制。报告吞吐、主机活跃峰值、设备增量、最慢线程和更新差。
+
+## 05:15–05:30 · 变长调度与主机锁页峰值
+
+|实验|主要结果|本地提交|
+|---|---|---|
+|[02.429](../experiments/02.429-ddp-credit-replay/README.md)|双平台 36 步限两批均复现 96 MiB 观察峰值|0c69fbea|
+|[02.430](../experiments/02.430-ddp-host-policy/README.md)|重轻轮换让两批上限增量从 96 降至 54 MiB|150191b6|
+|[02.431](../experiments/02.431-ddp-skew-order/README.md)|大小错峰时贪心降低均值但峰值上升|010f82e3|
+|[02.432](../experiments/02.432-ddp-host-bursts/README.md)|保持平均量，缩短连续重批改善双槽训练|fdbb798f|
+|[02.433](../experiments/02.433-ddp-shuffle-balance/README.md)|随机直接装配结合换向，四组均赢七块|5d8eb0ff|
+|[02.434](../experiments/02.434-ddp-host-credit-model/README.md)|单批校准后的相邻求和仍未正确预测 1344 个窗口|6c0e0d4c|
+|[02.435](../experiments/02.435-ddp-pair-planning/README.md)|两项目标在本序列选出相同的分工|32e05c30|
+|[02.436](../experiments/02.436-ddp-host-allocation-trace/README.md)|等待设备事件不等于读取到活跃量立刻降低|a5c3d1db|
+|[02.437](../experiments/02.437-ddp-size-class-model/README.md)|基于 PPU 434 开发，按分配规格分别预测，冻结于 ffd746e3|2044d1f3|
+|[02.438](../experiments/02.438-ppu-credit-validation/README.md)|PPU 新行数测五种额度，大额度高估|396479b7|
+|[02.439](../experiments/02.439-ppu-credit-lookahead/README.md)|PPU 限六批加深队列，预测改善但速度未提升|6d0a1693|
+
+H200 16 轮、PPU 20 轮，逐平台无交叠。02.437 为离线预测。H200 检查进程仍在，05:15 两机健康，05:25 忙时跳过，之后已完成 02.436。训练仓 248 项测试通过。AiInfraKB e4d2b64，0615–0625 私有待审草稿，lint 和 441 项测试通过。练习至 81 题。两仓均未推送。
+
+### 下一轮建议
+
+02.440 用 H200 补齐 02.438 并在 PPU 做独立复验，注意 H200 远端没有 02.438 和 02.439。复核六批额度与不同队列深度的差别，再考虑显式工作集复用及锁页预算下的择优。控制代码重复，最后保留独立留出组。
