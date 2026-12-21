@@ -342,6 +342,7 @@ bash experiments/01-gemm/run.sh
 | [02.311 真实 DataLoader、CPU 打包与锁页预取](experiments/02.311-loader/README.md) | [测量脚本](experiments/02.311-loader/scripts/loader.py) | [两次实验](experiments/02.311-loader/data/) | [复算与结论](experiments/02.311-loader/reports/results.md) |
 | [02.312 双卡梯度归约和反向计算重叠](experiments/02.312-gradient-overlap/README.md) | [测量脚本](experiments/02.312-gradient-overlap/scripts/overlap.py) | [两次实验](experiments/02.312-gradient-overlap/data/) | [复算与结论](experiments/02.312-gradient-overlap/reports/results.md) |
 | [02.313 DataLoader 和双卡训练联测](experiments/02.313-loader-allreduce/README.md) | [测量脚本](experiments/02.313-loader-allreduce/scripts/joint.py) | [两次实验](experiments/02.313-loader-allreduce/data/) | [复算与结论](experiments/02.313-loader-allreduce/reports/results.md) |
+| [02.314 H200 双节点拓扑](experiments/02.314-h200-topology/README.md) | [采集器](experiments/02.314-h200-topology/scripts/collect.py) | [双节点快照](experiments/02.314-h200-topology/data/) | [拓扑与端口速率](experiments/02.314-h200-topology/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 

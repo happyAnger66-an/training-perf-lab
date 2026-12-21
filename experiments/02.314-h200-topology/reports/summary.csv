@@ -1,0 +1,3 @@
+role,gpus,nv18_pairs,active_ports,rated_GB_s,pix
+master,8,28,8,200.0,GPU0=mlx5_0 GPU1=mlx5_1 GPU2=mlx5_2 GPU3=mlx5_3 GPU4=mlx5_4 GPU5=mlx5_5 GPU6=mlx5_6 GPU7=mlx5_7
+worker,8,28,8,200.0,GPU0=mlx5_0 GPU1=mlx5_1 GPU2=mlx5_2 GPU3=mlx5_3 GPU4=mlx5_4 GPU5=mlx5_5 GPU6=mlx5_6 GPU7=mlx5_7
