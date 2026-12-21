@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 474" role="img">
+<title>重卡实时准备数据的张数与整步耗时倍数</title>
+<rect width="960" height="474" fill="#fafbfd"/>
+<g font-family="sans-serif" fill="#1a3045" font-size="15">
+<text x="42" y="39" font-size="23" font-weight="bold">保持传输量不变，逐张增加 CPU 实时复制</text>
+<text x="42" y="68" >双机 16 卡 · 每张重卡每步复制 42 MiB · 纵轴为相对提前锁页常驻的耗时倍数，越低越好</text>
+<path d="M92 366.0H819" stroke="#c1ccd7" fill="none"/>
+<text x="42" y="371.0" >1.0×</text>
+<path d="M92 308.4H819" stroke="#c1ccd7" fill="none"/>
+<text x="42" y="313.4" >1.4×</text>
+<path d="M92 250.8H819" stroke="#c1ccd7" fill="none"/>
+<text x="42" y="255.8" >1.8×</text>
+<path d="M92 193.2H819" stroke="#c1ccd7" fill="none"/>
+<text x="42" y="198.2" >2.2×</text>
+<path d="M92 135.6H819" stroke="#c1ccd7" fill="none"/>
+<text x="42" y="140.6" >2.6×</text>
+<text x="92" y="392" text-anchor="middle">0</text>
+<text x="182" y="392" text-anchor="middle">1</text>
+<text x="272" y="392" text-anchor="middle">2</text>
+<text x="452" y="392" text-anchor="middle">4</text>
+<text x="632" y="392" text-anchor="middle">6</text>
+<text x="812" y="392" text-anchor="middle">8</text>
+<polyline points="92,366.0 182,318.32 272,251.18 452,228.2 632,210.16 812,207.75" fill="none" stroke="#254db1" stroke-width="2.5" />
+<circle cx="92" cy="366.0" r="4" fill="#254db1" stroke="#254db1" stroke-width="2"><title>H200 A · 0 张 · 1.000×</title></circle>
+<circle cx="182" cy="318.32" r="4" fill="#254db1" stroke="#254db1" stroke-width="2"><title>H200 A · 1 张 · 1.331×</title></circle>
+<circle cx="272" cy="251.18" r="4" fill="#254db1" stroke="#254db1" stroke-width="2"><title>H200 A · 2 张 · 1.797×</title></circle>
+<circle cx="452" cy="228.2" r="4" fill="#254db1" stroke="#254db1" stroke-width="2"><title>H200 A · 4 张 · 1.957×</title></circle>
+<circle cx="632" cy="210.16" r="4" fill="#254db1" stroke="#254db1" stroke-width="2"><title>H200 A · 6 张 · 2.082×</title></circle>
+<circle cx="812" cy="207.75" r="4" fill="#254db1" stroke="#254db1" stroke-width="2"><title>H200 A · 8 张 · 2.099×</title></circle>
+<text x="830" y="212.75" fill="#254db1">H200 A  2.10×</text>
+<polyline points="92,366.0 182,312.89 272,242.07 452,201.54 632,161.48 812,152.71" fill="none" stroke="#254db1" stroke-width="2.5" stroke-dasharray="7 4"/>
+<circle cx="92" cy="366.0" r="4" fill="#fafbfd" stroke="#254db1" stroke-width="2"><title>H200 B · 0 张 · 1.000×</title></circle>
+<circle cx="182" cy="312.89" r="4" fill="#fafbfd" stroke="#254db1" stroke-width="2"><title>H200 B · 1 张 · 1.369×</title></circle>
+<circle cx="272" cy="242.07" r="4" fill="#fafbfd" stroke="#254db1" stroke-width="2"><title>H200 B · 2 张 · 1.861×</title></circle>
+<circle cx="452" cy="201.54" r="4" fill="#fafbfd" stroke="#254db1" stroke-width="2"><title>H200 B · 4 张 · 2.142×</title></circle>
+<circle cx="632" cy="161.48" r="4" fill="#fafbfd" stroke="#254db1" stroke-width="2"><title>H200 B · 6 张 · 2.420×</title></circle>
+<circle cx="812" cy="152.71" r="4" fill="#fafbfd" stroke="#254db1" stroke-width="2"><title>H200 B · 8 张 · 2.481×</title></circle>
+<text x="830" y="157.71" fill="#254db1">H200 B  2.48×</text>
+<polyline points="92,366.0 182,353.46 272,352.39 452,349.7 632,347.02 812,310.23" fill="none" stroke="#a34217" stroke-width="2.5" />
+<circle cx="92" cy="366.0" r="4" fill="#a34217" stroke="#a34217" stroke-width="2"><title>PPU A · 0 张 · 1.000×</title></circle>
+<circle cx="182" cy="353.46" r="4" fill="#a34217" stroke="#a34217" stroke-width="2"><title>PPU A · 1 张 · 1.087×</title></circle>
+<circle cx="272" cy="352.39" r="4" fill="#a34217" stroke="#a34217" stroke-width="2"><title>PPU A · 2 张 · 1.095×</title></circle>
+<circle cx="452" cy="349.7" r="4" fill="#a34217" stroke="#a34217" stroke-width="2"><title>PPU A · 4 张 · 1.113×</title></circle>
+<circle cx="632" cy="347.02" r="4" fill="#a34217" stroke="#a34217" stroke-width="2"><title>PPU A · 6 张 · 1.132×</title></circle>
+<circle cx="812" cy="310.23" r="4" fill="#a34217" stroke="#a34217" stroke-width="2"><title>PPU A · 8 张 · 1.387×</title></circle>
+<text x="830" y="315.23" fill="#a34217">PPU A  1.39×</text>
+<polyline points="92,366.0 182,352.75 272,353.2 452,350.48 632,348.35 812,338.35" fill="none" stroke="#a34217" stroke-width="2.5" stroke-dasharray="7 4"/>
+<circle cx="92" cy="366.0" r="4" fill="#fafbfd" stroke="#a34217" stroke-width="2"><title>PPU B · 0 张 · 1.000×</title></circle>
+<circle cx="182" cy="352.75" r="4" fill="#fafbfd" stroke="#a34217" stroke-width="2"><title>PPU B · 1 张 · 1.092×</title></circle>
+<circle cx="272" cy="353.2" r="4" fill="#fafbfd" stroke="#a34217" stroke-width="2"><title>PPU B · 2 张 · 1.089×</title></circle>
+<circle cx="452" cy="350.48" r="4" fill="#fafbfd" stroke="#a34217" stroke-width="2"><title>PPU B · 4 张 · 1.108×</title></circle>
+<circle cx="632" cy="348.35" r="4" fill="#fafbfd" stroke="#a34217" stroke-width="2"><title>PPU B · 6 张 · 1.123×</title></circle>
+<circle cx="812" cy="338.35" r="4" fill="#fafbfd" stroke="#a34217" stroke-width="2"><title>PPU B · 8 张 · 1.192×</title></circle>
+<text x="830" y="343.35" fill="#a34217">PPU B  1.19×</text>
+<text x="450" y="424" text-anchor="middle">每步实时准备分片的重卡数量（张）</text>
+<text x="42" y="455" font-size="14">实线 A 和虚线 B 为独立种子。每点取 7 个配对块的中位数，折线仅连接实测点。</text>
+</g></svg>
