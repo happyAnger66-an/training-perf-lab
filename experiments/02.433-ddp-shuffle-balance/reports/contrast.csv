@@ -1,0 +1,17 @@
+platform,trial,base,case,speed,wins,low,high
+h,A,fixed_temporary,fixed_direct,1.778153,7,1.576273,2.582687
+h,A,fixed_temporary,alternate_direct,2.051211,7,1.664005,3.062883
+h,A,alternate_temporary,alternate_direct,1.412684,7,1.036255,1.756734
+h,A,fixed_direct,alternate_direct,1.217106,5,0.91461,1.378707
+h,B,fixed_temporary,fixed_direct,1.724643,7,1.44024,1.846866
+h,B,fixed_temporary,alternate_direct,2.373752,7,2.338786,2.734466
+h,B,alternate_temporary,alternate_direct,1.555566,7,1.383319,1.645326
+h,B,fixed_direct,alternate_direct,1.461478,7,1.304206,1.631731
+p,A,fixed_temporary,fixed_direct,1.326896,7,1.303893,1.423804
+p,A,fixed_temporary,alternate_direct,1.396242,7,1.375214,1.624609
+p,A,alternate_temporary,alternate_direct,1.109593,7,1.053521,1.194472
+p,A,fixed_direct,alternate_direct,1.068431,7,1.040518,1.146096
+p,B,fixed_temporary,fixed_direct,1.273056,7,1.173337,1.289672
+p,B,fixed_temporary,alternate_direct,1.347896,7,1.324534,1.412932
+p,B,alternate_temporary,alternate_direct,1.078982,7,1.004818,1.125732
+p,B,fixed_direct,alternate_direct,1.082602,7,1.030526,1.155973
