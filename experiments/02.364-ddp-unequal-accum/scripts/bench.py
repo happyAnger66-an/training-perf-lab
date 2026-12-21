@@ -1,0 +1,140 @@
+"""Unequal microbatches with one update per two local forwards."""
+from datetime import timedelta
+import time
+import random
+import math
+from contextlib import nullcontext
+import json
+import os
+from pathlib import Path
+from runpy import run_path
+import sys
+
+import torch
+import torch.distributed as dist
+from torch.nn.parallel import DistributedDataParallel as DDP
+
+MLP=run_path(str(Path(__file__).resolve().parents[2]/'02.320-ddp-buckets/scripts/bench.py'))['ResidualMLP']
+
+STEPS=16
+REPEATS=7
+CASES={'full':('balanced','full','global')}
+for layout in ['balanced','fixed','swap']:
+    for sync in ['each','last']:
+        CASES[layout+'_'+sync]=(layout,sync,'global')
+
+
+def split(layout,j):
+    if layout=='balanced':
+        return 2048
+    if layout=='fixed':
+        return 3584
+    if layout=='swap':
+        return [3584,512][j]
+    raise ValueError(layout)
+
+
+def run(out,trial,number=364,casespec=CASES,boundary=split):
+    local=int(os.environ['LOCAL_RANK'])
+    torch.cuda.set_device(local)
+    dist.init_process_group('nccl',device_id=torch.device('cuda',local),timeout=timedelta(seconds=90))
+    rank=dist.get_rank()
+    try:
+        if local==0:
+            (out/f'sdk-{rank}.txt').write_text(f'{torch.__version__} {torch.version.cuda}\n')
+        seed=number if trial=='A' else 1000+number
+        torch.manual_seed(seed)
+        net=DDP(MLP(),device_ids=[local],bucket_cap_mb=25,gradient_as_bucket_view=True)
+        opt=torch.optim.SGD(net.parameters(),lr=0.1,foreach=False)
+        torch.manual_seed(seed+100+rank//2)
+        xs=torch.randn(4,2,4096,1024,device='cuda').bfloat16()
+        ys=torch.randn(4,2,4096,1024,device='cuda')
+        initial=[p.detach().clone() for p in net.parameters()]
+        origin=torch.cat([p.flatten() for p in initial])
+        data={}
+        layouts={}
+        for key,(layout,sync,norm) in casespec.items():
+            spans=[]
+            for j in range(2):
+                cut=boundary(layout,j)
+                spans.append((0,cut) if rank%2==0 else (cut,4096))
+            layouts[key]=spans
+            data[key]=[]
+            for i in range(4):
+                parts=[(xs[i,j,a:b],ys[i,j,a:b]) for j,(a,b) in enumerate(spans)]
+                count=sum(x.shape[0] for x,_ in parts)
+                if sync=='full':
+                    parts=[(torch.cat([x for x,_ in parts]),torch.cat([y for _,y in parts]))]
+                batch=[]
+                for x,y in parts:
+                    denominator={'global':4096,'local':count,'micro':len(parts)*x.shape[0]}[norm]
+                    batch.append((x,y,denominator*1024))
+                data[key].append(batch)
+
+        def step(key,i):
+            opt.zero_grad(set_to_none=True)
+            parts=data[key][i%4]
+            for j,(x,y,denominator) in enumerate(parts):
+                skip=casespec[key][1]=='last' and j+1<len(parts)
+                with net.no_sync() if skip else nullcontext():
+                    loss=(net(x)-y).square().sum()/denominator
+                    loss.backward()
+            opt.step()
+
+        @torch.no_grad()
+        def reset():
+            for p,v in zip(net.parameters(),initial):
+                p.copy_(v)
+
+        @torch.no_grad()
+        def verify():
+            vec=torch.cat([p.detach().flatten() for p in net.parameters()])
+            peer=vec.clone()
+            dist.broadcast(peer,src=0)
+            if not torch.equal(vec,peer) or not vec.isfinite().all().item():
+                raise ValueError('replica mismatch')
+            return vec-origin
+
+        for i in range(8):
+            step('full',i)
+        sizes=[int(v) for v in net._get_ddp_logging_data()['rebuilt_bucket_sizes'].split(',')]
+        reset()
+        for i in range(STEPS):
+            step('full',i)
+        ref=verify()
+        if not ref.norm().item():
+            raise ValueError('empty update')
+        rng=random.Random(seed)
+        cases=list(casespec)
+        if trial=='B':
+            cases.reverse()
+        with (out/f'rank-{rank:02}.jsonl').open('x') as f:
+            for rep in range(REPEATS):
+                rng.shuffle(cases)
+                for pos,case in enumerate(cases):
+                    reset()
+                    torch.cuda.synchronize()
+                    dist.barrier()
+                    torch.cuda.synchronize()
+                    start=time.perf_counter_ns()
+                    for i in range(STEPS):
+                        step(case,i)
+                    host=time.perf_counter_ns()
+                    torch.cuda.synchronize()
+                    end=time.perf_counter_ns()
+                    u=verify()
+                    rel=((u-ref).norm()/ref.norm()).item()
+                    if not math.isfinite(rel):
+                        raise ValueError('invalid relative error')
+                    layout=layouts[case]
+                    row=dict(rank=rank,world=dist.get_world_size(),trial=trial,seed=seed,steps=STEPS,
+                             rep=rep,pos=pos,spec=casespec[case],case=case,buckets=sizes,rel=rel,layout=layout,
+                             host=(host-start)/1000,tail=(end-host)/1000,total=(end-start)/1000)
+                    print(json.dumps(row),file=f,flush=True)
+        dist.barrier()
+    finally:
+        dist.destroy_process_group()
+
+
+if __name__=='__main__':
+    run(Path(sys.argv[1]),sys.argv[2])
