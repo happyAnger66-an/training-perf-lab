@@ -1,0 +1,7 @@
+kind,method,n,fit,median_jump,worst
+uniform,input,128,114,2300.5,3008
+uniform,ordered,128,114,2233.0,3010
+uniform,plan,128,128,1334.5,2266
+split,input,64,0,3007.5,3070
+split,ordered,64,0,3026.5,3072
+split,plan,64,0,2937.5,3050
