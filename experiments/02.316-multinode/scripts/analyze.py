@@ -88,8 +88,6 @@ def replay(data,dest):
         groups = ['21','22','24','28'] + (['18','48'] if platform=='p' else [])
         for cfg in groups:
             for trial in 'AB':
-                if platform=="h" and trial=="B" and cfg in ("21","24","28") and not (data/platform/(cfg+trial)).exists():
-                    continue
                 rows.extend(process(data/platform/(cfg+trial),platform,int(cfg[0]),int(cfg[1]),trial))
     write(dest/'summary.csv',rows)
     write(dest/'large.csv',[r for r in rows if r['MiB']==256])
