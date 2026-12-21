@@ -21,6 +21,8 @@ bash experiments/01-gemm/run.sh
 
 ## 实验档案
 
+**02.12～02.310 · ZW-M890P 单卡训练**　先看[实验晨报](reports/morning-20261221.md)，再按[逐轮日志](reports/overnight-20261220.md)核对基线、采样和结论。可直接查看[双缓冲时间线](reports/dual-20261220.svg)和[各课次统计](reports/overnight-20261220-r01-598.csv)。
+
 | 课次 | 测量代码 | 原始采样 | 结果 |
 |---|---|---|---|
 | [01 GEMM](experiments/01-gemm/README.md) | [脚本](experiments/01-gemm/scripts/) | [数据](experiments/01-gemm/data/) | [正式复测](experiments/01-gemm/reports/worker-gemm-clean.md) |
