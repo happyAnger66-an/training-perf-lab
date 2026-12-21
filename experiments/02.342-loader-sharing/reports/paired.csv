@@ -1,0 +1,9 @@
+platform,nodes,reference,mode,ratio_A,ratio_B,speed_pass,accuracy_pass
+h,2,auto,explicit,1.018521,1.03109,0,1
+h,2,auto,copy,2.010278,2.030559,1,1
+h,2,auto,direct,1.950379,1.997398,1,1
+h,2,copy,direct,0.970204,0.983669,0,1
+p,2,auto,explicit,0.985191,1.019066,0,1
+p,2,auto,copy,0.988658,1.019894,0,1
+p,2,auto,direct,0.996072,1.012308,0,1
+p,2,copy,direct,1.007498,0.992563,0,1
