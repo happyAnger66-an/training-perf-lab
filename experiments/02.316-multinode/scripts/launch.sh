@@ -13,6 +13,7 @@ if (( $# < 8 )); then
     [[ "$(hostname -s)" == "${peers[0]}" ]]
     exec 9>"$HOME/.training-perf-lab-nccl.lock"
     flock -w 130 9
+    python3 "$here/check_port.py" "$port"
     mkdir "$out"
     date -u +%FT%TZ > "$out/start.txt"
     mkdir "$out/private"
