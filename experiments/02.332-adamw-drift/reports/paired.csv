@@ -1,0 +1,15 @@
+platform,mode,reference,max_loop_pct,max_ref_l2,changed_loop,changed_ref,pass_loop,pass_ref
+h,full,full,0.0,0.000000e+00,0,0,1,1
+h,gather,full,0.0,9.102797e-10,0,0,1,1
+h,foreach,full,0.360485,3.604845e-03,1482699,1482699,0,0
+h,foreach_shard,foreach,0.360485,9.324658e-10,1482699,0,0,1
+h,fused,full,0.38124,3.812398e-03,1522708,1522708,0,0
+h,fused_shard,fused,0.38124,9.838328e-10,1522708,0,0,1
+h,repeat,full,0.0,0.000000e+00,0,0,1,1
+p,full,full,0.0,0.000000e+00,0,0,1,1
+p,gather,full,0.0,0.000000e+00,0,0,1,1
+p,foreach,full,0.367806,3.678061e-03,1488572,1488572,0,0
+p,foreach_shard,foreach,0.367806,0.000000e+00,1488572,0,0,1
+p,fused,full,0.379976,3.799760e-03,1515543,1515543,0,0
+p,fused_shard,fused,0.379976,0.000000e+00,1515543,0,0,1
+p,repeat,full,0.0,0.000000e+00,0,0,1,1
