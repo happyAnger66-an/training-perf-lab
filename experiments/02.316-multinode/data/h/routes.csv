@@ -1,0 +1,6 @@
+configuration,log_files,roce_candidates,gdr_paths,gdr_indices
+21A,2,0 1 2 3 4 5 6 7,16,0
+22A,4,0 1 2 3 4 5 6 7,48,0 1
+22B,4,0 1 2 3 4 5 6 7,48,0 1
+24A,8,0 1 2 3 4 5 6 7,416,0 1 2 3
+28A,16,0 1 2 3 4 5 6 7,1088,0 1 2 3 4 5 6 7
