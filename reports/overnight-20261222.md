@@ -240,3 +240,24 @@ H200 16 轮，PPU 18 轮，各平台内时间无交叉。训练仓 145 项测试
 ### 下一轮建议
 
 从 02.389 继续。可用保存张量的元数据、统计 requested_bytes 和 allocated_bytes 做宽度 1536 的逐层对照，确认额外 5.5 MiB 来源。另可将 02.387 预算法外推到其他行数，与固定分配比较，在训练图中验证精度、耗时和显存。优先复核两个平台实际占用，H200 健康进程与采集共用独占锁。
+
+## 04:03 起 · 显存分配、动态重算与慢卡
+
+|课次|结论|本地提交|
+|---|---|---|
+|[02.389](../experiments/02.389-ddp-weight-ledger/README.md)|宽 1536 的 5.5 MiB 差额与保留权重逐次相符|e4272379|
+|[02.390](../experiments/02.390-ddp-allocator-history/README.md)|预分配释放等大块未消除额外分配|b25df7c5|
+|[02.391](../experiments/02.391-ddp-allocator-width/README.md)|宽 1280 仅修正权重仍差最多约 31 MiB|451b0529|
+|[02.392](../experiments/02.392-ddp-prefix-budget/README.md)|冻结行数规则后 20 组最短可行前缀全部匹配|765e0c18 / ce72b826|
+|[02.393](../experiments/02.393-ddp-dynamic-prefix/README.md)|动态前缀相对固定 12 层，H200 1.16～1.33 倍，PPU 1.07 倍|c1ad6366|
+|[02.394](../experiments/02.394-ddp-heavy-ranks/README.md)|单对倾斜时少算 89% 重算工作量，PPU 步时却几乎不变|b8a82bf6|
+|[02.395](../experiments/02.395-ddp-activation-ledger/README.md)|6144 行修正权重、ReLU 和残差输出后 1280/1280 次误差小于 0.01 MiB|81695fa5|
+|[02.396](../experiments/02.396-ddp-activation-holdout/README.md)|6400 行未解释量最大约 3 MiB|6d330d88|
+|[02.397](../experiments/02.397-ddp-rank-phases/README.md)|延后归约揭示轻卡节省转入等待|83dd3b23|
+|[02.398](../experiments/02.398-ppu-residual-allocation/README.md)|仅 PPU 新种子，四倍残差分配差修正后 640/640 命中|43691915|
+
+H200 18 轮，PPU 20 轮，各平台内无重叠。H200 空档检查进程在运行，最近两机记录正常。训练仓 165 项回归通过。AiInfraKB 42ab838，新增 0576～0584 私有待审草稿，lint 和 441 项测试通过。练习至第 60 题。未推送。
+
+### 下一轮建议
+
+从 02.399 继续。先在 H200 独立复测 02.398 的残差计数假设，随后进入真实跨卡负载均衡。可从 02.394 的单对倾斜、单节点和分散布局出发，用按行异步重分发与本地重算作对照。把分发、等待、内存和吞吐都计入，验证样本顺序与更新，测量何时值得先平衡。保持原任务身份、锁与每轮清场检查。
