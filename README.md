@@ -8,9 +8,11 @@
 
 在仓库根目录执行。使用 Python 3.10+ 和与设备驱动匹配的 PyTorch。ZW-M890P 的 PPU SDK、PyTorch 兼容层与 PCCL 环境见 [02.4](experiments/02.4-ppu-m890p/README.md)。
 
+复算已归档的 CSV 时，建议使用 **CPython 3.10.12**。部分测试会逐字节比较输出，换用 Python 3.12.13 时，浮点数末位差异也会触发失败。例如 02.312 的 `traces.csv` 仅有一项 `comm_us` 相差约 3.55 × 10⁻¹⁵ 微秒，`samples.csv` 和 `summary.csv` 均一致。遇到差异时，先用上述版本复算，再检查具体字段。
+
 ```bash
 # 无加速卡也能检查计算公式和输出格式
-python -m unittest discover -s tests -v
+python3.10 -m unittest discover -s tests -v
 python experiments/01-gemm/scripts/gemm.py --device cpu --dtype float32 --m 32 --n 64 --k 128 --repeat 3
 
 # 在空闲的 H200 上运行第一课
