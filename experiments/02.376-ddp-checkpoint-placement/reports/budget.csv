@@ -1,0 +1,17 @@
+platform,trial,layout,limit,winner,ratio,speed
+h,A,fixed,1,fixed_head12,0.818429,1.089038
+h,A,fixed,1.25,fixed_head8,1.105691,1.331507
+h,A,fixed,1.5,fixed_tail4,1.485092,1.458234
+h,A,fixed,2,fixed_buffer,1.674794,1.825746
+h,B,fixed,1,fixed_head12,0.818429,1.152286
+h,B,fixed,1.25,fixed_head8,1.105691,1.33629
+h,B,fixed,1.5,fixed_head4,1.392952,1.452652
+h,B,fixed,2,fixed_buffer,1.674794,1.80117
+p,A,fixed,1,fixed_head12,0.818706,1.096065
+p,A,fixed,1.25,fixed_tail8,1.198236,1.15776
+p,A,fixed,1.5,fixed_tail4,1.485595,1.227668
+p,A,fixed,2,fixed_buffer,1.675362,1.304295
+p,B,fixed,1,fixed_head12,0.818706,1.10162
+p,B,fixed,1.25,fixed_tail8,1.198236,1.16125
+p,B,fixed,1.5,fixed_tail4,1.485595,1.231184
+p,B,fixed,2,fixed_buffer,1.675362,1.307656
