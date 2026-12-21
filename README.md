@@ -334,6 +334,7 @@ bash experiments/01-gemm/run.sh
 | [02.307 普通可分页内存的主机传输开销](experiments/02.307-ppu-train-relu-host-307/README.md) | [闭环训练](experiments/02.307-ppu-train-relu-host-307/scripts/variants.py) | [两次独立构建](experiments/02.307-ppu-train-relu-host-307/data/) | [实测与适用范围](experiments/02.307-ppu-train-relu-host-307/reports/results.md) |
 | [02.308 可分页输入的设备传输时间与空隙](experiments/02.308-ppu-train-relu-host-307-trace/README.md) | [逐步追踪](experiments/02.308-ppu-train-relu-host-307-trace/scripts/trace.py) | [两次独立构建](experiments/02.308-ppu-train-relu-host-307-trace/data/) | [实测与适用范围](experiments/02.308-ppu-train-relu-host-307-trace/reports/results.md) |
 | [02.309 每八步更换锁页输入，整窗无重复](experiments/02.309-ppu-train-relu-host-309/README.md) | [闭环训练](experiments/02.309-ppu-train-relu-host-309/scripts/variants.py) | [两次独立构建](experiments/02.309-ppu-train-relu-host-309/data/) | [实测与适用范围](experiments/02.309-ppu-train-relu-host-309/reports/results.md) |
+| [02.310 不重复输入下的双流传输时序](experiments/02.310-ppu-train-relu-host-309-trace/README.md) | [逐步追踪](experiments/02.310-ppu-train-relu-host-309-trace/scripts/trace.py) | [两次独立构建](experiments/02.310-ppu-train-relu-host-309-trace/data/) | [实测与适用范围](experiments/02.310-ppu-train-relu-host-309-trace/reports/results.md) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
