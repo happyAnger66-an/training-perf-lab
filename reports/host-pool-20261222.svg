@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 504" role="img">
+<title>锁页工作区布局和单行边界实验</title>
+<rect width="920" height="504" fill="#f7fafc"/>
+<g font-family="sans-serif" fill="#132f47" font-size="16">
+<text x="36" y="43" font-size="25" font-weight="bold">相同的输入，怎样放进锁页内存？</text>
+<text x="36" y="77" >每进程最高活跃增量（MiB） · H200 与 PPU 各两轮结果一致</text>
+<path d="M236.0 120V420" stroke="#ccd7e0" stroke-dasharray="4 4"/>
+<text x="236.0" y="110" text-anchor="middle">0</text>
+<path d="M376.8 120V420" stroke="#ccd7e0" stroke-dasharray="4 4"/>
+<text x="376.8" y="110" text-anchor="middle">32</text>
+<path d="M517.6 120V420" stroke="#ccd7e0" stroke-dasharray="4 4"/>
+<text x="517.6" y="110" text-anchor="middle">64</text>
+<path d="M658.4000000000001 120V420" stroke="#ccd7e0" stroke-dasharray="4 4"/>
+<text x="658.4000000000001" y="110" text-anchor="middle">96</text>
+<path d="M799.2 120V420" stroke="#ccd7e0" stroke-dasharray="4 4"/>
+<text x="799.2" y="110" text-anchor="middle">128</text>
+<text x="36" y="148" >等容量双槽</text>
+<rect x="236" y="129" width="422.40000000000003" height="25" rx="3" fill="#215da4"/>
+<text x="669.4000000000001" y="148" font-weight="bold">96</text>
+<text x="36" y="193" >按奇偶分别分配</text>
+<rect x="236" y="174" width="237.60000000000002" height="25" rx="3" fill="#215da4"/>
+<text x="484.6" y="193" font-weight="bold">54</text>
+<text x="36" y="238" >输入和标签各自双端</text>
+<rect x="236" y="219" width="211.20000000000002" height="25" rx="3" fill="#215da4"/>
+<text x="458.20000000000005" y="238" font-weight="bold">48</text>
+<text x="36" y="283" >合并为单一数组</text>
+<rect x="236" y="264" width="281.6" height="25" rx="3" fill="#215da4"/>
+<text x="528.6" y="283" font-weight="bold">64</text>
+<text x="36" y="353" >单一数组 · 10922 行</text>
+<rect x="236" y="334" width="281.6" height="25" rx="3" fill="#b84b21"/>
+<text x="528.6" y="353" font-weight="bold">64</text>
+<text x="36" y="398" >单一数组 · 10923 行</text>
+<rect x="236" y="379" width="563.2" height="25" rx="3" fill="#b84b21"/>
+<text x="810.2" y="398" font-weight="bold">128</text>
+<text x="36" y="451" >蓝色为 7168 行和 1024 行交替。橙色为相邻两批合计行数，每行 6 KiB。</text>
+<text x="36" y="480" font-size="14">仅计起点等于公共参考量的窗口，已扣除 192 MiB。进程实际峰值还需检查上个窗口留下的分配。</text>
+</g></svg>
