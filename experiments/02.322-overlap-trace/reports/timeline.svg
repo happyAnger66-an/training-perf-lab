@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 550" font-family="sans-serif">
+<rect width="1080" height="550" fill="#f8fafc"/>
+<text x="36" y="43" font-size="26" fill="#132f49">H200   ·   BF16 AllReduce 256 MiB + 4096³ GEMM</text>
+<text x="36" y="74" font-size="16" fill="#132f49">Node-local 8 ranks    /    A, rank 0, step 6    /    one measured stream pair    /    common scale</text>
+<path d="M230 122 V478" stroke="#d2deea"/>
+<text x="225" y="112" font-size="16" fill="#132f49">0</text>
+<path d="M396 122 V478" stroke="#d2deea"/>
+<text x="391" y="112" font-size="16" fill="#132f49">400</text>
+<path d="M562 122 V478" stroke="#d2deea"/>
+<text x="557" y="112" font-size="16" fill="#132f49">800</text>
+<path d="M728 122 V478" stroke="#d2deea"/>
+<text x="723" y="112" font-size="16" fill="#132f49">1200</text>
+<path d="M894 122 V478" stroke="#d2deea"/>
+<text x="889" y="112" font-size="16" fill="#132f49">1600</text>
+<text x="975" y="112" font-size="16" fill="#132f49">μs</text>
+<text x="36" y="165" font-size="18" fill="#132f49">1 GEMM · serial</text>
+<text x="36" y="188" font-size="15" fill="#435c74">1215.7 μs</text>
+<rect x="230.00" y="145" width="435.53" height="21" fill="#de792c" rx="3" stroke="white"/>
+<rect x="667.19" y="170" width="67.33" height="21" fill="#1455a0" rx="3" stroke="white"/>
+<text x="36" y="253" font-size="18" fill="#132f49">1 GEMM · async</text>
+<text x="36" y="276" font-size="15" fill="#435c74">1468.1 μs</text>
+<rect x="280.92" y="233" width="558.34" height="21" fill="#de792c" rx="3" stroke="white"/>
+<rect x="230.00" y="258" width="67.79" height="21" fill="#1455a0" rx="3" stroke="white"/>
+<text x="36" y="341" font-size="18" fill="#132f49">4 GEMM · serial</text>
+<text x="36" y="364" font-size="15" fill="#435c74">1711.5 μs</text>
+<rect x="230.00" y="321" width="439.37" height="21" fill="#de792c" rx="3" stroke="white"/>
+<rect x="671.17" y="346" width="67.29" height="21" fill="#1455a0" rx="3" stroke="white"/>
+<rect x="740.24" y="346" width="65.48" height="21" fill="#1455a0" rx="3" stroke="white"/>
+<rect x="807.44" y="346" width="65.40" height="21" fill="#1455a0" rx="3" stroke="white"/>
+<rect x="874.65" y="346" width="65.62" height="21" fill="#1455a0" rx="3" stroke="white"/>
+<text x="36" y="429" font-size="18" fill="#132f49">4 GEMM · async</text>
+<text x="36" y="452" font-size="15" fill="#435c74">1527.4 μs</text>
+<rect x="281.15" y="409" width="582.71" height="21" fill="#de792c" rx="3" stroke="white"/>
+<rect x="230.00" y="434" width="67.77" height="21" fill="#1455a0" rx="3" stroke="white"/>
+<rect x="300.09" y="434" width="97.95" height="21" fill="#1455a0" rx="3" stroke="white"/>
+<rect x="402.24" y="434" width="98.59" height="21" fill="#1455a0" rx="3" stroke="white"/>
+<rect x="506.66" y="434" width="99.83" height="21" fill="#1455a0" rx="3" stroke="white"/>
+<text x="36" y="514" font-size="17" fill="#b65512">AllReduce</text>
+<text x="153" y="514" font-size="17" fill="#1455a0">GEMM</text>
+<text x="250" y="514" font-size="15" fill="#132f49">Local kernel span only. Use untraced wall times for speedup.</text>
+</svg>
