@@ -1,0 +1,195 @@
+"""Full and split updates after the same two-slot input pipeline."""
+from contextlib import nullcontext
+from datetime import timedelta
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from runpy import run_path
+import json
+import math
+import os
+import random
+import sys
+import time
+import torch
+import torch.distributed as dist
+from torch.nn.parallel import DistributedDataParallel as DDP
+
+BASE=run_path(str(Path(__file__).resolve().parents[2]/'02.461-ddp-first-issue/scripts/bench.py'))
+Network,prepare,Source,SETUP,KEYS,plan,OBJ,layout,execute,counter,clock=(
+    BASE[k] for k in ('Network','prepare','Source','SETUP','KEYS','plan','OBJ','layout','execute','counter','clock'))
+GROUPS={'b25':25,'b48':48,'u48':48,'r48':48,'q48':48,'a48':48}
+MODES=('loader','e001','z001')
+CUTS={'b':[4096],'u':[1024,3072],'r':[3072,1024],'q':[2048,2048],'a':[2048,2048]}
+
+
+def parts(group):
+    lengths=CUTS[group[0]]
+    shift=0
+    spans=[]
+    for n in lengths:
+        spans.append((shift,shift+n))
+        shift+=n
+    assert shift==4096
+    if group.startswith('r'):
+        spans=[(1024,4096),(0,1024)]
+    return spans
+
+
+def run(out,trial,number=487,groups=GROUPS,modes=MODES,steps=12,repeats=7,
+        track=False,factory=None,model=Network,setup=SETUP,source=Source,view=True,clear=True,split=parts,advance=('e','z')):
+    policy={k:(phase,track) for k,phase in [('a','early'),('d','late'),('e','early'),('z','late')]}
+    cases={g+'_'+m:('fixed',m) for g in groups for m in modes}
+    cross=True
+    width=1024
+    prepare_fn=prepare
+    local=int(os.environ['LOCAL_RANK'])
+    torch.cuda.set_device(local)
+    dist.init_process_group('nccl',device_id=torch.device('cuda',local),timeout=timedelta(seconds=90))
+    rank=dist.get_rank()
+    try:
+        if local==0:
+            (out/f'sdk-{rank}.txt').write_text(f'{torch.__version__} {torch.version.cuda}\n')
+        seed=number if trial=='A' else 1000+number
+        models={}
+        for g,cap in groups.items():
+            torch.manual_seed(seed)
+            net=DDP(model(),device_ids=[local],bucket_cap_mb=cap,gradient_as_bucket_view=view)
+            opt=torch.optim.SGD(net.parameters(),lr=.1,foreach=False)
+            hook=factory(net,g,steps) if factory else None
+            models[g]=(net,opt,hook)
+        net,opt,hook=models['b25']
+        torch.manual_seed(seed+100+(rank%8 if cross else rank//2))
+        xs=torch.randn(4,8192,width,device='cuda').bfloat16()
+        ys=torch.randn(4,8192,width,device='cuda')
+        initial=[p.detach().clone() for p in net.parameters()]
+        origin=torch.cat([p.flatten() for p in initial])
+
+        def step(i,spec,data=None,mark=None,kick=None):
+            opt.zero_grad(set_to_none=clear)
+            a,b,k=spec[:3]
+            net.module.selected=tuple(range(0,k,4))
+            x,y=prepare_fn(xs,ys,i,spec) if data is None else data
+            for idx,(left,right) in enumerate(spans):
+                last=idx==len(spans)-1
+                with nullcontext() if last or each else net.no_sync():
+                    loss=OBJ['objective']('manual',net(x[left:right]),y[left:right])/(4096*width)
+                    if mark and last:
+                        mark('forward')
+                        kick('forward')
+                    loss.backward()
+                    if mark and last:
+                        mark('backward')
+                        kick('backward')
+            opt.step()
+
+        @torch.no_grad()
+        def reset():
+            opt.zero_grad(set_to_none=True)
+            for p,v in zip(net.parameters(),initial):
+                p.copy_(v)
+
+        @torch.no_grad()
+        def verify():
+            vec=torch.cat([p.detach().flatten() for p in net.parameters()])
+            peer=vec.clone()
+            dist.broadcast(peer,src=0)
+            if not torch.equal(vec,peer) or not vec.isfinite().all().item():
+                raise ValueError('replica mismatch')
+            return vec-origin
+
+        refplan=plan(([],[4096],'oracle'),rank,0,cross)
+        layouts={}
+        refs={}
+        for g,(net,opt,hook) in models.items():
+            spans,each=split(g),g.startswith('a')
+            reset()
+            for i in range(8):
+                step(i,refplan)
+            layouts[g]=[int(v) for v in net._get_ddp_logging_data()['rebuilt_bucket_sizes'].split(',')]
+            reset()
+            for i in range(steps):
+                step(i,refplan)
+            refs[g]=verify()
+            if not refs[g].norm().item():
+                raise ValueError('empty update')
+        # Exercise channels and verify sample order before the measured windows.
+        cpu=tuple(t.cpu() for t in (xs,ys))
+        host=(tuple(t.pin_memory() for t in cpu),cpu)
+        assert all(t.is_pinned() for t in host[0]) and not any(t.is_pinned() for t in cpu)
+        stream=torch.cuda.Stream()
+        state=dict(pool=ThreadPoolExecutor(max_workers=1),device=local,source=source,policy=policy,advance=advance)
+        state['zero']=torch.cuda.Event(enable_timing=True)
+        state['events2']={k:[torch.cuda.Event(enable_timing=True) for _ in range(steps)] for k in KEYS}
+        state['zero'].record()
+        for events in state['events2'].values():
+            for e in events:
+                e.record()
+        if setup:
+            setup(state,rank,steps)
+        def check(i,spec,data):
+            x,y=data
+            a,b=spec[:2]
+            if not torch.equal(x,xs[i%4,a:b]) or not torch.equal(y,ys[i%4,a:b]):
+                raise ValueError('redistribution mismatch')
+
+        for key,scheme in cases.items():
+            schedule=[layout(scheme,rank,i,cross) for i in range(steps)]
+            execute(key,schedule,xs,ys,check,stream,host,state)
+            torch.cuda.synchronize()
+            dist.barrier()
+        order=list(cases)
+        if trial=='B':
+            order.reverse()
+        rng=random.Random(seed)
+        with (out/f'rank-{rank:02}.jsonl').open('x') as f:
+            for rep in range(repeats):
+                rng.shuffle(order)
+                for pos,case in enumerate(order):
+                    schedule=[layout(cases[case],rank,i,cross) for i in range(steps)]
+                    group=case.split('_')[0]
+                    net,opt,hook=models[group]
+                    spans,each=split(group),group.startswith('a')
+                    ref=refs[group]
+                    sizes=layouts[group]
+                    reset()
+                    if hook:
+                        hook.begin(state['zero'])
+                    torch.cuda.synchronize()
+                    dist.barrier()
+                    torch.cuda.synchronize()
+                    base=torch.cuda.memory_allocated()
+                    torch.cuda.reset_peak_memory_stats()
+                    start=time.perf_counter_ns()
+                    trace=execute(case,schedule,xs,ys,step,stream,host,state,True)
+                    submitted=clock()
+                    torch.cuda.synchronize()
+                    elapsed=(time.perf_counter_ns()-start)/1000
+                    trace['tail']=clock()-submitted
+                    if trace['tracked']:
+                        for key in ('refill','bounds'):
+                            trace[key]=[[a-start,b-start] for a,b in trace[key]]
+                        trace['gpu']={k:[round(1000*state['zero'].elapsed_time(e),3) for e in events]
+                                      for k,events in state['events2'].items()}
+                    if hook:
+                        trace['communication']=hook.end()
+                    trace['allocator']=counter()
+                    peak=torch.cuda.max_memory_allocated()
+                    u=verify()
+                    rel=((u-ref).norm()/ref.norm()).item()
+                    if not math.isfinite(rel):
+                        raise ValueError('invalid relative error')
+                    full=((u-refs['b25']).norm()/refs['b25'].norm()).item()
+                    del u
+                    row=dict(rank=rank,world=dist.get_world_size(),trial=trial,seed=seed,steps=steps,
+                             cap=groups[group],cross=cross,verified=steps,rep=rep,pos=pos,case=case,buckets=sizes,rel=rel,schedule=schedule,width=width,
+                             spans=spans,each=each,full=full,view=view,clear=clear,
+                             base=base,peak=peak,total=elapsed,trace=trace,pinned=sum(t.numel()*t.element_size() for t in host[0]))
+                    print(json.dumps(row),file=f,flush=True)
+        state['pool'].shutdown()
+        dist.barrier()
+    finally:
+        dist.destroy_process_group()
+
+
+if __name__=='__main__':
+    run(Path(sys.argv[1]),sys.argv[2])
