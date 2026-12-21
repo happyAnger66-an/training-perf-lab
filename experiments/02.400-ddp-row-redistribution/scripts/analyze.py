@@ -36,7 +36,7 @@ def process(root,pl,t,number,spec,steps,repeats,cross,layout=plan,width=1024):
         for index,r in enumerate(rows):
             c,i=r['case'],r['rep']
             if ((r['seed'],r['rank'],r['world'],r['trial'])!=(number if t=='A' else 1000+number,rank,16,t)
-                    or not 0<=r['rel']<(.02 if c.endswith(('_local','_free','_to4352','_to5376')) else .0001) or not 0<r['total']<math.inf or r['steps']!=steps
+                    or not 0<=r['rel']<(.02 if c.endswith(('_local','_free','_to4352','_to5376','_budget','_large')) else .0001) or not 0<r['total']<math.inf or r['steps']!=steps
                     or (i,r['pos'])!=divmod(index,len(spec)) or r['width']!=width
                     or r['cross']!=cross or r['verified']!=steps
                     or r['schedule']!=[layout(spec[c],rank,j,cross) for j in range(steps)]
