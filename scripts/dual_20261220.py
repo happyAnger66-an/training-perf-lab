@@ -6,7 +6,7 @@ from runpy import run_path
 from statistics import median
 
 ROOT=Path(__file__).resolve().parents[1]
-LESSONS=range(299,308,2)
+LESSONS=range(299,310,2)
 WRITE=run_path(str(ROOT/"scripts/banks_20261220.py"))["write"]
 
 

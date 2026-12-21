@@ -189,3 +189,10 @@ class AuditTests(unittest.TestCase):
         M["write"](out,308)
         self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-594.csv").read_text())
         self.assertEqual(out.getvalue().splitlines()[-1],"total,46760,280,340600,80639486,2796")
+
+    def test_nonrepeat_snapshot310(self):
+        # Device copies and waits add no extra GEMMs.
+        out=StringIO()
+        M["write"](out,310)
+        self.assertEqual(out.getvalue(),(ROOT/"reports/overnight-20261220-r01-598.csv").read_text())
+        self.assertEqual(out.getvalue().splitlines()[-1],"total,46936,280,340856,81622526,2804")
