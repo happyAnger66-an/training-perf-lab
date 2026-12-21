@@ -1,0 +1,12 @@
+{"rank": 14, "world": 16, "case": "even", "sizes": [4, 4], "total": 128, "mode": "equal", "grad": -4.0, "trial": "A"}
+{"rank": 14, "world": 16, "case": "even", "sizes": [4, 4], "total": 128, "mode": "local", "grad": -4.0, "trial": "A"}
+{"rank": 14, "world": 16, "case": "even", "sizes": [4, 4], "total": 128, "mode": "global", "grad": -4.0, "trial": "A"}
+{"rank": 14, "world": 16, "case": "micro", "sizes": [2, 6], "total": 128, "mode": "equal", "grad": -4.0, "trial": "A"}
+{"rank": 14, "world": 16, "case": "micro", "sizes": [2, 6], "total": 128, "mode": "local", "grad": -4.5, "trial": "A"}
+{"rank": 14, "world": 16, "case": "micro", "sizes": [2, 6], "total": 128, "mode": "global", "grad": -4.5, "trial": "A"}
+{"rank": 14, "world": 16, "case": "rank", "sizes": [2, 2], "total": 128, "mode": "equal", "grad": -4.000000476837158, "trial": "A"}
+{"rank": 14, "world": 16, "case": "rank", "sizes": [2, 2], "total": 128, "mode": "local", "grad": -4.000000476837158, "trial": "A"}
+{"rank": 14, "world": 16, "case": "rank", "sizes": [2, 2], "total": 128, "mode": "global", "grad": -5.0, "trial": "A"}
+{"rank": 14, "world": 16, "case": "masked", "sizes": [0, 2], "total": 112, "mode": "equal", "grad": -3.75, "trial": "A"}
+{"rank": 14, "world": 16, "case": "masked", "sizes": [0, 2], "total": 112, "mode": "local", "grad": -4.6666669845581055, "trial": "A"}
+{"rank": 14, "world": 16, "case": "masked", "sizes": [0, 2], "total": 112, "mode": "global", "grad": -5.857143402099609, "trial": "A"}
