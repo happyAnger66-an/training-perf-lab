@@ -285,3 +285,24 @@ H200 18 轮、PPU 20 轮，平台各自区间无重叠。训练仓回归 167+20 
 ### 下一轮建议
 
 02.410 在 H200 补齐 02.409 同口径，同时新种子复测 PPU。进一步把实际分配余量纳入按卡选择，用独立新序列检验速度和预算能否同时达标。分开预知计数、逐步同步和跨步预取，后者要把缓冲区增量计入预算。
+
+## 04:39–04:54 · 输入流水线、显存余量与 DataLoader
+
+|实验|主要结果|本地提交|
+|---|---|---|
+|[02.410](../experiments/02.410-ddp-metadata-replay/README.md)|窗口计数独立复测，H200 仍超预算|304d37e8|
+|[02.411](../experiments/02.411-ddp-guarded-schedule/README.md)|保守决策将两平台活跃峰值压至约 343.5 MiB|567c10be|
+|[02.412](../experiments/02.412-ddp-metadata-stalls/README.md)|主机等待与训练重叠，PPU 约 2.7 ms 等待对应约 0.13 ms 步时差|dffe7311|
+|[02.413](../experiments/02.413-ddp-input-pipeline/README.md)|显存常驻输入双槽用额外 24 MiB，PPU heavy 比单槽快约 2.8%|653acdb2|
+|[02.414](../experiments/02.414-ddp-prefetch-events/README.md)|独立 CUDA 事件定位，等待下降和整步加速出现分歧|cf139d45|
+|[02.415](../experiments/02.415-ddp-pinned-redistribution/README.md)|加 H2D 后双槽含暂存达 376 MiB|77bdb1d4|
+|[02.416](../experiments/02.416-ddp-output-reuse/README.md)|借用输出槽降至 358 MiB，PPU 约 1.15×|0cdaf440|
+|[02.417](../experiments/02.417-ddp-online-counts/README.md)|动态错峰中逐步收集计数削弱双槽收益|f5c64af8|
+|[02.418](../experiments/02.418-ddp-loader-transfer/README.md)|DataLoader 同步锁页在两平台方向相反|40906ae8|
+|[02.419](../experiments/02.419-ppu-loader-thread/README.md)|PPU 后台单线程提前一批，重负载获益、错峰退化|88a8e5f2|
+
+H200 18 轮，PPU 20 轮，逐平台时间区间无重叠，原分配和空闲检查通过。02.419 首次导入失败，未产生测量数据，修复后独立重跑并补回归测试。04:53 H200 空档检查进程运行，04:39 两机健康检查通过，04:49 忙时跳过，之后已完成 02.418。训练仓 208 项回归通过。AiInfraKB 04254a0，私有待审草稿 0596–0605，lint 和 441 项测试通过。练习至 71 题。两仓均未推送。
+
+### 下一轮建议
+
+从 02.420 开始补 H200 后台锁页和 PPU 独立复测。对比每窗口重建线程与长期复用，拆分主机取样、锁页复制、H2D 提交和窗口尾部等待。用有限容量的锁页池对照按需分配，复用前等传输完成，验证样本正确性与实际锁页占用。
