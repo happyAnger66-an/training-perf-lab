@@ -19,3 +19,5 @@
 2026-12-22。两平台沿用 [02.320](../02.320-ddp-buckets/README.md) 的 16 层残差 MLP 和运行时。H200 用户标签（设备 L20X，NV18，CC 9.0）和 ZW-M890P，各双机 16 卡，按各课所列行数，BF16 计算、FP32 梯度。时间列单位为 μs，正文按需换算为 ms。
 
 [预设](plan.md) · [逐卡记录](data/) · [统计](reports/summary.csv) · [对照](reports/paired.csv) · [代码](scripts/bench.py)。本目录运行 `python3.10 -B scripts/analyze.py`，重采按 [02.319](../02.319-communication-gemm/README.md) 的命令取 2 节点，保留 02.320 模型以及 02.379、02.380、02.382、02.392（含 predict.py）、02.400 中本课实际导入的脚本及其依赖。
+
+**预算复核**　H200 在 4352 行的本地方案估计为 353 MiB，实测两轮均约 367 MiB，超过 360 MiB 预算。该点的速度比只用于诊断，不能将本地不搬方案视作满足预算。均分路径约 334 MiB。
