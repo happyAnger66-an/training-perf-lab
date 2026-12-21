@@ -1,0 +1,9 @@
+platform,nodes,reference,mode,ratio_A,ratio_B,speed_pass,accuracy_pass
+h,2,new_copy,reuse_copy,1.980145,2.064223,1,1
+h,2,new_index,reuse_index,1.990775,2.068791,1,1
+h,2,new_copy,new_index,1.004033,0.988931,0,1
+h,2,reuse_copy,reuse_index,1.009423,0.99112,0,1
+p,2,new_copy,reuse_copy,1.079033,0.996775,0,1
+p,2,new_index,reuse_index,0.993538,0.983865,0,1
+p,2,new_copy,new_index,1.027096,1.00584,0,1
+p,2,reuse_copy,reuse_index,0.945717,0.992811,0,1
