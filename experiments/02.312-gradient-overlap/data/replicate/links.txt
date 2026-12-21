@@ -1,0 +1,2 @@
+ PPU6    ICN8    ICN8    ICN8    ICN8    ICN8    ICN8    X       ICN8    SYS     SYS     PIX     SYS     SYS     SYS     0-63,128-191    0               0
+ PPU7    ICN8    ICN8    ICN8    ICN8    ICN8    ICN8    ICN8    X       SYS     SYS     SYS     SYS     SYS     SYS     0-63,128-191    0               0
