@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="612" viewBox="0 0 1040 612">
+<title>DDP backward intervals by target bucket cap</title>
+<rect width="1040" height="612" fill="#f7fafc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#17324d">
+<text x="30" y="40" font-size="25" font-weight="700" text-anchor="start">DDP 反向时间分解 · 末桶等待更长，反向仍可能更短</text>
+<text x="30" y="69" font-size="16" font-weight="400" text-anchor="start">双机 16 卡  /  每卡 4096 行  /  早取并预排  /  通信钩子打点  /  单位 ms</text>
+<rect x="30.000" y="91" width="16.000" height="16" fill="#3d61a5"/>
+<text x="53" y="105" font-size="15" font-weight="400" text-anchor="start">到首桶就绪</text>
+<rect x="215.000" y="91" width="16.000" height="16" fill="#45a89d"/>
+<text x="238" y="105" font-size="15" font-weight="400" text-anchor="start">首末就绪跨度</text>
+<rect x="423.000" y="91" width="16.000" height="16" fill="#df7835"/>
+<text x="446" y="105" font-size="15" font-weight="400" text-anchor="start">末桶就绪到最后回调</text>
+<rect x="690.000" y="91" width="16.000" height="16" fill="#75539a"/>
+<text x="713" y="105" font-size="15" font-weight="400" text-anchor="start">反向排空</text>
+<rect x="163.000" y="150" width="1.000" height="394" fill="#d4e0e8"/>
+<text x="163" y="141" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<rect x="270.000" y="150" width="1.000" height="394" fill="#d4e0e8"/>
+<text x="270" y="141" font-size="14" font-weight="400" text-anchor="middle">1</text>
+<rect x="377.000" y="150" width="1.000" height="394" fill="#d4e0e8"/>
+<text x="377" y="141" font-size="14" font-weight="400" text-anchor="middle">2</text>
+<rect x="484.000" y="150" width="1.000" height="394" fill="#d4e0e8"/>
+<text x="484" y="141" font-size="14" font-weight="400" text-anchor="middle">3</text>
+<rect x="591.000" y="150" width="1.000" height="394" fill="#d4e0e8"/>
+<text x="591" y="141" font-size="14" font-weight="400" text-anchor="middle">4</text>
+<rect x="698.000" y="150" width="1.000" height="394" fill="#d4e0e8"/>
+<text x="698" y="141" font-size="14" font-weight="400" text-anchor="middle">5</text>
+<rect x="805.000" y="150" width="1.000" height="394" fill="#d4e0e8"/>
+<text x="805" y="141" font-size="14" font-weight="400" text-anchor="middle">6</text>
+<text x="900" y="141" font-size="14" font-weight="700" text-anchor="end">反向</text>
+<text x="1005" y="141" font-size="14" font-weight="700" text-anchor="end">整步墙钟</text>
+<text x="23" y="180" font-size="16" font-weight="700" text-anchor="start">H200</text>
+<text x="150" y="180" font-size="14" font-weight="400" text-anchor="end">4 MiB</text>
+<rect x="163.000" y="162" width="47.326" height="25" fill="#3d61a5"/>
+<rect x="210.326" y="162" width="483.812" height="25" fill="#45a89d"/>
+<rect x="694.138" y="162" width="105.317" height="25" fill="#df7835"/>
+<rect x="799.455" y="162" width="7.470" height="25" fill="#75539a"/>
+<text x="900" y="180" font-size="16" font-weight="700" text-anchor="end">6.018</text>
+<text x="1005" y="180" font-size="16" font-weight="400" text-anchor="end">8.640</text>
+<text x="150" y="225" font-size="14" font-weight="400" text-anchor="end">16 MiB</text>
+<rect x="163.000" y="207" width="80.147" height="25" fill="#3d61a5"/>
+<rect x="243.147" y="207" width="206.137" height="25" fill="#45a89d"/>
+<rect x="449.284" y="207" width="144.934" height="25" fill="#df7835"/>
+<rect x="594.219" y="207" width="2.948" height="25" fill="#75539a"/>
+<text x="900" y="225" font-size="16" font-weight="700" text-anchor="end">4.058</text>
+<text x="1005" y="225" font-size="16" font-weight="400" text-anchor="end">6.725</text>
+<text x="150" y="270" font-size="14" font-weight="400" text-anchor="end">25 MiB</text>
+<rect x="163.000" y="252" width="123.831" height="25" fill="#3d61a5"/>
+<rect x="286.831" y="252" width="160.282" height="25" fill="#45a89d"/>
+<rect x="447.113" y="252" width="59.587" height="25" fill="#df7835"/>
+<rect x="506.700" y="252" width="6.861" height="25" fill="#75539a"/>
+<text x="900" y="270" font-size="16" font-weight="700" text-anchor="end">3.276</text>
+<text x="1005" y="270" font-size="16" font-weight="400" text-anchor="end">6.368</text>
+<text x="150" y="315" font-size="14" font-weight="400" text-anchor="end">64 MiB</text>
+<rect x="163.000" y="297" width="203.486" height="25" fill="#3d61a5"/>
+<rect x="366.486" y="297" width="0.000" height="25" fill="#45a89d"/>
+<rect x="366.486" y="297" width="138.311" height="25" fill="#df7835"/>
+<rect x="504.797" y="297" width="0.486" height="25" fill="#75539a"/>
+<text x="900" y="315" font-size="16" font-weight="700" text-anchor="end">3.199</text>
+<text x="1005" y="315" font-size="16" font-weight="400" text-anchor="end">6.351</text>
+<text x="23" y="392" font-size="16" font-weight="700" text-anchor="start">PPU</text>
+<text x="150" y="392" font-size="14" font-weight="400" text-anchor="end">4 MiB</text>
+<rect x="163.000" y="374" width="21.835" height="25" fill="#3d61a5"/>
+<rect x="184.835" y="374" width="355.356" height="25" fill="#45a89d"/>
+<rect x="540.191" y="374" width="7.861" height="25" fill="#df7835"/>
+<rect x="548.052" y="374" width="0.139" height="25" fill="#75539a"/>
+<text x="900" y="392" font-size="16" font-weight="700" text-anchor="end">3.600</text>
+<text x="1005" y="392" font-size="16" font-weight="400" text-anchor="end">5.850</text>
+<text x="150" y="437" font-size="14" font-weight="400" text-anchor="end">16 MiB</text>
+<rect x="163.000" y="419" width="70.268" height="25" fill="#3d61a5"/>
+<rect x="233.268" y="419" width="253.263" height="25" fill="#45a89d"/>
+<rect x="486.531" y="419" width="19.130" height="25" fill="#df7835"/>
+<rect x="505.661" y="419" width="0.040" height="25" fill="#75539a"/>
+<text x="900" y="437" font-size="16" font-weight="700" text-anchor="end">3.203</text>
+<text x="1005" y="437" font-size="16" font-weight="400" text-anchor="end">5.396</text>
+<text x="150" y="482" font-size="14" font-weight="400" text-anchor="end">25 MiB</text>
+<rect x="163.000" y="464" width="118.479" height="25" fill="#3d61a5"/>
+<rect x="281.479" y="464" width="205.072" height="25" fill="#45a89d"/>
+<rect x="486.551" y="464" width="11.041" height="25" fill="#df7835"/>
+<rect x="497.592" y="464" width="0.041" height="25" fill="#75539a"/>
+<text x="900" y="482" font-size="16" font-weight="700" text-anchor="end">3.127</text>
+<text x="1005" y="482" font-size="16" font-weight="400" text-anchor="end">5.352</text>
+<text x="150" y="527" font-size="14" font-weight="400" text-anchor="end">64 MiB</text>
+<rect x="163.000" y="509" width="257.754" height="25" fill="#3d61a5"/>
+<rect x="420.754" y="509" width="0.000" height="25" fill="#45a89d"/>
+<rect x="420.754" y="509" width="60.633" height="25" fill="#df7835"/>
+<rect x="481.387" y="509" width="0.043" height="25" fill="#75539a"/>
+<text x="900" y="527" font-size="16" font-weight="700" text-anchor="end">2.976</text>
+<text x="1005" y="527" font-size="16" font-weight="400" text-anchor="end">5.199</text>
+<text x="30" y="572" font-size="14" font-weight="400" text-anchor="start">每块选窗口墙钟最慢进程。柱长为第 2–12 步反向的均值，整步墙钟包含首步。两种子合计 14 块取平均。</text>
+<text x="30" y="596" font-size="14" font-weight="400" text-anchor="start">回调区间含排队和调度。钩子扰动随桶数改变，选型需要复核无打点训练。数据源 02.471 → 02.475。</text>
+</g></svg>
