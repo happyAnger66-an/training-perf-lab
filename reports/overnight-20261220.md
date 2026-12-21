@@ -1333,3 +1333,54 @@ ZW-M890P 空闲卡 7，SDK 2.2.1-184ee6、库 130000、PyTorch 2.13.0。512→51
 ## 下一轮 · 02.299
 
 单图中转显著缩短了图准备，稳态仍要支付复制开销。下一组在两条流上用相同数据测试双缓冲。训练流串行更新参数，复制流写入下一槽位前先等待该槽位上一轮消费结束，训练在读取前等待复制完成。对照逐图直读、单缓冲、同流双缓冲，分别计算复制时间、与训练核时间区间的交集、未重叠部分和空隙。以两构建真实稳态步时为准，单独判断首窗。
+
+## 第 575～594 轮 · 双缓冲能隐藏多少传输时间
+
+**目标与判据**　固定一个 768 步训练窗、16 组不同输入，每组 8 步共 4320 行，按顺序循环六次。直读每组一张图，所有输入驻留设备。中转每个槽位一张图，每八步复制一次打包好的 BF16 输入和标签，共 96 次，每次 6635520 B，每窗 607.5 MiB。分别测设备内复制、锁页和可分页主机内存上传。计算流按序更新参数，独立复制流在复用槽位前等待消费完成，计算流读取前等复制完成。一个槽位限制了提前上传，作为负对照。
+
+ZW-M890P 卡 7，SDK 2.2.1-184ee6、兼容库 130000、PyTorch 2.13.0。延续 512→512→256 无偏置 ReLU，Lt 前向、双层 K=511 回补，BF16 输入、残差、隐藏层和副本，FP32 梯度、主权重及两矩，L2 裁剪 8192，AdamW 初始学习率 0.001，第 257 步起学习率和衰减量降低至十分之一。构建 A、B 记录种子为 42/43、142/143，追踪用各自首个种子。02.305～306 种子偏移 4800，其余 4000。每配置每种子五轮，每轮预热一窗、计三窗，按窗、轮、种子、构建取中位。稳态要求两构建设备速度比均超过 1.03 且四种子同向。首窗从图准备计至首次 768 步训练结束，四种子均节省超过 3% 才判改善。
+
+表内速度比为设备直读步时除以最后一个双流候选的步时，02.305 对应四槽，其余为双槽。下文另按相同槽位数比较单流和双流。常规核验含十个检查点和首窗终态。
+
+|轮|目标与脱敏数据|核验组|稳态比或事件|提交及报告|
+|---:|---|---:|---|---|
+|575|[02.299 A](../experiments/02.299-ppu-train-relu-async-299/data/measure/) 双缓冲能否把设备内复制与训练重叠|88|t540_3 0.9917×|[0e8bd4f](../experiments/02.299-ppu-train-relu-async-299/reports/results.md)|
+|576|[02.299 B](../experiments/02.299-ppu-train-relu-async-299/data/replicate/) 双缓冲能否把设备内复制与训练重叠|88|t540_3 0.9873×|[0e8bd4f](../experiments/02.299-ppu-train-relu-async-299/reports/results.md)|
+|577|[02.300 A](../experiments/02.300-ppu-train-relu-async-299-trace/data/measure/) 逐事件测量复制与计算的时间交集|4|27936 事件，最大偏差 1.94%|[9ebe774](../experiments/02.300-ppu-train-relu-async-299-trace/reports/results.md)|
+|578|[02.300 B](../experiments/02.300-ppu-train-relu-async-299-trace/data/replicate/) 逐事件测量复制与计算的时间交集|4|27936 事件，最大偏差 1.96%|[9ebe774](../experiments/02.300-ppu-train-relu-async-299-trace/reports/results.md)|
+|579|[02.301 A](../experiments/02.301-ppu-train-relu-async-301/data/measure/) 分离跨流同步和双缓冲的作用|110|t540_4 0.9901×|[d393fb6](../experiments/02.301-ppu-train-relu-async-301/reports/results.md)|
+|580|[02.301 B](../experiments/02.301-ppu-train-relu-async-301/data/replicate/) 分离跨流同步和双缓冲的作用|110|t540_4 0.9844×|[d393fb6](../experiments/02.301-ppu-train-relu-async-301/reports/results.md)|
+|581|[02.302 A](../experiments/02.302-ppu-train-relu-async-301-trace/data/measure/) 单槽与双槽的等待及时间交集|5|34944 事件，最大偏差 1.68%|[bc95d74](../experiments/02.302-ppu-train-relu-async-301-trace/reports/results.md)|
+|582|[02.302 B](../experiments/02.302-ppu-train-relu-async-301-trace/data/replicate/) 单槽与双槽的等待及时间交集|5|34944 事件，最大偏差 5.49%|[bc95d74](../experiments/02.302-ppu-train-relu-async-301-trace/reports/results.md)|
+|583|[02.303 A](../experiments/02.303-ppu-train-relu-host-303/data/measure/) 锁页主机输入的双缓冲训练|88|t540_3 1.0026×|[1eea15f](../experiments/02.303-ppu-train-relu-host-303/reports/results.md)|
+|584|[02.303 B](../experiments/02.303-ppu-train-relu-host-303/data/replicate/) 锁页主机输入的双缓冲训练|88|t540_3 0.9993×|[1eea15f](../experiments/02.303-ppu-train-relu-host-303/reports/results.md)|
+|585|[02.304 A](../experiments/02.304-ppu-train-relu-host-303-trace/data/measure/) 主机上传与训练核的真实重叠量|4|27936 事件，最大偏差 1.41%|[bfc26d5](../experiments/02.304-ppu-train-relu-host-303-trace/reports/results.md)|
+|586|[02.304 B](../experiments/02.304-ppu-train-relu-host-303-trace/data/replicate/) 主机上传与训练核的真实重叠量|4|27936 事件，最大偏差 1.86%|[bfc26d5](../experiments/02.304-ppu-train-relu-host-303-trace/reports/results.md)|
+|587|[02.305 A](../experiments/02.305-ppu-train-relu-host-305/data/measure/) 更换教师检验主机上传的槽位与流水深度|154|t540_6 0.9970×|[c4caf29](../experiments/02.305-ppu-train-relu-host-305/reports/results.md)|
+|588|[02.305 B](../experiments/02.305-ppu-train-relu-host-305/data/replicate/) 更换教师检验主机上传的槽位与流水深度|154|t540_6 0.9974×|[c4caf29](../experiments/02.305-ppu-train-relu-host-305/reports/results.md)|
+|589|[02.306 A](../experiments/02.306-ppu-train-relu-host-305-trace/data/measure/) 一槽二槽四槽的跨流时间分解|7|48960 事件，最大偏差 1.21%|[9f1289a](../experiments/02.306-ppu-train-relu-host-305-trace/reports/results.md)|
+|590|[02.306 B](../experiments/02.306-ppu-train-relu-host-305-trace/data/replicate/) 一槽二槽四槽的跨流时间分解|7|48960 事件，最大偏差 2.71%|[9f1289a](../experiments/02.306-ppu-train-relu-host-305-trace/reports/results.md)|
+|591|[02.307 A](../experiments/02.307-ppu-train-relu-host-307/data/measure/) 普通可分页内存的主机传输开销|88|t540_3 0.9977×|[fd1cfec](../experiments/02.307-ppu-train-relu-host-307/reports/results.md)|
+|592|[02.307 B](../experiments/02.307-ppu-train-relu-host-307/data/replicate/) 普通可分页内存的主机传输开销|88|t540_3 0.9950×|[fd1cfec](../experiments/02.307-ppu-train-relu-host-307/reports/results.md)|
+|593|[02.308 A](../experiments/02.308-ppu-train-relu-host-307-trace/data/measure/) 可分页输入的设备传输时间与空隙|4|27936 事件，最大偏差 1.08%|[a39e51d](../experiments/02.308-ppu-train-relu-host-307-trace/reports/results.md)|
+|594|[02.308 B](../experiments/02.308-ppu-train-relu-host-307-trace/data/replicate/) 可分页输入的设备传输时间与空隙|4|27936 事件，最大偏差 2.10%|[a39e51d](../experiments/02.308-ppu-train-relu-host-307-trace/reports/results.md)|
+
+![同一时间尺度下训练核与复制事件的交集](dual-20261220.svg)
+
+橙色为复制，蓝、绿按八步交替标记训练核。图中截取构建 A 的局部时序，行内百分比按全窗计算。下列耗时为两构建合并结果。
+
+**设备内复制**　02.299 双槽改用双流后，复制时间的 80.27% 与计算重叠，但稳态从 54.697 变为 55.391 μs/步，速度比仅 0.9875×。追踪显示未重叠复制从 0.982 降至 0.167 μs，前向从 12.991 增至 14.443 μs，足以抵消这部分节约。缺少硬件计数器，不能确认争用来源。02.301 增加单槽跨流对照，单槽从 55.007 到 55.017 μs，无重叠。双槽重现 79.40% 的重叠，54.346 到 55.115 μs，仍未见加速。02.302 第一次追踪因会话中断退出 143，作废不完整输出，重新采集两次独立追踪后校验归档。
+
+**锁页主机输入**　02.303 双槽下，单流 70.950 μs，双流 55.178 μs，两个构建加速 1.2849× 和 1.2867×。同步主机计时从 70.977 降至 55.194 μs。独立追踪中，双流复制 15.710 μs/步，和训练核重叠 14.434 μs，剩余 1.276 μs。设备直读 55.232 μs，双流已接近它。直读 16 张图，首窗合计 52.977 ms，双流两张图只需 44.683 ms。主机输入已经准备好，未计分配、锁页和打包，也未测真实数据加载。保留设备副本用于数值参考，不能据此估算显存节省。
+
+**双槽与四槽**　02.305 更换教师、数据和初态。单槽用单流、双流分别为 71.008 和 71.012 μs/步，复制仍无法提前。双槽 71.198 → 55.436 μs，四槽 71.224 → 55.387 μs。两者复制时间都约有 94.04% 与核重叠。四槽相对双槽在两个构建仅为 1.0001×、1.0017×，中转区从 12.66 增到 25.31 MiB，首窗中位总耗时从 45.530 增至 46.627 ms。当前负载优先双槽。
+
+**普通可分页输入**　02.307 逐组验证源张量未锁页。两槽下同流 74.489 μs，双流 55.463 μs，加速 1.3430×。同步主机从 74.519 到 55.482 μs。可分页传输在双流追踪中占用 19.161 μs/步，虽长于锁页的 15.710 μs，但仍有 93.79% 和训练核重叠。速度比更大主要因为同流基线更慢，绝对步时仍略长于 02.303 的锁页双流。两种内存的实验未交错。未测主机 API 返回时间和驱动内部暂存，不能外推到其他设备和加载器。
+
+**核验与局限**　常规 960 组逐步参考检查和 96 组首窗终态均通过，匹配种子和形状的十个检查点跨传输路径一致。同 BF16 操作数对照 CPU FP64，dZ 相对 L2 最大 0.1673% 以内，两份 dW 不超过 3.37e−7。02.302 构建 B 的单槽同流、单槽双流、双槽同流追踪偏差超过 5%，仅核对事件与依赖次序。 新增 1536 个计时窗、5898240 次计时 GEMM，另有 48 组追踪，共 36864 步、335424 个事件，含 3648 次复制。单独按整窗合并事件区间复算，交集与空隙均与逐步分解相符。追踪只覆盖稳态。单卡合成输入，不含更前层 dX 和多卡通信。
+
+[复算脚本](../scripts/dual_20261220.py) · [按配置](dual-summary-20261220.csv) · [按种子](dual-pairs-20261220.csv) · [时间线生成](../scripts/plot_dual_20261220.py) · [交叉核验](../tests/test_ppu_dual_controls.py)。[累计 594 轮](overnight-20261220-r01-594.csv) 可用 `python3 -B scripts/audit_overnight_20261220.py --last 308` 复算，常规核验 46760 组、转置 280 组、340600 窗、80639486 次计时 GEMM、2796 组追踪。实验仓库 de1380c 完成复算、图及交叉核验，588 项测试通过。AiInfraKB 本地提交 9f3bf47 新增私有草稿 0492～0496，逐份与源提交对照，inbox 校验及 441 项测试通过。草稿未审批，均未推送。08:05 复查原节点无计算进程、实验锁空闲。
+
+## 下一轮 · 02.309
+
+将 16 组循环六次换成 96 组整窗不重复的锁页输入，保持每窗上传量、模型及步数不变。与 02.285 同数据核对，检验双槽预取能否保持接近直读的稳态表现，再看图准备对短任务的影响。
