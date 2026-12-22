@@ -12,7 +12,7 @@ if [[ $script == */02.524-ddp-wire-precision/scripts/bench.py ]]; then
     allowed_nodes='^(1|2|4|8|16)$'
 elif [[ $script == */02.526-ddp-compression-cost/scripts/bench.py ]]; then
     trials='^[A-F]$'
-elif [[ $script == */02.528-ddp-single-node/scripts/bench.py ]]; then
+elif [[ $script == */02.528-ddp-single-node/scripts/bench.py || $script == */02.529-ddp-nsys/scripts/bench.py ]]; then
     allowed_nodes='^1$'
     [[ $platform == h ]]
 fi
@@ -93,7 +93,14 @@ done
 all_ready
 export OMP_NUM_THREADS=1 NCCL_SOCKET_IFNAME=eth0 GLOO_SOCKET_IFNAME=eth0
 unset NCCL_ALGO NCCL_PROTO
-timeout -k 8s 240s python3 -m torch.distributed.run --nnodes="$nodes" --nproc_per_node="$cards" --node_rank="$j" --master_addr="${peers[0]}" --master_port="$port" "$script" "$out" "$trial"
+profile=()
+if [[ $script == */02.529-ddp-nsys/scripts/bench.py && ${TRACE_DDP:-0} =~ ^[12]$ ]]; then
+    event_trace=true
+    if [[ $TRACE_DDP == 2 ]]; then event_trace=false; fi
+    profile=(nsys profile --trace=cuda,nvtx --cuda-event-trace="$event_trace" --sample=none
+             --cpuctxsw=none --output="$out/private/trace")
+fi
+timeout -k 8s 240s "${profile[@]}" python3 -m torch.distributed.run --nnodes="$nodes" --nproc_per_node="$cards" --node_rank="$j" --master_addr="${peers[0]}" --master_port="$port" "$script" "$out" "$trial"
 sleep 4
 snapshot after
 printf 'after,0\n' >> "$out/process-count-$j.csv"

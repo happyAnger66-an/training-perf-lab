@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="474" viewBox="0 0 1100 474">
+<rect width="1100" height="474" rx="15" fill="#f6f8fc"/>
+<g font-family="Noto Sans CJK SC, sans-serif" fill="#172c45">
+<text x="32.00" y="44" font-weight="700" text-anchor="start" font-size="26" fill="#172c45">一次 670.3 μs 的更新，16 个 SGD 内核合计运行 75.4 μs</text>
+<text x="32.00" y="80" font-weight="400" text-anchor="start" font-size="16" fill="#172c45">单机 8 卡  /  完整追踪 A 轮  /  块 0  /  rank 0  /  第 8 步  /  三桶  ·  以 GPU 反向结束事件为零点</text>
+<text x="165.00" y="124" font-weight="600" text-anchor="middle" font-size="16" fill="#172c45">0</text>
+<path d="M165.00 135 v181" stroke="#92a3b8" stroke-dasharray="4 3"/>
+<text x="346.48" y="124" font-weight="600" text-anchor="middle" font-size="16" fill="#172c45">138.2</text>
+<path d="M346.48 135 v181" stroke="#92a3b8" stroke-dasharray="4 3"/>
+<text x="768.33" y="124" font-weight="600" text-anchor="middle" font-size="16" fill="#172c45">459.6</text>
+<path d="M768.33 135 v181" stroke="#92a3b8" stroke-dasharray="4 3"/>
+<text x="1045.00" y="124" font-weight="600" text-anchor="middle" font-size="16" fill="#172c45">670.3 μs</text>
+<path d="M1045.00 135 v181" stroke="#92a3b8" stroke-dasharray="4 3"/>
+<text x="30.00" y="177" font-weight="600" text-anchor="start" font-size="18" fill="#172c45">CPU 调用</text>
+<text x="30.00" y="248" font-weight="600" text-anchor="start" font-size="18" fill="#172c45">GPU 更新流</text>
+<rect x="176.10" y="150" width="627.23" height="40" fill="#d2e0fb"/>
+<rect x="1030.37" y="150" width="14.26" height="40" fill="#aa452a"/>
+<rect x="165.00" y="220" width="880.00" height="40" fill="#f5e0b9"/>
+<rect x="346.48" y="220" width="421.85" height="40" fill="#d3e6e4"/>
+<rect x="319.93" y="150" width="30.38" height="40" fill="#3e61a5"/>
+<rect x="346.48" y="220" width="5.55" height="40" fill="#007569"/>
+<rect x="370.42" y="150" width="17.87" height="40" fill="#3e61a5"/>
+<rect x="387.39" y="220" width="4.87" height="40" fill="#007569"/>
+<rect x="403.52" y="150" width="21.52" height="40" fill="#3e61a5"/>
+<rect x="426.76" y="220" width="5.76" height="40" fill="#007569"/>
+<rect x="437.26" y="150" width="12.49" height="40" fill="#3e61a5"/>
+<rect x="451.50" y="220" width="6.13" height="40" fill="#007569"/>
+<rect x="464.16" y="150" width="13.81" height="40" fill="#3e61a5"/>
+<rect x="478.81" y="220" width="6.68" height="40" fill="#007569"/>
+<rect x="491.86" y="150" width="12.88" height="40" fill="#3e61a5"/>
+<rect x="505.86" y="220" width="6.13" height="40" fill="#007569"/>
+<rect x="515.85" y="150" width="14.88" height="40" fill="#3e61a5"/>
+<rect x="531.57" y="220" width="6.39" height="40" fill="#007569"/>
+<rect x="542.70" y="150" width="14.36" height="40" fill="#3e61a5"/>
+<rect x="556.94" y="220" width="6.34" height="40" fill="#007569"/>
+<rect x="571.72" y="150" width="12.91" height="40" fill="#3e61a5"/>
+<rect x="586.10" y="220" width="6.39" height="40" fill="#007569"/>
+<rect x="597.38" y="150" width="13.01" height="40" fill="#3e61a5"/>
+<rect x="610.04" y="220" width="6.18" height="40" fill="#007569"/>
+<rect x="623.16" y="150" width="13.51" height="40" fill="#3e61a5"/>
+<rect x="638.48" y="220" width="6.30" height="40" fill="#007569"/>
+<rect x="649.42" y="150" width="11.22" height="40" fill="#3e61a5"/>
+<rect x="662.22" y="220" width="6.26" height="40" fill="#007569"/>
+<rect x="672.05" y="150" width="13.05" height="40" fill="#3e61a5"/>
+<rect x="686.33" y="220" width="6.47" height="40" fill="#007569"/>
+<rect x="696.81" y="150" width="14.15" height="40" fill="#3e61a5"/>
+<rect x="710.61" y="220" width="6.55" height="40" fill="#007569"/>
+<rect x="722.81" y="150" width="11.51" height="40" fill="#3e61a5"/>
+<rect x="735.73" y="220" width="6.51" height="40" fill="#007569"/>
+<rect x="747.20" y="150" width="13.40" height="40" fill="#3e61a5"/>
+<rect x="761.86" y="220" width="6.47" height="40" fill="#007569"/>
+<text x="255.74" y="246" font-weight="400" text-anchor="middle" font-size="16" fill="#172c45">首核前</text>
+<text x="906.66" y="246" font-weight="400" text-anchor="middle" font-size="16" fill="#172c45">末核后</text>
+<text x="255.74" y="296" font-weight="600" text-anchor="middle" font-size="18" fill="#172c45">138.2 μs</text>
+<text x="557.40" y="296" font-weight="600" text-anchor="middle" font-size="18" fill="#172c45">执行 75.4  +  间隔 246.0 μs</text>
+<text x="906.66" y="296" font-weight="600" text-anchor="middle" font-size="18" fill="#172c45">210.8 μs</text>
+<rect x="32" y="332" width="16" height="16" fill="#d2e0fb"/>
+<text x="57.00" y="346" font-weight="400" text-anchor="start" font-size="16" fill="#172c45">opt.step()</text>
+<rect x="202" y="332" width="16" height="16" fill="#3e61a5"/>
+<text x="227.00" y="346" font-weight="400" text-anchor="start" font-size="16" fill="#172c45">启动内核的 API</text>
+<rect x="425" y="332" width="16" height="16" fill="#007569"/>
+<text x="450.00" y="346" font-weight="400" text-anchor="start" font-size="16" fill="#172c45">SGD 内核</text>
+<rect x="602" y="332" width="16" height="16" fill="#aa452a"/>
+<text x="627.00" y="346" font-weight="400" text-anchor="start" font-size="16" fill="#172c45">记录结束事件的 API</text>
+<text x="32.00" y="399" font-weight="600" text-anchor="start" font-size="19" fill="#172c45">末核结束后又过了 199.6 μs，CPU 才开始记录结束事件。随后 11.1 μs，GPU 到达结束标记。</text>
+<text x="32.00" y="441" font-weight="400" text-anchor="start" font-size="16" fill="#172c45">两行共享时间轴。相同横坐标表示同时发生。浅色区间内可能有其他工作，不能据此判断整张卡空闲。</text>
+</g></svg>

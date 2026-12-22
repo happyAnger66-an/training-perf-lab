@@ -1,0 +1,4 @@
+mode,windows,median_ratio,pairs,early,flips,after_backward
+off,24,1.0,528,159,4,3
+on,24,1.3967,528,90,2,1
+lite,24,1.4459,528,134,3,3

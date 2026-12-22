@@ -22,7 +22,7 @@ MODES=('loader','a001','e001','z001')
 
 def run(out,trial,number=468,groups=GROUPS,modes=MODES,steps=12,repeats=7,
         track=False,factory=None,model=Network,setup=SETUP,source=Source,advance=('e','z'),
-        cross=True,schedule_fn=layout):
+        cross=True,schedule_fn=layout,nvtx=False):
     policy={k:(phase,track) for k,phase in [('a','early'),('d','late'),('e','early'),('z','late')]}
     cases={g+'_'+m:('fixed',m) for g in groups for m in modes}
     width=1024
@@ -60,11 +60,22 @@ def run(out,trial,number=468,groups=GROUPS,modes=MODES,steps=12,repeats=7,
                 kick('forward')
             if hook:
                 hook.index=i
+            if nvtx and mark:
+                label = f'lab|{rank}|{rep}|{case}|{i+1}|'
+                torch.cuda.nvtx.range_push(label+'bw')
             loss.backward()
+            if nvtx and mark:
+                torch.cuda.nvtx.range_pop()
+                torch.cuda.nvtx.range_push(label+'boundary')
             if mark:
                 mark('backward')
                 kick('backward')
+            if nvtx and mark:
+                torch.cuda.nvtx.range_pop()
+                torch.cuda.nvtx.range_push(label+'sgd')
             opt.step()
+            if nvtx and mark:
+                torch.cuda.nvtx.range_pop()
 
         @torch.no_grad()
         def reset():
