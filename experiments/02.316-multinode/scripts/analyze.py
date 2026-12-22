@@ -30,7 +30,7 @@ def verify_state(folder, platform, nodes, cards):
     for label in ('before','after'):
         for j in range(nodes):
             rows = list(csv.reader((folder/f'{label}-{j}.csv').read_text().splitlines(),skipinitialspace=True))
-            if len(rows) != 8 or any(int(x[0])!=i or x[1]!=('NVIDIA L20X' if platform=='h' else 'ZW-M890P')
+            if len(rows) != 8 or any(int(x[0])!=i or x[1] not in (('NVIDIA L20X','NVIDIA H200','NVIDIA H200 NVL') if platform=='h' else ('ZW-M890P',))
                                       or float(x[2])>128 or float(x[3])>5 for i,x in enumerate(rows)):
                 raise ValueError(f'check occupancy in {folder}')
     expected = {f'rank-{rank:02}.jsonl' for rank in range(nodes*cards)}

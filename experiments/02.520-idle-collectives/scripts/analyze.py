@@ -12,8 +12,8 @@ LABELS=('idle1','idle2','before','after')
 
 
 def idle(rows,platform):
-    model={'h':'NVIDIA L20X','p':'ZW-M890P'}[platform]
-    if len(rows)!=8 or any(len(r)!=4 or int(r[0])!=i or r[1]!=model
+    models={'h':('NVIDIA L20X','NVIDIA H200','NVIDIA H200 NVL'),'p':('ZW-M890P',)}[platform]
+    if len(rows)!=8 or any(len(r)!=4 or int(r[0])!=i or r[1] not in models
                            or not 0<=float(r[2])<=128 or float(r[3])!=0
                            for i,r in enumerate(rows)):
         raise ValueError('busy or unexpected accelerator')

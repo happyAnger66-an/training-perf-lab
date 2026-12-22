@@ -18,18 +18,18 @@ def window_time(rows,metric):
     return median(max(times) for times in zip(*(r[metric] for r in rows),strict=True))
 
 
-def trial(folder,t,platform):
+def trial(folder,t,platform,nodes=2):
     cpu=platform=='cpu'
-    world=2 if cpu else 16
+    world=2 if cpu else 8*nodes
     shape=[128,256] if cpu else [2048,1024]
     if cpu:
         if LIB['verify'](folder)!={'rank-00.jsonl','rank-01.jsonl'}:
             raise ValueError('missing CPU rank')
     else:
-        LIB['verify_state'](folder,platform,2,8)
+        LIB['verify_state'](folder,platform,nodes,8)
         gates=run_path(str(ROOT.parent/'02.520-idle-collectives/scripts/analyze.py'))
         import csv
-        for j in (0,1):
+        for j in range(nodes):
             counts=(folder/f'process-count-{j}.csv').read_text().splitlines()
             if counts!=[s+',0' for s in gates['LABELS']]:
                 raise ValueError('incomplete idle checks')

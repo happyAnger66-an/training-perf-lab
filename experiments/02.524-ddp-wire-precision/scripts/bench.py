@@ -66,11 +66,14 @@ def isolated(sizes,dtype,device,full):
 
     # Known nonzero pattern verifies SUM vs MEAN. Zero buffers avoid repeated
     # unscaled SUM overflow during timed replays.
-    for x in tensors:
-        x.fill_(dist.get_rank()+1)
-    reduce()
     world=dist.get_world_size()
-    expected=(world+1)/2 * (1 if full else world)
+    # At 128 ranks an intermediate sum of rank IDs can round in BF16.
+    # Equal ones give exactly representable sums at every tree level.
+    value=1 if world>16 else dist.get_rank()+1
+    for x in tensors:
+        x.fill_(value)
+    reduce()
+    expected=(1 if world>16 else (world+1)/2) * (1 if full else world)
     if not all((x==expected).all().item() for x in tensors):
         raise ValueError('standalone reduction mismatch')
     for x in tensors:

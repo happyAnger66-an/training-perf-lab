@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="584" viewBox="0 0 960 584">
+<title>H200 gradient compression, four order-balanced trials</title>
+<rect width="960" height="584" fill="#f8fafc"/>
+<g font-family="Arial, sans-serif" font-size="15" fill="#192c47">
+<text x="24" y="34" font-size="23" font-weight="bold">H200   /   Gradient compression</text>
+<text x="24" y="62" >Throughput ratio    ·    circle = median    ·    line = min to max    ·    above 1.0 favors compression</text>
+<text x="250" y="101" font-weight="bold" font-size="19">1 × 8 GPUs</text>
+<text x="250.0" y="127" text-anchor="middle" font-size="13">0.0</text>
+<path d="M250.0 136 L250.0 516" stroke="#dfe6ee" stroke-width="1"/>
+<text x="310.0" y="127" text-anchor="middle" font-size="13">0.5</text>
+<path d="M310.0 136 L310.0 516" stroke="#dfe6ee" stroke-width="1"/>
+<text x="370.0" y="127" text-anchor="middle" font-size="13">1.0</text>
+<path d="M370.0 136 L370.0 516" stroke="#64758e" stroke-width="2"/>
+<text x="430.0" y="127" text-anchor="middle" font-size="13">1.5</text>
+<path d="M430.0 136 L430.0 516" stroke="#dfe6ee" stroke-width="1"/>
+<text x="490.0" y="127" text-anchor="middle" font-size="13">2.0</text>
+<path d="M490.0 136 L490.0 516" stroke="#dfe6ee" stroke-width="1"/>
+<text x="24" y="178" font-weight="bold">AllReduce / FP32</text>
+<path d="M430.57636 158 L437.51824 158" stroke="#1d56b9" stroke-width="3"/>
+<circle cx="434.24055999999996" cy="158" r="6" fill="#1d56b9" stroke="#fff"/>
+<text x="505" y="163" style="fill:#1d56b9">1.535×</text>
+<path d="M428.9572 188 L435.8494 188" stroke="#a64313" stroke-width="3"/>
+<circle cx="434.75278000000003" cy="188" r="6" fill="#a64313" stroke="#fff"/>
+<text x="505" y="193" style="fill:#a64313">1.540×</text>
+<text x="24" y="272" font-weight="bold">Hook / FP32</text>
+<path d="M24 221 L935 221" stroke="#d8e1ea" stroke-width="1"/>
+<path d="M281.36668 252 L397.29916000000003 252" stroke="#1d56b9" stroke-width="3"/>
+<circle cx="342.46006" cy="252" r="6" fill="#1d56b9" stroke="#fff"/>
+<text x="505" y="257" style="fill:#1d56b9">0.771×</text>
+<path d="M308.80804 282 L401.04184 282" stroke="#a64313" stroke-width="3"/>
+<circle cx="342.45262" cy="282" r="6" fill="#a64313" stroke="#fff"/>
+<text x="505" y="287" style="fill:#a64313">0.770×</text>
+<text x="24" y="366" font-weight="bold">Step / FP32 hook</text>
+<path d="M24 315 L935 315" stroke="#d8e1ea" stroke-width="1"/>
+<path d="M330.84004 346 L364.28031999999996 346" stroke="#1d56b9" stroke-width="3"/>
+<circle cx="353.76652" cy="346" r="6" fill="#1d56b9" stroke="#fff"/>
+<text x="505" y="351" style="fill:#1d56b9">0.865×</text>
+<path d="M332.26384 376 L362.64387999999997 376" stroke="#a64313" stroke-width="3"/>
+<circle cx="344.34334" cy="376" r="6" fill="#a64313" stroke="#fff"/>
+<text x="505" y="381" style="fill:#a64313">0.786×</text>
+<text x="24" y="460" font-weight="bold">Step / native DDP</text>
+<path d="M24 409 L935 409" stroke="#d8e1ea" stroke-width="1"/>
+<path d="M326.01412 440 L371.19723999999997 440" stroke="#1d56b9" stroke-width="3"/>
+<circle cx="351.85048" cy="440" r="6" fill="#1d56b9" stroke="#fff"/>
+<text x="505" y="445" style="fill:#1d56b9">0.849×</text>
+<path d="M327.35296 470 L355.55344 470" stroke="#a64313" stroke-width="3"/>
+<circle cx="347.38329999999996" cy="470" r="6" fill="#a64313" stroke="#fff"/>
+<text x="505" y="475" style="fill:#a64313">0.812×</text>
+<text x="610" y="101" font-weight="bold" font-size="19">2 × 8 GPUs</text>
+<text x="610.0" y="127" text-anchor="middle" font-size="13">0.0</text>
+<path d="M610.0 136 L610.0 516" stroke="#dfe6ee" stroke-width="1"/>
+<text x="670.0" y="127" text-anchor="middle" font-size="13">0.5</text>
+<path d="M670.0 136 L670.0 516" stroke="#dfe6ee" stroke-width="1"/>
+<text x="730.0" y="127" text-anchor="middle" font-size="13">1.0</text>
+<path d="M730.0 136 L730.0 516" stroke="#64758e" stroke-width="2"/>
+<text x="790.0" y="127" text-anchor="middle" font-size="13">1.5</text>
+<path d="M790.0 136 L790.0 516" stroke="#dfe6ee" stroke-width="1"/>
+<text x="850.0" y="127" text-anchor="middle" font-size="13">2.0</text>
+<path d="M850.0 136 L850.0 516" stroke="#dfe6ee" stroke-width="1"/>
+<path d="M745.68328 158 L796.7062 158" stroke="#1d56b9" stroke-width="3"/>
+<circle cx="775.47676" cy="158" r="6" fill="#1d56b9" stroke="#fff"/>
+<text x="865" y="163" style="fill:#1d56b9">1.379×</text>
+<path d="M769.3294 188 L826.62448 188" stroke="#a64313" stroke-width="3"/>
+<circle cx="794.185" cy="188" r="6" fill="#a64313" stroke="#fff"/>
+<text x="865" y="193" style="fill:#a64313">1.535×</text>
+<path d="M674.6728 252 L757.4604400000001 252" stroke="#1d56b9" stroke-width="3"/>
+<circle cx="698.22298" cy="252" r="6" fill="#1d56b9" stroke="#fff"/>
+<text x="865" y="257" style="fill:#1d56b9">0.735×</text>
+<path d="M684.63748 282 L781.02424 282" stroke="#a64313" stroke-width="3"/>
+<circle cx="697.8040599999999" cy="282" r="6" fill="#a64313" stroke="#fff"/>
+<text x="865" y="287" style="fill:#a64313">0.732×</text>
+<path d="M715.95868 346 L737.45824 346" stroke="#1d56b9" stroke-width="3"/>
+<circle cx="721.3048" cy="346" r="6" fill="#1d56b9" stroke="#fff"/>
+<text x="865" y="351" style="fill:#1d56b9">0.928×</text>
+<path d="M700.83004 376 L732.0856 376" stroke="#a64313" stroke-width="3"/>
+<circle cx="719.15926" cy="376" r="6" fill="#a64313" stroke="#fff"/>
+<text x="865" y="381" style="fill:#a64313">0.910×</text>
+<path d="M695.84908 440 L733.81564 440" stroke="#1d56b9" stroke-width="3"/>
+<circle cx="705.73924" cy="440" r="6" fill="#1d56b9" stroke="#fff"/>
+<text x="865" y="445" style="fill:#1d56b9">0.798×</text>
+<path d="M697.8742 470 L709.93456 470" stroke="#a64313" stroke-width="3"/>
+<circle cx="703.15174" cy="470" r="6" fill="#a64313" stroke="#fff"/>
+<text x="865" y="475" style="fill:#a64313">0.776×</text>
+<text x="24" y="549" style="fill:#1d56b9" font-weight="bold">●  FP16</text>
+<text x="128" y="549" style="fill:#a64313" font-weight="bold">●  BF16</text>
+<text x="250" y="549" >C–F   ·   2048 rows / GPU   ·   28 + 28 + 8 MiB FP32 buckets</text>
+</g></svg>
