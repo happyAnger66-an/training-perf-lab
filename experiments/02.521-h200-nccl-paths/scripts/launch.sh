@@ -6,7 +6,7 @@ ulimit -c 0
 here=$(cd "$(dirname "$0")" && pwd)
 lib="$here/../../02.316-multinode/scripts"
 shape=$1 mode=$2 trial=$3 port=$4 out=$5
-[[ $shape =~ ^(18|21|24|28)$ && $mode =~ ^(base|diag|audit|h[1248]|q[1248]|c[012]|ring|tree|nvls|simple|ll|ll128|max[48]|min16)$ ]]
+[[ $shape =~ ^(18|21|24|28)$ && $mode =~ ^(overlap-(base|max4|max8|max16)|base|diag|audit|h[1248]|q[1248]|c[012]|ring|tree|nvls|simple|ll|ll128|max[48]|min16)$ ]]
 [[ $trial =~ ^[AB]$ && $port =~ ^[0-9]+$ && $out =~ ^/[a-zA-Z0-9_./-]+$ ]]
 nodes=${shape:0:1}
 cards=${shape:1:1}
@@ -48,6 +48,13 @@ if [[ -n $(env | grep '^NCCL_' || true) ]] || [[ -s /etc/nccl.conf ]]; then
     exit 1
 fi
 export OMP_NUM_THREADS=1 NCCL_SOCKET_IFNAME=eth0 GLOO_SOCKET_IFNAME=eth0
+entry="$lib/bench.py"
+if [[ $mode == overlap-* ]]; then
+    [[ $cards == 8 ]]
+    entry="$here/../../02.319-communication-gemm/scripts/bench.py"
+    mode=${mode#overlap-}
+fi
+[[ -f $entry ]]
 case $mode in
     diag) export NCCL_DEBUG=INFO NCCL_DEBUG_SUBSYS=INIT,NET,GRAPH,ENV NCCL_DEBUG_FILE="$out/private/n$j-%p.log" ;;
     h*) list="=mlx5_0:1"
@@ -71,7 +78,6 @@ if ((nodes==2)); then
     for i in {1..45}; do [[ -e $other ]] && break; sleep 1; done
     [[ -e $other ]]
 fi
-entry="$lib/bench.py"
 if [[ $mode == audit ]]; then entry="$here/audit.py"; fi
 counters pre
 timeout -k 8s 240s python3 -m torch.distributed.run --nnodes="$nodes" --nproc_per_node="$cards" --node_rank="$j" --master_addr="${peers[0]}" --master_port="$port" "$entry" "$out" "$trial" >"$out/private/torch-$j.log" 2>&1

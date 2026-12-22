@@ -345,6 +345,7 @@ bash experiments/01-gemm/run.sh
 | [02.314 H200 双节点拓扑](experiments/02.314-h200-topology/README.md) | [采集器](experiments/02.314-h200-topology/scripts/collect.py) | [双节点快照](experiments/02.314-h200-topology/data/) | [拓扑与端口速率](experiments/02.314-h200-topology/reports/results.md) |
 | [02.315 单节点 NCCL](experiments/02.315-h200-nccl/README.md) | [测量与复算](experiments/02.315-h200-nccl/scripts/) | [双轮采样](experiments/02.315-h200-nccl/data/) · [8 卡补测](experiments/02.315-h200-nccl/check8/) | [练习与实测](experiments/02.315-h200-nccl/reports/results.md) |
 | [02.521 H200 单机与双机 NCCL 调参](experiments/02.521-h200-nccl-paths/README.md) | [复现脚本](experiments/02.521-h200-nccl-paths/scripts/) | [空闲检查与采样](experiments/02.521-h200-nccl-paths/data/) | [各参数对照](experiments/02.521-h200-nccl-paths/reports/paths.svg) |
+| [02.522 H200 通信与 GEMM 重叠](experiments/02.522-h200-overlap-ctas/README.md) | [CTA 对照脚本](experiments/02.522-h200-overlap-ctas/scripts/) | [02.319 逐卡样本](experiments/02.319-communication-gemm/data/h/) | [历史时间预算](experiments/02.522-h200-overlap-ctas/reports/historical.csv) |
 
 新实验在对应课次下保存 scripts、data、reports 和复现说明。runs 仅用于暂存，正式数据脱敏后随脚本和报告提交。跨课分析放在 scripts，公式放在 src，官方参数和来源放在 specs。 可复用的结论、负结果和适用边界统一沉淀到 AiInfraKB，详见[实验与知识归档流程](AGENTS.md)。
 
