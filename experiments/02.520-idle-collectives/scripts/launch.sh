@@ -5,7 +5,9 @@ ulimit -c 0
 here=$(cd "$(dirname "$0")" && pwd)
 cd "$here"
 platform=$1 nodes=$2 cards=$3 trial=$4 out=$5 port=$6 script=${7:-$here/../../02.316-multinode/scripts/bench.py}
-[[ "$platform" =~ ^(h|p)$ && "$trial" =~ ^[AB]$ && "$nodes" =~ ^[124]$ && "$cards" =~ ^[1248]$ ]]
+trials='^[AB]$'
+if [[ $script == */02.524-ddp-wire-precision/scripts/bench.py ]]; then trials='^[A-F]$'; fi
+[[ "$platform" =~ ^(h|p)$ && "$trial" =~ $trials && "$nodes" =~ ^[124]$ && "$cards" =~ ^[1248]$ ]]
 [[ "$out" =~ ^/[a-zA-Z0-9_./-]+$ && "$script" =~ ^/[a-zA-Z0-9_./-]+$ && -f "$script" && "$port" =~ ^[0-9]+$ ]]
 mapfile -t peers < <(awk '{print $1}' /etc/volcano/all.host)
 (( ${#peers[@]} >= nodes && nodes == 2 && cards == 8 ))

@@ -4,7 +4,7 @@
 
 主线阅读为 Animesh Jain 的 [What Is the Fastest Way to Train Kimi K3 on 512 GB300s?](https://anijain2305.github.io/posts/kimi-k3-roofline/)。原文的 GB300 数据用于理解方法，各设备的性能参数以本地实测为准。
 
-**继续学习**　[02.521 多机 NCCL](experiments/02.521-h200-nccl-paths/README.md) → [02.522 通信与 GEMM](experiments/02.522-h200-overlap-ctas/README.md) → [02.523 通信重叠到底省了多少时间？](experiments/02.523-overlap-budget/README.md)
+**继续学习**　[02.522 通信与 GEMM](experiments/02.522-h200-overlap-ctas/README.md) → [02.523 通信重叠到底省了多少时间？](experiments/02.523-overlap-budget/README.md) → [02.524 DDP 梯度压缩](experiments/02.524-ddp-wire-precision/README.md)
 
 [第一次运行](#第一次运行) · [学习路线](docs/roadmap.md) · [训练实测练习](reports/study-20261222.md) · [离线复算](#离线复算)
 
@@ -12,7 +12,7 @@
 
 <!-- courses:start -->
 
-共 **9 个主题 · 46 个分支 · 525 个课次**。展开主题，再展开分支，按课号查代码、采样和结果。
+共 **9 个主题 · 46 个分支 · 526 个课次**。展开主题，再展开分支，按课号查代码、采样和结果。
 
 <details>
 <summary><strong>01　性能建模与硬件基线</strong>　·　6 课</summary>
@@ -756,10 +756,10 @@
 </details>
 
 <details>
-<summary><strong>08　DDP、梯度同步与微批</strong>　·　48 课</summary>
+<summary><strong>08　DDP、梯度同步与微批</strong>　·　49 课</summary>
 
 <details>
-<summary>分桶、扩展、梯度累积与压缩　·　02.320–02.321、02.323–02.327</summary>
+<summary>分桶、扩展、梯度累积与压缩　·　02.320–02.321、02.323–02.327、02.524</summary>
 
 | 课次 | 测量代码 | 原始采样 | 结果 |
 |---|---|---|---|
@@ -770,6 +770,7 @@
 | [02.325 no_sync 多出的 64 MiB 去了哪里？](experiments/02.325-ddp-bucket-storage/README.md) | [脚本](experiments/02.325-ddp-bucket-storage/scripts/) | [采样](experiments/02.325-ddp-bucket-storage/data/) | [结果](experiments/02.325-ddp-bucket-storage/reports/summary.csv) |
 | [02.326 先除还是后除影响 FP16 通信精度吗？](experiments/02.326-ddp-scaling-order/README.md) | [脚本](experiments/02.326-ddp-scaling-order/scripts/) | [采样](experiments/02.326-ddp-scaling-order/data/) | [结果](experiments/02.326-ddp-scaling-order/reports/summary.csv) |
 | [02.327 有效 token 数不等时怎样累积梯度？](experiments/02.327-ddp-weighting/README.md) | [脚本](experiments/02.327-ddp-weighting/scripts/) | [采样](experiments/02.327-ddp-weighting/data/) | [结果](experiments/02.327-ddp-weighting/reports/summary.csv) |
+| [02.524 梯度少传一半，DDP 整步能快多少？](experiments/02.524-ddp-wire-precision/README.md) | [脚本](experiments/02.524-ddp-wire-precision/scripts/) | [采样](experiments/02.524-ddp-wire-precision/data/) | [速度比](experiments/02.524-ddp-wire-precision/reports/cpu/ratios.csv) · [数值误差](experiments/02.524-ddp-wire-precision/reports/cpu/timings.csv) |
 
 </details>
 
