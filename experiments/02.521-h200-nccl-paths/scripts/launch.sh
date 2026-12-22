@@ -6,7 +6,7 @@ ulimit -c 0
 here=$(cd "$(dirname "$0")" && pwd)
 lib="$here/../../02.316-multinode/scripts"
 shape=$1 mode=$2 trial=$3 port=$4 out=$5
-[[ $shape =~ ^(18|21|24|28)$ && $mode =~ ^(base|diag|h[1248]|q[1248]|c[012]|ring|tree|nvls|simple|ll|ll128|max[48]|min16)$ ]]
+[[ $shape =~ ^(18|21|24|28)$ && $mode =~ ^(base|diag|audit|h[1248]|q[1248]|c[012]|ring|tree|nvls|simple|ll|ll128|max[48]|min16)$ ]]
 [[ $trial =~ ^[AB]$ && $port =~ ^[0-9]+$ && $out =~ ^/[a-zA-Z0-9_./-]+$ ]]
 nodes=${shape:0:1}
 cards=${shape:1:1}
@@ -71,8 +71,10 @@ if ((nodes==2)); then
     for i in {1..45}; do [[ -e $other ]] && break; sleep 1; done
     [[ -e $other ]]
 fi
+entry="$lib/bench.py"
+if [[ $mode == audit ]]; then entry="$here/audit.py"; fi
 counters pre
-timeout -k 8s 240s python3 -m torch.distributed.run --nnodes="$nodes" --nproc_per_node="$cards" --node_rank="$j" --master_addr="${peers[0]}" --master_port="$port" "$lib/bench.py" "$out" "$trial" >"$out/private/torch-$j.log" 2>&1
+timeout -k 8s 240s python3 -m torch.distributed.run --nnodes="$nodes" --nproc_per_node="$cards" --node_rank="$j" --master_addr="${peers[0]}" --master_port="$port" "$entry" "$out" "$trial" >"$out/private/torch-$j.log" 2>&1
 counters post
 sleep 4
 snapshot after
@@ -83,4 +85,3 @@ if ((j==0)); then
     (cd "$out"; sha256sum *.jsonl *.csv *.txt > SHA256SUMS)
     echo "Done $shape $mode $trial $(cat "$out/transport.txt")"
 fi
-

@@ -74,3 +74,27 @@ python3 -B scripts/analyze.py reports --base
 python3 -B scripts/analyze.py reports
 python3 -B scripts/plot.py reports
 ```
+
+## 单独核验 AllToAll
+
+[长窗口数据](reports/audit.csv) · [双端原始值 A](data/28auditA/) · [双端原始值 B](data/28auditB/)
+
+同一作业 2×8，以随机 BF16 输入和源、目的标记执行均分 AllToAll。每卡 256 MiB，两轮独立进程组各 3 窗，单窗 128 次。每窗后做反向交换及逐元素校验。每卡输入有一半发给对端，单节点单方向每窗逻辑负载为 8 × 0.5 × 256 MiB × 128 = 128 GiB，即 137.439 GB。两端各自读数，避免把同一批字节在收发两端重复累加。两个时钟分别取全体 rank 最大值。
+
+| 检查 | 六个窗口的观测 |
+|---|---|
+| 最慢 rank 主机耗时 | 478.84–504.97 ms |
+| 主机与 CUDA Event 最大耗时之差 | 每窗小于 0.1 ms |
+| 每卡有效吞吐 | 68.04–71.76 GB/s |
+| 每节点发送增量 | 约 140.35 GB，8 个端口均有增量 |
+| 按逻辑负载和墙钟折算的节点单向速率 | 272.17–287.03 GB/s |
+
+计数区间包含同步及两侧计时边界外的等待，不能把计数差额 2.1% 全归入协议开销。单项长窗复现了超标称的矛盾。两节点的 sysfs 均报 8×200 Gb/s。补查 master 的 ibstat 也报告八个 Rate 200，而 PCIe current_link_speed 为 Unknown、current_link_width 为 0。现有容器内数据无法解释差异，需由物理宿主或交换机侧确认端口映射、协商速率及同窗流量；不能把有效吞吐当作物理网卡实测峰值。
+
+单项脚本没有重复写 SDK 文件，复算按同分配下两端的 topology 快照检查版本。重放时在本目录执行以下命令，A 和 B 使用相同的单项工作负载。
+
+```bash
+bash scripts/launch.sh 28 audit A 25601 "$PWD/data/28auditA"
+bash scripts/launch.sh 28 audit B 25602 "$PWD/data/28auditB"
+python3 -B scripts/analyze_audit.py reports
+```

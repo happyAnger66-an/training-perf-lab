@@ -43,7 +43,13 @@ def check_node(folder, node, mode, cards):
         raise ValueError('missing idle checks')
     if read('settings','txt') != settings(mode):
         raise ValueError('wrong settings')
-    if (folder / f'sdk-{node*cards}.txt').read_text().strip() != '2.14.1+cu130 13.0 8':
+    if folder.name in ('28auditA','28auditB'):
+        # The dedicated audit entry point only records timers and counters.
+        role = ('master','worker')[node]
+        meta = json.loads((ROOT/'topology'/(role+'.json')).read_text())
+        if (meta['torch'],meta['cuda_build'],meta['slots']) != ('2.14.1+cu130','13.0',8):
+            raise ValueError('unexpected allocation SDK')
+    elif (folder / f'sdk-{node*cards}.txt').read_text().strip() != '2.14.1+cu130 13.0 8':
         raise ValueError('unexpected SDK')
     peak = max(IDLE(list(csv.reader(read(label), skipinitialspace=True)), 'h') for label in PHASES)
     pre, post = [list(csv.reader(read(label+'-counters'))) for label in ('pre','post')]

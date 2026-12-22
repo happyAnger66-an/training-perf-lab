@@ -1,0 +1,3 @@
+{"rank": 2, "window": 0, "steps": 128, "nbytes": 268435456, "wall_s": 0.5046745409999858, "event_ms": 504.5952453613281, "pre": null, "post": null, "verified": true}
+{"rank": 2, "window": 1, "steps": 128, "nbytes": 268435456, "wall_s": 0.47855133300004127, "event_ms": 478.4967346191406, "pre": null, "post": null, "verified": true}
+{"rank": 2, "window": 2, "steps": 128, "nbytes": 268435456, "wall_s": 0.48088991600002373, "event_ms": 480.8394470214844, "pre": null, "post": null, "verified": true}
