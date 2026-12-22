@@ -92,6 +92,7 @@ class Fetch(R['LIB']['Timed']):
 
 def execute(case,schedule,xs,ys,consumer,stream,host,state,profile=False):
     _,mode=case.split('_')
+    probe=state.get('lifetime_probe') if profile else None
     state['prequeue']=mode[0] in state['advance']
     phase,track=state['policy'].get(mode[0],('early',False))
     track=track and profile
@@ -140,7 +141,11 @@ def execute(case,schedule,xs,ys,consumer,stream,host,state,profile=False):
             consumer(i,spec,data)
             kick('forward')
             kick('backward')
+        if probe is not None:
+            probe.returned()
         mark('end')
+        if probe is not None:
+            probe.release()
         pipe.release(i)
         kick('late')
     result=src.finish()

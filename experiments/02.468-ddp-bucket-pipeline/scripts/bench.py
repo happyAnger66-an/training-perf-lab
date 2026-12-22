@@ -22,7 +22,7 @@ MODES=('loader','a001','e001','z001')
 
 def run(out,trial,number=468,groups=GROUPS,modes=MODES,steps=12,repeats=7,
         track=False,factory=None,model=Network,setup=SETUP,source=Source,advance=('e','z'),
-        cross=True,schedule_fn=layout,nvtx=False):
+        cross=True,schedule_fn=layout,nvtx=False,probe=None):
     policy={k:(phase,track) for k,phase in [('a','early'),('d','late'),('e','early'),('z','late')]}
     cases={g+'_'+m:('fixed',m) for g in groups for m in modes}
     width=1024
@@ -72,10 +72,14 @@ def run(out,trial,number=468,groups=GROUPS,modes=MODES,steps=12,repeats=7,
                 kick('backward')
             if nvtx and mark:
                 torch.cuda.nvtx.range_pop()
+                if probe is not None:
+                    probe.save(loss,label)
                 torch.cuda.nvtx.range_push(label+'sgd')
             opt.step()
             if nvtx and mark:
                 torch.cuda.nvtx.range_pop()
+                if probe is not None:
+                    probe.leaving()
 
         @torch.no_grad()
         def reset():
@@ -151,12 +155,17 @@ def run(out,trial,number=468,groups=GROUPS,modes=MODES,steps=12,repeats=7,
                     torch.cuda.synchronize()
                     base=torch.cuda.memory_allocated()
                     torch.cuda.reset_peak_memory_stats()
+                    if probe is not None:
+                        probe.begin(rep)
+                        state['lifetime_probe']=probe
                     start=time.perf_counter_ns()
                     trace=execute(case,schedule,xs,ys,step,stream,host,state,True)
                     submitted=clock()
                     torch.cuda.synchronize()
                     elapsed=(time.perf_counter_ns()-start)/1000
                     trace['tail']=clock()-submitted
+                    if probe is not None:
+                        trace['lifetime']=dict(mode=probe.mode,ns=probe.rows)
                     if trace['tracked']:
                         for key in ('refill','bounds'):
                             trace[key]=[[a-start,b-start] for a,b in trace[key]]

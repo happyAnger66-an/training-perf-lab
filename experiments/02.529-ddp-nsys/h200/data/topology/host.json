@@ -1,0 +1,154 @@
+{
+  "utc": "2026-12-22T15:38:42.626532+00:00",
+  "nodes": 1,
+  "slots": 8,
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "nccl": [
+    2,
+    30,
+    7
+  ],
+  "gpus": [
+    {
+      "index": "0",
+      "name": "NVIDIA L20X",
+      "compute_cap": "9.0",
+      "driver_version": "550.127.08",
+      "memory.total": "143771"
+    },
+    {
+      "index": "1",
+      "name": "NVIDIA L20X",
+      "compute_cap": "9.0",
+      "driver_version": "550.127.08",
+      "memory.total": "143771"
+    },
+    {
+      "index": "2",
+      "name": "NVIDIA L20X",
+      "compute_cap": "9.0",
+      "driver_version": "550.127.08",
+      "memory.total": "143771"
+    },
+    {
+      "index": "3",
+      "name": "NVIDIA L20X",
+      "compute_cap": "9.0",
+      "driver_version": "550.127.08",
+      "memory.total": "143771"
+    },
+    {
+      "index": "4",
+      "name": "NVIDIA L20X",
+      "compute_cap": "9.0",
+      "driver_version": "550.127.08",
+      "memory.total": "143771"
+    },
+    {
+      "index": "5",
+      "name": "NVIDIA L20X",
+      "compute_cap": "9.0",
+      "driver_version": "550.127.08",
+      "memory.total": "143771"
+    },
+    {
+      "index": "6",
+      "name": "NVIDIA L20X",
+      "compute_cap": "9.0",
+      "driver_version": "550.127.08",
+      "memory.total": "143771"
+    },
+    {
+      "index": "7",
+      "name": "NVIDIA L20X",
+      "compute_cap": "9.0",
+      "driver_version": "550.127.08",
+      "memory.total": "143771"
+    }
+  ],
+  "links": [
+    [
+      "X",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18"
+    ],
+    [
+      "NV18",
+      "X",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18"
+    ],
+    [
+      "NV18",
+      "NV18",
+      "X",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18"
+    ],
+    [
+      "NV18",
+      "NV18",
+      "NV18",
+      "X",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18"
+    ],
+    [
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "X",
+      "NV18",
+      "NV18",
+      "NV18"
+    ],
+    [
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "X",
+      "NV18",
+      "NV18"
+    ],
+    [
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "X",
+      "NV18"
+    ],
+    [
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "NV18",
+      "X"
+    ]
+  ],
+  "cpus": 162,
+  "numa_nodes": 1
+}

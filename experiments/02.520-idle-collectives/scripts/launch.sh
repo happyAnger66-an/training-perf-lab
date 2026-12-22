@@ -12,7 +12,7 @@ if [[ $script == */02.524-ddp-wire-precision/scripts/bench.py ]]; then
     allowed_nodes='^(1|2|4|8|16)$'
 elif [[ $script == */02.526-ddp-compression-cost/scripts/bench.py ]]; then
     trials='^[A-F]$'
-elif [[ $script == */02.528-ddp-single-node/scripts/bench.py || $script == */02.529-ddp-nsys/scripts/bench.py ]]; then
+elif [[ $script == */02.528-ddp-single-node/scripts/bench.py || $script == */02.529-ddp-nsys/scripts/bench.py || $script == */02.529-ddp-nsys/h200/bench.py ]]; then
     allowed_nodes='^1$'
     [[ $platform == h ]]
 fi
@@ -99,6 +99,12 @@ if [[ $script == */02.529-ddp-nsys/scripts/bench.py && ${TRACE_DDP:-0} =~ ^[12]$
     if [[ $TRACE_DDP == 2 ]]; then event_trace=false; fi
     profile=(nsys profile --trace=cuda,nvtx --cuda-event-trace="$event_trace" --sample=none
              --cpuctxsw=none --output="$out/private/trace")
+elif [[ $script == */02.529-ddp-nsys/h200/bench.py && ${TRACE_DDP:-0} == 3 ]]; then
+    period=4000000
+    if [[ ${DENSE_LIFETIME:-0} == 1 ]]; then period=500000; fi
+    profile=(nsys profile --trace=cuda,nvtx --cuda-event-trace=true --sample=process-tree
+             --cpuctxsw=process-tree --backtrace=dwarf --samples-per-backtrace=1
+             --sampling-period="$period" --output="$out/private/trace")
 fi
 timeout -k 8s 240s "${profile[@]}" python3 -m torch.distributed.run --nnodes="$nodes" --nproc_per_node="$cards" --node_rank="$j" --master_addr="${peers[0]}" --master_port="$port" "$script" "$out" "$trial"
 sleep 4

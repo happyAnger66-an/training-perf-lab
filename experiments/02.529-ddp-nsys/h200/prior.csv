@@ -1,0 +1,8 @@
+run,steps,api,calls,median_us,max_us
+onA,1,example_before_query,1,170.238,170.238
+onA,1,example_query,1,1.771,1.771
+onA,1,example_after_query,1,0.938,0.938
+onA,1152,cudaStreamIsCapturing_v10000,1152,0.663,13.955
+onB,1152,cudaStreamIsCapturing_v10000,1152,0.6995,18.498
+liteA,1152,cudaStreamIsCapturing_v10000,1152,0.685,12.91
+liteB,1152,cudaStreamIsCapturing_v10000,1152,0.705,9.983
