@@ -10,7 +10,7 @@
 
 [![一次 DDP 更新的四条时间线与学习入口](docs/training-map.svg)](docs/roadmap.md#按图定位)
 
-**当前在反向与同步的交界处**　[02.320 梯度何时就绪](experiments/02.320-ddp-buckets/README.md) → [02.523 能隐藏多少通信](experiments/02.523-overlap-budget/README.md) → [02.526 压缩开销拆解](experiments/02.526-ddp-compression-cost/README.md) → [下一步看时间线](docs/roadmap.md#你在这里)
+**当前在梯度同步与参数更新的交界处**　[02.320 梯度何时就绪](experiments/02.320-ddp-buckets/README.md) → [02.523 能隐藏多少通信](experiments/02.523-overlap-budget/README.md) → [02.526 压缩开销拆解](experiments/02.526-ddp-compression-cost/README.md) → [02.527 从回调到参数更新](experiments/02.527-ddp-update-timeline/README.md)
 
 [第一次运行](#第一次运行) · [按课次找实验](#实验档案) · [训练实测练习](reports/study-20261222.md) · [离线复算](#离线复算)
 
@@ -18,7 +18,7 @@
 
 <!-- courses:start -->
 
-共 **9 个主题 · 46 个分支 · 528 个课次**。展开主题，再展开分支，按课号查代码、采样和结果。
+共 **9 个主题 · 46 个分支 · 529 个课次**。展开主题，再展开分支，按课号查代码、采样和结果。
 
 <details>
 <summary><strong>01　性能建模与硬件基线</strong>　·　6 课</summary>
@@ -762,7 +762,7 @@
 </details>
 
 <details>
-<summary><strong>08　DDP、梯度同步与微批</strong>　·　51 课</summary>
+<summary><strong>08　DDP、梯度同步与微批</strong>　·　52 课</summary>
 
 <details>
 <summary>分桶、扩展、梯度累积与压缩　·　02.320–02.321、02.323–02.327、02.524–02.526</summary>
@@ -802,7 +802,7 @@
 </details>
 
 <details>
-<summary>通信桶流水线、事件与尾部等待　·　02.468–02.479</summary>
+<summary>通信桶流水线、事件与尾部等待　·　02.468–02.479、02.527</summary>
 
 | 课次 | 测量代码 | 原始采样 | 结果 |
 |---|---|---|---|
@@ -818,6 +818,7 @@
 | [02.477 48+16 能直接胜过单桶吗？](experiments/02.477-ddp-neighbor-holdout/README.md) | [脚本](experiments/02.477-ddp-neighbor-holdout/scripts/) | [采样](experiments/02.477-ddp-neighbor-holdout/data/) | [结果](experiments/02.477-ddp-neighbor-holdout/reports/summary.csv) |
 | [02.478 训练行数变化后还应选同一个桶吗？](experiments/02.478-ddp-bucket-rows/README.md) | [脚本](experiments/02.478-ddp-bucket-rows/scripts/) | [采样](experiments/02.478-ddp-bucket-rows/data/) | [结果](experiments/02.478-ddp-bucket-rows/reports/summary.csv) |
 | [02.479 每卡多算一些，首桶就能及时完成吗？](experiments/02.479-ddp-row-timeline/README.md) | [脚本](experiments/02.479-ddp-row-timeline/scripts/) | [采样](experiments/02.479-ddp-row-timeline/data/) | [结果](experiments/02.479-ddp-row-timeline/reports/summary.csv) |
+| [02.527 最后一个通信回调结束，权重就更新了吗？](experiments/02.527-ddp-update-timeline/README.md) | [脚本](experiments/02.527-ddp-update-timeline/scripts/) | 见课内来源 | [结果](experiments/02.527-ddp-update-timeline/reports/summary.csv) |
 
 </details>
 

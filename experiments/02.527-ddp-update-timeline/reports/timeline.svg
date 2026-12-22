@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="604" viewBox="0 0 1040 604">
+<title>H200 双机 16 卡，同一 rank 从前向结束到参数更新结束</title>
+<rect width="1040" height="604" fill="#f5f8fc" rx="14"/>
+<g font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="16" fill="#17334e">
+<text x="32" y="40" font-size="25" font-weight="bold">最后回调更早，参数更新却更晚结束</text>
+<text x="32" y="70" >H200  ·  2 × 8 卡  /  A 轮  /  块 0  /  rank 1  /  第 3 步      时间从各自前向结束算起，单位 μs</text>
+<rect x="32.000" y="94" width="18.000" height="13" fill="#486bb5"/>
+<text x="58" y="107" >桶就绪至回调</text>
+<rect x="236.000" y="94" width="18.000" height="13" fill="#efa749"/>
+<text x="262" y="107" >回调至反向结束</text>
+<rect x="458.000" y="94" width="18.000" height="13" fill="#06796f"/>
+<text x="484" y="107" >更新区间</text>
+<rect x="645.000" y="94" width="18.000" height="13" fill="#213e64"/>
+<text x="671" y="107" >更新结束标记</text>
+<rect x="162.000" y="155" width="1.000" height="127" fill="#d6dfed"/>
+<text x="162.0" y="147" text-anchor="middle" font-size="14">0</text>
+<rect x="277.000" y="155" width="1.000" height="127" fill="#d6dfed"/>
+<text x="277.0" y="147" text-anchor="middle" font-size="14">500</text>
+<rect x="392.000" y="155" width="1.000" height="127" fill="#d6dfed"/>
+<text x="392.0" y="147" text-anchor="middle" font-size="14">1000</text>
+<rect x="507.000" y="155" width="1.000" height="127" fill="#d6dfed"/>
+<text x="507.0" y="147" text-anchor="middle" font-size="14">1500</text>
+<rect x="622.000" y="155" width="1.000" height="127" fill="#d6dfed"/>
+<text x="622.0" y="147" text-anchor="middle" font-size="14">2000</text>
+<rect x="737.000" y="155" width="1.000" height="127" fill="#d6dfed"/>
+<text x="737.0" y="147" text-anchor="middle" font-size="14">2500</text>
+<rect x="852.000" y="155" width="1.000" height="127" fill="#d6dfed"/>
+<text x="852.0" y="147" text-anchor="middle" font-size="14">3000</text>
+<rect x="967.000" y="155" width="1.000" height="127" fill="#d6dfed"/>
+<text x="967.0" y="147" text-anchor="middle" font-size="14">3500</text>
+<text x="32" y="148" font-weight="bold">完整区间</text>
+<text x="32" y="330" font-size="19" font-weight="bold">放大最后 450 μs  ·  同一时间原点</text>
+<rect x="162.000" y="376" width="1.000" height="144" fill="#d6dfed"/>
+<text x="162.0" y="368" text-anchor="middle" font-size="14">3000</text>
+<rect x="252.000" y="376" width="1.000" height="144" fill="#d6dfed"/>
+<text x="252.0" y="368" text-anchor="middle" font-size="14">3050</text>
+<rect x="342.000" y="376" width="1.000" height="144" fill="#d6dfed"/>
+<text x="342.0" y="368" text-anchor="middle" font-size="14">3100</text>
+<rect x="432.000" y="376" width="1.000" height="144" fill="#d6dfed"/>
+<text x="432.0" y="368" text-anchor="middle" font-size="14">3150</text>
+<rect x="522.000" y="376" width="1.000" height="144" fill="#d6dfed"/>
+<text x="522.0" y="368" text-anchor="middle" font-size="14">3200</text>
+<rect x="612.000" y="376" width="1.000" height="144" fill="#d6dfed"/>
+<text x="612.0" y="368" text-anchor="middle" font-size="14">3250</text>
+<rect x="702.000" y="376" width="1.000" height="144" fill="#d6dfed"/>
+<text x="702.0" y="368" text-anchor="middle" font-size="14">3300</text>
+<rect x="792.000" y="376" width="1.000" height="144" fill="#d6dfed"/>
+<text x="792.0" y="368" text-anchor="middle" font-size="14">3350</text>
+<rect x="882.000" y="376" width="1.000" height="144" fill="#d6dfed"/>
+<text x="882.0" y="368" text-anchor="middle" font-size="14">3400</text>
+<rect x="972.000" y="376" width="1.000" height="144" fill="#d6dfed"/>
+<text x="972.0" y="368" text-anchor="middle" font-size="14">3450</text>
+<text x="32" y="194" >三桶</text>
+<text x="32" y="417" >三桶</text>
+<rect x="162.000" y="186" width="791.391" height="2" fill="#8ca1bb"/>
+<rect x="418.077" y="174" width="93.332" height="27" fill="#486bb5"/>
+<text x="464.74279" y="193" text-anchor="middle" fill="white" font-size="14">28 MiB</text>
+<rect x="630.758" y="174" width="84.537" height="27" fill="#486bb5"/>
+<text x="673.02688" y="193" text-anchor="middle" fill="white" font-size="14">28 MiB</text>
+<rect x="783.560" y="174" width="69.368" height="27" fill="#486bb5"/>
+<text x="818.243475" y="193" text-anchor="middle" fill="white" font-size="14">8 MiB</text>
+<rect x="852.927" y="174" width="30.596" height="27" fill="#efa749"/>
+<rect x="883.523" y="174" width="69.868" height="27" fill="#06796f"/>
+<rect x="953.391" y="169" width="2.000" height="37" fill="#213e64"/>
+<rect x="169.258" y="397" width="239.445" height="27" fill="#efa749"/>
+<rect x="408.703" y="397" width="546.795" height="27" fill="#06796f"/>
+<rect x="955.498" y="392" width="2.000" height="37" fill="#213e64"/>
+<rect x="162.000" y="397" width="7.258" height="27" fill="#486bb5"/>
+<text x="169.25760000000028" y="391" text-anchor="middle" font-size="14">3004.0</text>
+<text x="955.4975999999998" y="445" text-anchor="middle" font-size="14">3440.8</text>
+<text x="288.98009999999994" y="416" text-anchor="middle">133.0 μs</text>
+<text x="682.1000999999997" y="416" text-anchor="middle" fill="white">303.8 μs</text>
+<text x="32" y="256" >单桶</text>
+<text x="32" y="490" >单桶</text>
+<rect x="162.000" y="248" width="754.326" height="2" fill="#8ca1bb"/>
+<rect x="601.274" y="236" width="291.596" height="27" fill="#486bb5"/>
+<text x="747.0720450000001" y="255" text-anchor="middle" fill="white" font-size="14">64 MiB</text>
+<rect x="892.870" y="236" width="0.802" height="27" fill="#efa749"/>
+<rect x="893.673" y="236" width="22.654" height="27" fill="#06796f"/>
+<rect x="916.326" y="231" width="2.000" height="37" fill="#213e64"/>
+<rect x="481.853" y="470" width="6.280" height="27" fill="#efa749"/>
+<rect x="488.133" y="470" width="177.291" height="27" fill="#06796f"/>
+<rect x="665.424" y="465" width="2.000" height="37" fill="#213e64"/>
+<rect x="162.000" y="470" width="319.853" height="27" fill="#486bb5"/>
+<text x="481.85279999999983" y="464" text-anchor="middle" font-size="14">3177.7</text>
+<text x="665.4239999999998" y="518" text-anchor="middle" font-size="14">3279.7</text>
+<text x="473.1329999999999" y="518" text-anchor="end" font-size="14">反向结束前还剩 3.5 μs</text>
+<text x="576.7784999999999" y="489" text-anchor="middle" fill="white">98.5 μs</text>
+<text x="32" y="571" >空白处可能在做反向计算。蓝条含等待，绿色区间含提交等开销。图中没有单独测量 SGD 内核时长。</text>
+</g></svg>
