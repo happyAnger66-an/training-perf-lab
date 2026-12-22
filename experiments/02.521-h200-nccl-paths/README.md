@@ -37,3 +37,40 @@ python3 -B scripts/analyze.py reports --base
 
 仅归档清单与所列文件。private 中的主机信息、日志和同步标记不入库。复算使用 Python 3.10+，无需 GPU。每轮启动前每节点全部 8 卡连续三次检查，结束 4 秒后复查，计算进程为空、利用率为零且显存不超过 128 MiB。采样不能排除中间的干扰或其他作业的网络流量。
 
+## 双节点调参
+
+![每卡吞吐与两轮波动](reports/paths.svg)
+
+每次只改变一个参数，2×8，256 MiB BF16，每卡有效 GB/s。NCCL 2.30.7 的 [环境变量说明](https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2307/user-guide/docs/env.html) 和 [调优指南](https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2307/user-guide/docs/troubleshooting/performance_and_tuning.html) 给出了默认 QP=1、CROSS_NIC=2 及拓扑条件。两者采用未设置变量的同一基线，没有声称显式设值已单独测量。
+
+| 设置 | AllReduce | AllGather | ReduceScatter | AllToAll |
+|---|---:|---:|---:|---:|
+| 默认 |210.90|283.58|259.83|71.65|
+| HCA 1 |23.05|44.52|46.18|11.75|
+| HCA 2 |43.40|87.58|91.03|22.91|
+| HCA 4 |170.32|167.11|173.40|30.46|
+| HCA 8 |211.64|282.53|288.49|71.76|
+| QP 2 |208.72|290.33|307.26|55.62|
+| QP 4 |211.28|292.83|317.39|55.66|
+| QP 8 |199.63|289.32|291.63|54.53|
+| CROSS_NIC 0 |210.77|252.83|288.56|71.58|
+| CROSS_NIC 1 |210.59|214.98|284.77|71.08|
+
+1. 对 256 MiB AllToAll，保留默认选卡和默认 QP。开放全部 8 张网卡的表现接近默认。只开放部分设备时进程仍是 2×8，改变的是两台机器可用的 HCA 列表。对照中的 h4 仅开放编号 0–3，应考虑其余 GPU 到 NIC 的距离与负载分布，不能按网卡数线性外推。
+2. QP=4 时，AllToAll 两轮均下降，合并降幅 22.32%。ReduceScatter 从 259.83 增至 317.39 GB/s，合并提高 22.15%。保守地用 QP=4 慢轮 316.67 对默认快轮 288.64，仍高 9.71%。但 QP=4 两轮中较差的 P90 为 1454 μs，默认 1380 μs，中位收益没有转化为尾延迟改善。结果适用于此微基准，不建议写入全局启动配置。
+3. [全尺寸](reports/pairs.csv)中 QP=4 的 1 MiB AllToAll 两轮都优于对应基线，合并提高 15.52%；64 MiB 下降 19.96%。同一设置随消息大小改变排序。CROSS_NIC 的 0 和 1 均未改善 256 MiB AllToAll，不能从该结果推断交换机拓扑。
+4. 只有两个独立进程组，A/B 反转用例和参数顺序，默认组先跑。网络共享负载和慢轮会影响差值。本次以网络路径为主，没有对算法、协议或 CTA 上限给出最优值。
+
+### 参数组复算
+
+先执行基线，再用同一循环按以下顺序替换 tag 列表并改用新端口。hN 表示前 N 张网卡的 1 号端口，qN 表示每连接 QP 数量，cN 指定 CROSS_NIC。21h1 是两节点各 1 卡、单 HCA 的额外对照。
+
+```text
+21h1A 28h1A 28h2A 28h4A 28h8A 28q2A 28q4A 28q8A 28c0A 28c1A
+28c1B 28c0B 28q8B 28q4B 28q2B 28h8B 28h4B 28h2B 28h1B 21h1B
+```
+
+```bash
+python3 -B scripts/analyze.py reports
+python3 -B scripts/plot.py reports
+```

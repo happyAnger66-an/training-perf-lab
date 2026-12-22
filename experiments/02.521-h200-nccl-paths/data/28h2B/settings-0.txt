@@ -1,0 +1,2 @@
+NCCL_IB_HCA==mlx5_0:1,mlx5_1:1
+NCCL_SOCKET_IFNAME=eth0

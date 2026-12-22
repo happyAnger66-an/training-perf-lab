@@ -106,4 +106,3 @@ def replay(dest, groups):
 if __name__=='__main__':
     replay(Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'reports',
            BASE + ([] if '--base' in sys.argv else NET))
-
