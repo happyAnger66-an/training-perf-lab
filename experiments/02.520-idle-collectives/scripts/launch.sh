@@ -10,6 +10,8 @@ trials='^[AB]$'
 if [[ $script == */02.524-ddp-wire-precision/scripts/bench.py ]]; then
     trials='^[A-F]$'
     allowed_nodes='^(1|2|4|8|16)$'
+elif [[ $script == */02.526-ddp-compression-cost/scripts/bench.py ]]; then
+    trials='^[A-F]$'
 fi
 [[ "$platform" =~ ^(h|p)$ && "$trial" =~ $trials && "$nodes" =~ $allowed_nodes && "$cards" =~ ^[1248]$ ]]
 [[ "$out" =~ ^/[a-zA-Z0-9_./-]+$ && "$script" =~ ^/[a-zA-Z0-9_./-]+$ && -f "$script" && "$port" =~ ^[0-9]+$ ]]

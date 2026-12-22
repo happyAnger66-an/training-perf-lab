@@ -4,7 +4,7 @@
 
 主线阅读为 Animesh Jain 的 [What Is the Fastest Way to Train Kimi K3 on 512 GB300s?](https://anijain2305.github.io/posts/kimi-k3-roofline/)。原文的 GB300 数据用于理解方法，各设备的性能参数以本地实测为准。
 
-**继续学习**　[02.523 通信重叠到底省了多少时间？](experiments/02.523-overlap-budget/README.md) → [02.524 DDP 梯度压缩](experiments/02.524-ddp-wire-precision/README.md) → [02.525 H200 单双机压缩实测](experiments/02.525-ddp-scale/README.md)
+**继续学习**　[02.524 DDP 梯度压缩](experiments/02.524-ddp-wire-precision/README.md) → [02.525 H200 单双机压缩实测](experiments/02.525-ddp-scale/README.md) → [02.526 梯度压缩开销拆解](experiments/02.526-ddp-compression-cost/README.md)
 
 [第一次运行](#第一次运行) · [学习路线](docs/roadmap.md) · [训练实测练习](reports/study-20261222.md) · [离线复算](#离线复算)
 
@@ -12,7 +12,7 @@
 
 <!-- courses:start -->
 
-共 **9 个主题 · 46 个分支 · 527 个课次**。展开主题，再展开分支，按课号查代码、采样和结果。
+共 **9 个主题 · 46 个分支 · 528 个课次**。展开主题，再展开分支，按课号查代码、采样和结果。
 
 <details>
 <summary><strong>01　性能建模与硬件基线</strong>　·　6 课</summary>
@@ -756,10 +756,10 @@
 </details>
 
 <details>
-<summary><strong>08　DDP、梯度同步与微批</strong>　·　50 课</summary>
+<summary><strong>08　DDP、梯度同步与微批</strong>　·　51 课</summary>
 
 <details>
-<summary>分桶、扩展、梯度累积与压缩　·　02.320–02.321、02.323–02.327、02.524–02.525</summary>
+<summary>分桶、扩展、梯度累积与压缩　·　02.320–02.321、02.323–02.327、02.524–02.526</summary>
 
 | 课次 | 测量代码 | 原始采样 | 结果 |
 |---|---|---|---|
@@ -772,6 +772,7 @@
 | [02.327 有效 token 数不等时怎样累积梯度？](experiments/02.327-ddp-weighting/README.md) | [脚本](experiments/02.327-ddp-weighting/scripts/) | [采样](experiments/02.327-ddp-weighting/data/) | [结果](experiments/02.327-ddp-weighting/reports/summary.csv) |
 | [02.524 梯度少传一半，DDP 整步能快多少？](experiments/02.524-ddp-wire-precision/README.md) | [脚本](experiments/02.524-ddp-wire-precision/scripts/) | [采样](experiments/02.524-ddp-wire-precision/data/) | [速度比](experiments/02.524-ddp-wire-precision/reports/cpu/ratios.csv) · [数值误差](experiments/02.524-ddp-wire-precision/reports/cpu/timings.csv) |
 | [02.525 H200 单双机 DDP 梯度压缩实测](experiments/02.525-ddp-scale/README.md) | [脚本](experiments/02.525-ddp-scale/scripts/) | [采样](experiments/02.525-ddp-scale/data/) | [结果](experiments/02.525-ddp-scale/reports/summary.csv) |
+| [02.526 梯度压缩开销拆解](experiments/02.526-ddp-compression-cost/README.md) | [脚本](experiments/02.526-ddp-compression-cost/scripts/) | [采样](experiments/02.526-ddp-compression-cost/data/) | [结果](experiments/02.526-ddp-compression-cost/reports/summary.csv) |
 
 </details>
 

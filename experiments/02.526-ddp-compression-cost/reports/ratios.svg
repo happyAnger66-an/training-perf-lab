@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="510" viewBox="0 0 920 510">
+<title>H200 2 x 8 GPUs, gradient compression cost</title>
+<rect width="920" height="510" fill="#f7f9fc"/>
+<g font-family="Arial, sans-serif" fill="#18334f" font-size="15">
+<text x="28" y="38" font-size="23" font-weight="bold">H200   /   2 × 8 GPUs   /   BF16 gradient compression</text>
+<text x="28" y="68" >Paired speed ratio   ·   above 1.0 favors the first path   ·   FP32 gradient size per GPU</text>
+<text x="331" y="112" font-size="18" font-weight="bold" text-anchor="middle">16 MiB</text>
+<text x="553" y="112" font-size="18" font-weight="bold" text-anchor="middle">64 MiB</text>
+<text x="775" y="112" font-size="18" font-weight="bold" text-anchor="middle">256 MiB</text>
+<text x="28" y="150" font-weight="bold">AllReduce</text>
+<text x="28" y="171" style="fill:#4d647d" font-size="14">BF16 / FP32</text>
+<rect x="225" y="127" width="212" height="59" rx="6" fill="#d5efe8"/>
+<text x="331" y="153" text-anchor="middle" style="fill:#006350" font-weight="bold" font-size="20">1.246×</text>
+<text x="331" y="174" text-anchor="middle" font-size="14">4/6 wins</text>
+<rect x="447" y="127" width="212" height="59" rx="6" fill="#d5efe8"/>
+<text x="553" y="153" text-anchor="middle" style="fill:#006350" font-weight="bold" font-size="20">1.375×</text>
+<text x="553" y="174" text-anchor="middle" font-size="14">6/6 wins</text>
+<rect x="669" y="127" width="212" height="59" rx="6" fill="#d5efe8"/>
+<text x="775" y="153" text-anchor="middle" style="fill:#006350" font-weight="bold" font-size="20">1.670×</text>
+<text x="775" y="174" text-anchor="middle" font-size="14">6/6 wins</text>
+<text x="28" y="215" font-weight="bold">Complete hook</text>
+<text x="28" y="236" style="fill:#4d647d" font-size="14">reuse / dynamic BF16</text>
+<rect x="225" y="192" width="212" height="59" rx="6" fill="#d5efe8"/>
+<text x="331" y="218" text-anchor="middle" style="fill:#006350" font-weight="bold" font-size="20">1.323×</text>
+<text x="331" y="239" text-anchor="middle" font-size="14">5/6 wins</text>
+<rect x="447" y="192" width="212" height="59" rx="6" fill="#d5efe8"/>
+<text x="553" y="218" text-anchor="middle" style="fill:#006350" font-weight="bold" font-size="20">1.494×</text>
+<text x="553" y="239" text-anchor="middle" font-size="14">5/6 wins</text>
+<rect x="669" y="192" width="212" height="59" rx="6" fill="#d5efe8"/>
+<text x="775" y="218" text-anchor="middle" style="fill:#006350" font-weight="bold" font-size="20">1.152×</text>
+<text x="775" y="239" text-anchor="middle" font-size="14">6/6 wins</text>
+<text x="28" y="280" font-weight="bold">Training step</text>
+<text x="28" y="301" style="fill:#4d647d" font-size="14">reuse / dynamic BF16</text>
+<rect x="225" y="257" width="212" height="59" rx="6" fill="#ffe6d5"/>
+<text x="331" y="283" text-anchor="middle" style="fill:#973905" font-weight="bold" font-size="20">0.918×</text>
+<text x="331" y="304" text-anchor="middle" font-size="14">1/6 wins</text>
+<rect x="447" y="257" width="212" height="59" rx="6" fill="#d5efe8"/>
+<text x="553" y="283" text-anchor="middle" style="fill:#006350" font-weight="bold" font-size="20">1.000×</text>
+<text x="553" y="304" text-anchor="middle" font-size="14">3/6 wins</text>
+<rect x="669" y="257" width="212" height="59" rx="6" fill="#d5efe8"/>
+<text x="775" y="283" text-anchor="middle" style="fill:#006350" font-weight="bold" font-size="20">1.078×</text>
+<text x="775" y="304" text-anchor="middle" font-size="14">4/6 wins</text>
+<text x="28" y="345" font-weight="bold">Training step</text>
+<text x="28" y="366" style="fill:#4d647d" font-size="14">dynamic BF16 / native</text>
+<rect x="225" y="322" width="212" height="59" rx="6" fill="#ffe6d5"/>
+<text x="331" y="348" text-anchor="middle" style="fill:#973905" font-weight="bold" font-size="20">0.903×</text>
+<text x="331" y="369" text-anchor="middle" font-size="14">0/6 wins</text>
+<rect x="447" y="322" width="212" height="59" rx="6" fill="#ffe6d5"/>
+<text x="553" y="348" text-anchor="middle" style="fill:#973905" font-weight="bold" font-size="20">0.864×</text>
+<text x="553" y="369" text-anchor="middle" font-size="14">1/6 wins</text>
+<rect x="669" y="322" width="212" height="59" rx="6" fill="#ffe6d5"/>
+<text x="775" y="348" text-anchor="middle" style="fill:#973905" font-weight="bold" font-size="20">0.856×</text>
+<text x="775" y="369" text-anchor="middle" font-size="14">1/6 wins</text>
+<text x="28" y="410" font-weight="bold">Training step</text>
+<text x="28" y="431" style="fill:#4d647d" font-size="14">reuse BF16 / native</text>
+<rect x="225" y="387" width="212" height="59" rx="6" fill="#ffe6d5"/>
+<text x="331" y="413" text-anchor="middle" style="fill:#973905" font-weight="bold" font-size="20">0.832×</text>
+<text x="331" y="434" text-anchor="middle" font-size="14">1/6 wins</text>
+<rect x="447" y="387" width="212" height="59" rx="6" fill="#ffe6d5"/>
+<text x="553" y="413" text-anchor="middle" style="fill:#973905" font-weight="bold" font-size="20">0.803×</text>
+<text x="553" y="434" text-anchor="middle" font-size="14">0/6 wins</text>
+<rect x="669" y="387" width="212" height="59" rx="6" fill="#ffe6d5"/>
+<text x="775" y="413" text-anchor="middle" style="fill:#973905" font-weight="bold" font-size="20">0.928×</text>
+<text x="775" y="434" text-anchor="middle" font-size="14">1/6 wins</text>
+<text x="28" y="485" >Median of six paired runs   ·   3 buckets per step   ·   2,048 rows per GPU   ·   MLP width varies by column</text>
+</g></svg>
