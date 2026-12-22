@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 535" role="img" aria-labelledby="title">
+<title id="title">每卡拆成二至八个微批时，显存增量与每步耗时的权衡</title>
+<rect width="1040" height="535" fill="#f7f9fc"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="28" y="41" font-size="25" fill="#102d48" text-anchor="start" font-weight="700">拆成几段才能装下？多拆一段要花多久？</text>
+<text x="28" y="76" font-size="16" fill="#40576e" text-anchor="start" font-weight="400">双机 16 卡，每卡 4096 行。只有窗口第一个微批与每次更新的最后一个微批同步。</text>
+<circle cx="762" cy="33" r="6" fill="#2450ad"/>
+<text x="775" y="39" font-size="16" fill="#2450ad" text-anchor="start" font-weight="400">H200</text>
+<circle cx="864" cy="33" r="6" fill="#b3471e"/>
+<text x="877" y="39" font-size="16" fill="#b3471e" text-anchor="start" font-weight="400">ZW-M890P</text>
+<text x="36" y="123" font-size="18" fill="#102d48" text-anchor="start" font-weight="600">最大额外分配 (MiB)</text>
+<text x="71" y="418.0" font-size="14" fill="#40576e" text-anchor="end" font-weight="400">100</text>
+<path d="M83 413.0h390" stroke="#ccd8e5"/>
+<text x="71" y="367.8" font-size="14" fill="#40576e" text-anchor="end" font-weight="400">125</text>
+<path d="M83 362.8h390" stroke="#ccd8e5"/>
+<text x="71" y="317.6" font-size="14" fill="#40576e" text-anchor="end" font-weight="400">150</text>
+<path d="M83 312.6h390" stroke="#ccd8e5"/>
+<text x="71" y="267.4" font-size="14" fill="#40576e" text-anchor="end" font-weight="400">175</text>
+<path d="M83 262.4h390" stroke="#ccd8e5"/>
+<text x="71" y="217.2" font-size="14" fill="#40576e" text-anchor="end" font-weight="400">200</text>
+<path d="M83 212.2h390" stroke="#ccd8e5"/>
+<text x="71" y="167.0" font-size="14" fill="#40576e" text-anchor="end" font-weight="400">225</text>
+<path d="M83 162.0h390" stroke="#ccd8e5"/>
+<text x="83" y="437" font-size="15" fill="#40576e" text-anchor="middle" font-weight="400">2</text>
+<text x="146" y="437" font-size="15" fill="#40576e" text-anchor="middle" font-weight="400">3</text>
+<text x="209" y="437" font-size="15" fill="#40576e" text-anchor="middle" font-weight="400">4</text>
+<text x="272" y="437" font-size="15" fill="#40576e" text-anchor="middle" font-weight="400">5</text>
+<text x="335" y="437" font-size="15" fill="#40576e" text-anchor="middle" font-weight="400">6</text>
+<text x="398" y="437" font-size="15" fill="#40576e" text-anchor="middle" font-weight="400">7</text>
+<text x="461" y="437" font-size="15" fill="#40576e" text-anchor="middle" font-weight="400">8</text>
+<text x="270" y="464" font-size="16" fill="#40576e" text-anchor="middle" font-weight="400">微批数 K</text>
+<polyline points="83,176.05 146,242.32 209,316.61 272,336.44 335,353.26 398,364.80 461,386.89" stroke="#2450ad" stroke-width="2.6" fill="none"/>
+<circle cx="83" cy="176.05109847199998" r="6" fill="#2450ad" stroke="white"/>
+<circle cx="146" cy="242.32" r="6" fill="#2450ad" stroke="white"/>
+<circle cx="209" cy="316.612078376" r="6" fill="#2450ad" stroke="white"/>
+<circle cx="272" cy="336.44107837600006" r="6" fill="#2450ad" stroke="white"/>
+<circle cx="335" cy="353.258078376" r="6" fill="#2450ad" stroke="white"/>
+<circle cx="398" cy="364.804078376" r="6" fill="#2450ad" stroke="white"/>
+<circle cx="461" cy="386.892078376" r="6" fill="#2450ad" stroke="white"/>
+<polyline points="83,176.05 146,250.60 209,316.61 272,336.94 335,354.76 398,363.80 461,386.89" stroke="#b3471e" stroke-width="2.6" fill="none" stroke-dasharray="5 4"/>
+<circle cx="83" cy="176.05109847199998" r="3.4" fill="#b3471e" stroke="white"/>
+<circle cx="146" cy="250.59907837600002" r="3.4" fill="#b3471e" stroke="white"/>
+<circle cx="209" cy="316.612078376" r="3.4" fill="#b3471e" stroke="white"/>
+<circle cx="272" cy="336.943078376" r="3.4" fill="#b3471e" stroke="white"/>
+<circle cx="335" cy="354.76407837600004" r="3.4" fill="#b3471e" stroke="white"/>
+<circle cx="398" cy="363.800078376" r="3.4" fill="#b3471e" stroke="white"/>
+<circle cx="461" cy="386.892078376" r="3.4" fill="#b3471e" stroke="white"/>
+<text x="544" y="123" font-size="18" fill="#102d48" text-anchor="start" font-weight="600">每步耗时 (ms)</text>
+<text x="579" y="418.0" font-size="14" fill="#40576e" text-anchor="end" font-weight="400">0</text>
+<path d="M591 413.0h390" stroke="#ccd8e5"/>
+<text x="579" y="376.1666666666667" font-size="14" fill="#40576e" text-anchor="end" font-weight="400">5</text>
+<path d="M591 371.1666666666667h390" stroke="#ccd8e5"/>
+<text x="579" y="334.3333333333333" font-size="14" fill="#40576e" text-anchor="end" font-weight="400">10</text>
+<path d="M591 329.3333333333333h390" stroke="#ccd8e5"/>
+<text x="579" y="292.5" font-size="14" fill="#40576e" text-anchor="end" font-weight="400">15</text>
+<path d="M591 287.5h390" stroke="#ccd8e5"/>
+<text x="579" y="250.66666666666666" font-size="14" fill="#40576e" text-anchor="end" font-weight="400">20</text>
+<path d="M591 245.66666666666666h390" stroke="#ccd8e5"/>
+<text x="579" y="208.83333333333334" font-size="14" fill="#40576e" text-anchor="end" font-weight="400">25</text>
+<path d="M591 203.83333333333334h390" stroke="#ccd8e5"/>
+<text x="579" y="167.0" font-size="14" fill="#40576e" text-anchor="end" font-weight="400">30</text>
+<path d="M591 162.0h390" stroke="#ccd8e5"/>
+<text x="591" y="437" font-size="15" fill="#40576e" text-anchor="middle" font-weight="400">2</text>
+<text x="654" y="437" font-size="15" fill="#40576e" text-anchor="middle" font-weight="400">3</text>
+<text x="717" y="437" font-size="15" fill="#40576e" text-anchor="middle" font-weight="400">4</text>
+<text x="780" y="437" font-size="15" fill="#40576e" text-anchor="middle" font-weight="400">5</text>
+<text x="843" y="437" font-size="15" fill="#40576e" text-anchor="middle" font-weight="400">6</text>
+<text x="906" y="437" font-size="15" fill="#40576e" text-anchor="middle" font-weight="400">7</text>
+<text x="969" y="437" font-size="15" fill="#40576e" text-anchor="middle" font-weight="400">8</text>
+<text x="778" y="464" font-size="16" fill="#40576e" text-anchor="middle" font-weight="400">微批数 K</text>
+<polyline points="591,329.08 654,297.09 717,278.58 780,243.86 843,220.01 906,186.40 969,170.41" stroke="#2450ad" stroke-width="2.6" fill="none"/>
+<circle cx="591" cy="329.08034834166665" r="6" fill="#2450ad" stroke="white"/>
+<circle cx="654" cy="297.09339082223335" r="6" fill="#2450ad" stroke="white"/>
+<circle cx="717" cy="278.57805579723333" r="6" fill="#2450ad" stroke="white"/>
+<circle cx="780" cy="243.85661712223333" r="6" fill="#2450ad" stroke="white"/>
+<circle cx="843" cy="220.01107747223332" r="6" fill="#2450ad" stroke="white"/>
+<circle cx="906" cy="186.40269131943333" r="6" fill="#2450ad" stroke="white"/>
+<circle cx="969" cy="170.40968528056666" r="6" fill="#2450ad" stroke="white"/>
+<polyline points="591,358.69 654,344.01 717,331.92 780,311.11 843,294.71 906,277.13 969,257.75" stroke="#b3471e" stroke-width="2.6" fill="none" stroke-dasharray="5 4"/>
+<circle cx="591" cy="358.6923633889" r="3.4" fill="#b3471e" stroke="white"/>
+<circle cx="654" cy="344.0085879833333" r="3.4" fill="#b3471e" stroke="white"/>
+<circle cx="717" cy="331.9222540083333" r="3.4" fill="#b3471e" stroke="white"/>
+<circle cx="780" cy="311.1115539611" r="3.4" fill="#b3471e" stroke="white"/>
+<circle cx="843" cy="294.705708" r="3.4" fill="#b3471e" stroke="white"/>
+<circle cx="906" cy="277.13017414443334" r="3.4" fill="#b3471e" stroke="white"/>
+<circle cx="969" cy="257.75146884723335" r="3.4" fill="#b3471e" stroke="white"/>
+<text x="28" y="506" font-size="15" fill="#40576e" text-anchor="start" font-weight="400">每点取两种子中较大的显存增量峰值和较慢的每步耗时中位数。连线只用于读图。</text>
+</g></svg>
