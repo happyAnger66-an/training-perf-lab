@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="802" viewBox="0 0 1240 802" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">训练优化全景图 · 一次 DDP 参数更新</title>
+<desc id="desc">输入准备和异步拷贝可以跨步预取。前向后，反向计算按层产生梯度，每桶就绪即可启动归约。更新前需要等最后的梯度同步。下方给出硬件、显存、扩展和收敛的学习入口。</desc>
+<defs>
+  <marker id="head" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1L8 5 1 9" fill="none" stroke="#526989" stroke-width="1.8"/></marker>
+  <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#cb772b" stroke-width="2" opacity=".40"/></pattern>
+  <style>
+    text{font: 17px "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#1b3554}
+    .title{font-size:32px;font-weight:700;fill:white}.sub{font-size:18px;fill:#cfe2fb}
+    .section{font-size:21px;font-weight:700}.bold{font-size:18px;font-weight:700}
+    .label{font-size:16px;fill:#49627e}.k{font-size:15px;letter-spacing:1px;fill:#526680}
+    .box{font-weight:600;fill:#fff;text-anchor:middle}.small{font-size:15px}
+    .ar{fill:none;stroke:#526989;stroke-width:1.8;marker-end:url(#head);stroke-linejoin:round}
+    .guide{stroke:#d7e1ec;stroke-width:1;stroke-dasharray:4 5}
+    .link{fill:#175eba;font-size:16px;font-weight:600}
+    a:hover text{text-decoration:underline}
+  </style>
+</defs>
+<rect width="1240" height="802" rx="18" fill="#f2f6fb"/>
+<path d="M18 0H1222Q1240 0 1240 18V114H0V18Q0 0 18 0" fill="#142f50"/>
+<text class="title" x="36" y="49">训练优化全景图</text>
+<text class="sub" x="36" y="86">目标是更早达到同一验证标准，同时满足显存和资源预算。</text>
+<text class="sub" x="1202" y="46" text-anchor="end">总用时 ≈ 启动 + 训练步数 × 平均步时 + 额外开销</text>
+<text x="1202" y="84" text-anchor="end" style="fill:#92e3d5">先看整步，再看关键路径，最后验证收敛</text>
+
+<rect x="20" y="134" width="1200" height="422" rx="14" fill="#fff"/>
+<text x="42" y="169" class="section">一次更新怎么走</text>
+<text x="228" y="169" class="label">DDP 数据并行 · 三个梯度桶 · 示意，长度不代表实测时间</text>
+<text x="1056" y="169" class="k">时间</text><path d="M1104 163H1194" class="ar"/>
+<path d="M182 194V496 M385 194V496 M562 194V496 M890 194V496 M1032 194V496" class="guide" fill="none"/>
+<g text-anchor="start">
+<text x="42" y="229" class="bold">CPU 准备</text>
+<text x="42" y="304" class="bold">拷贝流</text>
+<text x="42" y="382" class="bold">GPU 计算</text>
+<text x="42" y="460" class="bold">通信流</text>
+</g>
+<a href="../experiments/02.311-loader/README.md">
+<rect x="182" y="202" width="142" height="42" rx="7" fill="#087e79"/>
+<text x="253" y="229" class="box">A　准备本批</text>
+<rect x="324" y="277" width="61" height="42" rx="7" fill="#087e79"/>
+<text class="box small" x="354" y="304">H2D</text></a>
+<path d="M310 246V265H353V274" class="ar"/>
+<path d="M355 321V339H411V352" class="ar"/>
+<rect x="413" y="202" width="244" height="42" rx="7" fill="#d5f2ed"/>
+<text x="535" y="229" text-anchor="middle">并行准备下一批</text>
+<path d="M643 246V263H699V274" class="ar"/>
+<rect x="672" y="277" width="140" height="42" rx="7" fill="#d5f2ed"/>
+<text x="742" y="304" text-anchor="middle">预取下一批</text>
+<path class="ar" d="M817 298H885" stroke-dasharray="5 4"/>
+<text x="900" y="304" class="label">供下一步使用</text>
+<text x="904" y="221" class="bold" style="fill:#9b4a13">橙色斜纹是通信尾部</text>
+<text x="904" y="248" class="label">反向算完，更新还得等</text>
+<a href="../experiments/02.101-ppu-train-baselines/README.md">
+<rect x="385" y="355" width="174" height="44" rx="7" fill="#225fc0"/>
+<text x="472" y="383" class="box">B　前向与损失</text></a>
+<a href="../experiments/02.26-ppu-backward/README.md">
+<text x="567" y="341" class="bold" style="fill:#225fc0">C　反向逐层产出梯度</text>
+<rect x="562" y="355" width="107" height="44" rx="6" fill="#3976cc"/>
+<rect x="672" y="355" width="107" height="44" rx="6" fill="#3976cc"/>
+<rect x="782" y="355" width="108" height="44" rx="6" fill="#3976cc"/>
+<g class="box"><text x="616" y="383" class="box">梯度 1</text><text x="725" y="383" class="box">梯度 2</text><text x="836" y="383" class="box">梯度 3</text></g></a>
+<rect x="893" y="355" width="136" height="44" rx="6" fill="#fff0db"/>
+<rect x="893" y="355" width="136" height="44" rx="6" fill="url(#hatch)"/>
+<text x="960" y="383" text-anchor="middle" style="fill:#7c3905;font-weight:700">等待</text>
+<a href="../experiments/02.328-adamw-ownership/README.md">
+<rect x="1032" y="355" width="165" height="44" rx="7" fill="#225fc0"/>
+<text x="1114" y="383" class="box">E　参数更新</text></a>
+<path d="M669 401V416H694V429" class="ar"/><path d="M779 401V416H804V429" class="ar"/>
+<path d="M890 401V416H928V429" class="ar"/>
+<path d="M1032 453H1076V402" class="ar"/>
+<a href="../experiments/02.320-ddp-buckets/README.md">
+<text x="435" y="461" class="bold" style="fill:#6945b5">D　就绪一桶，同步一桶</text>
+<rect x="669" y="432" width="107" height="43" rx="6" fill="#7150b9"/>
+<rect x="779" y="432" width="107" height="43" rx="6" fill="#7150b9"/>
+<rect x="890" y="432" width="142" height="43" rx="6" fill="#7150b9"/>
+<text x="723" y="460" class="box">归约 1</text>
+<text x="833" y="460" class="box">归约 2</text>
+<text x="961" y="460" class="box">归约 3</text></a>
+<path d="M42 495H1197" stroke="#dce5ee"/>
+<text x="42" y="532" class="link">A　02.311 输入</text>
+<text x="252" y="532" class="link">B　02.101 整步</text>
+<text x="472" y="532" class="link">C　02.26 反向</text>
+<a href="../experiments/02.526-ddp-compression-cost/README.md"><text x="666" y="532" style="fill:#6945b5;font-weight:700">D　02.320 → 02.526 当前</text></a>
+<text x="989" y="532" class="link">E　02.328 更新</text>
+
+<text x="38" y="598" class="section">贯穿整步的四个问题</text>
+<g transform="translate(22 618)">
+  <rect width="286" height="160" rx="12" fill="white"/>
+  <a href="../experiments/02-roofline/README.md">
+  <text x="19" y="36" class="bold">F　算得够快吗？</text>
+  <text x="19" y="72">算力、带宽、内核效率</text>
+  <text x="19" y="100" class="label">看算术强度与实测上界</text>
+  <text x="19" y="137" class="link">02 Roofline → 02.10</text></a>
+</g>
+<g transform="translate(325 618)">
+  <rect width="286" height="160" rx="12" fill="white"/>
+  <a href="../experiments/02.375-ddp-checkpoint-budget/README.md">
+  <text x="19" y="36" class="bold">G　显存放得下吗？</text>
+  <text x="19" y="72">状态、激活、临时空间</text>
+  <text x="19" y="100" class="label">看峰值时谁还活着</text>
+  <text x="19" y="137" class="link">02.375 重算与显存</text></a>
+</g>
+<g transform="translate(628 618)">
+  <rect width="286" height="160" rx="12" fill="white"/>
+  <a href="../experiments/02.321-ddp-scaling/README.md">
+  <text x="19" y="36" class="bold">H　加卡能加速吗？</text>
+  <text x="19" y="72">拓扑、通信、负载均衡</text>
+  <text x="19" y="100" class="label">看最慢卡与扩展效率</text>
+  <text x="19" y="137" class="link">02.321 强扩展与弱扩展</text></a>
+</g>
+<g transform="translate(931 618)">
+  <rect width="286" height="160" rx="12" fill="white"/>
+  <a href="../experiments/02.259-ppu-train-relu-stop-guard-2000/README.md">
+  <text x="19" y="36" class="bold">I　更早达标了吗？</text>
+  <text x="19" y="72">数值、精度、训练步数</text>
+  <text x="19" y="100" class="label">看同一目标下的总用时</text>
+  <text x="19" y="137" class="link">02.259 判停与验证</text></a>
+</g>
+</svg>

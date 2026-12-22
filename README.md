@@ -4,9 +4,15 @@
 
 主线阅读为 Animesh Jain 的 [What Is the Fastest Way to Train Kimi K3 on 512 GB300s?](https://anijain2305.github.io/posts/kimi-k3-roofline/)。原文的 GB300 数据用于理解方法，各设备的性能参数以本地实测为准。
 
-**继续学习**　[02.524 DDP 梯度压缩](experiments/02.524-ddp-wire-precision/README.md) → [02.525 H200 单双机压缩实测](experiments/02.525-ddp-scale/README.md) → [02.526 梯度压缩开销拆解](experiments/02.526-ddp-compression-cost/README.md)
+## 先看训练全景
 
-[第一次运行](#第一次运行) · [学习路线](docs/roadmap.md) · [训练实测练习](reports/study-20261222.md) · [离线复算](#离线复算)
+[训练优化总纲](docs/roadmap.md) · [六站主线](docs/roadmap.md#第一次走主线) · [按现象排查](docs/roadmap.md#按现象排查) · [大模型训练路线](docs/roadmap.md#走向大模型训练)
+
+[![一次 DDP 更新的四条时间线与学习入口](docs/training-map.svg)](docs/roadmap.md#按图定位)
+
+**当前在反向与同步的交界处**　[02.320 梯度何时就绪](experiments/02.320-ddp-buckets/README.md) → [02.523 能隐藏多少通信](experiments/02.523-overlap-budget/README.md) → [02.526 压缩开销拆解](experiments/02.526-ddp-compression-cost/README.md) → [下一步看时间线](docs/roadmap.md#你在这里)
+
+[第一次运行](#第一次运行) · [按课次找实验](#实验档案) · [训练实测练习](reports/study-20261222.md) · [离线复算](#离线复算)
 
 ## 实验档案
 

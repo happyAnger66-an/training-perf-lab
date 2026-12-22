@@ -5,6 +5,7 @@ import re
 from runpy import run_path
 from tempfile import TemporaryDirectory
 import unittest
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 TREE = run_path(str(ROOT/'scripts/course_tree.py'))
@@ -28,10 +29,23 @@ class CourseTreeTest(unittest.TestCase):
 
     def test_links(self):
         # Test relative file targets without fetching external URLs.
-        for doc in (ROOT/'README.md', LESSON/'README.md'):
+        for doc in (ROOT/'README.md', ROOT/'docs/roadmap.md', LESSON/'README.md'):
             for dest in re.findall(r'\]\(([^)]+)\)',doc.read_text()):
                 if not dest.startswith(('#','http:','https:')):
                     self.assertTrue((doc.parent/dest.split('#')[0]).exists(),dest)
+
+    def test_training_map(self):
+        path = ROOT/'docs/training-map.svg'
+        svg = ElementTree.parse(path)
+        links = [a.attrib['href'] for a in svg.iter('{http://www.w3.org/2000/svg}a')]
+        self.assertTrue(links)
+        for href in links:
+            self.assertTrue((path.parent/href).is_file(), href)
+        roadmap = (path.parent/'roadmap.md').read_text()
+        anchors = re.findall(r'\]\(#([^)]+)\)', roadmap)
+        anchors += re.findall(r'\]\(docs/roadmap\.md#([^)]+)\)', (ROOT/'README.md').read_text())
+        for anchor in anchors:
+            self.assertIn('## '+anchor+'\n', roadmap)
 
 
 class OverlapTest(unittest.TestCase):
