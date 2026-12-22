@@ -1,0 +1,5 @@
+mode,trial,rep,rank,step,cpu_three,cpu_one,lead_three,lead_one,exposed_three,exposed_one,end_delta,gap_before_three,gap_inside_three,gap_after_three,gap_before_one,gap_inside_one,gap_after_one,last_min,last_max,last_from_end,last_from_start
+on,A,1,1,9,36.275,45.327,4417.246,3311.574,0,0,0.167,0.0,0.0,39.776,0.0,0.0,20.64,-8.125,8.293,-1.913,-1.439
+lite,A,0,1,6,90.807,108.214,-11.186,7420.35,101.993,0,246.136,2.943,55.195,35.462,0.0,0.0,22.656,45.435,147.791,,
+lite,A,1,4,12,87.176,104.169,31.318,2802.49,55.858,0,22.361,0.0,0.0,19.872,0.0,0.0,20.0,-42.314,-28.217,,
+lite,A,2,7,5,85.787,91.385,-13.069,1063.139,98.856,0,74.722,2.091,52.834,37.875,0.0,0.0,23.36,-125.342,-19.113,,

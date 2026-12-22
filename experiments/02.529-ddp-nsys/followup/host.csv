@@ -1,0 +1,5 @@
+mode,case,n,cpu_median,fully_hidden,max_abs_error
+on,v25,528,79.9515,455,8.769
+on,v64,528,80.185,447,4.448
+lite,v25,528,83.404,449,
+lite,v64,528,84.8,457,

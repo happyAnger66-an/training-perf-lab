@@ -40,3 +40,23 @@ class Nsys(unittest.TestCase):
             with (folder/'summary.csv').open() as f:
                 counts = [(r['mode'],int(r['pairs']),int(r['after_backward'])) for r in csv.DictReader(f)]
             self.assertEqual(counts,[('off',528,3),('on',528,1),('lite',528,3)])
+
+    def test_host_overlap(self):
+        lab = run_path(str(ROOT/'followup/analyze.py'))
+        self.assertEqual(lab['host'](10,8,15)['exposed'],7)
+        self.assertEqual(lab['host'](10,25,15)['exposed'],0)
+        self.assertEqual(lab['host'](10,12,15)['exposed'],3)
+        self.assertEqual(lab['launch_gaps']([[0,2,3,5],[7,11,10,13]]),
+                         dict(before=.002,inside=.003,after=0))
+
+    def test_followup(self):
+        lab = run_path(str(ROOT/'followup/analyze.py'))
+        with TemporaryDirectory() as tmp:
+            lab['replay'](Path(tmp))
+            for name in ('pairs.csv','host.csv','lifetime.csv'):
+                self.assertEqual((ROOT/'followup'/name).read_bytes(),(Path(tmp)/name).read_bytes())
+            with (Path(tmp)/'pairs.csv').open() as f:
+                rows = [r for r in csv.DictReader(f) if r['mode']=='lite']
+            self.assertEqual(len(rows),3)
+            self.assertEqual(sum(float(r['last_max'])<0 for r in rows),2)
+            self.assertEqual(sum(float(r['last_min'])>0 for r in rows),1)

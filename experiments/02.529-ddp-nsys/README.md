@@ -1,6 +1,6 @@
 # 02.529 · 用 Nsight Systems 拆开 SGD 更新区间
 
-[训练全景 D → E](../../docs/roadmap.md#按图定位) · [上节单机对照](../02.528-ddp-single-node/README.md) · [采样计划](plan.md) · [脱敏数据](data/) · [复算代码](scripts/analyze.py)
+[训练全景 D → E](../../docs/roadmap.md#按图定位) · [上节单机对照](../02.528-ddp-single-node/README.md) · [采样计划](plan.md) · [脱敏数据](data/) · [复算代码](scripts/analyze.py) · [追查末核后的等待](followup/README.md)
 
 **之前图里的绿色条，从 GPU 到达反向结束标记开始，到 GPU 到达更新结束标记为止。** 两个标记之间包含 16 个 SGD 内核，也包含等下一次提交和等结束标记的时间。这里在单机 8 卡重新采样，无法回填上一课的 19 对反转。
 
