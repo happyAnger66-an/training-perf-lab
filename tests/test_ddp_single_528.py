@@ -1,7 +1,9 @@
 """Guard local peer mapping, conditional counts and the original two-node control."""
 from pathlib import Path
 from runpy import run_path
+import csv
 import json
+from tempfile import TemporaryDirectory
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]/'experiments/02.528-ddp-single-node'
@@ -43,3 +45,26 @@ class SingleNode(unittest.TestCase):
         self.assertEqual((summary['pairs'],summary['early_callback'],
                           summary['later_end_given_callback']),(2464,587,14))
         self.assertEqual(len(rows['timings']),42)
+
+    def test_archived_single_and_dual(self):
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            LAB['replay'](ROOT/'data',out)
+            run_path(str(ROOT/'scripts/plot.py'))['plot'](out)
+            for f in (ROOT/'reports').iterdir():
+                self.assertEqual(f.read_bytes(),(out/f.name).read_bytes(),f.name)
+            with (out/'events.csv').open() as f:
+                group = [r for r in csv.DictReader(f) if r['nodes']=='1']
+            early = [r for r in group if float(r['callback'])>0]
+            flips = [r for r in early if float(r['end'])<0]
+            self.assertEqual((len(group),len(early),len(flips)),(1232,511,19))
+            self.assertEqual(sum(float(r['backward'])>0 for r in flips),15)
+            self.assertEqual(len({(r['trial'],r['rep']) for r in flips}),9)
+
+    def test_route_counts(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder/'n0-1.log').write_text('Channel 1 via P2P/CUMEM\nChannel 2 via NET/IB\nUsing network IB\n')
+            (folder/'0.log').write_text('Warning: unbatched P2P\n')
+            counts = run_path(str(ROOT/'scripts/route.py'))['counts'](folder)
+            self.assertEqual(counts,dict(cumem=1,network=1,other=0,serialization_warnings=1))

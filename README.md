@@ -10,7 +10,7 @@
 
 [![一次 DDP 更新的四条时间线与学习入口](docs/training-map.svg)](docs/roadmap.md#按图定位)
 
-**当前在梯度同步与参数更新的交界处**　[02.320 梯度何时就绪](experiments/02.320-ddp-buckets/README.md) → [02.523 能隐藏多少通信](experiments/02.523-overlap-budget/README.md) → [02.526 压缩开销拆解](experiments/02.526-ddp-compression-cost/README.md) → [02.527 从回调到参数更新](experiments/02.527-ddp-update-timeline/README.md)
+**当前在梯度同步与参数更新的交界处**　[02.320 梯度何时就绪](experiments/02.320-ddp-buckets/README.md) → [02.523 能隐藏多少通信](experiments/02.523-overlap-budget/README.md) → [02.526 压缩开销拆解](experiments/02.526-ddp-compression-cost/README.md) → [02.527 从回调到参数更新](experiments/02.527-ddp-update-timeline/README.md) → [02.528 单机 8 卡对照](experiments/02.528-ddp-single-node/README.md)
 
 [第一次运行](#第一次运行) · [按课次找实验](#实验档案) · [训练实测练习](reports/study-20261222.md) · [离线复算](#离线复算)
 
@@ -819,7 +819,7 @@
 | [02.478 训练行数变化后还应选同一个桶吗？](experiments/02.478-ddp-bucket-rows/README.md) | [脚本](experiments/02.478-ddp-bucket-rows/scripts/) | [采样](experiments/02.478-ddp-bucket-rows/data/) | [结果](experiments/02.478-ddp-bucket-rows/reports/summary.csv) |
 | [02.479 每卡多算一些，首桶就能及时完成吗？](experiments/02.479-ddp-row-timeline/README.md) | [脚本](experiments/02.479-ddp-row-timeline/scripts/) | [采样](experiments/02.479-ddp-row-timeline/data/) | [结果](experiments/02.479-ddp-row-timeline/reports/summary.csv) |
 | [02.527 最后一个通信回调结束，权重就更新了吗？](experiments/02.527-ddp-update-timeline/README.md) | [脚本](experiments/02.527-ddp-update-timeline/scripts/) | 见课内来源 | [结果](experiments/02.527-ddp-update-timeline/reports/summary.csv) |
-| [02.528 单机八卡对照梯度回调与参数更新](experiments/02.528-ddp-single-node/README.md) | [脚本](experiments/02.528-ddp-single-node/scripts/) | 待采样 | [对照计划](experiments/02.528-ddp-single-node/plan.md) |
+| [02.528 单机八卡对照梯度回调与参数更新](experiments/02.528-ddp-single-node/README.md) | [脚本](experiments/02.528-ddp-single-node/scripts/) | [采样](experiments/02.528-ddp-single-node/data/) | [对照图](experiments/02.528-ddp-single-node/reports/comparison.svg) · [统计](experiments/02.528-ddp-single-node/reports/summary.csv) |
 
 </details>
 

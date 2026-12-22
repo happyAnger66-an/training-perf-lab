@@ -15,3 +15,4 @@ for t in A B; do
     bash ../02.520-idle-collectives/scripts/launch.sh h 1 8 "$t" "$out/$t" "$port" "$PWD/scripts/bench.py"
     port=$((port+1))
 done
+python3 scripts/route.py "$out" > "$out/routes.csv"

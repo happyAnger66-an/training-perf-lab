@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="575" viewBox="0 0 980 575">
+<title>回调提前，更新结束却更晚的条件占比</title>
+<rect width="980" height="575" rx="16" fill="#f4f7fb"/>
+<g font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#142f4f" font-size="16">
+<text x="34" y="43" font-size="24" font-weight="bold">三桶回调更早时，有多少次更新反而更晚结束？</text>
+<text x="34" y="77" >H200  ·  28 + 28 + 8 MiB 对比单桶 64 MiB  ·  仅统计三桶最后回调提前的配对</text>
+<text x="34" y="130" font-weight="bold">单机 8 卡</text>
+<rect x="166" y="112" width="475" height="24" fill="#dee7f1" rx="4"/>
+<rect x="166" y="112" width="353.229" height="24" fill="#2264b2" rx="4"/>
+<text x="678" y="131" font-size="19" font-weight="bold">19 / 511   =   3.72%</text>
+<text x="34" y="180" font-weight="bold">双机 16 卡</text>
+<rect x="166" y="162" width="475" height="24" fill="#dee7f1" rx="4"/>
+<rect x="166" y="162" width="226.575855" height="24" fill="#6182a3" rx="4"/>
+<text x="678" y="181" font-size="19" font-weight="bold">14 / 587   =   2.39%</text>
+<text x="166" y="212" text-anchor="middle" font-size="14">0%</text>
+<text x="261" y="212" text-anchor="middle" font-size="14">1%</text>
+<text x="356" y="212" text-anchor="middle" font-size="14">2%</text>
+<text x="451" y="212" text-anchor="middle" font-size="14">3%</text>
+<text x="546" y="212" text-anchor="middle" font-size="14">4%</text>
+<text x="641" y="212" text-anchor="middle" font-size="14">5%</text>
+<rect x="27" y="238" width="926" height="313" fill="#ffffff" rx="4"/>
+<text x="51" y="276" font-size="21" font-weight="bold">单机案例  /  三桶相对单桶的时间优势</text>
+<text x="51" y="306" >按更新落后时长排序取中间样本  ·  A 轮  ·  块 4  ·  rank 5  ·  第 12 步</text>
+<rect x="86" y="406" width="811" height="2" fill="#becddf" rx="4"/>
+<text x="65" y="412" >0</text>
+<rect x="151" y="353.0" width="136" height="54.0" fill="#008072" rx="4"/>
+<text x="219" y="341.0" text-anchor="middle" fill="#008072" font-weight="bold">领先 136.3 μs</text>
+<text x="219" y="515" text-anchor="middle" font-weight="bold">最后回调</text>
+<rect x="421" y="393.89208084216705" width="136" height="13.10791915783296" fill="#008072" rx="4"/>
+<text x="489" y="381.89208084216705" text-anchor="middle" fill="#008072" font-weight="bold">领先 33.1 μs</text>
+<text x="489" y="515" text-anchor="middle" font-weight="bold">反向结束标记</text>
+<rect x="691" y="407" width="136" height="49.402384183692185" fill="#bc541d" rx="4"/>
+<text x="759" y="480.40238418369216" text-anchor="middle" fill="#bc541d" font-weight="bold">落后 124.7 μs</text>
+<text x="759" y="515" text-anchor="middle" font-weight="bold">更新结束标记</text>
+</g></svg>
