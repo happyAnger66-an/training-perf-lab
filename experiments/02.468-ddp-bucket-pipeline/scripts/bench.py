@@ -21,10 +21,10 @@ MODES=('loader','a001','e001','z001')
 
 
 def run(out,trial,number=468,groups=GROUPS,modes=MODES,steps=12,repeats=7,
-        track=False,factory=None,model=Network,setup=SETUP,source=Source,advance=('e','z')):
+        track=False,factory=None,model=Network,setup=SETUP,source=Source,advance=('e','z'),
+        cross=True,schedule_fn=layout):
     policy={k:(phase,track) for k,phase in [('a','early'),('d','late'),('e','early'),('z','late')]}
     cases={g+'_'+m:('fixed',m) for g in groups for m in modes}
-    cross=True
     width=1024
     prepare_fn=prepare
     local=int(os.environ['LOCAL_RANK'])
@@ -116,7 +116,7 @@ def run(out,trial,number=468,groups=GROUPS,modes=MODES,steps=12,repeats=7,
                 raise ValueError('redistribution mismatch')
 
         for key,scheme in cases.items():
-            schedule=[layout(scheme,rank,i,cross) for i in range(steps)]
+            schedule=[schedule_fn(scheme,rank,i,cross) for i in range(steps)]
             execute(key,schedule,xs,ys,check,stream,host,state)
             torch.cuda.synchronize()
             dist.barrier()
@@ -128,7 +128,7 @@ def run(out,trial,number=468,groups=GROUPS,modes=MODES,steps=12,repeats=7,
             for rep in range(repeats):
                 rng.shuffle(order)
                 for pos,case in enumerate(order):
-                    schedule=[layout(cases[case],rank,i,cross) for i in range(steps)]
+                    schedule=[schedule_fn(cases[case],rank,i,cross) for i in range(steps)]
                     group=case.split('_')[0]
                     net,opt,hook=models[group]
                     sizes=layouts[group]

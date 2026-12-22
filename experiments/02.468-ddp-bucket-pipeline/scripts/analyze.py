@@ -18,17 +18,19 @@ def layout(cap):
     return [min(chunk,64-i) for i in range(0,64,chunk)]
 
 
-def validate(r,p,trial,seed,rank,rep,pos,case,cap,steps,track):
+def validate(r,p,trial,seed,rank,rep,pos,case,cap,steps,track,*,world=16,cross=True,schedule_fn=None):
     group,m=case.split('_')
     if (r['rank'],r['world'],r['seed'],r['trial'],r['steps'],r['verified'],r['width'],
             r['cross'],r['rep'],r['pos'],r['case'],r['cap'])!=(
-            rank,16,seed,trial,steps,steps,1024,True,rep,pos,case,cap):
+            rank,world,seed,trial,steps,steps,1024,cross,rep,pos,case,cap):
         raise ValueError('wrong window')
     if not (0<=r['rel']<.0001 and 0<r['total']<math.inf and r['pinned']==192*2**20):
         raise ValueError('invalid update or duration')
     if r['buckets']!=[v*2**20 for v in layout(cap)]:
         raise ValueError('bucket mismatch')
-    if r['schedule']!=[LEDGER['LIB']['LIB']['layout'](('fixed',m),rank,i,True) for i in range(steps)]:
+    if schedule_fn is None:
+        schedule_fn=LEDGER['LIB']['LIB']['layout']
+    if r['schedule']!=[schedule_fn(('fixed',m),rank,i,cross) for i in range(steps)]:
         raise ValueError('schedule mismatch')
     t=r['trace']
     LEDGER['LIB']['AFF']['check'](t,p,rank)
