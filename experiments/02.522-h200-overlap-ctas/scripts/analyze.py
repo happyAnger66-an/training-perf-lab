@@ -56,7 +56,10 @@ def compare(base, test):
               for b,c in zip(base,test,strict=True)]
     if len(ratios)!=2:
         raise ValueError('two independent runs required')
-    return dict(speed_A=ratios[0],speed_B=ratios[1],
+    return dict(default_A_us=min(base[0]['serial'],base[0]['concurrent']),
+                default_B_us=min(base[1]['serial'],base[1]['concurrent']),
+                capped_A_us=test[0]['concurrent'],capped_B_us=test[1]['concurrent'],
+                speed_A=ratios[0],speed_B=ratios[1],
                 candidate=int(min(ratios)>1.03 and all(r['gate'] for r in test)))
 
 

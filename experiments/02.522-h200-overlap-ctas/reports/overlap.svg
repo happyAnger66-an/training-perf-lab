@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="584" viewBox="0 0 950 584">
+<title>AllReduce + GEMM step speed relative to the faster default schedule</title>
+<rect width="950" height="584" fill="#f7f9fc"/>
+<g font-family="Arial,sans-serif" fill="#172b44" text-anchor="middle">
+<text x="28" y="36" font-size="24" text-anchor="start" font-weight="700">AllReduce + GEMM    /    CTA cap vs. default</text>
+<text x="28" y="63" font-size="16" text-anchor="start">BF16   ·   4096 × 4096 × 4096   ·   Each cell shows the lower speed ratio across A and B.</text>
+<text x="68" y="129" font-size="16" >MiB</text>
+<text x="163" y="129" font-size="16" >GEMMs</text>
+<text x="388" y="101" font-size="18" font-weight="700">1 × 8 GPUs</text>
+<text x="276" y="129" font-size="16" >Max 4</text>
+<text x="68" y="167" font-size="16" >4</text>
+<text x="163" y="167" font-size="16" >1</text>
+<rect x="223" y="142" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="276" y="168" font-size="16" >0.967×</text>
+<text x="68" y="213" font-size="16" >32</text>
+<text x="163" y="213" font-size="16" >1</text>
+<rect x="223" y="188" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="276" y="214" font-size="16" >0.564×</text>
+<text x="68" y="259" font-size="16" >64</text>
+<text x="163" y="259" font-size="16" >1</text>
+<rect x="223" y="234" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="276" y="260" font-size="16" >0.439×</text>
+<text x="68" y="305" font-size="16" >128</text>
+<text x="163" y="305" font-size="16" >1</text>
+<rect x="223" y="280" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="276" y="306" font-size="16" >0.368×</text>
+<text x="68" y="351" font-size="16" >256</text>
+<text x="163" y="351" font-size="16" >1</text>
+<rect x="223" y="326" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="276" y="352" font-size="16" >0.342×</text>
+<text x="68" y="397" font-size="16" >64</text>
+<text x="163" y="397" font-size="16" >2</text>
+<rect x="223" y="372" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="276" y="398" font-size="16" >0.479×</text>
+<text x="68" y="443" font-size="16" >64</text>
+<text x="163" y="443" font-size="16" >4</text>
+<rect x="223" y="418" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="276" y="444" font-size="16" >0.678×</text>
+<text x="68" y="489" font-size="16" >256</text>
+<text x="163" y="489" font-size="16" >4</text>
+<rect x="223" y="464" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="276" y="490" font-size="16" >0.397×</text>
+<text x="388" y="129" font-size="16" >Max 8</text>
+<rect x="335" y="142" width="106" height="40" rx="5" fill="#e4ebf4"/>
+<text x="388" y="168" font-size="16" >0.997×</text>
+<rect x="335" y="188" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="388" y="214" font-size="16" >0.845×</text>
+<rect x="335" y="234" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="388" y="260" font-size="16" >0.715×</text>
+<rect x="335" y="280" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="388" y="306" font-size="16" >0.641×</text>
+<rect x="335" y="326" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="388" y="352" font-size="16" >0.581×</text>
+<rect x="335" y="372" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="388" y="398" font-size="16" >0.764×</text>
+<rect x="335" y="418" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="388" y="444" font-size="16" >0.913×</text>
+<rect x="335" y="464" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="388" y="490" font-size="16" >0.655×</text>
+<text x="500" y="129" font-size="16" >Max 16</text>
+<rect x="447" y="142" width="106" height="40" rx="5" fill="#e4ebf4"/>
+<text x="500" y="168" font-size="16" >1.011×</text>
+<rect x="447" y="188" width="106" height="40" rx="5" fill="#e4ebf4"/>
+<text x="500" y="214" font-size="16" >0.998×</text>
+<rect x="447" y="234" width="106" height="40" rx="5" fill="#e4ebf4"/>
+<text x="500" y="260" font-size="16" >0.993×</text>
+<rect x="447" y="280" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="500" y="306" font-size="16" >0.950×</text>
+<rect x="447" y="326" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="500" y="352" font-size="16" >0.899×</text>
+<rect x="447" y="372" width="106" height="40" rx="5" fill="#e4ebf4"/>
+<text x="500" y="398" font-size="16" >0.989×</text>
+<rect x="447" y="418" width="106" height="40" rx="5" fill="#e4ebf4"/>
+<text x="500" y="444" font-size="16" >0.996×</text>
+<rect x="447" y="464" width="106" height="40" rx="5" fill="#e4ebf4"/>
+<text x="500" y="490" font-size="16" >1.000×</text>
+<text x="750" y="101" font-size="18" font-weight="700">2 × 8 GPUs</text>
+<text x="638" y="129" font-size="16" >Max 4</text>
+<rect x="585" y="142" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="638" y="168" font-size="16" >0.800×</text>
+<rect x="585" y="188" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="638" y="214" font-size="16" >0.598×</text>
+<rect x="585" y="234" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="638" y="260" font-size="16" >0.487×</text>
+<rect x="585" y="280" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="638" y="306" font-size="16" >0.406×</text>
+<rect x="585" y="326" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="638" y="352" font-size="16" >0.342×</text>
+<rect x="585" y="372" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="638" y="398" font-size="16" >0.498×</text>
+<rect x="585" y="418" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="638" y="444" font-size="16" >0.632×</text>
+<rect x="585" y="464" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="638" y="490" font-size="16" >0.371×</text>
+<text x="750" y="129" font-size="16" >Max 8</text>
+<rect x="697" y="142" width="106" height="40" rx="5" fill="#e4ebf4"/>
+<text x="750" y="168" font-size="16" >0.988×</text>
+<rect x="697" y="188" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="750" y="214" font-size="16" >0.858×</text>
+<rect x="697" y="234" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="750" y="260" font-size="16" >0.777×</text>
+<rect x="697" y="280" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="750" y="306" font-size="16" >0.697×</text>
+<rect x="697" y="326" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="750" y="352" font-size="16" >0.619×</text>
+<rect x="697" y="372" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="750" y="398" font-size="16" >0.779×</text>
+<rect x="697" y="418" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="750" y="444" font-size="16" >0.896×</text>
+<rect x="697" y="464" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="750" y="490" font-size="16" >0.655×</text>
+<text x="862" y="129" font-size="16" >Max 16</text>
+<rect x="809" y="142" width="106" height="40" rx="5" fill="#e4ebf4"/>
+<text x="862" y="168" font-size="16" >0.998×</text>
+<rect x="809" y="188" width="106" height="40" rx="5" fill="#e4ebf4"/>
+<text x="862" y="214" font-size="16" >0.997×</text>
+<rect x="809" y="234" width="106" height="40" rx="5" fill="#e4ebf4"/>
+<text x="862" y="260" font-size="16" >0.992×</text>
+<rect x="809" y="280" width="106" height="40" rx="5" fill="#e4ebf4"/>
+<text x="862" y="306" font-size="16" >0.989×</text>
+<rect x="809" y="326" width="106" height="40" rx="5" fill="#f9d6c8"/>
+<text x="862" y="352" font-size="16" >0.950×</text>
+<rect x="809" y="372" width="106" height="40" rx="5" fill="#e4ebf4"/>
+<text x="862" y="398" font-size="16" >1.002×</text>
+<rect x="809" y="418" width="106" height="40" rx="5" fill="#e4ebf4"/>
+<text x="862" y="444" font-size="16" >0.998×</text>
+<rect x="809" y="464" width="106" height="40" rx="5" fill="#e4ebf4"/>
+<text x="862" y="490" font-size="16" >0.998×</text>
+<rect x="30" y="519" width="19" height="17" rx="3" fill="#bcead9"/>
+<text x="59" y="533" font-size="15" text-anchor="start">Passes both checks</text>
+<rect x="290" y="519" width="19" height="17" rx="3" fill="#e4ebf4"/>
+<text x="319" y="533" font-size="15" text-anchor="start">No pass, ratio ≥ 0.97</text>
+<rect x="595" y="519" width="19" height="17" rx="3" fill="#f9d6c8"/>
+<text x="624" y="533" font-size="15" text-anchor="start">Ratio below 0.97</text>
+<text x="30" y="565" font-size="15" text-anchor="start">Ratio = faster default step time / capped async time. Values above 1 favor the cap.</text>
+</g></svg>

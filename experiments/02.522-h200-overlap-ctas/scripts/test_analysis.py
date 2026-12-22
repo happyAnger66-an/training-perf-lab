@@ -28,7 +28,10 @@ class Tests(unittest.TestCase):
         for times, gates, expected in [((95,96),(1,1),1), ((101,96),(1,1),0),
                                        ((95,99),(1,1),0), ((95,96),(1,0),0)]:
             tests = [dict(concurrent=t,gate=g) for t,g in zip(times,gates)]
-            self.assertEqual(lab.compare(ref,tests)['candidate'],expected)
+            row = lab.compare(ref,tests)
+            self.assertEqual(row['candidate'],expected)
+            self.assertEqual((row['default_A_us'],row['default_B_us']),(100,100))
+            self.assertEqual((row['capped_A_us'],row['capped_B_us']),times)
         with self.assertRaises(ValueError):
             lab.compare(ref[:1],tests[:1])
 
